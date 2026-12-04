@@ -24,7 +24,8 @@ AIR5058/
    │  ├─ air5058-lab2-findingCube/  Simulation 2：UR5e + Robotiq 抓取
    │  └─ AIR5058_submission/        仿真 2 交付材料（报告、demo、交付说明、SHA256）
    └─ 项目/
-      └─ Project5058.pdf     Final Project 说明
+      ├─ Project5058.pdf     Final Project 说明
+      └─ AIR5058_Final_.zip  Final 提交包（78 MB，已剔除嵌套的 .git 对象）
 ```
 
 两个 lab 目录都是可直接跑的训练代码：`racing/`、`simulation/` 是环境，`baseline/` 是示例策略，`my_policy/` 与 `runs/` 是提交版策略与权重，`report.pdf` 为实验报告，`demo.mp4` 是运行演示；`lab2-findingCube/assets/` 里带 UR5e 与 Robotiq 2F85 夹爪的 mesh（obj/stl），可直接在 MuJoCo 里加载。
@@ -44,6 +45,7 @@ AIR5058/
 ## 说明
 
 - 讲义、作业与答案版权归授课教师与学校所有，这里只做个人学习备份，请勿外传或商用。
-- 为控制仓库体积，`Assignments/` 下未收录 Final Project 提交包（原始压缩包约 543 MB，超过 GitHub 单文件 100 MB 限制）、`提交/` 与 `AIR5058_submission/` 里的 zip 归档（内容与解压后的目录重复），以及 `__pycache__`。
+- Final Project 提交包原样是 543 MB（内层 `code/5058.zip` 里 474 MB 是 vendored 依赖的 `.git` 对象），剔除 `.git` / `__pycache__` 后重新打包为 78 MB 的 `项目/AIR5058_Final_.zip`，内容未改动。
+- `提交/` 与 `AIR5058_submission/` 里的 zip 归档未收录（解压后的目录已在仓库里），`__pycache__` 也已排除。
 - 同一份讲义上传过多个版本（文件名带 (1)/(2)/(3) 的），已按页数保留最完整的一版，删掉重复文件。
 - 期中考试的考场名单（PDF）属于个人信息，未放入仓库。
