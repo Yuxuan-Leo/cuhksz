@@ -2,16 +2,13 @@
 
 通用资料与工具，跨课程复用。
 
-## 彭总的 MAIR 资料汇总
-
-- 飞书多维表格：<https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm>
-- 彭总整理的 MAIR 相关材料汇总，内容比较全，但**更新不太及时**，参考时留意时效。
-
 ## 内容
 
-| 目录 | 说明 |
+| 资源 | 说明 |
 | --- | --- |
-| [PPT模板](PPT模板/) | 港中深紫金配色的 Beamer 幻灯片模板（含编译好的 27 页预览 PDF） |
+| [PPT模板](PPT模板/) | 港中深紫金配色的 Beamer 幻灯片模板，含编译好的 27 页预览 PDF |
+| [港中深 AI 平台](https://ai.cuhk.edu.cn/chat/) | 学校提供的 AI 对话平台，校园账号登录，学生每天有一定免费额度 |
+| [彭总的 MAIR 资料汇总](https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm) | 飞书多维表格，MAIR 相关材料汇总，内容较全但更新不太及时 |
 
 ## 港中深 AI 平台
 
@@ -22,3 +19,8 @@
 - 注意：不要在公共平台上传未公开的论文数据、实验代码里的敏感信息或他人隐私
 
 > 额度、可用模型与登录方式以学校通知为准，这里只做记录。
+
+## 彭总的 MAIR 资料汇总
+
+- 飞书多维表格：<https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm>
+- 彭总整理的 MAIR 相关材料汇总，内容比较全，但**更新不太及时**，参考时留意时效；打开需要飞书登录与相应权限。
