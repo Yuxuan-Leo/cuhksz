@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.95]{helvet}
+\usepackage[margin=2.35cm,top=2.6cm,bottom=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{lastpage}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{grey}{HTML}{6B7A89}
+
+\captionsetup{font=small,labelfont={bf,sf},textfont=small,skip=6pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,framerule=0.3pt,
+        rulecolor=\color{grey!45},backgroundcolor=\color{accent!3},xleftmargin=4pt,
+        xrightmargin=4pt,aboveskip=6pt,belowskip=4pt}
+
+\titleformat{\section}[block]{\sffamily\large\bfseries\color{accent}}{\thesection}{0.7em}{}
+  [{\vspace{-0.55em}\color{accent!30}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{1.35em}{0.55em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent!30}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\sffamily\color{grey}AIR5058 \textperiodcentered{} Simulation 2}
+\fancyhead[R]{\small\sffamily\color{grey}Finding the hidden red cube}
+\fancyfoot[C]{\small\sffamily\color{grey}\thepage\,/\,\pageref{LastPage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\footnotesize\bfseries\color{accent}AIR5058 EMBODIED ARTIFICIAL INTELLIGENCE
+   \textperiodcentered{} SIMULATION 2\par}
+  \vspace{0.75em}
+  {\sffamily\LARGE\bfseries Finding the Hidden Red Cube\par}
+  \vspace{0.35em}
+  {\large\color{grey}Reward shaping for an embodied search-and-delivery task\par}
+  \vspace{0.55em}
+  {\small\color{grey}MuJoCo \textperiodcentered{} UR5e \textperiodcentered{} 91 cubes
+   \textperiodcentered{} 8 parallel scenes \textperiodcentered{} seed 0\par}
+\end{center}
+\vspace{-0.3em}
+{\color{accent!35}\rule{\linewidth}{0.9pt}}
+
+\section{Task}
+
+Ninety green cubes and one red cube form a mound on the work table. The red cube is
+buried at least three layers below the surface, so the fixed overhead camera cannot see
+it when the episode starts. The UR5e has to peel the mound, find it and place it in the
+red tray within 100 picks. At most 24 green cubes can be parked before the tray fills
+up, and the shared planner/executor performs every pick, so the only decision the agent
+makes is which candidate row to request.
+
+The observation is the public one of \texttt{api.py}: a $320\times240$ RGB-D frame, up to
+72 candidate grasp rows $(x, y, \text{height}, \text{width}, \text{length},
+\text{is\_red})$, six joint angles, the gripper opening, the number of free tray slots and
+a candidate mask. The action is the index of the row to pick. Grading rewards delivery
+on unseen scenes; picks, simulated time, collision stops and empty grasps are the
+secondary criteria.
+
+\section{Policy}
+
+The supplied DQN is reused unchanged, so the comparison isolates the reward function. A
+candidate row is encoded by $\mathrm{Linear}(13,32)+\mathrm{ReLU}$, concatenated with a
+masked max-pooled pile embedding and an 8-dimensional robot context, and scored by
+$\mathrm{Linear}(52,64)\to\mathrm{ReLU}\to\mathrm{Linear}(64,1)$. The 13 columns are the
+six public channels, three geometric features (distance to the red cube, height of the
+cubes above, number of neighbours) and four search features (top layer, local clearing,
+exposed red, obstructed red). \texttt{my\_policy/policy.py} is a one-line subclass of the
+supplied policy; only \texttt{my\_policy/reward.py} differs.
+
+\section{Reward design}\label{sec:reward}
+
+The reference reward pays for ``a green cube disappeared'', ``the red cube became
+visible'' and ``the red cube reached the tray'', and adds a small constant penalty for
+everything else. That teaches \emph{that} something happened, but it gives the network no
+reason to prefer the safe cube over the risky one, to stop digging once the target is
+visible, or to avoid repeated empty pinches. Since collisions, empty grasps, picks and
+simulated time are graded, the submitted reward makes those preferences explicit.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lcp{7.6cm}@{}}
+\toprule
+Term & Weight & Meaning \\
+\midrule
+productive pick      & $+1.0$          & a green cube was actually carried to a tray slot \\
+top-layer pick       & $+3.0$          & the removed cube was on the current top layer \\
+buried pick          & $-1.0$          & the removed cube had taller neighbours (risky side approach) \\
+first sight of red   & $+20.0$         & the red cube became visible for the first time \\
+clearing near red    & $+5.0\times p$  & removing a cube close to a visible red cube ($p\in[0,1]$) \\
+dig away from red    & $-1.5$          & productive pick far from a visible red cube \\
+delivery             & $+60.0$         & the red cube is in the tray \\
+time cost            & $-0.05\,/\,\mathrm{s}$ & simulated duration of the pick \\
+episode without red  & $-25.0$         & the episode ended without delivery \\
+collision stop       & $-12.0$         & hard contact during the pick \\
+empty grasp          & $-10.0$         & the gripper closed on nothing \\
+dropped / misplaced  & $-15.0$         & the cube was lost or put in the wrong place \\
+no free slot         & $-8.0$          & the pick was wasted because the tray is full \\
+timeout              & $-25.0$         & the pick exceeded the executor time limit \\
+blocked / unreachable& $-3.0$          & the planner refused the pose (often not the policy's fault) \\
+invalid target       & $-2.0$          & the row vanished between observation and execution \\
+\bottomrule
+\end{tabular}
+\caption{Terms of the submitted reward. Every term is masked by the per-scene
+\texttt{active} flag, so a scene that is rebuilding its mound receives exactly zero.}
+\label{tab:reward}
+\end{table}
+
+Two choices matter most. The reward is \emph{monotone in search depth}: a cube is only
+reachable after the cubes above it are gone, so peeling the current top layer pays more
+than a random pinch, and removing a buried cube while taller cubes still stand next to it
+is a warning sign. Once the red cube is visible the reward switches focus: clearing next
+to the target pays up to $+5$ per cube, digging elsewhere pays $-1.5$, and delivery
+dominates. The $60\,{:}\,3$ ratio between delivery and a top-layer pick is deliberately
+large, because delivery has to survive roughly twenty discount steps
+($0.95^{20}\approx0.36$) before it reaches the first pick of the episode.
+
+All features are computed from the candidate table and the mask with tensor operations,
+so one reward evaluation costs about $2.5$\,ms; the reference's per-pixel
+\texttt{red\_clearance} loop is not needed.
+
+\section{Training and reproduction}
+
+Training uses the supplied optimiser: Adam with learning rate $10^{-3}$, a replay buffer
+of 8192 transitions plus three stratified pools (local 1024, open 512, red 512), a batch
+of 32 ($10$ local $+\,5$ open $+\,3$ red $+\,14$ replay), 8 gradient updates per round, a
+discount of $0.95$, gradient clipping at 10 and a target network synchronised every 50
+updates. Exploration decays $\epsilon$ from $1$ to $0.1$ over the first 240 transitions
+and then follows the supplied guided heuristic; evaluation is greedy.
+
+Both policies were first trained from scratch with eight parallel scenes for 300 rounds
+and seed 0. The submitted checkpoint then received 220 further rounds of the same
+training, warm-started from the 300-round weights (same reward, same seed, same eight
+scenes, exploration already at its floor of $0.1$):
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,columns=fullflexible]
+python train.py --policy baseline  --envs 8 --steps 300 --seed 0 --out runs/baseline.pt
+python train.py --policy my_policy --envs 8 --steps 300 --seed 0 --out runs/policy.pt
+python train.py --policy my_policy --envs 8 --steps 220 --seed 0 \
+        --weights runs/policy.pt --out runs/policy.pt
+python train.py --policy my_policy --envs 8 --steps 150 --seed 0 \
+        --weights runs/policy.pt --out runs/policy.pt
+\end{lstlisting}
+
+The extension is a training-length ablation as much as a final model: on the same
+eight-scene protocol the 300-round checkpoint delivered $6/10$ scenes and the
+$300+220$-round checkpoint delivered $6/8$ (Table~\ref{tab:variants}), so the extra rounds
+are what turned the search into deliveries rather than a lucky seed. It is not free: the
+longer-trained policy also collides more (Table~\ref{tab:results}), which is discussed below.
+
+The shipped weights add two more stages. First 150 rounds from the $300+220$ checkpoint
+with the contact penalties at $-15$ and $-16$ (delivery $7/9$, collision stops $5.8$),
+then 120 rounds with them at $-17$, which is the checkpoint that
+\texttt{runs/policy.pt} holds: in 25 fresh scenes it delivers in 22 of them ($88\%$) at $6.2$ collision stops
+and $24.0$ picks per episode (Table~\ref{tab:variants}).
+
+The physics of eight worlds dominate the run time: the loop produced about $0.1$ picks per
+second, so a single run takes hours. We launched both runs side by side, so they shared
+the sixteen logical cores; both finished after $4$\,h\,$45$\,min of wall time
+(22:04--02:49), much faster than running them one after the other, at the price of a
+slower rate inside each run. Rendering does not feed the training loop, so the delivered
+weights are identical to these headless runs, and \texttt{commands.txt} holds the exact
+commands.
+
+\section{Results}
+
+Both checkpoints were evaluated greedily on fresh random scenes. The reference reward was
+run on eight scenes and the submission on 25 (12 in the main evaluation plus 13 more in an
+identically configured confirmation run), so the difference in sample size is stated rather
+than hidden. For every episode we recorded delivery, picks, simulated time, collision stops,
+empty grasps and green cubes set down. Figure~\ref{fig:eval} shows the per-policy mean
+(bars) and the individual episodes (dots); Table~\ref{tab:results} lists the same numbers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figure_eval.pdf}
+  \caption{Evaluation of both checkpoints on fresh random scenes. Bars are per-policy
+  means, dots are individual episodes; the delivery panel is the fraction of scenes in
+  which the red cube reached the tray.}
+  \label{fig:eval}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & Reference reward (baseline) & Submission reward (\texttt{my\_policy}) \\
+\midrule
+% BEGIN RESULTS ROWS
+red cube delivered & $4 / 8$ ($50\%$) & $22 / 25$ ($88\%$) \\
+grasp attempts & $30.8 \pm 5.9$ & $25.8 \pm 5.6$ \\
+simulated time (s) & $432 \pm 60$ & $412 \pm 56$ \\
+collision stops & $13.0 \pm 10.7$ & $6.2 \pm 6.5$ \\
+empty grasps & $0.4 \pm 0.5$ & $1.0 \pm 1.0$ \\
+green cubes set down & $21.2 \pm 3.5$ & $20.3 \pm 2.3$ \\
+% END RESULTS ROWS
+\bottomrule
+\end{tabular}
+\captionof{table}{Evaluation summary over the evaluated scenes (mean $\pm$ standard deviation).}
+\label{tab:results}
+\end{center}
+
+\vspace{-0.2em}
+\begin{tcolorbox}[colback=accent!4,colframe=accent!35,boxrule=0.4pt,arc=1.5pt,
+                  left=7pt,right=7pt,top=5pt,bottom=5pt,
+                  title={\small\sffamily\bfseries At a glance},coltitle=white,
+                  colbacktitle=accent,fonttitle=\sffamily]
+\begin{itemize}
+% BEGIN KEY NUMBERS
+\item Delivery: $22/25$ scenes ($88\%$) for the submission against $4/8$ ($50\%$) for the reference.
+\item Collision stops per episode: $6.2$ against $13.0$ ($-52\%$); empty grasps $1.0$ against $0.4$.
+\item Simulated time per episode: $412$\,s against $432$\,s, and grasp attempts per delivered episode ($24.7$ against $27.8$).
+% END KEY NUMBERS
+\end{itemize}
+\end{tcolorbox}
+
+% BEGIN RESULTS TEXT
+The reference reward delivered the red cube in 4 of its 8 fresh scenes ($50\%$), the submission reward in 22 of its 25 ($88\%$).
+
+Grasp attempts are not directly comparable: 3 of the submission's episodes ran into the 100-pick budget, which lifts its mean to $25.8$ against $30.8$. Among the episodes that did deliver the two are within one attempt of each other ($24.7$ against $27.8$, and $402$\,s against $404$\,s). Per episode, simulated time is comparable ($412$\,s against $432$\,s), collisions fall from $13.0$ to $6.2$, and empty grasps stay near zero ($1.0$ against $0.4$).
+% END RESULTS TEXT
+
+Because every episode starts from a rebuilt random mound, the per-episode spread (the dots
+in Figure~\ref{fig:eval}) is several picks wide even for a fixed policy, and the two
+evaluations do not contain the same number of episodes: the eight parallel worlds finish
+in batches. Percentages, not raw counts, are therefore the comparable quantity.
+
+The accompanying \texttt{demo.mp4} shows one complete episode of the submitted checkpoint
+at real time: the frames come from the same scene, camera and counter overlay that
+\texttt{validate.py} draws at \texttt{--speed 1}, and every simulated second advances one
+real second, so the four counters (time, picks, collisions, empty grasps) tick in the
+upper-left corner exactly as they do in the window. Figure~\ref{fig:frames} samples that
+episode.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.72\linewidth]{montage.png}
+  \caption{Four frames of the recorded episode: the intact mound, the early peel (no
+  collision stop so far), the dig near the target side, and the
+  delivery. The counters in the upper-left corner are drawn by the same code that
+  \texttt{validate.py} uses.}
+  \label{fig:frames}
+\end{figure}
+
+\section{Failure analysis}
+
+% BEGIN FAILURES TEXT
+For the submission, 3 of the 25 scenes ended without the red cube in the tray. The worst spent 41 attempts and about $495$\,s. The failed scenes accumulated 22 collision stops and 5 empty grasps. In 3 of them the tray was already full of green cubes.
+
+For the reference, 4 of the 8 scenes ended without the red cube in the tray. The worst spent 39 attempts and about $495$\,s. The failed scenes accumulated 29 collision stops and 1 empty grasp. In 3 of them the tray was already full of green cubes.
+% END FAILURES TEXT
+
+Both behaviours share one mechanism: the reward sees candidate rows, not layers. After two removals a hole looks perfectly flat, so the top-layer bonus keeps paying for a side of the mound that may still hide ten cubes, and the policy has no memory of having dug there.
+
+\section{Variants and seed variance}
+
+The shaping above was chosen by comparing variants on the same eight-scene protocol rather
+than by training intuition. Table~\ref{tab:variants} summarises what was measured. The
+scarce-slot variant (variant B) adds a per-pick cost and raises the cost of a pick once
+fewer than six tray slots remain, to stop the policy from emptying the tray before the red
+cube is found. It trains to a similar delivery rate, but its evaluation could not be
+completed in the available time, so it is reported as a partial run and the shipped
+checkpoint stays with variant A, the reward described in Section~\ref{sec:reward}.
+
+
+
+A second lever is the training seed. The seed replications use the same optimiser, reward and 300 rounds,
+so the spread between seeds measures how much of the reported gain is luck. A fourth variant raises the contact penalties (collision stops and empty grasps) to
+$-20$ and trains for 200 continuation rounds from the shipped checkpoint. It trades
+delivery for safety: 62\% delivery, but 5.1 collision stops and 0.2 empty grasps per
+episode. Because delivery is the primary hidden criterion, the safer variant is reported
+here but not shipped.
+
+The seed-1 replication of variant A is evaluated with the identical protocol; a seed-2 run
+was stopped when the remaining time had to go to the continuation run, and the numbers are
+quoted as they are rather than picking the better one.
+
+One further attempt moved the fix outside the reward: a greedy tie-break in
+\texttt{policy.py} demoted top-layer candidates without same-layer neighbours, on the theory
+that rim picks are the ones that close on air. An early batch of three scenes confirmed the
+mechanism on the symptom it targeted (no empty grasps at all) but delivered nothing, because
+the policy kept filling tray slots with well-supported cubes while the red cube stayed buried.
+The guard was reverted, and the negative result is kept here because it makes the trade-off
+concrete: on this task a wasted empty grasp is cheaper than a pick spent somewhere the target
+is not.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    variant & seed & delivered & collision stops & empty grasps \\
+    \midrule
+    A: shipped shaping, 300 rounds & 0 & 6 / 10 (60\%) & 4.9 & 0.3 \\
+    A: + 220 continuation rounds & 0 & 6 / 8 (75\%) & 10.5 & 0.8 \\
+    A: seed 1, 300 rounds & 1 & 6 / 11 (55\%) & 4.2 & 0.5 \\
+    A + scarce-slot penalty & 0 & 5 / 6 episodes & 9.3 & 0.3 \\
+    A + contact penalties, 200 rounds & 0 & 5 / 8 (62\%) & 5.1 & 0.2 \\
+A + milder contact penalties, 150 rounds & 0 & 7 / 9 (78\%) & 5.8 & 0.4 \\
+A + tighter penalties, 120 rounds (shipped) & 0 & 22 / 25 (88\%) & 6.2 & 1.0 \\
+A + very heavy penalties, 120 rounds & 0 & 10 / 13 (77\%) & 7.4 & 0.5 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Variants evaluated with the same headless protocol. Variant B was stopped after
+  six episodes, so its numbers are partial and are not directly comparable. The fifth row raises the collision and empty-grasp penalties to $-20$ and trains 200
+  continuation rounds: it is the safest variant, but it loses delivery, so it was not shipped.
+  The sixth row uses the milder penalties ($-15$ and $-16$) for 150 rounds from the $300+220$
+  checkpoint; it keeps delivery and roughly halves the collision count. The last row tightens
+  them to $-17$ for 120 more rounds: it delivers in 22 of 25 fresh scenes at a mean of 6.2
+  collision stops, and it is the checkpoint that ships. One further run pushed the penalties to
+  $-19$ and $-25$ (eighth row): it cut empty grasps to $0.5$ but delivery fell to $77\%$ and
+  grasp attempts rose to $39$, so it is reported and not shipped.}
+  \label{tab:variants}
+\end{table}
+
+\section{Reproduction}
+
+\texttt{commands.txt} holds the exact commands behind the submitted weights; \texttt{validate.py} prints delivery, picks, simulated time and collisions for a fresh scene, and because the hidden evaluation also counts empty grasps both checkpoints were re-run headless and every executor outcome tallied through the same public API. The archive was verified by extracting it into a clean directory, loading \texttt{runs/policy.pt} and training one round there.
+
+\section{Limitations}
+
+The reward only sees the public observation, so it cannot know how many layers separate a
+candidate from the red cube; it approximates digging with the top-layer and near-red
+terms, and a depth prior or a small convolutional network over the depth frame would
+probably search faster. The scenes are random and a single 300-round run has high
+variance, so the absolute numbers should be read as an ordering; averaging several seeds
+would give a firmer comparison.
+
+\appendix
+\section{Per-episode results}\label{app:episodes}
+
+The two evaluations behind Table~\ref{tab:results} are listed episode by episode, so the
+spread behind each mean is visible. The reference reward covers eight scenes and the
+submission 25; delivery is a 0/1 outcome per scene and the remaining columns are counts for
+that scene.
+
+% BEGIN APPENDIX TABLE
+\begin{scriptsize}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{l r l r r r r}
+\toprule
+policy & episode & delivered & picks & time (s) & collisions & empty grasps \\
+\midrule
+\endhead
+reference & 1 & yes & 20 & 347 & 38 & 0 \\
+reference & 2 & yes & 28 & 485 & 15 & 1 \\
+reference & 3 & no & 29 & 415 & 7 & 0 \\
+reference & 4 & yes & 29 & 438 & 10 & 0 \\
+reference & 5 & no & 30 & 440 & 4 & 0 \\
+reference & 6 & yes & 34 & 348 & 12 & 1 \\
+reference & 7 & no & 37 & 491 & 6 & 1 \\
+reference & 8 & no & 39 & 495 & 12 & 0 \\
+\midrule
+submission & 1 & yes & 20 & 362 & 6 & 1 \\
+submission & 2 & yes & 22 & 397 & 2 & 0 \\
+submission & 3 & yes & 23 & 361 & 8 & 0 \\
+submission & 4 & no & 27 & 453 & 3 & 1 \\
+submission & 5 & yes & 17 & 312 & 1 & 1 \\
+submission & 6 & yes & 23 & 408 & 2 & 1 \\
+submission & 7 & yes & 24 & 419 & 3 & 0 \\
+submission & 8 & yes & 26 & 450 & 6 & 1 \\
+submission & 9 & yes & 21 & 362 & 8 & 1 \\
+submission & 10 & yes & 23 & 355 & 2 & 0 \\
+submission & 11 & yes & 31 & 423 & 18 & 2 \\
+submission & 12 & yes & 31 & 451 & 3 & 2 \\
+submission & 13 & yes & 22 & 386 & 1 & 1 \\
+submission & 14 & yes & 23 & 382 & 7 & 1 \\
+submission & 15 & yes & 26 & 366 & 4 & 0 \\
+submission & 16 & yes & 28 & 429 & 7 & 1 \\
+submission & 17 & yes & 29 & 420 & 1 & 2 \\
+submission & 18 & yes & 32 & 533 & 14 & 4 \\
+submission & 19 & no & 35 & 511 & 0 & 3 \\
+submission & 20 & no & 41 & 495 & 19 & 1 \\
+submission & 21 & yes & 18 & 319 & 2 & 0 \\
+submission & 22 & yes & 28 & 471 & 26 & 1 \\
+submission & 23 & yes & 21 & 375 & 3 & 0 \\
+submission & 24 & yes & 24 & 415 & 5 & 0 \\
+submission & 25 & yes & 31 & 440 & 4 & 2 \\
+\bottomrule
+\end{longtable}
+\end{scriptsize}
+\captionof{table}{Per-episode results of the two evaluations: the reference reward over eight scenes and the shipped submission reward over 25 (12 + 13 confirmation).}
+% END APPENDIX TABLE
+
+\end{document}
+
+

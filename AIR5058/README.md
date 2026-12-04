@@ -1,0 +1,42 @@
+# AIR5058 · Embodied Artificial Intelligence（具身智能）
+
+香港中文大学（深圳）2026 秋季「具身智能」课程资料整理。
+
+## 内容
+
+```
+AIR5058/
+├─ Content/                  课堂讲义
+│  ├─ Course Outline.pdf
+│  ├─ Lec1 - Intro.pdf
+│  ├─ Lec2 - System Components of A Robot.pdf
+│  ├─ Lec3 - Robot Kinematics.pdf
+│  ├─ Lec4 - Model-Based Autonomy2.pdf
+│  ├─ Lec5 - AI in Robots.pdf
+│  ├─ Lec6 - Learning-Based Autonomy.pdf
+│  ├─ Lec7 - Large Models For Autonomy.pdf
+│  └─ AIR5058_Assignment1_Solutions.pdf
+└─ Assignments/
+   ├─ Assignment1.pdf        第一次作业说明
+   ├─ Project5058.pdf        Final Project 说明
+   ├─ lab1-racing/           Simulation Task 1：车辆竞速 RL 环境
+   └─ lab2-findingCube/      Simulation Task 2：UR5e + Robotiq 抓取
+```
+
+两个 lab 目录都是可直接跑的训练代码：`racing/`、`simulation/` 是环境，`baseline/` 是示例策略，`my_policy/` 与 `runs/` 是提交版策略与权重，`report.pdf` 为实验报告，`demo.mp4` 是运行演示；`lab2-findingCube/assets/` 里带 UR5e 与 Robotiq 2F85 夹爪的 mesh（obj/stl），可直接在 MuJoCo 里加载。
+
+## 课程脉络（按讲义顺序）
+
+1. 课程介绍与具身智能问题定义
+2. 机器人的系统组成（感知、执行、控制）
+3. 机器人运动学
+4. 基于模型的自主体（model-based autonomy）
+5. AI in Robots
+6. 基于学习的自主体（learning-based autonomy）
+7. 大模型驱动的自主体（large models for autonomy）
+
+## 说明
+
+- 讲义、作业与答案版权归授课教师与学校所有，这里只做个人学习备份，请勿外传或商用。
+- 为控制仓库体积，`Assignments/` 下未收录 Final Project 提交包（原始压缩包约 543 MB，超过 GitHub 单文件 100 MB 限制）、Blackboard 里重复的 zip 包，以及 `__pycache__`。
+- 期中考试的考场名单（PDF）属于个人信息，未放入仓库。

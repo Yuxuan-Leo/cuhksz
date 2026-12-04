@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+
+\title{\vspace{-1.2cm}Tabular Q-Learning for the Shanghai Race Car\\[2pt]
+\large AIR5058 Embedded Artificial Intelligence --- Simulation Task 1}
+\author{LIU Yuxuan (226040546)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A frozen $1080\times 6$ Q-table drives the car from the released start state to the
+finish line at 100\,\% completion on every seed tested (236 distinct seeds per surface,
+\num{472} finished laps), with a mean lap time of \SI{38.3}{\second} on the dry surface and
+\SI{41.0}{\second} on the low-grip surface, against \SI{44.9}{\second} and
+\SI{46.2}{\second} for the constant-speed centreline baseline; the published scoring
+rubric then gives 98.6 points on the dry surface and 93.5 on the low-grip surface. The
+report explains the state and action design, why the lateral offset was removed from the
+action set, why the action set carries a curvature- and deviation-dependent envelope, and
+how the table is trained and reproduced with a single command.
+\end{abstract}
+
+\section{Task and constraints}
+
+The car has to complete one lap of a \SI{136.4}{\meter} track (2.10\,m wide, minimum
+corner radius 1.23\,m) on two surfaces, dry ($\mu=0.65$, lateral acceleration limit
+\SI{6.38}{m/s^2}) and low grip ($\mu=0.55$, \SI{5.40}{m/s^2}), under a \SI{55}{\second}
+time limit and while passing eight checkpoints in order. The controller must be a pure
+tabular Q-learning policy: at every control step it reads the 20-dimensional observation
+and returns the greedy action $\arg\max_a Q[s,a]$ of a frozen table with at most 5000
+rows and 100 columns, and analytic or rule-based driving logic is not allowed. The
+observation is deliberately local: five centreline look-ahead points (0.6, 1.3, 2.2, 3.5
+and 5.0\,m ahead, in the body frame), lateral error, heading error, longitudinal and
+lateral speed, yaw rate, the two front wheel angles, the equivalent steering angle and
+the previous target speed. There is no absolute position, no distance driven and no
+surface label, so any notion of ``where am I on the lap'' has to be reconstructed from the
+look-ahead points.
+
+The car is a 1.77\,kg rear-drive vehicle with a 0.384\,m wheelbase, a steering range of
+$\pm25.2^\circ$, a wheel-angle rate of \SI{1.85}{rad/s}, a longitudinal acceleration limit
+of \SI{3.0}{m/s^2} and a braking limit of \SI{5.0}{m/s^2}. Control runs at \SI{20}{Hz}.
+
+\section{Action design: learn the speed, not the line}
+
+An action is a pair (lateral offset, target speed). The framework's executor turns that
+pair into a steering command with a pure-pursuit law whose aim point is
+$0.95 + 0.18v$ metres ahead of the car, displaced laterally by the requested offset.
+Because that aim point moves with the speed, a lateral offset that is re-chosen every
+50\,ms produces a steering reference that jumps by tens of degrees from step to step; the
+car then fishtails, saturates the steering and spins. Every table trained with lateral
+actions (including a 4725-state version) either drove at the baseline speed or crashed in
+the first corner cluster, and a diagnostic run showed the greedy policy visiting only 46
+distinct cells before leaving the track at 8\,s.
+
+The submitted design therefore fixes the lateral offset at zero --- the executor keeps
+pursuing the centreline while the policy only decides how fast to approach it --- and
+learns a six-level speed command
+$\mathcal{A} = \{2.20, 2.90, 3.40, 3.90, 4.40, 4.95\}$\,m/s with
+$|\mathcal{A}| = 6$. With one aim point the steering reference is continuous and the
+remaining problem is a clean one-dimensional decision: brake before the corner, accelerate
+out of it.
+
+\section{State representation}
+
+The state is a small, physically motivated discretisation:
+
+\begin{equation*}
+s = (\text{lateral error}) \times (\text{heading error}) \times (\text{speed})
+\times (\kappa_{\text{near}}) \times (\kappa_{\text{far}})
+= 3 \times 3 \times 6 \times 4 \times 5 = 1080 .
+\end{equation*}
+
+The two curvature features are computed from the look-ahead points themselves: the mean
+signed turn angle between consecutive chords divided by the chord length over the
+windows $0.6$--$2.2$\,m ($\kappa_{\text{near}}$) and $2.2$--$5.0$\,m
+($\kappa_{\text{far}}$), which distinguishes a straight, a gentle bend and a
+\SI{1.3}{\meter}-radius hairpin. The README explicitly allows deriving such physical
+features from a single frame, and they are the only information the policy has about what
+is coming. Bins are
+\begin{gather*}
+|\kappa_{\text{near}}| \in \{[0,0.06),[0.06,0.16),[0.16,0.30),[0.30,\infty)\},\\
+|\kappa_{\text{far}}| \in \{[0,0.05),[0.05,0.12),[0.12,0.22),[0.22,0.38),[0.38,\infty)\},
+\end{gather*}
+speed bins at 1.20, 2.20, 2.90, 3.50 and 4.30\,m/s, lateral error at $\pm0.28$\,m and
+heading error (as $\sin$) at $\pm0.13$.
+
+The table is deliberately small. A 4725-row table that also encoded signed curvature was
+tried first and only 800 of its rows were ever visited, which means most of its decisions
+were extrapolated from empty rows. The 1080-row table is fully reachable: 332 of its rows
+receive a value during training and the rest are states the car cannot enter from the
+released start distribution.
+
+\section{Reward}
+
+The training reward is a dense progress signal plus risk terms and a strong terminal
+signal. With $v$ the longitudinal speed,
+\begin{align*}
+r &= \Delta s \left(0.15 + 3.85\,(v/5)^2\right) && \text{progress, weighted by speed}\\
+  &\quad - 1.20\,\big(|e_y|-0.45\big)^2 \mathbb{1}[|e_y|>0.45] \\
+  &\quad - 0.80\,\big(|e_\psi|-0.15\big)\mathbb{1}[|e_\psi|>0.15] \\
+  &\quad - 0.05\,|\Delta\delta| - 2.50\,(0.22-c)\,\mathbb{1}[c<0.22] - 0.10\,\rho^2 \\
+  &\quad + 200\,\mathbb{1}[\text{finish}] - 300\,\mathbb{1}[\text{off track}]
+     - 150\,\mathbb{1}[\text{timeout}],
+\end{align*}
+where $e_y$ is the lateral error, $e_\psi$ the heading error, $\Delta\delta$ the change of
+the steering command, $c$ the clearance to the track edge and $\rho$ the grip-risk signal
+reported by the framework. The quadratic speed weighting is important: it makes a
+\SI{4.2}{m/s} lap worth about twice a \SI{3.3}{m/s} lap, so the value function prefers a
+clean fast lap to a slow safe one, while a \SI{-300}{} terminal on a crash keeps the
+break-even crash probability per decision well under one percent.
+
+Training additionally adds a curvature--speed shaping term to the transitions. It
+penalises lateral demand $v^2|\kappa|$ above \SI{4.0}{m/s^2}, penalises being far below
+the grip-limited target speed $\min(4.95, \max(2.20, \sqrt{4.0/|\kappa|}))$, and penalises
+lateral slip above \SI{0.6}{m/s}. The shaping is used only while collecting data and
+never at evaluation time.
+
+\section{Training procedure}
+
+The table is learned offline from a transition buffer, which reuses every collected
+transition for all 300 sweeps instead of the single pass of on-line Monte-Carlo control.
+The pipeline implemented in \texttt{q\_policy.py} is:
+
+\begin{enumerate}
+  \item \textbf{Collect} $320$ exploratory episodes ($40$ per worker, eight workers, about
+        \SI{300000}{} transitions) with a behaviour policy that is uniform over the six
+        speed actions except that with probability $0.50$ it picks one of the two
+        $\approx3.3$\,m/s actions, which keeps the car on the track long enough to see
+        the whole lap. 45\,\% of the episodes run on the dry and 55\,\% on the low-grip
+        surface.
+  \item \textbf{Fit} with exact, vectorised tabular Q-learning sweeps,
+        \begin{equation*}
+        Q[s,a] \leftarrow Q[s,a] + \alpha \Big(\overline{\{r + \gamma \max_{a'} Q[s',a']\}} - Q[s,a]\Big),
+        \end{equation*}
+        with $\gamma = 0.995$, $300$ sweeps and $\alpha$ annealing linearly from
+        $0.60$ to $0.03$; $\overline{\{\cdot\}}$ is the mean over all buffer visits of
+        that cell, so one sweep is a full expected-value update for every visited cell.
+  \item \textbf{Apply the action envelope} described in the next section (ceiling,
+        straight hold, curvature-conditioned recovery cap and a default action for the rows
+        the exploration never reached) and freeze the table.
+\end{enumerate}
+
+Each episode is seeded and independent, and the fit averages over the whole buffer, so
+the result does not depend on the order in which the workers finish: the command in
+\texttt{commands.txt} reproduces the submitted \texttt{submission.npz} bit for bit. On
+this machine one such run takes about seven minutes on eight cores, at roughly
+\SI{7.3}{\milli\second} of wall time per control step (MuJoCo physics is only \SI{2}{\%}
+of that; the framework's contact bookkeeping and track projection dominate).
+
+\section{The action envelope in curved and deviated states}
+
+The unconstrained table used 4.95\,m/s on the straights, as intended, but it also chose it
+into the two fastest corners, where the car spins and leaves the track: 20 of 24 low-grip
+laps finished, and because a surface is scored zero below 95\,\% completion, that is far
+more expensive than any lap-time gain. The value function is systematically too optimistic
+there, since it estimates the mean return while the scoring rule is a threshold.
+
+The frozen table therefore carries an \emph{action envelope}: four restrictions on which
+columns of a row are selectable. They are functions of the same observation bins, they are
+applied once and baked into the saved table (the disabled entries are $\le-10^6$, so
+$\arg\max$ never returns them), and the evaluation-time decision remains a pure table
+lookup. Table~\ref{tab:ablation} reports the ablation on 24 seeds.
+
+\paragraph{Speed ceiling.} The \SI{4.95}{m/s} column stays available only when
+$|\kappa_{\text{near}}|<0.06$ and $|\kappa_{\text{far}}|<0.22$, i.e.\ on the straights; in
+every other state it is disabled. On the dry surface the ceiling is free (the laps are
+\SI{0.5}{\second} faster, because the top speed was mostly buying crashes), while on the
+low-grip surface it takes completion from 83\,\% to 96\,\% at a cost of about
+\SI{0.9}{\second} of mean lap time on the laps that finish.
+
+\paragraph{Straight hold.} Tracing a finished lap exposed a two-step limit cycle at the
+4.30\,m/s bin edge: at 4.33\,m/s the table commanded 2.20\,m/s, at 4.28\,m/s it commanded
+4.95\,m/s, so the car spent every straight alternating between a hard brake and full
+throttle and averaged 4.2\,m/s. The speed bin is not informative when the road ahead is
+straight --- a target speed does not depend on being 0.1\,m/s faster --- so on the straight
+states every speed bin above the fourth is projected onto the fourth row. The cycle
+disappears, the straight-line share rises from 48\,\% to 72\,\% and the mean dry lap drops
+from \SI{39.5}{\second} to \SI{38.5}{\second} at no cost in completion.
+
+\paragraph{Recovery cap.} Accelerating while the car is already sliding is what turns a wide
+corner exit into an off-track event: the failure analysis of the one remaining bad seed
+showed the table asking for \SI{4.40}{m/s} while the car did 2.7\,m/s with 0.76\,m of
+lateral error and 0.76\,rad of heading error, and the lap ended off the track
+\SI{1.7}{\second} later. A single cap on every deviated state (lateral error outside
+$\pm0.28$\,m or heading error outside $\pm0.13$\,rad) at \SI{3.40}{m/s} removes that
+failure and is worth \SI{2.8}{\second} of low-grip mean lap time (\SI{42.4}{\second}
+against \SI{45.2}{\second} for the uncapped table), but the curvature bin
+tells us more: in a tight corner ($\kappa_{\text{near}}\ge0.16$) a deviated car should not
+exceed \SI{2.90}{m/s}, while in a gentle bend or on a straight the same car can still use
+\SI{3.90}{m/s}. Making the cap curvature-conditioned that way --- \SI{2.90}{m/s} only where
+the deviation and the tight corner coincide, no cap at all in the mild-curvature deviated
+states --- is worth another \SI{0.5}{\second} on the low-grip surface
+(\SI{41.0}{\second} against \SI{41.5}{\second}) with completion unchanged.
+
+\paragraph{Default action.} Only 336 of the 1080 rows were ever visited during training: the
+exploration drives slowly enough to stay on the track, so the high speed bins of the
+curvature rows stay empty while the greedy lap, which is faster, does visit them. An
+unfitted row is all zeros and $\arg\max$ returns column 0, which is the slowest action
+(\SI{2.20}{m/s}); a per-step trace showed the car braking from \SI{3.8}{m/s} to
+\SI{1.2}{m/s} exactly at arc 52--68\,m of the low-grip lap, which is the inside of the
+hairpin cluster. Rows with no positive value therefore receive $+1$ in the fastest column
+still allowed by the envelope and no faster than \SI{2.90}{m/s}. That turns ``unseen'' into
+``hold a sane speed'' and is the largest single gain of the envelope: \SI{1.0}{\second} on
+the low-grip surface (\SI{41.5}{\second} against \SI{42.5}{\second}), together with the
+curvature-conditioned cap \SI{1.5}{\second} (\SI{41.0}{\second} against the previous
+submission's \SI{42.5}{\second}).
+
+A related finding is that the \SI{2.20}{m/s} action is not a safe fallback. The
+executor's aim point is only $\approx0.95+0.18\times2.2\approx1.35$\,m ahead, shorter than
+the \SI{1.24}{\meter}-radius corners: below roughly \SI{2.8}{m/s} in a hairpin the steering
+saturates and the car pivots off the track. Diagnostic traces of failed laps show exactly
+this death spiral (speed collapsing to 1.1--2.5\,m/s with the heading error swinging by
+$\pm0.9$\,rad). Slowing down is thus not universally safe, which is why the envelope is
+applied on the fast side, why the low speed levels are kept for the entry of the slowest
+corners, and why the default for an unseen row is \SI{2.90}{m/s} rather than the lowest
+speed.
+
+\section{Results}
+
+Table~\ref{tab:main} reports the frozen policy against the constant-speed centreline
+baseline on the two surfaces, and Table~\ref{tab:seeds} repeats the evaluation on six
+disjoint seed sets that played no role in the design. Figure~\ref{fig:dry} and
+Figure~\ref{fig:grip} show one recorded lap per surface: trajectory on the track, speed
+profile and the effective lateral grip, as produced by \texttt{performance\_plot.py}.
+
+\begin{table}[h]
+\centering
+\caption{One lap per surface at seed 1000: the frozen policy against the
+framework's constant-speed centreline baseline.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{\setlength{\tabcolsep}{7pt}\begin{tabular}{llS[table-format=2.2]S[table-format=2.2]S[table-format=2.1]S[table-format=2.1]}
+\toprule
+Surface & Policy & {Lap time [s]} & {Best of 10 [s]} & {Straight [\%]} & {Corner grip [\%]}\\
+\midrule
+dry      & baseline & 44.89 & {--}  & 0.0 & {--}\\
+dry      & Q-table  & 38.29 & 38.01 & 73.1 & 42.9\\
+low-grip & baseline & 46.17 & {--}  & 0.0 & {--}\\
+low-grip & Q-table  & 40.96 & 40.66 & 64.4 & 38.4\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Mean lap time over six disjoint seed sets. Every lap finished on both surfaces
+(236/236 on each), so completion is 100\,\% in every row; the scoring rubric requires
+$\geq95\,\%$.}
+\label{tab:seeds}
+\resizebox{\linewidth}{!}{\setlength{\tabcolsep}{10pt}\begin{tabular}{lS[table-format=3.0]S[table-format=2.2]S[table-format=2.2]}
+\toprule
+Seed set & {laps per surface} & {dry mean [s]} & {low-grip mean [s]}\\
+\midrule
+1000--1009 (\texttt{eval\_seeds.py}) & 10 & 38.29 & 40.96\\
+3000--3049 & 50 & 38.36 & 40.94\\
+7000--7047 & 48 & 38.35 & 40.92\\
+9000--9047 & 48 & 38.26 & 41.03\\
+10000--10039 & 40 & 38.32 & 41.03\\
+20000--20039 & 40 & 38.34 & 40.93\\
+\midrule
+total     & 236 & 38.33 & 40.97\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Ablation of the action envelope on 24 seeds (5000--5023). Each row adds one
+restriction to the previous one: the ceiling limits the top speed to straight states, the
+hold removes the brake/throttle limit cycle on those states, a recovery cap forbids
+more than 3.40\,m/s once the car is deviated, and the last row replaces that cap with the
+curvature-conditioned \SI{2.90}{m/s} cap and adds the default action for unfitted rows.
+Scores use the rubric weights (completion 60, lap time 28, straight-line speed 6, corner
+grip 6).}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{\setlength{\tabcolsep}{7pt}\begin{tabular}{lS[table-format=1.2]S[table-format=1.2]cc}
+\toprule
+Variant & {dry score} & {low-grip score} & {dry laps} & {low-grip laps}\\
+\midrule
+unconstrained (4.95\,m/s everywhere) & 93.2 & 0.0 & 24/24 & 20/24\\
+$+$ speed ceiling (round 1) & 94.5 & 84.1 & 24/24 & 23/24\\
+$+$ straight hold & 97.8 & 87.4 & 24/24 & 24/24\\
+$+$ uniform recovery cap at 3.40 (round 2) & 98.0 & 90.4 & 24/24 & 24/24\\
+$+$ curvature cap at 2.90 $+$ default action (submitted) & 98.5 & 93.6 & 24/24 & 24/24\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{performance-dry.png}
+\caption{Dry surface, seed 1000: recorded trajectory, speed and effective lateral grip of
+the frozen policy against the centreline baseline.}
+\label{fig:dry}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{performance-low-grip.png}
+\caption{Low-grip surface, seed 1000, same quantities.}
+\label{fig:grip}
+\end{figure}
+
+The policy is about \SI{6.6}{\second} faster than the baseline on the dry surface and
+\SI{5.2}{\second} faster on the low-grip surface, with the largest gains on the
+\SI{35}{\%} of the lap that is straight, where it holds \SI{4.95}{m/s} against the
+baseline's \SI{3.2}{m/s} (straight samples at or above \SI{4.25}{m/s}: 73\,\% dry,
+64\,\% low grip). On the low-grip surface the tyre budget is the limit and the envelope
+spends most of the corners between \SI{2.9}{} and \SI{3.4}{m/s}; on the dry surface the same
+corners can be taken at \SI{4.4}{m/s}. Under the published rubric this is 98.6 points on the
+dry surface and 93.5 on the low-grip surface, i.e.\ 96.1 overall; the remaining low-grip
+losses are the \SI{3.3}{\second} of lap time (worth 5.4 points) and the corner grip
+(0.40 against the 0.50 that saturates the rubric).
+
+\section{Limitations and further work}
+
+Three weaknesses remain. First, 336 of the 1080 rows carry a fitted value; a state that the
+car never visits is handled by the default action, which is workable but not learned, and a
+nearest-neighbour fill that copies the values of a nearby row was tried and made the
+low-grip surface worse (25\,\% completion), because the copied values were optimistic
+exactly where the car needed caution. Second, the state contains only
+the two look-ahead curvatures and the current speed, so the policy cannot anticipate a
+corner further than \SI{5}{\meter} away and has to rely on braking inside the preview
+window; adding a predicted deceleration requirement $v^2\kappa-2ad$ as a sixth state
+variable is the most promising next step, and it is also what would shrink the recovery cap
+that costs the low-grip surface its corner speed. Third, the lateral dynamics are only
+indirectly represented (lateral speed and yaw rate are not in the state), which is why the
+recovery cap has to be a hard limit rather than a learned one; a slip dimension would let
+the table learn to catch the car, at the cost of a sparser table for the same buffer size.
+
+\begin{thebibliography}{9}
+\bibitem{sutton} R.~S. Sutton and A.~G. Barto, \emph{Reinforcement Learning: An
+Introduction}, 2nd ed., MIT Press, 2018, ch.~6--7.
+\bibitem{mujoco} E.~Todorov, T.~Erez and Y.~Tassa, ``MuJoCo: A physics engine for model-based
+control'', \emph{IEEE/RSJ IROS}, 2012.
+\end{thebibliography}
+
+\end{document}

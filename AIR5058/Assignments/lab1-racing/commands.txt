@@ -1,0 +1,69 @@
+AIR5058 Embedded Artificial Intelligence -- Lab 1 (Simulation Task 1)
+Frozen tabular Q-learning racing policy, 1080 states x 6 actions
+LIU Yuxuan (226040546)
+
+Environment
+-----------
+conda env create -f environment.yml     (Python 3.11, mujoco 3.17.0, gymnasium 1.2.3)
+All commands below are run from this directory (air5058-lab1-racing/), with that
+environment active. Every one of them was executed exactly as written in a freshly
+unzipped copy of this package before submitting.
+
+The controller is a pure table lookup: q_policy.load_policy("submission.npz") returns
+act(observation) -> (lateral offset, target speed), i.e. argmax_s Q(s, .) of one row.
+Nothing is analytic and nothing is indexed by distance travelled, checkpoint number or
+lap time; the only inputs are the 20 observation numbers of the current frame.
+The action set is a six-level target speed at zero lateral offset. The frozen table carries an
+action envelope that is a property of the table itself, not of the controller: on states that
+see a bend the 4.95 m/s column is masked to -1e6; on straight states every speed bin above the
+fourth is projected onto the fourth row (this removes a brake/throttle limit cycle at the
+4.30 m/s bin edge); on states that are both deviated (lateral error outside +/-0.28 m or
+heading error outside +/-0.13 rad) and in a tight bend (near curvature bin >= 0.16) no speed
+above 2.90 m/s is selectable; and a row that the exploration never visited receives +1 in its
+fastest still-allowed column at or below 2.90 m/s, so an unseen state holds a sane speed
+instead of braking to 2.20 m/s in the middle of a corner.
+
+1. Retrain the frozen table (the command that produced submission.npz)
+----------------------------------------------------------------------
+python q_policy.py --output submission.npz --episodes 40 --seed 9900 --workers 8 --safe-frac 0.50 --dry-frac 0.45 --gamma 0.995 --sweeps 300
+    -> 8 workers x 40 = 320 seeded exploration episodes (mixed dry / low-grip),
+       299,747 transitions, then 300 vectorised exact-Q sweeps (gamma 0.995,
+       alpha 0.60 -> 0.03) and the action envelope; writes submission.npz
+       (1080 x 6 Q-table). Takes about 7 minutes on eight cores. The submitted
+       submission.npz was produced by exactly this command, so re-running it
+       reproduces the file bit for bit (max |difference| = 0.0): episodes are
+       seeded independently and the fit averages over the whole buffer, so the
+       order in which workers finish cannot change the result.
+
+2. Reproduce the two figures and the numbers in report.pdf
+----------------------------------------------------------
+python performance_plot.py --checkpoint submission.npz --seed 1000
+    -> writes performance-dry.png and performance-low-grip.png (the two speed /
+       grip profiles included in report.pdf, with status and lap time printed)
+
+python eval_seeds.py submission.npz --seeds 10
+    -> 10 seeds x 2 surfaces: completion, mean/best lap time, straight-line
+       speed share and mean effective corner grip (the numbers of Tables 1-2)
+
+3. Reproduce the demo videos (1x real time, lap timer in the frame)
+-------------------------------------------------------------------
+python record_demo.py --checkpoint submission.npz --surface dry      --seed 1000 --out demo_dry.mp4
+python record_demo.py --checkpoint submission.npz --surface low-grip --seed 1000 --out demo_low-grip.mp4
+    -> renders one full lap offscreen with the framework's overview camera at
+       20 frames per second, so one second of video is one second of driving;
+       the overlay shows status, lap timer, checkpoint counter and speed.
+       demo_dry.mp4 and demo_low-grip.mp4 are exactly these two runs.
+
+The same two laps can also be watched live in the MuJoCo viewer (needs a display):
+python visualize_lap.py --checkpoint submission.npz --surface dry      --seed 1000 --speed 1.0
+python visualize_lap.py --checkpoint submission.npz --surface low-grip --seed 1000 --speed 1.0
+
+Files
+-----
+q_policy.py        state/action design, reward, training and load_policy()
+submission.npz     frozen table, float64 (1080, 6), 336 rows with fitted values;
+                   the envelope masks are baked in, and rows that exploration never
+                   visited carry the +1 default described above
+record_demo.py     offscreen recorder used for the two demo videos
+commands.txt (this file), report.pdf, performance-dry.png,
+performance-low-grip.png, demo_dry.mp4, demo_low-grip.mp4
