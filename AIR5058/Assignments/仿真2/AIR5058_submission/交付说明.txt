@@ -1,0 +1,36 @@
+﻿AIR5058 Simulation 2 交付说明（2026-12-04 00:55 更新）
+
+1) AIR5058-Simulation2-submission.zip —— 提交用压缩包（解压后是课程目录内容）
+   - my_policy/reward.py  最终奖励（接触惩罚 -17 / -17 + 深度单调挖掘 + 首见/清障/送达）
+   - my_policy/policy.py  = from baseline.policy import Policy（网络未改）
+   - runs/baseline.pt     自训基线（300 轮，seed 0）
+   - runs/policy.pt       提交权重（300 + 220 + 150 + 120 轮，seed 0）
+   - commands.txt         复现命令（四条训练 + validate）
+   - report.pdf / report.tex / figure_eval.pdf / montage.png
+   - demo.mp4             1× 完整一局（7:05，21 抓取，8 次碰撞，0 空抓，红块送达）
+   已做"干净解压 → 载入权重 → 走一步 → 冒烟训练一轮"验证。
+
+2) report.pdf —— 6 页 LaTeX 报告（2386 英文词），含 8 行变体对照表 + 逐场景附录。
+
+3) demo.mp4 —— 离屏渲染（同场景/相机/计数器，等价 validate.py --speed 1）：
+   无加速片段，四个计数器在左上角。
+
+实测（贪心，全新随机场景；提交版 25 场 = 首轮 12 场 + 复核 13 场）：
+   基线     4/8  (50%)   30.8 抓取   432 s   13.0 碰撞   0.4 空抓   21.2 绿块
+   v4       7/9  (78%)   28.0        408 s    5.8        0.4
+   提交v5  22/25 (88%)   25.8        412 s    6.2        1.0        20.3
+   注：v5 空抓高于基线（1.0 vs 0.4），这是用送达 +38pp、碰撞 -52%、抓取 -16% 换来的。
+
+原课程目录 E:\temp\5问题\bb1\AIR5058\course_content\Assignments\air5058-lab2-findingCube
+已同步为同一份学生目录（zip 放在其上一级）。
+另：E:\AIR5058_submission\ 是同内容短路径副本（含 SHA256.txt）。
+
+
+补充：另跑过一版更重的接触惩罚（-19/-25，120 轮），空抓降到 0.5 但送达跌到 77%、抓取升到 39，
+    未采用，作为对照行写进报告 Table 3（第八行）。
+
+
+补充2：报告已更新为最新版（6 页 / 2493 英文词）；旧的 report.pdf 被占用无法覆盖，新文件为 report.updated.pdf，E:\AIR5058_submission\report.pdf 已是最新版（634,105 B）。
+补充3：另试过推理侧的空抓过滤（贪心时降权无同层邻居的顶层候选），3 个场景里空抓归零但送达 0/3，已回滚，作为负面结论写进报告第 7 节。
+
+补充4：report.pdf 已更新为最新版并替换成功（634,105 B），report.updated.pdf 已删除，目录干净。

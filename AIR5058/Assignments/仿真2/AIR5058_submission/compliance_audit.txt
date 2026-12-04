@@ -1,0 +1,9 @@
+﻿Compliance audit (2026-12-04 04:32)
+- my_policy/reward.py imports: api, torch  (no forbidden module / call)
+- policy_loader.check_policy_folder(my_policy): OK
+- shipped penalty weights: W_COLLISION = -17.0, W_EMPTY = -17.0 (matches the checkpoint trained in stage 4)
+- my_policy/policy.py = 'from baseline.policy import Policy' (network untouched)
+- commands.txt: 8 lines (conda activate + 4 trainings + 2 validate); full schedule ~10-11 h, documented in README_submission.md section 8
+- submission zip: 66 entries, runs/ = baseline.pt + policy.pt only, no __pycache__, no variant folders
+- report: 6 pages, 2386 English words, no '??' references, appendix table 25 submission rows
+- demo: 7:05, 1280x720, 25 fps, four counters visible, ends with the red cube in the tray
