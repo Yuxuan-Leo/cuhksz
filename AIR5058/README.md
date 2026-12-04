@@ -16,6 +16,8 @@ AIR5058/
 │  ├─ Lec6 - Learning-Based Autonomy.pdf
 │  ├─ Lec7 - Large Models For Autonomy.pdf
 │  └─ AIR5058_Assignment1_Solutions.pdf
+├─ 期中/
+│  └─ 具身期中回忆.pdf     期中四题回忆版（坐标变换 / 位姿变换 / 视觉与运动学 / RRR 机械臂 D-H 与雅可比）
 └─ Assignments/              与 Blackboard 上的作业结构一致
    ├─ 仿真1/
    │  ├─ Assignment1.pdf     第一次作业说明
@@ -31,6 +33,15 @@ AIR5058/
 两个 lab 目录都是可直接跑的训练代码：`racing/`、`simulation/` 是环境，`baseline/` 是示例策略，`my_policy/` 与 `runs/` 是提交版策略与权重，`report.pdf` 为实验报告，`demo.mp4` 是运行演示；`lab2-findingCube/assets/` 里带 UR5e 与 Robotiq 2F85 夹爪的 mesh（obj/stl），可直接在 MuJoCo 里加载。
 
 `仿真2/AIR5058_submission/` 是 Blackboard 提交区里的那份交付包，`demo.mp4` 与 `air5058-lab2-findingCube/demo.mp4` 是同一个文件，仓库里只保留后者，避免重复占空间。
+
+## 期中复习
+
+`期中/具身期中回忆.pdf` 是考后按手写笔记与试题截图整理的回忆版，四道题：
+
+1. 坐标变换：绕轴旋转与齐次变换链
+2. 位姿变换：末端执行器相对运动
+3. 视觉与运动学：2 自由度平面臂 + 相机相对位姿
+4. 机器人运动学：RRR 机械臂的 D-H 参数、E 点坐标、3×3 雅可比与奇异构型
 
 ## 课程脉络（按讲义顺序）
 
