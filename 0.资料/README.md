@@ -2,6 +2,11 @@
 
 通用资料与工具，跨课程复用。
 
+## 彭总的 MAIR 资料汇总
+
+- 飞书多维表格：<https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm>
+- 彭总整理的 MAIR 相关材料汇总，内容比较全，但**更新不太及时**，参考时留意时效。
+
 ## 内容
 
 | 目录 | 说明 |
