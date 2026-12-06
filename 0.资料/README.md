@@ -1,12 +1,13 @@
 # 0.资料
 
-通用资料，跨课程复用。可复用的技能脚本单独放在 [Skill/](../Skill/)。
+通用资料与工具，跨课程复用。可复用的技能脚本在 [Skill/](Skill/)。
 
 ## 内容
 
 | 资源 | 说明 |
 | --- | --- |
 | [PPT模板](PPT模板/) | 港中深紫金配色的 Beamer 幻灯片模板，含编译好的 27 页预览 PDF |
+| [Skill](Skill/) | 可复用的 AI agent 技能：邮件整理、Blackboard 课件下载 |
 | [港中深 AI 平台](https://ai.cuhk.edu.cn/chat/) | 学校提供的 AI 对话平台，校园账号登录，学生每天有一定免费额度 |
 | [彭总的 MAIR 资料汇总](https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm) | 飞书多维表格，MAIR 相关材料汇总，内容较全但更新不太及时 |
 
@@ -27,9 +28,9 @@
 
 ## 技能
 
-邮件整理、Blackboard 课件下载这些能自动化跑的东西都收在 [Skill/](../Skill/)：
+邮件整理、Blackboard 课件下载这些能自动化跑的东西都收在 [Skill/](Skill/)：
 
 | 技能 | 做什么 |
 | --- | --- |
-| [cuhksz-mail-triage](../Skill/cuhksz-mail-triage/) | 学校 Outlook 收件箱按八个桶自动归类（Graph + 设备码登录，无需 Azure 注册） |
-| [bb-download](../Skill/bb-download/) | Blackboard 一门课的全量归档（上游第三方项目，附港中深使用流程） |
+| [cuhksz-mail-triage](Skill/cuhksz-mail-triage/) | 学校 Outlook 收件箱按八个桶自动归类（Graph + 设备码登录，无需 Azure 注册） |
+| [bb-download](Skill/bb-download/) | Blackboard 一门课的全量归档（上游第三方项目，附港中深使用流程） |
