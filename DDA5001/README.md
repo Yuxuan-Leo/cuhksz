@@ -1,0 +1,29 @@
+# DDA5001 · Machine Learning（机器学习）
+
+香港中文大学（深圳）2026 秋季「机器学习」课程资料整理（L04，授课教师 Zhongxiang Dai）。
+
+## 内容
+
+```
+DDA5001/
+├─ Content/
+│  ├─ Lecture Slides/        Week 1–12 讲义（含 Week 3 证明补充）
+│  └─ Tutorial/              Tutorial 1 / 2 与 Part 2 tutorial
+├─ Information/              课程大纲（Syllabus）与 26Fall 教学计划
+└─ Assignments/
+   ├─ 01-Assignment-1/       题目 + 提交（Yuxuan-LIU-hw1.zip）
+   ├─ 02-Assignment-2/       题目 + 提交（Yuxuan-LIU-hw2.zip）
+   ├─ 03-Assignment-3/       题目 + 提交（Liu-Yuxuan-hw3.zip）
+   ├─ 04-Final-Project-Part-1/  题目 + 提交（226040546_LiuYuxuan.zip）
+   └─ 05-Final-Project-Part-2/  题目 + 提交（part2-analysis.zip）
+```
+
+作业目录统一为 `题目/`（原始说明）与 `提交/`（Blackboard 提交包）两层。
+
+## 说明
+
+- 讲义、作业与项目材料版权归授课教师与学校所有，这里只做个人学习备份，请勿外传或商用。
+- 补课录像 `week-12-recording-makeup-lecture.mov` 为 167.7 MB，超出 GitHub 单文件 100 MB 限制，未收录；需要的话可在本地保留或走 Release 附件。
+- Week 3 存在原版与 `Week 3-with-minor-revisions.pdf` 两个版本，只保留修订版。
+- 同一作业多次提交时只保留最后一次 Attempt；`__MACOSX`、`__pycache__`、同步中间产物（`_bb_sync/`、`_work/`）未入库。
+- 课程大纲见 `Information/DDA5001_26Fall_Syllabus.pdf`，教学进度见 `Information/DDA5001_26Fall_plan.xlsx`。
