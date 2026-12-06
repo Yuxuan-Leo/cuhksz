@@ -1,14 +1,12 @@
 # 0.资料
 
-通用资料与工具，跨课程复用。
+通用资料，跨课程复用。可复用的技能脚本单独放在 [Skill/](../Skill/)。
 
 ## 内容
 
 | 资源 | 说明 |
 | --- | --- |
 | [PPT模板](PPT模板/) | 港中深紫金配色的 Beamer 幻灯片模板，含编译好的 27 页预览 PDF |
-| [邮件整理 Skill](cuhksz-mail-triage/) | 把学校 Outlook 收件箱按八个桶自动归类（Graph + 设备码登录，无需 Azure 注册），含 200+ 条规则 |
-| [课件下载工具（参考）](https://github.com/Bradleymao2/bb-download.git) | 外部开源项目：把 Blackboard 一门课的全部附件抓到本地，md5 去重、解包 zip、生成索引并与线上逐字节核对。仅作参考，未内置到本仓库 |
 | [港中深 AI 平台](https://ai.cuhk.edu.cn/chat/) | 学校提供的 AI 对话平台，校园账号登录，学生每天有一定免费额度 |
 | [彭总的 MAIR 资料汇总](https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm) | 飞书多维表格，MAIR 相关材料汇总，内容较全但更新不太及时 |
 
@@ -27,31 +25,11 @@
 - 飞书多维表格：<https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm>
 - 彭总整理的 MAIR 相关材料汇总，内容比较全，但**更新不太及时**，参考时留意时效；打开需要飞书登录与相应权限。
 
-## 邮件整理 Skill
+## 技能
 
-把学校 Outlook 邮箱的收件箱整理成八个固定文件夹，一条命令预览、一条命令执行。
+邮件整理、Blackboard 课件下载这些能自动化跑的东西都收在 [Skill/](../Skill/)：
 
-### 为什么不用密码 / 不用开发者账号
-
-走微软 Graph 的**委托权限 + 设备码登录**，复用微软官方的公开客户端，所以：
-
-- 不需要注册 Azure 应用，不需要管理员同意
-- 不接触密码（用户自己在浏览器里登录）
-- token 只存在本机，Windows 下用 DPAPI 加密
-
-### 用法
-
-```powershell
-$SKILL = "<本目录>\cuhksz-mail-triage"
-pip install requests
-python "$SKILL\scripts\mailkit.py" login    # 浏览器输入 8 位码
-python "$SKILL\scripts\triage.py"           # 预览
-python "$SKILL\scripts\triage.py" --apply   # 执行
-```
-
-八个桶：讲座与学术、活动与社团、校园通知与行政、课程与教务、就业与实习、图书馆与资源、系统与IT通知、待定。
-分不掉的邮件留在原地，用 `--unmatched` 查、用 `--add "关键词=桶名"` 补规则。
-
-细节见 [cuhksz-mail-triage/SKILL.md](cuhksz-mail-triage/SKILL.md)。
-
-> 仓库里只有脚本和主题规则，**不含任何学号、姓名或邮箱地址**。
+| 技能 | 做什么 |
+| --- | --- |
+| [cuhksz-mail-triage](../Skill/cuhksz-mail-triage/) | 学校 Outlook 收件箱按八个桶自动归类（Graph + 设备码登录，无需 Azure 注册） |
+| [bb-download](../Skill/bb-download/) | Blackboard 一门课的全量归档（上游第三方项目，附港中深使用流程） |
