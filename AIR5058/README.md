@@ -23,16 +23,18 @@ AIR5058/
    │  ├─ Assignment1.pdf     第一次作业说明
    │  └─ air5058-lab1-racing/  Simulation 1：车辆竞速 RL
    ├─ 仿真2/
-   │  ├─ air5058-lab2-findingCube/  Simulation 2：UR5e + Robotiq 抓取
-   │  └─ AIR5058_submission/        仿真 2 交付材料（报告、demo、交付说明、SHA256）
+   │  ├─ air5058-lab2-findingCube/
+   │  │  ├─ student/             Simulation 2 源码：UR5e + Robotiq 抓取（环境、策略、mesh、报告、demo）
+   │  │  └─ AIR5058-Simulation2-submission.zip  提交包（25 MB）
+   │  └─ AIR5058_submission/     仿真 2 交付材料（报告、交付说明、SHA256）
    └─ 项目/
       ├─ Project5058.pdf     Final Project 说明
       └─ AIR5058_Final_.zip  Final 提交包（78 MB，已剔除嵌套的 .git 对象）
 ```
 
-两个 lab 目录都是可直接跑的训练代码：`racing/`、`simulation/` 是环境，`baseline/` 是示例策略，`my_policy/` 与 `runs/` 是提交版策略与权重，`report.pdf` 为实验报告，`demo.mp4` 是运行演示；`lab2-findingCube/assets/` 里带 UR5e 与 Robotiq 2F85 夹爪的 mesh（obj/stl），可直接在 MuJoCo 里加载。
+两个 lab 目录都是可直接跑的训练代码：`racing/`、`simulation/` 是环境，`baseline/` 是示例策略，`my_policy/` 与 `runs/` 是提交版策略与权重，`report.pdf` 为实验报告，`demo.mp4` 是运行演示；`student/assets/` 里带 UR5e 与 Robotiq 2F85 夹爪的 mesh（obj/stl），可直接在 MuJoCo 里加载。
 
-`仿真2/AIR5058_submission/` 是 Blackboard 提交区里的那份交付包，`demo.mp4` 与 `air5058-lab2-findingCube/demo.mp4` 是同一个文件，仓库里只保留后者，避免重复占空间。
+仿真 2 按课程最新结构整理：`air5058-lab2-findingCube/student/` 是可运行的整套代码，同级的 `AIR5058-Simulation2-submission.zip` 是 Blackboard 提交包原件，`AIR5058_submission/` 存放解压出来的报告与交付说明。
 
 ## 期中复习
 
@@ -58,5 +60,5 @@ AIR5058/
 - 讲义、作业与答案版权归授课教师与学校所有，这里只做个人学习备份，请勿外传或商用。
 - Final Project 提交包原样是 543 MB（内层 `code/5058.zip` 里 474 MB 是 vendored 依赖的 `.git` 对象），剔除 `.git` / `__pycache__` 后重新打包为 78 MB 的 `项目/AIR5058_Final_.zip`，内容未改动。
 - `提交/` 与 `AIR5058_submission/` 里的 zip 归档未收录（解压后的目录已在仓库里），`__pycache__` 也已排除。
-- 同一份讲义上传过多个版本（文件名带 (1)/(2)/(3) 的），已按页数保留最完整的一版，删掉重复文件。
+- 同一份讲义上传过多个版本（文件名带 (1)/(2)/(3)/(4) 的），已按页数保留最完整的一版：Lec5 35 页、Lec6 24 页、Lec7 46 页。
 - 期中考试的考场名单（PDF）属于个人信息，未放入仓库。
