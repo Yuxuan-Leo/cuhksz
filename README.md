@@ -17,6 +17,10 @@ AIR5058/                   具身智能：讲义 + 两个仿真 lab 的代码、
 DDA5001-DAI/               机器学习：Week 1–12 讲义、Tutorial、五次作业与项目
 ```
 
+## 常用
+
+- [CUHKSZ SDS 作业报告模板](https://github.com/Charliechen0829/CUHKSZ_SDS_Report_Template) —— 数据科学学院 LaTeX 报告模板（`main.tex` + `cuhksz-sds.sty`，含示例 PDF 与打包 zip），作业/项目报告可直接套用。
+
 ## 说明
 
 - 仅个人学习整理，课件版权归授课教师与学校所有。

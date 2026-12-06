@@ -26,6 +26,7 @@ DDA5001/
 ## 参考
 
 - [学长笔记（Gemini 生成）](https://heycys.github.io/cuhksz-ml-notes/) —— 同门整理的机器学习课程笔记，可作为复习时的补充材料。
+- [CUHKSZ SDS 作业报告模板](https://github.com/Charliechen0829/CUHKSZ_SDS_Report_Template) —— 数据科学学院的 LaTeX 报告模板，`main.tex` + `cuhksz-sds.sty`，仓库里带示例 `main.pdf` 和一键打包的 zip。
 
 ## 说明
 
