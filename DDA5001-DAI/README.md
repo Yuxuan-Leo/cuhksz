@@ -34,5 +34,5 @@ DDA5001/
 - Week 3 存在原版与 `Week 3-with-minor-revisions.pdf` 两个版本，只保留修订版。
 - 同一作业多次提交时只保留最后一次 Attempt；`__MACOSX`、`__pycache__`、同步中间产物（`_bb_sync/`、`_work/`）未入库。
 - 课程大纲见 `Information/DDA5001_26Fall_Syllabus.pdf`，教学进度见 `Information/DDA5001_26Fall_plan.xlsx`。
-- `录音转文字/` 是课堂录音的中文稿与逐页讲解，统一按「MM-DD_名称」命名：`09-08 … 11-17_机器学习录音中文稿.pdf`，以及 `10-27`、`11-10`、`11-25`、`12-02`、`12-05` 的专题整理；`Slide12_第一节/第二节_录音逐页详解.pdf` 是按 Slide 12 的逐页讲解。
+- `录音转文字/` 是课堂录音的中文稿与逐页讲解，统一按「MM-DD_名称」命名：`09-08 … 11-17_机器学习录音中文稿.pdf`，以及 `10-27`、`11-10`、`11-25`、`12-02`、`12-05` 的专题整理。
 - 期末样卷在 `Content/Exam Samples/`（`sample_final` 与 `sample_final_SLU` 两份）；`DDA5001_对照翻译.zip` 是讲义的中英对照翻译，解压后按周对应。
