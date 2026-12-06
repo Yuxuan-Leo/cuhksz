@@ -1,0 +1,12 @@
+# 本地凭据与抓取快照，永远不要提交
+token.json
+*.token.json
+device.json
+inbox.json
+plan.json
+apply_state.json
+triage_plan*.json
+*.log
+__pycache__/
+*.pyc
+.env
