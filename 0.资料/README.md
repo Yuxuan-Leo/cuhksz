@@ -8,7 +8,7 @@
 | --- | --- |
 | [PPT模板](PPT模板/) | 港中深紫金配色的 Beamer 幻灯片模板，含编译好的 27 页预览 PDF |
 | [邮件整理 Skill](cuhksz-mail-triage/) | 把学校 Outlook 收件箱按八个桶自动归类（Graph + 设备码登录，无需 Azure 注册），含 200+ 条规则 |
-| [课件下载 Skill](bb-download/) | Blackboard 课程全量归档：遍历内容区、md5 去重、解包 zip、生成索引、与线上逐字节核对（参考 [Bradleymao2/bb-download](https://github.com/Bradleymao2/bb-download.git)） |
+| [课件下载工具（参考）](https://github.com/Bradleymao2/bb-download.git) | 外部开源项目：把 Blackboard 一门课的全部附件抓到本地，md5 去重、解包 zip、生成索引并与线上逐字节核对。仅作参考，未内置到本仓库 |
 | [港中深 AI 平台](https://ai.cuhk.edu.cn/chat/) | 学校提供的 AI 对话平台，校园账号登录，学生每天有一定免费额度 |
 | [彭总的 MAIR 资料汇总](https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm) | 飞书多维表格，MAIR 相关材料汇总，内容较全但更新不太及时 |
 
@@ -27,25 +27,6 @@
 - 飞书多维表格：<https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm>
 - 彭总整理的 MAIR 相关材料汇总，内容比较全，但**更新不太及时**，参考时留意时效；打开需要飞书登录与相应权限。
 
-## 课件下载 Skill
-
-把 Blackboard 上一门课的所有文件抓成本地归档，并证明它是完整的。
-
-```powershell
-$SKILL = "<本目录>\bb-download"
-powershell -NoProfile -File "$SKILL\scripts\ensure-edge-cdp.ps1"   # 让 Edge 暴露调试端口，复用已登录会话
-node "$SKILL\scripts\bb.mjs" crawl   --dir .
-node "$SKILL\scripts\bb.mjs" download --dir . --dest course_content
-python "$SKILL\scripts\bb_manifest.py" --dir . --dest course_content
-node "$SKILL\scripts\bb.mjs" verify  --dir .
-```
-
-- 不碰密码：复用你浏览器里已登录的会话，cookie 只在内存里过一遍
-- 幂等：按 md5 去重，已经有的文件直接 skip；课程 zip 解包后删掉 zip
-- 完整：`verify` 会重新爬一遍再逐个下载比对 md5，不只是看本地有没有
-- 参考实现：<https://github.com/Bradleymao2/bb-download.git>，本目录是港中深实战版（补了会话过期、独立 profile、headless CDP、端口冲突等踩坑）
-
-细节与限制见 [bb-download/README.md](bb-download/README.md)。
 ## 邮件整理 Skill
 
 把学校 Outlook 邮箱的收件箱整理成八个固定文件夹，一条命令预览、一条命令执行。
