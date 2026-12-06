@@ -1,0 +1,22 @@
+{
+  "name": "bb-download",
+  "version": "1.0.0",
+  "description": "Download every attachment of a Blackboard course into a local workspace: recursive crawl, md5 dedupe, zip extraction, README index, and verification against the live site.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bradleymao2/bb-download.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Bradleymao2/bb-download/issues"
+  },
+  "homepage": "https://github.com/Bradleymao2/bb-download#readme",
+  "dependencies": {
+    "puppeteer-core": "^25.16.0"
+  }
+}
