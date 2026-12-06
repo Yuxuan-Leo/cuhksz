@@ -8,7 +8,9 @@
 DDA5001/
 ├─ Content/
 │  ├─ Lecture Slides/        Week 1–12 讲义（含 Week 3 证明补充）
-│  └─ Tutorial/              Tutorial 1 / 2 与 Part 2 tutorial
+│  ├─ Tutorial/              Tutorial 1 / 2 与 Part 2 tutorial
+│  ├─ Exam Samples/          期末样卷（题目版 + SLU 版）
+│  └─ DDA5001_对照翻译.zip    课件中英对照翻译
 ├─ Information/              课程大纲（Syllabus）与 26Fall 教学计划
 └─ Assignments/
    ├─ 01-Assignment-1/       题目 + 提交（Yuxuan-LIU-hw1.zip）
@@ -27,3 +29,4 @@ DDA5001/
 - Week 3 存在原版与 `Week 3-with-minor-revisions.pdf` 两个版本，只保留修订版。
 - 同一作业多次提交时只保留最后一次 Attempt；`__MACOSX`、`__pycache__`、同步中间产物（`_bb_sync/`、`_work/`）未入库。
 - 课程大纲见 `Information/DDA5001_26Fall_Syllabus.pdf`，教学进度见 `Information/DDA5001_26Fall_plan.xlsx`。
+- 期末样卷在 `Content/Exam Samples/`（`sample_final` 与 `sample_final_SLU` 两份）；`DDA5001_对照翻译.zip` 是讲义的中英对照翻译，解压后按周对应。
