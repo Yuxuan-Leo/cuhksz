@@ -17995,7 +17995,7 @@ python <skill>/scripts/bb_verify_local.py --dir . --dest course_content   # 本�
 
 ---
 
-## 大文件说明（未入库）
+## 大文件说明（GitHub Release）
 
 以下文件因为超过 GitHub 单文件 100 MB 限制（或体积过大）没有放进仓库，需要原件的可以线下找我要：
 
@@ -18011,3 +18011,7 @@ python <skill>/scripts/bb_verify_local.py --dir . --dest course_content   # 本�
 | 项目/02 Project 2/提交/submitted/submitted.zip | 81 MB |
 
 其余讲义、笔记、作业提交与小体积压缩包都已完整入库。
+
+
+下载：<https://github.com/Yuxuan-Leo/cuhksz/releases/tag/cie6004-large-files>
+
