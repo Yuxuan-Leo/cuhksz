@@ -18018,8 +18018,8 @@ python <skill>/scripts/bb_verify_local.py --dir . --dest course_content   # 本�
 组队项目分 5 卷，下载后在同一目录合并：
 
 ```
-copy /b CIE6004.zip.part01+CIE6004.zip.part02+CIE6004.zip.part03+CIE6004.zip.part04+CIE6004.zip.part05 CIE6004.zip
+copy /b group-project.zip.part01+group-project.zip.part02+group-project.zip.part03+group-project.zip.part04+group-project.zip.part05 group-project.zip
 ```
 
-macOS / Linux 用 `cat CIE6004.zip.part0* > CIE6004.zip`。合并后可校验：字节数 `7,988,942,135`，SHA-256 `82B5C1503CE3BF160B1988E9CFE1FE8507B8DB0C982F515B787EBBEFFA58A6BC`。
+macOS / Linux 用 `cat group-project.zip.part0* > group-project.zip`。合并后可校验：字节数 `7,988,942,135`，SHA-256 `82B5C1503CE3BF160B1988E9CFE1FE8507B8DB0C982F515B787EBBEFFA58A6BC`。
 
