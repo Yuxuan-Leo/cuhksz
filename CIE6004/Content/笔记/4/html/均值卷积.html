@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mean_filter_step_by_step</title><style>:root{
+--surface-0:hsl(40 10% 93%);--surface-1:hsl(40 9% 96%);--surface-2:#fff;
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 45%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">三乘三均值滤波逐步动画：滑动窗口、九像素求和除以九并填入输出</h2>
+<style>
+.top{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.top select{max-width:110px}
+.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:14px}.gtitle{font-weight:500;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(8,30px);grid-auto-rows:30px;gap:2px}.grid.out{grid-template-columns:repeat(8,26px);grid-auto-rows:26px}
+.cell{display:flex;align-items:center;justify-content:center;font:12px var(--font-mono);background:var(--surface-2);border:1px solid var(--border);border-radius:3px;color:var(--text-muted);box-sizing:border-box}
+.cell.nz{color:var(--text-primary)}.in .cell{cursor:pointer}.cell.win{border:2px solid var(--c-teal-stroke);color:var(--text-primary)}
+.cell.center{outline:2px solid var(--c-purple);outline-offset:1px}.out .cell.done{background:var(--bg-accent);color:var(--text-primary)}
+.out .cell.now{outline:2px solid var(--c-purple);outline-offset:1px;font-weight:500}.calc{font:13px var(--font-mono);line-height:1.7;margin:12px 0 0;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--text-secondary);margin:5px 0 0;line-height:1.55}.legend{font-size:13px;margin:10px 0 0}
+</style>
+<div class="card">
+  <div class="top">
+    <button id="prev">上一步</button><button id="play" class="primary">暂停</button><button id="next">下一步</button><button id="reset">重置</button>
+    <label class="note" for="speed">速度</label><select id="speed"><option value="1200">0.5×</option><option value="650" selected>1×</option><option value="300">2×</option></select>
+  </div>
+  <p class="legend"><span class="c-teal">青框：当前 3×3 窗口</span>　<span class="c-purple">紫框：中心像素及输出位置</span></p>
+  <div class="wrap">
+    <div><p class="gtitle">输入图像 f[m,n]</p><div class="grid in" id="gin">
+      <span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+      <span>0</span><span>0</span><span>90</span><span>90</span><span>90</span><span>90</span><span>0</span><span>0</span>
+      <span>0</span><span>0</span><span>90</span><span>90</span><span>90</span><span>90</span><span>0</span><span>0</span>
+      <span>0</span><span>0</span><span>90</span><span>0</span><span>90</span><span>90</span><span>0</span><span>0</span>
+      <span>0</span><span>0</span><span>90</span><span>90</span><span>90</span><span>90</span><span>0</span><span>0</span>
+      <span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+      <span>0</span><span>90</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+      <span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span>
+    </div></div>
+    <div><p class="gtitle">输出图像 h[m,n]</p><div class="grid out" id="gout">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span>20</span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div><p class="note">只计算 6×6 个有效位置，共 36 步。<br>点击左侧有效区域可直接跳转。</p></div>
+  </div>
+  <p class="note" id="progress">第 1 / 36 步 · 中心位置 (m,n)=(1,1)</p>
+  <p class="calc" id="calc">h[1,1] = (0+0+0+0+0+90+0+0+90) / 9 = 180 / 9 = 20</p>
+  <p class="note">每算完一个像素，窗口右移一格；到行末后移到下一行。输出值 = 窗口内 9 个像素之和 ÷ 9。</p>
+</div>
+<script>
+(function(){
+var N=8,steps=[],r,c,k;
+for(r=1;r<=6;r++)for(c=1;c<=6;c++)steps.push([r,c]);
+var gin=document.getElementById('gin'),gout=document.getElementById('gout');
+var inc=gin.children,outc=gout.children,vals=[],outs=[],idx=0,playing=true,last=0;
+for(k=0;k<64;k++){
+ var v=+inc[k].textContent;vals.push(v);inc[k].className='cell'+(v?' nz':'');inc[k].setAttribute('data-k',k);
+ outc[k].className='cell';
+}
+function at(r,c){return vals[r*N+c];}
+function calcAt(r,c){var a=[],dr,dc,sum=0;for(dr=-1;dr<=1;dr++)for(dc=-1;dc<=1;dc++){var v=at(r+dr,c+dc);a.push(v);sum+=v;}return{a:a,sum:sum,avg:Math.round(sum/9)};}
+for(k=0;k<36;k++){var p=steps[k],z=calcAt(p[0],p[1]);outs.push(z.avg);}
+function render(){
+ var p=steps[idx],pr=p[0],pc=p[1],z=calcAt(pr,pc),i,j;
+ for(i=0;i<64;i++){
+  var rr=Math.floor(i/N),cc=i%N;
+  inc[i].classList.toggle('win',Math.abs(rr-pr)<=1&&Math.abs(cc-pc)<=1);
+  inc[i].classList.toggle('center',rr===pr&&cc===pc);
+  var q=-1;if(rr>=1&&rr<=6&&cc>=1&&cc<=6)q=(rr-1)*6+(cc-1);
+  var show=q>=0&&q<=idx;
+  outc[i].textContent=show?outs[q]:'';
+  outc[i].classList.toggle('done',show);
+  outc[i].classList.toggle('now',q===idx);
+ }
+ document.getElementById('progress').textContent='第 '+(idx+1)+' / 36 步 · 中心位置 (m,n)=('+pr+','+pc+')';
+ document.getElementById('calc').textContent='h['+pr+','+pc+'] = ('+z.a.join('+')+') / 9 = '+z.sum+' / 9 = '+z.avg;
+ document.getElementById('play').textContent=playing?'暂停':'播放';
+}
+function pause(){playing=false;last=0;render();}
+document.getElementById('play').onclick=function(){if(idx===35&&!playing)idx=0;playing=!playing;last=0;render();};
+document.getElementById('next').onclick=function(){idx=(idx+1)%36;pause();};
+document.getElementById('prev').onclick=function(){idx=(idx+35)%36;pause();};
+document.getElementById('reset').onclick=function(){idx=0;pause();};
+document.getElementById('speed').onchange=function(){last=0;};
+gin.addEventListener('click',function(e){var q=+e.target.getAttribute('data-k');if(isNaN(q))return;var rr=Math.floor(q/N),cc=q%N;if(rr<1||rr>6||cc<1||cc>6)return;idx=(rr-1)*6+cc-1;pause();});
+function frame(ts){var delay=+document.getElementById('speed').value;if(playing){if(!last)last=ts;if(ts-last>=delay){last=ts;if(idx<35){idx++;render();}else{playing=false;render();}}}else last=ts;requestAnimationFrame(frame);}
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)playing=false;
+render();requestAnimationFrame(frame);
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>
