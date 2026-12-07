@@ -18023,3 +18023,9 @@ copy /b group-project.zip.part01+group-project.zip.part02+group-project.zip.part
 
 macOS / Linux 用 `cat group-project.zip.part0* > group-project.zip`。合并后可校验：字节数 `7,988,942,135`，SHA-256 `82B5C1503CE3BF160B1988E9CFE1FE8507B8DB0C982F515B787EBBEFFA58A6BC`。
 
+## 参与整理
+
+- 发起、选题与校对：**Yuxuan-Leo**
+- 结构化整理、索引与文字校对：[![DeepSeek](https://img.shields.io/badge/DeepSeek-Harness-4D6BFE?logo=deepseek&logoColor=white)](https://www.deepseek.com/)（DeepSeek Harness 智能体）
+
+> 课程内容、课件与作业版权归授课教师与学校所有，这里只做访问方式的整理。

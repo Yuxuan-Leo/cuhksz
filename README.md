@@ -40,3 +40,10 @@ CSC5041/                   数据库导论：22 份课件/教程、两次作业�
 - 目录与文件命名尽量与课程一致，方便检索。
 - 「0.资料」里的在线资源（港中深 AI 平台、彭总 MAIR 汇总）在 [0.资料/README](0.资料/README.md) 里有详细说明。
 - 可复用的技能（邮件整理、课件下载）在 [0.资料/Skill/](0.资料/Skill/README.md)，装到 `~/.dsh/skills/` 即可使用。
+
+## 参与整理
+
+- 发起、选题与校对：**Yuxuan-Leo**
+- 结构化整理、索引与文字校对：[![DeepSeek](https://img.shields.io/badge/DeepSeek-Harness-4D6BFE?logo=deepseek&logoColor=white)](https://www.deepseek.com/)（DeepSeek Harness 智能体）
+
+> 课程内容、课件与作业版权归授课教师与学校所有，这里只做访问方式的整理。
