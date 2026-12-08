@@ -10,6 +10,7 @@
 | [Skill](Skill/) | 可复用的 AI agent 技能：邮件整理、Blackboard 课件下载 |
 | [港中深 AI 平台](https://ai.cuhk.edu.cn/chat/) | 学校提供的 AI 对话平台，校园账号登录，学生每天有一定免费额度 |
 | [彭总的 MAIR 资料汇总](https://my.feishu.cn/base/BSDDbHEenaFhrcsgAM1cT4zwnBc?table=tbl24T5urHUu6RqI&view=vewvjYIaEm) | 飞书多维表格，MAIR 相关材料汇总，内容较全但更新不太及时 |
+| [港中深海报模板](https://github.com/zyzheng17/CUHK-Poster-Template) | 港中深学术海报模板（LaTeX），NLP 大作业 poster 用 |
 
 ## 港中深 AI 平台
 
