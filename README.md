@@ -9,7 +9,7 @@
   ├─ Skill/                可复用的 AI agent 技能（DSH skill）
   │   ├─ cuhksz-mail-triage/  学校 Outlook 收件箱自动分桶（Graph + 设备码登录）
   │   └─ bb-download/         Blackboard 课程全量归档与校验（指向上游 BradleyMao2/bb-download）
-  ├─ PPT模板/              港中深紫金配色的 Beamer 幻灯片模板（含预览 PDF）
+  ├─ PPT模板/中文/         港中深紫金配色的 Beamer 幻灯片模板（中文版，含预览 PDF）
   ├─ 港中深 AI 平台        ai.cuhk.edu.cn/chat，学生每天有免费额度
   └─ 彭总的 MAIR 资料汇总  飞书多维表格，内容全但更新偏慢
 CIE6004/                   计算机视觉课程资料（按周整理；大文件见 Release）
