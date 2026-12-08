@@ -1,0 +1,347 @@
+\documentclass{beamer}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+
+\author{Your Name}
+\title{CUHKSZ Beamer Theme}
+\subtitle{Academic Conference Presentation}
+\institute{School of XXXX \\ The Chinese University of Hong Kong, Shenzhen}
+\date{\today}
+\usepackage{CUHKSZ}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\xdefinecolor{cuhksz1}{rgb}{0.457,0.0585,0.42578}      % RGB(117,15,109)
+\xdefinecolor{cuhksz2}{rgb}{0.86328,0.63671875,0}      % RGB(221,163,0)
+\xdefinecolor{cuhksz3}{rgb}{0.953125,0.87109,0.6875}   % RGB(244,223,176)
+
+\definecolor{deepred}{rgb}{0.6,0,0}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{cuhksz1},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{cuhksz2},
+    numbers=left,
+    numberstyle=\small\color{cuhksz3},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=0.3\linewidth]{pic/CUHKSZ-Logo.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \tableofcontents[sectionstyle=show,subsectionstyle=show/shaded/hide,subsubsectionstyle=show/shaded/hide]
+\end{frame}
+
+\section{Background}
+
+\begin{frame}{Why Use Beamer?}
+    \begin{itemize}[<+-| alert@+>]
+        \item Many researchers use \LaTeX{}, and numerous universities design custom Beamer themes
+        \item Highly customizable, professional appearance, and excellent math typesetting
+    \end{itemize}
+\end{frame}
+
+\section{Related Work}
+\subsection{Categories of Beamer Themes}
+\begin{frame}
+    \begin{itemize}
+        \item Built-in default themes provided by the standard \LaTeX{} distribution
+        \item This template is adapted from: \newline \url{https://www.latexstudio.net/archives/4051.html}
+    \end{itemize}
+\end{frame}
+
+\section{Main Content}
+
+\subsection{Theme Customization}
+\begin{frame}{Key Features}
+    \begin{itemize}
+        \item Navigation dots in the header are compacted into a single line
+        \item Custom color palette matched to CUHK-Shenzhen branding
+        \item Examples below demonstrate common Beamer usages, partially adapted from \url{https://tuna.moe/event/2018/latex/}
+    \end{itemize}
+\end{frame}
+
+\subsection{Beamer Best Practices}
+\begin{frame}{Why Beamer vs. Word}
+    \begin{itemize}
+        \item \LaTeX{} is widely used in academia for conference and journal papers
+    \end{itemize}
+    \begin{table}[h]
+        \centering
+        \small
+        \begin{tabular}{c|c}
+            Microsoft\textsuperscript{\textregistered} Word & \LaTeX \\
+            \hline
+            Word processing tool & Professional typesetting system \\
+            Easy to learn, intuitive & Steeper learning curve \\
+            WYSIWYG & WYSIWYM (What You See Is What You Mean) \\
+            Advanced formatting hard to master & Pre-designed templates handle complexity \\
+            Handling long documents is cumbersome & Scales seamlessly to long documents \\
+            Time-consuming manual formatting & Focus on content, formatting is automated \\
+            Mediocre formula formatting & Superior mathematical typesetting \\
+            Binary file, poor version tracking & Plain text, ideal for Git version control \\
+            Commercial proprietary license & Free and open source \\
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Typesetting Examples}
+    \begin{exampleblock}{Unnumbered Equation}
+        \begin{equation*}
+            J(\theta) = \mathbb{E}_{\pi_\theta}[G_t] = \sum_{s\in\mathcal{S}} d^\pi (s)V^\pi(s)=\sum_{s\in\mathcal{S}} d^\pi(s)\sum_{a\in\mathcal{A}}\pi_\theta(a|s)Q^\pi(s,a)
+        \end{equation*}
+    \end{exampleblock}
+    \begin{exampleblock}{Multi-line Equations\footnote{Use $\backslash$mathrm\{\} or $\backslash$text\{\} for regular text inside math mode to avoid improper italic rendering like $clip$ instead of $\mathrm{clip}$.}}
+        \begin{align}
+            Q_\mathrm{target}&=r+\gamma Q^\pi(s^\prime, \pi_\theta(s^\prime)+\epsilon)\\
+            \epsilon&\sim\mathrm{clip}(\mathcal{N}(0, \sigma), -c, c)\nonumber
+        \end{align}
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}
+    \begin{exampleblock}{Numbered Multi-line Equation}
+        \begin{multline}
+            A=\lim_{n\rightarrow\infty}\Delta x\left(a^{2}+\left(a^{2}+2a\Delta x+\left(\Delta x\right)^{2}\right)\right.\label{eq:reset}\\
+            +\left(a^{2}+2\cdot2a\Delta x+2^{2}\left(\Delta x\right)^{2}\right)\\
+            +\left(a^{2}+2\cdot3a\Delta x+3^{2}\left(\Delta x\right)^{2}\right)\\
+            +\ldots\\
+            \left.+\left(a^{2}+2\cdot(n-1)a\Delta x+(n-1)^{2}\left(\Delta x\right)^{2}\right)\right)\\
+            =\frac{1}{3}\left(b^{3}-a^{3}\right)
+        \end{multline}
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Graphics and Columns}
+    \begin{minipage}[c]{0.3\linewidth}
+        \psset{unit=0.8cm}
+        \begin{pspicture}(-1.75,-3)(3.25,4)
+            \psline[linewidth=0.25pt](0,0)(0,4)
+            \rput[tl]{0}(0.2,2){$\vec e_z$}
+            \rput[tr]{0}(-0.9,1.4){$\vec e$}
+            \rput[tl]{0}(2.8,-1.1){$\vec C_{ptm{ext}}$}
+            \rput[br]{0}(-0.3,2.1){$\theta$}
+            \rput{25}(0,0){%
+            \psframe[fillstyle=solid,fillcolor=lightgray,linewidth=.8pt](-0.1,-3.2)(0.1,0)}
+            \rput{25}(0,0){%
+            \psellipse[fillstyle=solid,fillcolor=yellow,linewidth=3pt](0,0)(1.5,0.5)}
+            \rput{25}(0,0){%
+            \psframe[fillstyle=solid,fillcolor=lightgray,linewidth=.8pt](-0.1,0)(0.1,3.2)}
+            \rput{25}(0,0){\psline[linecolor=red,linewidth=1.5pt]{->}(0,0)(0.,2)}
+            \psline[linecolor=red,linewidth=1.25pt]{->}(0,0)(0,2)
+            \psline[linecolor=red,linewidth=1.25pt]{->}(0,0)(3,-1)
+            \psline[linecolor=red,linewidth=1.25pt]{->}(0,0)(2.85,-0.95)
+            \psarc{->}{2.1}{90}{112.5}
+            \rput[bl](.1,.01){C}
+        \end{pspicture}
+    \end{minipage}\hspace{1cm}
+    \begin{minipage}{0.5\linewidth}
+        \medskip
+        % Placeholder for additional graphics
+    \end{minipage}
+\end{frame}
+
+\begin{frame}[fragile]{Common \LaTeX{} Commands}
+    \begin{exampleblock}{Commands}
+        \centering
+        \footnotesize
+        \begin{tabular}{llll}
+            \cmd{chapter} & \cmd{section} & \cmd{subsection} & \cmd{paragraph} \\
+            Chapter & Section & Subsection & Paragraph \\\hline
+            \cmd{centering} & \cmd{emph} & \cmd{verb} & \cmd{url} \\
+            Center align & Emphasis & Verbatim & Hyperlink \\\hline
+            \cmd{footnote} & \cmd{item} & \cmd{caption} & \cmd{includegraphics} \\
+            Footnote & List item & Caption & Insert image \\\hline
+            \cmd{label} & \cmd{cite} & \cmd{ref} \\
+            Label & Citation & Cross-reference \\\hline
+        \end{tabular}
+    \end{exampleblock}
+    \begin{exampleblock}{Environments}
+        \centering
+        \footnotesize
+        \begin{tabular}{lll}
+            \env{table} & \env{figure} & \env{equation}\\
+            Table & Figure & Equation \\\hline
+            \env{itemize} & \env{enumerate} & \env{description}\\
+            Unordered list & Numbered list & Description list \\\hline
+        \end{tabular}
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}[fragile]{Environment Examples}
+    \begin{minipage}{0.5\linewidth}
+\begin{lstlisting}[language=TeX]
+\begin{itemize}
+  \item A \item B
+  \item C
+  \begin{itemize}
+    \item C-1
+  \end{itemize}
+\end{itemize}
+\end{lstlisting}
+    \end{minipage}\hspace{1cm}
+    \begin{minipage}{0.3\linewidth}
+        \begin{itemize}
+            \item A
+            \item B
+            \item C
+            \begin{itemize}
+                \item C-1
+            \end{itemize}
+        \end{itemize}
+    \end{minipage}
+    \medskip
+    \pause
+    \begin{minipage}{0.5\linewidth}
+\begin{lstlisting}[language=TeX]
+\begin{enumerate}
+  \item Expert \item Master
+  \item Beginner
+  \begin{itemize}
+    \item[n+e] Stressed
+  \end{itemize}
+\end{enumerate}
+\end{lstlisting}
+    \end{minipage}\hspace{1cm}
+    \begin{minipage}{0.3\linewidth}
+        \begin{enumerate}
+            \item Expert
+            \item Master
+            \item Beginner
+            \begin{itemize}
+                \item[n+e] Stressed
+            \end{itemize}
+        \end{enumerate}
+    \end{minipage}
+\end{frame}
+
+\begin{frame}[fragile]{\LaTeX{} Mathematical Formulas}
+    \begin{columns}
+        \begin{column}{.55\textwidth}
+\begin{lstlisting}[language=TeX]
+$V = \frac{4}{3}\pi r^3$
+
+\[
+  V = \frac{4}{3}\pi r^3
+\]
+
+\begin{equation}
+  \label{eq:vsphere}
+  V = \frac{4}{3}\pi r^3
+\end{equation}
+\end{lstlisting}
+        \end{column}
+        \begin{column}{.4\textwidth}
+            $V = \frac{4}{3}\pi r^3$
+            \[
+                V = \frac{4}{3}\pi r^3
+            \]
+            \begin{equation}
+                \label{eq:vsphere}
+                V = \frac{4}{3}\pi r^3
+            \end{equation}
+        \end{column}
+    \end{columns}
+    \begin{itemize}
+        \item For more details, see \href{https://en.wikipedia.org/wiki/Help:Displaying_a_formula}{\color{purple}{here}}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+    \begin{columns}
+        \column{.6\textwidth}
+\begin{lstlisting}[language=TeX]
+    \begin{table}[htbp]
+      \caption{ID and Value}
+      \label{tab:number}
+      \centering
+      \begin{tabular}{cl}
+        \toprule
+        ID & Value \\
+        \midrule
+        1 & 4.0 \\
+        2 & 3.7 \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    Refer to Table~\ref{tab:number}
+    for the parameter details
+    of Eq.~(\ref{eq:vsphere}).
+\end{lstlisting}
+        \column{.4\textwidth}
+        \begin{table}[htpb]
+            \centering
+            \caption{ID and Value}
+            \label{tab:number}
+            \begin{tabular}{cl}\toprule
+                ID & Value \\\midrule
+                1 & 4.0\\
+                2 & 3.7\\\bottomrule
+            \end{tabular}
+        \end{table}
+        \normalsize Refer to Table~\ref{tab:number} for the parameter details of Eq.~(\ref{eq:vsphere}).
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Figures and Plots}
+    \begin{itemize}
+        \item Vector graphics: EPS, PS, PDF
+        \begin{itemize}
+            \item METAPOST, PSTricks, TikZ/pgf $\ldots$
+            \item Inkscape, Dia, Visio, Illustrator $\ldots$
+            \item Export to PDF from Matlab, Python (matplotlib), R, etc.
+        \end{itemize}
+        \item Raster / Bitmap graphics: PNG, JPG, TIFF $\ldots$
+        \begin{itemize}
+            \item Use sufficient resolution (300+ DPI) to avoid pixelation
+            \item Avoid when vector alternatives are available
+        \end{itemize}
+    \end{itemize}
+    \begin{figure}[htpb]
+        \centering
+        \includegraphics[width=0.2\linewidth]{pic/CUHKSZ-Logo.png}
+        \caption{University Logo}
+    \end{figure}
+\end{frame}
+
+\section{Timeline}
+\begin{frame}
+    \begin{itemize}
+        \item January: Literature review and background research
+        \item February: Survey and evaluate various Beamer themes
+        \item March -- April: Customize and optimize the presentation theme
+        \item May: Thesis writing and final defense
+    \end{itemize}
+\end{frame}
+
+\section{References}
+
+\begin{frame}[allowframebreaks]
+    \nocite{*}                  % <--- 加上这一行，表示列出 ref.bib 中的所有文献
+    \bibliography{ref}
+    \bibliographystyle{alpha}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+        {\Huge\itshape Thanks!}
+    \end{center}
+\end{frame}
+
+\end{document}
