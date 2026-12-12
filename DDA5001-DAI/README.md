@@ -37,3 +37,11 @@ DDA5001/
 - 课程大纲见 `Information/DDA5001_26Fall_Syllabus.pdf`，教学进度见 `Information/DDA5001_26Fall_plan.xlsx`。
 - `录音转文字/` 是课堂录音的中文稿与逐页讲解，统一按「MM-DD_名称」命名：`09-08 … 11-17_机器学习录音中文稿.pdf`，以及 `10-27`、`11-10`、`11-25`、`12-02`、`12-05` 的专题整理。
 - 期末样卷在 `Content/Exam Samples/`（`sample_final` 与 `sample_final_SLU` 两份）；`DDA5001_对照翻译.zip` 是讲义的中英对照翻译，解压后按周对应。
+
+## 期末考试（来自 L04 邮件 2026-12-12）
+
+- 时间：**2026-12-19（周六）15:00–17:00**，2 小时
+- 地点：**Liwen Hall**
+- 形式：**闭卷、闭书**，不允许 cheat sheet（老师说这也让卷子简单一些）
+- 样卷：Blackboard 的 `Content / Final Exam` 文件夹；仓库根目录也有 `DDA5001_26fall_sample_final.pdf` 与 `..._SLU.pdf`
+- 复习材料：lecture slides、homework、sample final
