@@ -1,0 +1,25 @@
+{
+  "preservation": {
+    "P1_P2_TeX_byte_preserved": true,
+    "P2_files_byte_preserved": 28,
+    "P2_dependencies_preserved": true,
+    "shared_frameworks_identical": true,
+    "student_core_has_two_unimplemented_functions": true
+  },
+  "experiments": {
+    "second_1000_trial_run_exactly_reproduces_first": true,
+    "completed_student_framework_exactly_reproduces_instructor": true,
+    "prior_independent_orthonormal_audit_agreement": {
+      "rho_q": {
+        "max_absolute_difference": 0.015580356121063232,
+        "max_scaled_difference": 3.9254681786564117e-10
+      },
+      "rho_v": {
+        "max_absolute_difference": 0.13861942291259766,
+        "max_scaled_difference": 1.7671199379030132e-10
+      }
+    },
+    "scipy_independent_target_evaluation_max_abs_difference": 5.329070518200751e-15,
+    "all_1000_trials_kept_in_every_cell": true
+  }
+}

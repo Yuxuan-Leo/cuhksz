@@ -1,0 +1,59 @@
+{
+  "public_tests": 7,
+  "gradient_max_abs_error": 1.1740114436165072e-10,
+  "student_stubs": 6,
+  "frameworks_identical": true,
+  "student_tests_fail_with_expected_not_implemented": true,
+  "repeat_histories_exactly_equal": true,
+  "datasets": {
+    "digits": {
+      "train": 1437,
+      "test": 360,
+      "duplicates_removed": 0,
+      "smoothness_upper_bound": 3.675206606851858,
+      "no_duplicate_train_test_overlap": true,
+      "observations": {
+        "gd": {
+          "lowest_logged_test_loss": 0.15747805107713736,
+          "lowest_logged_test_loss_at_update": 1000,
+          "final_test_loss": 0.15747805107713736
+        },
+        "momentum": {
+          "lowest_logged_test_loss": 0.11485107846137706,
+          "lowest_logged_test_loss_at_update": 730,
+          "final_test_loss": 0.11555879101908302
+        },
+        "nesterov": {
+          "lowest_logged_test_loss": 0.11596942331366197,
+          "lowest_logged_test_loss_at_update": 185,
+          "final_test_loss": 0.16767043899585155
+        }
+      }
+    },
+    "dry_bean": {
+      "train": 10834,
+      "test": 2709,
+      "duplicates_removed": 68,
+      "smoothness_upper_bound": 4.45725624877284,
+      "no_duplicate_train_test_overlap": true,
+      "observations": {
+        "gd": {
+          "lowest_logged_test_loss": 0.31264421136837756,
+          "lowest_logged_test_loss_at_update": 1000,
+          "final_test_loss": 0.31264421136837756
+        },
+        "momentum": {
+          "lowest_logged_test_loss": 0.22749417021521287,
+          "lowest_logged_test_loss_at_update": 1000,
+          "final_test_loss": 0.22749417021521287
+        },
+        "nesterov": {
+          "lowest_logged_test_loss": 0.21866088442121523,
+          "lowest_logged_test_loss_at_update": 1000,
+          "final_test_loss": 0.21866088442121523
+        }
+      }
+    }
+  },
+  "completed_student_framework_matches_reference": true
+}

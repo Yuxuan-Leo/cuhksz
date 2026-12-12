@@ -1,0 +1,58 @@
+{
+  "seed_data": 666,
+  "training_seeds": [
+    666,
+    667,
+    668
+  ],
+  "epochs": 30,
+  "batch_size": 128,
+  "optimizer": "SGD",
+  "learning_rate": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0,
+  "device": "cpu",
+  "threads": 1,
+  "torch": "2.8.0",
+  "numpy": "2.2.6",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "split_sizes": {
+    "train": 6000,
+    "validation": 2000,
+    "test": 2000
+  },
+  "split_sha256": {
+    "train": "134a3c150e72967775f7dfaa07ca0a7096b4e3ab18914316a73db8c44753a92b",
+    "validation": "aa4e4b4552e06e6912f9689526458fb6951a2c491c1c7efc608aa25c7c44d2b1",
+    "test": "8f8d3f005645446de8b91bb1ed10d48ecff1ca22c795c9fdc3ed3c4d0bc0f36f"
+  },
+  "affine_collapse_max_abs_error": 1.9539925233402755e-14,
+  "ce_check": {
+    "logits_shape": [
+      32,
+      10
+    ],
+    "library_ce": 0.23989984393119812,
+    "explicit_ce": 0.23989970982074738,
+    "absolute_difference": 1.341104507446289e-07
+  },
+  "source_sha256": {
+    "p1.py": "456c27cd75996f7a23958e0a4da6c1d9619031e6a9af6bf3a2ed5a77079e1bee",
+    "p2.py": "70621cd1db9b2bd747f7e6fa677053a4d785a84344be726c34caaff582a31fcd",
+    "p3.py": "34fcfaff79640a7feec82cac95410443f1d83299d4d174fee0de3191ae1dd8a3",
+    "test_reference.py": "0d61ec39f6bbc48ac6062657e112d7e221daa23d21039f5586e29dcda2354e7d"
+  },
+  "selection": {
+    "criterion": "mean validation CE of validation-selected checkpoints across training seeds",
+    "candidate_means": {
+      "A_linear": 0.3148166580200195,
+      "B_affine64": 0.34263367462158206,
+      "C_relu16": 0.28893335978190104,
+      "C_relu64": 0.19642587025960287,
+      "C_relu256": 0.16668848673502604
+    },
+    "selected_model": "C_relu256",
+    "test_metrics_used": false
+  },
+  "elapsed_seconds": 9.712259042000369
+}

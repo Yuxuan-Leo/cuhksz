@@ -48,3 +48,11 @@ CSC5041/                   数据库导论：22 份课件/教程、两次作业�
 - 结构化整理、索引与文字校对：[![DeepSeek](https://img.shields.io/badge/DeepSeek-Harness-4D6BFE?logo=deepseek&logoColor=white)](https://www.deepseek.com/)（DeepSeek Harness 智能体）
 
 > 课程内容、课件与作业版权归授课教师与学校所有，这里只做访问方式的整理。
+
+## DDA5001-LiXiao（机器学习 · 李肖老师班）
+- `Content/` 讲义、作业、期末项目与其它材料
+- `Information/` 课程信息
+- `Tutorial Recordings/` 三次 Tutorial 录屏（Tutorial 1 分卷，见目录内 README）
+- `复习资料/机器学习期末复习手册.pdf`：某匿名大佬整理，**未经允许禁止外传**
+
+> 另见 `DDA5001-DAI/`（同课程另一班）与根目录 `README.md` 的选课说明。

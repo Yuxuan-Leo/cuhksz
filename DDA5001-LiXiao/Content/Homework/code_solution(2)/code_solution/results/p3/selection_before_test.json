@@ -1,0 +1,12 @@
+{
+  "criterion": "mean validation CE of validation-selected checkpoints across training seeds",
+  "candidate_means": {
+    "A_linear": 0.3148166580200195,
+    "B_affine64": 0.34263367462158206,
+    "C_relu16": 0.28893335978190104,
+    "C_relu64": 0.19642587025960287,
+    "C_relu256": 0.16668848673502604
+  },
+  "selected_model": "C_relu256",
+  "test_metrics_used": false
+}
