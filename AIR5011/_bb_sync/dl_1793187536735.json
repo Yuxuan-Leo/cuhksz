@@ -1,0 +1,59 @@
+{
+ "code": "AIR5011",
+ "kept": [
+  {
+   "rel": "AIR5011\\Assignments\\Assignment1\\Assignment_1.pdf",
+   "size": 264867
+  },
+  {
+   "rel": "AIR5011\\Assignments\\Assignment 2\\Assignment2-DL.pdf",
+   "size": 183837
+  }
+ ],
+ "skipped": [
+  {
+   "label": "Content / Syllabus / Syllabus.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Introduction / Topic1 - Introduction_v2.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Convolutional neural networks (CNNs), Part1 / Topic2 - CNN Part1_v2.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Convolutional neural networks (CNNs), Part2 / Topic2 - CNN Part2_v2.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Tutorial 1: Introduction to Torch (and Tensorflow) / Tutorial1 - Torch (and Tensorflow).pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Computer vision basics, Part1 / Topic3 - CV Part1_v2.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Computer vision basics, Part2 / Topic3 - CV Part2_v2.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Recurrent neural networks (RNNs) / Topic4 - RNN.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Natural language processing basics / Topic5 - NLP basics_v2.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Tutorial 2: NLP with Pytorch / Tutorial2 - NLP.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Content / Attention and transformers / Topic6 - Transformer.pdf",
+   "verdict": "not-matched"
+  }
+ ]
+}

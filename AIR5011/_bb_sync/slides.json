@@ -1,0 +1,70 @@
+{
+ "code": "AIR5011",
+ "at": "2026-10-28T11:32:28.003Z",
+ "kept": [
+  {
+   "rel": "AIR5011\\Content\\Topic1 - Introduction_v2.pdf",
+   "size": 6829419,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic2 - CNN Part1_v2.pdf",
+   "size": 5577347,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic2 - CNN Part2_v2.pdf",
+   "size": 6011647,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Tutorial1 - Torch (and Tensorflow).pdf",
+   "size": 2336806,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic3 - CV Part1_v2.pdf",
+   "size": 53945458,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic3 - CV Part2_v2.pdf",
+   "size": 8862576,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic4 - RNN.pdf",
+   "size": 2981172,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic5 - NLP basics_v2.pdf",
+   "size": 4545764,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Tutorial2 - NLP.pdf",
+   "size": 737347,
+   "ct": "application/pdf"
+  },
+  {
+   "rel": "AIR5011\\Content\\Topic6 - Transformer.pdf",
+   "size": 2590667,
+   "ct": "application/pdf"
+  }
+ ],
+ "dropped": [
+  {
+   "label": "Content / Syllabus / Syllabus.pdf",
+   "verdict": "drop:topic"
+  },
+  {
+   "label": "Assignments / Assignment1 / Assignment_1.pdf",
+   "verdict": "drop:topic"
+  },
+  {
+   "label": "Assignments / Assignment 2 / Assignment2-DL.pdf",
+   "verdict": "drop:topic"
+  }
+ ]
+}
