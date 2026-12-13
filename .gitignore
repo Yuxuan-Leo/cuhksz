@@ -12,3 +12,7 @@
 *.toc
 *.vrb
 *.xdv
+
+# 抓取中间产物
+**/_bb_sync/
+**/_announcements/
