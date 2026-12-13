@@ -1,0 +1,402 @@
+{
+ "generatedAt": "2026-12-12T08:13:55.235Z",
+ "course": {
+  "host": "https://bb.cuhk.edu.cn",
+  "code": "CSC5051",
+  "courseId": "_18603_1",
+  "name": "CSC5051:Natural Language Processing_L01",
+  "resolvedAt": "2026-10-28T11:31:14.885Z"
+ },
+ "courseHome": "https://bb.cuhk.edu.cn/webapps/blackboard/execute/modulepage/view?course_id=_18603_1&cmp_tab_id=_39803_1&mode=view",
+ "areas": [
+  {
+   "title": "Information",
+   "contentId": "_649663_1"
+  },
+  {
+   "title": "Assessment Scheme",
+   "contentId": "_649665_1"
+  }
+ ],
+ "tree": [
+  {
+   "path": "Information",
+   "contentId": "_649663_1",
+   "url": "https://bb.cuhk.edu.cn/webapps/blackboard/content/listContent.jsp?course_id=_18603_1&content_id=_649663_1&mode=reset",
+   "items": [
+    {
+     "title": "Lecture 1: Introduction to NLP",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-664130-dt-content-rid-12458151_1/xid-12458151_1",
+       "linkText": "Lecture 1：Introduction.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 2: Linguistics Basics and Word Representations",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-667697-dt-content-rid-12490310_1/xid-12490310_1",
+       "linkText": "Lecture 2：Linguistics Basics and Word Representation.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Tutorial 1",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-667720-dt-content-rid-12490553_1/xid-12490553_1",
+       "linkText": "Tutorial 1"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 3: Language models",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-673481-dt-content-rid-12644806_1/xid-12644806_1",
+       "linkText": "Lecture 3 Language Model.pdf"
+      },
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-673481-dt-content-rid-12644807_1/xid-12644807_1",
+       "linkText": "Lecture 3 Language Model.pptx"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 4： Transformer and beyond",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-675783-dt-content-rid-12722384_1/xid-12722384_1",
+       "linkText": "Lecture 4 - Transformer and Beyond-fainal.pptx"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 5：LLM Training",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-678119-dt-content-rid-12807468_1/xid-12807468_1",
+       "linkText": "Lecture 5：LLMs.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 6： RL for LLMs",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-680120-dt-content-rid-12884493_1/xid-12884493_1",
+       "linkText": "Lecture 6：RL for LLM.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Tutorial 2",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-680115-dt-content-rid-12883739_1/xid-12883739_1",
+       "linkText": "Tutorial 2"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 7： Agent and Harness Engineering",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-682179-dt-content-rid-12968916_1/xid-12968916_1",
+       "linkText": "Lecture 7：LLM Agents and Harness Engineering.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Tutorial 3",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-682215-dt-content-rid-12967948_1/xid-12967948_1",
+       "linkText": "Tutorial 3"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 8： final projects",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-684535-dt-content-rid-13041915_1/xid-13041915_1",
+       "linkText": "Lecture 8：Final Projects.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 9 : LLM (medical) Applications",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686597-dt-content-rid-13123327_1/xid-13123327_1",
+       "linkText": "Lecture 9：Medical LLMs - Towards Generalist Medical AI.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Tutorial 3 (Updated)",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686638-dt-content-rid-13125397_1/xid-13125397_1",
+       "linkText": "Tutorial 3 (Updated)"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Lecture 10：Multi-model LLMs",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-688699-dt-content-rid-13201831_1/xid-13201831_1",
+       "linkText": "Lecture 10：Multimodal LLMs-final.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "path": "Assessment Scheme",
+   "contentId": "_649665_1",
+   "url": "https://bb.cuhk.edu.cn/webapps/blackboard/content/listContent.jsp?course_id=_18603_1&content_id=_649665_1&mode=reset",
+   "items": [
+    {
+     "title": "Assignment 1",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-667534-dt-content-rid-12488759_1/xid-12488759_1",
+       "linkText": "Assignment_1.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Assignment 2",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-678301-dt-content-rid-12812459_1/xid-12812459_1",
+       "linkText": "Assignment_2.pdf"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    },
+    {
+     "title": "Assignment 3",
+     "desc": "",
+     "files": [
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13124630_1/xid-13124630_1",
+       "linkText": "Ref_code_RSI_Baseline.ipynb"
+      },
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13124631_1/xid-13124631_1",
+       "linkText": "Ref_code_TrackC_PromptOptimization.ipynb"
+      },
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13124632_1/xid-13124632_1",
+       "linkText": "NLP_Assignment_3.pdf"
+      },
+      {
+       "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13131435_1/xid-13131435_1",
+       "linkText": "2026_NLP_course_Assignment_3_Template.zip"
+      }
+     ],
+     "folders": [],
+     "links": [],
+     "kind": "file"
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "folder": "Information",
+   "item": "Lecture 1: Introduction to NLP",
+   "linkText": "Lecture 1：Introduction.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-664130-dt-content-rid-12458151_1/xid-12458151_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 2: Linguistics Basics and Word Representations",
+   "linkText": "Lecture 2：Linguistics Basics and Word Representation.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-667697-dt-content-rid-12490310_1/xid-12490310_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Tutorial 1",
+   "linkText": "Tutorial 1",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-667720-dt-content-rid-12490553_1/xid-12490553_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 3: Language models",
+   "linkText": "Lecture 3 Language Model.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-673481-dt-content-rid-12644806_1/xid-12644806_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 3: Language models",
+   "linkText": "Lecture 3 Language Model.pptx",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-673481-dt-content-rid-12644807_1/xid-12644807_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 4： Transformer and beyond",
+   "linkText": "Lecture 4 - Transformer and Beyond-fainal.pptx",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-675783-dt-content-rid-12722384_1/xid-12722384_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 5：LLM Training",
+   "linkText": "Lecture 5：LLMs.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-678119-dt-content-rid-12807468_1/xid-12807468_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 6： RL for LLMs",
+   "linkText": "Lecture 6：RL for LLM.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-680120-dt-content-rid-12884493_1/xid-12884493_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Tutorial 2",
+   "linkText": "Tutorial 2",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-680115-dt-content-rid-12883739_1/xid-12883739_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 7： Agent and Harness Engineering",
+   "linkText": "Lecture 7：LLM Agents and Harness Engineering.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-682179-dt-content-rid-12968916_1/xid-12968916_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Tutorial 3",
+   "linkText": "Tutorial 3",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-682215-dt-content-rid-12967948_1/xid-12967948_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 8： final projects",
+   "linkText": "Lecture 8：Final Projects.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-684535-dt-content-rid-13041915_1/xid-13041915_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 9 : LLM (medical) Applications",
+   "linkText": "Lecture 9：Medical LLMs - Towards Generalist Medical AI.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686597-dt-content-rid-13123327_1/xid-13123327_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Tutorial 3 (Updated)",
+   "linkText": "Tutorial 3 (Updated)",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686638-dt-content-rid-13125397_1/xid-13125397_1"
+  },
+  {
+   "folder": "Information",
+   "item": "Lecture 10：Multi-model LLMs",
+   "linkText": "Lecture 10：Multimodal LLMs-final.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-688699-dt-content-rid-13201831_1/xid-13201831_1"
+  },
+  {
+   "folder": "Assessment Scheme",
+   "item": "Assignment 1",
+   "linkText": "Assignment_1.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-667534-dt-content-rid-12488759_1/xid-12488759_1"
+  },
+  {
+   "folder": "Assessment Scheme",
+   "item": "Assignment 2",
+   "linkText": "Assignment_2.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-678301-dt-content-rid-12812459_1/xid-12812459_1"
+  },
+  {
+   "folder": "Assessment Scheme",
+   "item": "Assignment 3",
+   "linkText": "Ref_code_RSI_Baseline.ipynb",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13124630_1/xid-13124630_1"
+  },
+  {
+   "folder": "Assessment Scheme",
+   "item": "Assignment 3",
+   "linkText": "Ref_code_TrackC_PromptOptimization.ipynb",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13124631_1/xid-13124631_1"
+  },
+  {
+   "folder": "Assessment Scheme",
+   "item": "Assignment 3",
+   "linkText": "NLP_Assignment_3.pdf",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13124632_1/xid-13124632_1"
+  },
+  {
+   "folder": "Assessment Scheme",
+   "item": "Assignment 3",
+   "linkText": "2026_NLP_course_Assignment_3_Template.zip",
+   "href": "https://bb.cuhk.edu.cn/bbcswebdav/pid-686661-dt-content-rid-13131435_1/xid-13131435_1"
+  }
+ ]
+}

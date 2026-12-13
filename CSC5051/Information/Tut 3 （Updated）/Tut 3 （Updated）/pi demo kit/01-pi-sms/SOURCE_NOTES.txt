@@ -1,0 +1,12 @@
+This is a portable teaching starter, not an archive of a completed session.
+Pi: https://github.com/earendil-works/pi at 7dc38ff0e (1.5.0).
+Autoresearch upstream: https://github.com/davebcn87/pi-autoresearch (classroom copy based on 1.9.0).
+Bundled local changes: bounded analyst snapshot, completion handling, /research-phase speed, fixed evaluator and evaluation budgets. These are course additions, not stock Pi features. MIT notices are included with the two extension copies.
+Portable changes: relative project layout; selected Python environment; configurable Pi checkout/provider; no personal gateway or saved model responses.
+Dataset: Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection. UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84
+https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+The course fixed split contains 3,095 training and 1,032 development records. Keep the split fixed. No independent test-set score is claimed.
+
+Pi runtime source: https://github.com/earendil-works/pi/tree/7dc38ff0e
+pi-source-7dc38ff0e.tar.gz includes the upstream source and its LICENSE.

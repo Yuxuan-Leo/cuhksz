@@ -1,0 +1,7 @@
+Local teaching adaptation of work/pi-workbench-subagent.
+
+The child remains a separate Pi process using the inherited Astra model and thinking setting. It has no tools and receives only current candidate, current measurement, and a bounded sample (up to 4 FP and 8 FN). It returns one hypothesis, not an experiment result. The parent must measure the proposal using the fixed evaluator.
+
+Reason: the prior unrestricted read-only analyst consumed 38,666 tokens before the parent could try a candidate. Bounded context reduces repeated reads and prevents the child from browsing unrelated files. It cannot prove that the advice improves the classifier; the evaluator decides that.
+
+The supplied sample is not a random sample and may omit relevant errors. No past winning configuration is supplied.

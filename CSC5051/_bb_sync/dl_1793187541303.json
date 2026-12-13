@@ -1,0 +1,43 @@
+{
+ "code": "CSC5051",
+ "kept": [
+  {
+   "rel": "CSC5051\\Assessment Scheme\\Assignment 1\\Assignment_1.pdf",
+   "size": 95654
+  },
+  {
+   "rel": "CSC5051\\Assessment Scheme\\Assignment 2\\Assignment_2.pdf",
+   "size": 256388
+  }
+ ],
+ "skipped": [
+  {
+   "label": "Information / Lecture 1: Introduction to NLP / Lecture 1：Introduction.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Information / Lecture 2: Linguistics Basics and Word Representations / Lecture 2：Linguistics Basics and Word Representation.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Information / Tutorial 1 / Tutorial 1",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Information / Lecture 3: Language models / Lecture 3 Language Model.pdf",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Information / Lecture 3: Language models / Lecture 3 Language Model.pptx",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Information / Lecture 4： Transformer and beyond / Lecture 4 - Transformer and Beyond-fainal.pptx",
+   "verdict": "not-matched"
+  },
+  {
+   "label": "Information / Lecture：LLMs / Lecture 5：LLMs.pdf",
+   "verdict": "not-matched"
+  }
+ ]
+}

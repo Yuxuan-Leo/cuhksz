@@ -1,0 +1,45 @@
+PI EXPERIMENT WALKTHROUGH  |  19 NOV 2026
+Classroom replay, condensed from the saved session and measurement log.
+FP = a legitimate SMS flagged as spam. FN = a spam SMS missed.
+
+SETUP
+Pi reads TASK.txt and .auto/prompt.md. Both contain the same quality rules.
+It reads candidate.json to see the starting classifier.
+init_experiment opens a scorecard: minimize total_errors = FP + FN.
+No classifier has been measured yet.
+
+QUALITY  |  Can Pi catch more spam?
+Goal: FP < 2, FN <= 30, training <= 10 s. Up to seven evaluations.
+Intermediate candidates may be kept if they improve errors and stay within FP <= 2 and FN <= 43.
+
+1. Measure the unchanged word-unigram baseline (C=1).
+   2 FP + 43 FN = 45 errors. Record the reference.
+
+2. Try word pairs (C=1). The error analyst suggests that phrases may
+   distinguish ordinary conversation from commercial language.
+   0 FP + 49 FN = 49 errors. REJECT: misses exceed the limit of 43.
+
+3. Try word pairs with C=10. Weaker regularization might recover missed spam.
+   2 FP + 18 FN = 20 errors. KEEP: an improvement, but FP is still above target.
+
+4. Try character fragments of lengths 1-5 (C=10). These may handle
+   spelling variations and SMS abbreviations.
+   0 FP + 14 FN = 14 errors. KEEP AND STOP: the quality target is met.
+
+SPEED  |  Can the retained classifier predict faster?
+Keep FP = 0 and FN <= 14. Timings cover all 1,032 validation messages.
+
+1. Measure the same classifier again: 72.68 ms, 0 FP / 14 FN.
+   This fresh measurement is the reference for the speed phase.
+
+2. Shorten the longest fragment to 4: 64.51 ms, 0 FP / 12 FN.
+   KEEP: faster, with two fewer missed messages.
+
+3. Shorten it to 3: 51.56 ms, 0 FP / 13 FN.
+   KEEP: one more miss than length 4, but still within the limit of 14.
+
+4. Shorten it to 2: 36.79 ms, 2 FP / 17 FN.
+   REJECT AND RESTORE LENGTH 3: fastest, but both quality limits fail.
+
+FINAL  |  char_wb, lengths 1-3, C=10, default weights, 20,000 features.
+Batch prediction time fell 29.1% from the speed reference.

@@ -1,0 +1,243 @@
+
+\documentclass{article}%ForLaTeX2e
+\usepackage{iclr2024_conference,times}
+
+%Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{CJK}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{xspace}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+
+% define AIbox
+\tcbset{
+  aibox/.style={
+    width=474.18663pt,
+    top=10pt,
+    colback=white,
+    colframe=black,
+    colbacktitle=black,
+    enhanced,
+    center,
+    attach boxed title to top left={yshift=-0.1in,xshift=0.15in},
+    boxed title style={boxrule=0pt,colframe=white,},
+  }
+}
+\newtcolorbox{AIbox}[2][]{aibox,title=#2,#1}
+
+\lstset{
+    breaklines,
+    columns=fixed,
+    numbers=left,
+    frame=none,
+    backgroundcolor=\color[RGB]{245,245,244},
+    keywordstyle=\color[RGB]{40,40,255},
+    numberstyle=\footnotesize\color{darkgray},
+    commentstyle=\it\color[RGB]{0,96,96},
+    stringstyle=\rmfamily\slshape\color[RGB]{128,0,0},
+    showstringspaces=false,
+    language=python,
+}
+
+% dark-red TODO marker: delete all of these before submission
+\definecolor{darkred}{RGB}{139,0,0}
+\newcommand{\todo}[1]{\textcolor{darkred}{\textbf{[TODO:} #1\textbf{]}}}
+
+\title{Assignment 3: Train and \textit{Self-Improve} Your LLMs \todo{replace with your own title}}
+
+\author{Your Name (Student ID)\thanks{Use the same name and ID as registered in the course.}\\
+School of Science and Engineering, The Chinese University of Hong Kong, Shenzhen\\
+Shenzhen, China\\
+\texttt{your-email@link.cuhk.edu.cn}\\
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+%\iclrfinalcopy%Uncomment for camera-ready version, but NOT for submission.
+\iclrfinalcopy
+
+\begin{document}
+\begin{CJK}{UTF8}{gbsn}
+\maketitle
+
+\begin{abstract}
+\todo{4--6 sentences: which track and task; your backbone model; the baseline; the two (or more) self-driven improvement rounds and which axis each touched (method / harness); the headline numbers --- dev start $\rightarrow$ dev end $\rightarrow$ one-shot test --- and the generalization gap. No citations here.}
+\end{abstract}
+
+%======================================================================
+\section{Research Topic}
+%======================================================================
+
+\paragraph{Track, task, and model.}
+\todo{State your track (A: train + self-improve on a free Colab T4; B: open; C: pure-prompt, zero training), the downstream task and dataset, and the backbone model with parameter count. One small table works well:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Track & \todo{A / B / C} \\
+Task / dataset & \todo{e.g., GSM8K (openai/gsm8k)} \\
+Backbone & \todo{e.g., Qwen2.5-0.5B (base), 0.5B params} \\
+Improvement axes used & \todo{method / harness / both} \\
+\bottomrule
+\end{tabular}
+\caption{Experiment summary.}
+\label{tab:setup}
+\end{table}
+
+\paragraph{Why this task matters.}
+\todo{Two or three sentences. Why is this task / model scale interesting, and why is iterative self-improvement the right lens for it?}
+
+\paragraph{What you did and achieved.}
+\todo{One short paragraph ending with the numbers: dev accuracy went from $X\%$ (R0 baseline) to $Y\%$ after $n$ self-driven rounds; the final artifact scored $Z\%$ on the one-shot hidden test (gap $= Y - Z$ points). Be honest --- a round that only inflated dev is a finding, not a failure (see \S\ref{sec:analysis}).}
+
+%======================================================================
+\section{Experiment Design}
+%======================================================================
+
+\begin{AIbox}{The RSI protocol you followed}
+\small
+\texttt{1. SPLIT data into visible (train pool + dev) and hidden (test).} \\
+\texttt{2. BASELINE on dev. 3. LOOP: analyze dev failures $\rightarrow$ modify method} \\
+\texttt{or harness $\rightarrow$ re-evaluate on dev. 4. ONE-SHOT EVAL on the} \\
+\texttt{hidden test, exactly once.}
+\end{AIbox}
+
+\paragraph{Data and splits.}
+\todo{Sizes of train pool / dev / test and your demo pool if any; fixed seeds; how you guaranteed the test split was touched only once (e.g., the final-eval cell was run a single time at the very end). Example:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Split & Size & Used for & Times evaluated \\
+\midrule
+train pool & \todo{500} & SFT data / mining hard cases & --- \\
+dev & \todo{100} & every improvement round & \todo{$k$} \\
+test (hidden) & \todo{100} & final one-shot evaluation & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\caption{Visible vs.\ hidden splits.}
+\label{tab:splits}
+\end{table}
+
+\paragraph{Improvement rounds.}
+\todo{One row per round. Every round must be motivated by concrete dev failures you observed in the previous round --- quote at least one failing example per round in the appendix or here. ``Tried temperature 0.7'' without a failure-driven reason will not earn the round marks.}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lp{1.2cm}p{4.9cm}p{3.6cm}c@{}}
+\toprule
+Round & Axis & What failed on dev (evidence) & What you changed & Dev acc. \\
+\midrule
+R0 & --- & --- & tutorial baseline as-is & \todo{$x\%$} \\
+R1 & \todo{method} & \todo{e.g., 60\% of failures abandon reasoning mid-way} & \todo{e.g., LoRA SFT on 500 CoT solutions} & \todo{$x\%$} \\
+R2 & \todo{harness} & \todo{e.g., arithmetic slips dominate among remaining errors} & \todo{e.g., self-consistency $n{=}3$} & \todo{$x\%$} \\
+R3+ & \todo{...} & \todo{...} & \todo{your self-driven round} & \todo{$x\%$} \\
+\bottomrule
+\end{tabular}
+\caption{The improvement rounds. ``Axis'': method (model / training / data) or harness (prompting / decoding / verification).}
+\label{tab:rounds}
+\end{table}
+
+\paragraph{Evaluation metric.}
+\todo{e.g., exact-match numeric accuracy after normalizing commas/decimals; how answers are extracted (regex on \texttt{\#\#\#\# <answer>}); decoding settings (greedy / sampling $n$, temperature).}
+
+%======================================================================
+\section{Code Implementation}
+%======================================================================
+
+\todo{Brief. Where the code lives (the copied tutorial notebook, or a repo), the runtime it needs (free Colab T4, $\sim$2 GPU-hours), and fixed seeds for reproducibility. Then: the 2--3 places where your code departs from the tutorial and why. Small snippets only --- the full code is submitted separately.}
+
+\begin{lstlisting}[caption={Example: describe your change with a short snippet. This one mines hard dev cases for round R3.},captionpos=b]
+# mine the 20 worst dev failures to motivate the next round
+fails = [r for r in dev_records if not r["correct"]]
+hard = sorted(fails, key=lambda r: -len(r["question"]))[:20]
+\end{lstlisting}
+
+\todo{If you changed the prompt between training and inference anywhere, state explicitly how you kept the training distribution consistent (template consistency), or what mismatch you accepted and why.}
+
+%======================================================================
+\section{RSI Results}
+%======================================================================
+
+\paragraph{Dev trajectory and one-shot test.}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Artifact & Dev (iterated on) & Test (one-shot) & Gap \\
+\midrule
+R0 baseline & \todo{$x\%$} & \todo{$x\%$} & \todo{$\pm x$} \\
+R1 \todo{(method)} & \todo{$x\%$} & \todo{$x\%$} & \todo{$\pm x$} \\
+R2 \todo{(harness)} & \todo{$x\%$} & \todo{$x\%$} & \todo{$\pm x$} \\
+\textbf{Final} & \todo{$x\%$} & \todo{$x\%$} & \todo{$\pm x$} \\
+\bottomrule
+\end{tabular}
+\caption{Every round on dev, and the hidden-test column filled in \textbf{once} at the very end.}
+\label{tab:rsi}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][4cm][c]{0.6\textwidth}{\centering \todo{rsi\_curve.png --- dev accuracy after every round (line), one-shot test score of the final artifact (bar or dashed line)}}}
+\caption{The RSI curve.}
+\label{fig:curve}
+\end{figure}
+
+\begin{lstlisting}[caption={How the curve was produced (keep this in your notebook).}]
+import matplotlib.pyplot as plt
+rounds = ["R0", "R1", "R2", "Final"]
+plt.plot(rounds, dev_scores, "o-", label="dev (iterated on)")
+plt.axhline(test_score_final, ls="--", label="one-shot test (final)")
+plt.ylabel("accuracy"); plt.legend(); plt.grid(alpha=.3)
+\end{lstlisting}
+
+\paragraph{Generalization gap.}
+\todo{Which rounds transferred to the hidden test and which did not? Give your best diagnosis (overfitting dev, distribution mismatch, decoding variance...). Do not rerun the test to make the gap look smaller --- one shot means one shot.}
+
+%======================================================================
+\section{Analysis and Conclusion}
+\label{sec:analysis}
+%======================================================================
+
+\subsection{Case study: base vs.\ improved}
+\todo{Pick 1--3 dev or test examples where the improved artifact succeeds and the baseline fails (or the reverse --- that is the interesting one). Show problem, baseline output, improved output, gold. A narrow table or verbatim blocks both work.}
+
+\subsection{Ablation or sensitivity}
+\todo{For at least one round: e.g., number of demos vs.\ accuracy, $n$ of self-consistency vs.\ accuracy, SFT data size vs.\ accuracy, or a multi-seed stability check. One small plot or table is enough.}
+
+\subsection{Rounds that did not work}
+\todo{Negative results are welcome --- what earns marks is the diagnosis. For any round that failed to improve dev (or inflated dev but not test): why? capacity, data quality, distribution shift, a harness that no longer matches the training prompt? Support the diagnosis with an error breakdown, an ablation, or a small probe, and state what you would try next.}
+
+\subsection{Lessons learned}
+\todo{Three to five bullets: what would you tell next year's students?}
+
+\paragraph{Reproducibility.}
+\todo{Seeds, library versions (or the Colab notebook link), GPU type, total runtime.}
+
+%======================================================================
+
+\section*{Acknowledgment}
+
+This is Assignment 3 for CSC6052 / MDS5110 / CSC5051 in Fall 2026, see details in \url{https://nlp-course-cuhksz.github.io/}.
+
+\bibliography{iclr2024_conference}
+\bibliographystyle{iclr2024_conference}
+
+\appendix
+\section{Failure examples per round}
+\todo{Optional but cheap marks: 1--2 verbatim failing dev examples per round (question, model output, gold), the ones that motivated Table~\ref{tab:rounds}.}
+
+\end{CJK}
+\end{document}
