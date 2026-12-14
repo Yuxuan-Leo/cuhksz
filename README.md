@@ -32,6 +32,7 @@ AIR5058/                   具身智能：讲义 + 两个仿真 lab 的代码、
 DDA5001-DAI/              机器学习：Week 1–12 讲义、Tutorial、五次作业与项目
 DDA5001-LiXiao/           机器学习（LiXiao 班）：讲义、作业、项目、复习手册；Tutorial 录屏见 Release
 CSC5041/                 数据库导论：22 份课件/教程、两次作业与课程项目包
+CSC5001/                 算法设计与分析：讲义、Tutorial、Exam_Practice、四个 Project；Final Review 复习课
 AIR5011/                 深度学习：Topic 1–10 讲义、Tutorial、作业与期末项目；复习手册 + 2025 样卷
 CSC5051/                 自然语言处理：Lecture、作业与 Final Project 资料
 ```
