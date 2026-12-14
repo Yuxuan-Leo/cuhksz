@@ -1,0 +1,546 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.1em minus 0.05em}
+
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.3em}{0.7em plus 0.1em}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{1.1em plus 0.2em}{0.4em plus 0.1em}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlist{nosep,leftmargin=1.4em}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left, numberstyle=\tiny, numbersep=7pt,
+  xleftmargin=18pt, framexleftmargin=18pt,
+  frame=single, rulecolor=\color{gray!45}, framesep=5pt,
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  aboveskip=8pt, belowskip=8pt
+}
+\usepackage{xcolor}
+
+\newcommand{\OPT}{\mathrm{OPT}}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries CSC5001 Coding Project 4}\\[2pt]
+  {\itshape Problem A: Courier Workload Balancing}\\[14pt]
+  Yuxuan LIU \quad 226040546\\[3pt]
+  December 2026
+\end{center}
+
+\vspace{4pt}
+
+%--------------------------------------------------------------------
+\section{Model}
+
+\subsection{The instance}
+
+One day at the depot is described by three integers and two lists. The first line of the input gives
+$n$ parcels, $m$ couriers and $k$ buildings. The next $k$ lines give the docking time $s_b\ge 0$ of
+each building $b$, and the remaining $n$ lines give pairs $(b,t)$: one parcel addressed to building
+$b$ whose handling takes $t$ minutes.
+
+The single-visit rule is what makes the problem tractable. A courier who drives to a building
+takes every parcel addressed to it at once, so a building is never split between two couriers and
+its cost is fixed in advance. With $P_b$ the parcels addressed to $b$,
+\begin{equation}
+  w_b \;=\; s_b \;+\; \sum_{j\in P_b} t_j
+  \label{eq:weight}
+\end{equation}
+is the time a courier spends on building $b$, and the input has been reduced to $k$ jobs of integer
+weight $w_b\ge 0$ and $m$ identical machines.
+
+If courier $c$ is given the set $B_c$ of buildings, that courier works
+\begin{equation}
+  L_c \;=\; \sum_{b\in B_c} w_b,
+  \qquad\text{and the plan is judged by}\qquad
+  L \;=\; \max_{1\le c\le m} L_c .
+  \label{eq:load}
+\end{equation}
+Minimising $L$ is the whole task. Setting every $s_b=0$ and giving every building exactly one parcel
+reduces \eqref{eq:weight} to the classical problem $P\,\|\,C_{\max}$, which contains PARTITION already
+for $m\ge2$ and is therefore NP-hard. With $k$ up to $10^5$ an exact algorithm is out of reach, and
+the handout asks for the next best thing: a polynomial algorithm with a proven bound.
+
+\subsection{What counts as an answer}
+
+The program prints two lines, an integer $L$ and $k$ integers $c_1,\dots,c_k$ with $c_b\in\{1,\dots,m\}$
+naming the courier of building $b$. The answer is accepted when three conditions hold: every building
+is assigned to exactly one courier, the printed $L$ equals $\max_c \sum_{b:c_b=c} w_b$, and
+$L\le\lfloor 3\OPT/2\rfloor$. The first and the second condition mean that the two lines have to agree
+--- a plan that would allow a smaller maximum than the number printed, or a larger one, is rejected
+even though the plan itself is feasible. The checker tolerates degenerate input ($m>k$ leaves couriers
+idle, $w_b=0$ is a building whose stop and parcels cost nothing) and breaks ties arbitrarily.
+
+%--------------------------------------------------------------------
+\section{Algorithm and Pseudocode}
+
+\subsection{Why sorting is the essential step}
+
+The classical list-scheduling rule --- walk through the buildings in input order and hand each to the
+courier who is currently least loaded --- guarantees only $L\le(2-1/m)\OPT$. That is $1.5\OPT$ when
+$m=2$ and approaches $2\OPT$ as $m$ grows, which already violates the requirement. The reason is
+visible in one example: a heavy building that appears late in the input finds every courier loaded and
+pushes the makespan far above the optimum, whereas the same building placed first would have been
+harmless.
+
+Sorting the buildings by decreasing weight removes exactly that pathology. The resulting rule is
+longest processing time first (LPT): repeatedly take the heaviest remaining building and give it to the
+least loaded courier. The classical bound for LPT is
+\begin{equation}
+  L \;\le\; \Bigl(\tfrac43 - \tfrac{1}{3m}\Bigr)\OPT \;\le\; \tfrac43\,\OPT ,
+  \label{eq:lpt}
+\end{equation}
+which is below the $3/2$ the handout requires for every $m$. Exact methods and the polynomial-time
+approximation schemes for $P\,\|\,C_{\max}$ are not alternatives here: the dynamic program over
+machine loads is pseudo-polynomial in $W=\sum_b w_b$, which reaches $2\cdot10^{14}$ on the largest
+instance, and the schemes have running times exponential in $1/\varepsilon$, too slow for a fixed
+guarantee of $3/2$. LPT is the only classical rule that is both a single pass and provably below $3/2$.
+
+\subsection{The procedure}
+
+The implementation follows the rule directly. Weights are accumulated while the input is parsed, the
+$k$ indices are sorted by decreasing weight, and a binary heap holds one entry per courier so that the
+least loaded one is found in $O(\log m)$. Ties are broken by courier index, which keeps the output
+deterministic; the checker accepts any optimal plan, so this choice costs nothing and makes reruns
+reproducible.
+
+\begin{lstlisting}[style=code]
+procedure LPT(n, m, k, s[1..k], parcels)
+    w[1..k] <- s[1..k]
+    for each parcel (b, t) do
+        w[b] <- w[b] + t
+    order <- indices 1..k sorted by decreasing w
+    heap <- empty min-heap of (load, courier)
+    for c = 1..m do
+        push (0, c) into heap
+    for b in order do
+        (load, c) <- extract-min(heap)
+        assign[b] <- c
+        push (load + w[b], c) into heap
+    L <- maximum load currently in heap
+    print L
+    print assign[1], assign[2], ..., assign[k]
+\end{lstlisting}
+
+A courier who receives nothing keeps its entry at zero, so the same loop covers $m>k$ and buildings of
+zero weight without special cases.
+
+\subsection{The refinement pass}
+
+LPT leaves a systematic imperfection: once the heavy buildings are placed, a plan can be one building
+away from the optimum, and no later decision looks back. On the second supplied sample, for instance,
+LPT produces loads $7\mid5$ although $6\mid6$ is attainable, because the $3$ and the $2$ have already
+been placed when the imbalance appears.
+
+The program therefore adds a bounded local search after LPT. Each round looks at the critical courier
+--- one with the maximum load --- and tries two neighbourhoods. A \emph{move} takes the heaviest
+building of the critical courier and gives it to a courier whose load would stay strictly below the
+current maximum. A \emph{swap} exchanges that building for a lighter building of another courier,
+again requiring both resulting loads to stay below the maximum. The first change that lowers the
+makespan is accepted, the round restarts, and the search stops when no candidate helps. Two budgets
+keep the work predictable: at most six rounds, and per round only the 48 heaviest buildings of the
+critical courier together with the four lightest candidate couriers are inspected. A round therefore
+examines a few hundred candidates whatever $k$ is, and costs $O(m)$ on top of the sort.
+
+Only changes that strictly decrease the maximum load are accepted, so the printed makespan never
+exceeds the LPT value and the guarantee \eqref{eq:lpt} survives (Corollary~\ref{cor:refine}). What the
+pass buys is visible on the same sample: LPT prints $7$, the refinement swaps the $3$ for a $2$ and
+prints $6$, which is optimal. It is a repair of the common pathology rather than an exact method, and
+Section~\ref{sec:quality} measures how often it closes the gap completely.
+
+%--------------------------------------------------------------------
+\section{Correctness and Approximation Guarantee}
+
+\subsection{Feasibility}
+
+\begin{lemma}[Validity]
+The procedure prints a feasible assignment, and the number on the first line is the maximum load of
+that assignment.
+\end{lemma}
+
+\begin{proof}
+Every building appears exactly once in \texttt{order}, so \texttt{assign} is a total function
+$\{1,\dots,k\}\to\{1,\dots,m\}$ and the second line holds exactly $k$ entries in building order. Each
+extraction adds $w_b$ to the load of the chosen courier, so after the loop the heap entries are the
+loads $L_c=\sum_{b:c_b=c} w_b$; the maximum printed afterwards is their maximum. The refinement only
+rewrites assignments and recomputes the same quantity, so the two lines agree in every case, whatever
+the tie-breaking.
+\end{proof}
+
+\subsection{Two lower bounds}
+
+\begin{lemma}[Lower bounds]
+For every instance $\OPT\ge w_{\max}$ and $\OPT\ge W/m$, where $w_{\max}=\max_b w_b$ and
+$W=\sum_b w_b$.
+\end{lemma}
+
+\begin{proof}
+A building cannot be split, so the courier who serves the building of weight $w_{\max}$ works at least
+$w_{\max}$ minutes and the makespan of any plan is at least the load of that courier. For the second
+bound every plan distributes the total weight $W$ over $m$ couriers, hence $\sum_c L_c=W$ and therefore
+$\max_c L_c\ge W/m$; taking the minimum over plans gives $\OPT\ge W/m$.
+\end{proof}
+
+\subsection{The bound}
+
+\begin{theorem}
+For every instance the LPT makespan satisfies $L\le\bigl(\tfrac43-\tfrac1{3m}\bigr)\OPT$, and in
+particular $L\le\tfrac32\OPT$.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be a courier whose load attains the makespan $L$, and let $j$ be the last building placed on
+$M$. When it was placed, $M$ had the smallest load among the couriers, so the load it already carried
+was at most the average of the weight not yet placed:
+\begin{equation*}
+  L - w_j \;\le\; \frac{W - w_j}{m}
+  \qquad\Longrightarrow\qquad
+  L \;\le\; \frac{W}{m} + w_j\Bigl(1-\frac1m\Bigr).
+\end{equation*}
+Because the buildings are sorted, $w_j$ is the smallest weight of the instance, and two cases cover it.
+
+\emph{Case $w_j\le\OPT/3$.} By the second bound $\OPT\ge W/m$, so
+\begin{equation*}
+  L \;\le\; \frac{W}{m} + \frac{\OPT}{3}\Bigl(1-\frac1m\Bigr)
+  \;\le\; \OPT\Bigl(1+\frac13-\frac1{3m}\Bigr)
+  \;=\; \Bigl(\frac43-\frac1{3m}\Bigr)\OPT .
+\end{equation*}
+
+\emph{Case $w_j>\OPT/3$.} Since $w_j$ is the smallest weight, every building is heavier than
+$\OPT/3$, and no courier can serve three buildings in an optimal plan, because three of them would
+already exceed $\OPT$. Hence the instance has at most $2m$ buildings and the next lemma applies.
+
+In both cases $L\le(4/3-1/(3m))\OPT$, and because $1/(3m)>0$ the required $3/2$ follows.
+\end{proof}
+
+The remaining ingredient is the exchange argument for the small instance that the second case produces.
+
+\begin{lemma}
+If the instance has at most $2m$ buildings, LPT returns an optimal schedule.
+\end{lemma}
+
+\begin{proof}
+Write the weights in non-increasing order $a_1\ge a_2\ge\dots\ge a_q$ with $q\le 2m$. LPT puts
+$a_1,\dots,a_{\min(q,m)}$ on distinct couriers, because the first $m$ extractions all see an empty
+courier as the minimum, and it then places each remaining $a_j$ on a courier of minimum load. A courier
+in an optimal schedule carries at most two buildings, since $q\le2m$ and any courier with three or more
+can be improved by moving the smallest of them to an idle one. It therefore suffices to compare LPT
+with the best pairing of buildings into at most two per courier.
+
+Take an optimal schedule and let $a_i<a_j$ be two buildings on the same courier with $a_i$ the larger.
+If some courier holds a single building $a_k<a_i$, moving $a_i$ there and $a_k$ in its place does not
+increase the larger of the two loads, because $a_i+a_j$ was at most the old maximum while
+$a_i+a_k<a_i+a_j$ and the vacated courier now carries $a_k+a_j\le a_i+a_j$. Repeating this exchange
+gives an optimal schedule in which the $m$ heaviest buildings occupy distinct couriers and the
+remaining (at most $m$) buildings are paired with them in the opposite order: the largest remaining
+building with the smallest of the heavy ones, and so on. LPT builds exactly that schedule, since after
+the first $m$ extractions the courier loads follow the heavy weights in decreasing order and the
+extract-min rule always returns the currently smallest one. Hence LPT's makespan equals the optimum.
+\end{proof}
+
+\begin{corollary}[The refinement preserves the bound]
+\label{cor:refine}
+The refinement pass never increases the makespan, so the guarantee of the theorem applies to the number
+the program actually prints.
+\end{corollary}
+
+\begin{proof}
+Every accepted move or swap lowers the maximum load by a positive integer amount, and the pass stops
+when no candidate improves. The value printed afterwards is the maximum load of the resulting plan,
+which is at most the LPT value, and $\OPT$ has not changed.
+\end{proof}
+
+\subsection{An instance where plain LPT is tight}
+
+The second supplied sample shows that the analysis cannot be improved. It has $m=2$ and building
+weights $3,3,2,2,2$, a total of $12$. Two buildings of weight $3$ cannot share a courier with
+anything, so $\{3,3\}$ against $\{2,2,2\}$ gives $6$ and $6$ and $\OPT=6\ge12/2$. LPT sorts to
+$3,3,2,2,2$ and produces $3\mid3$, then $3+2=5$, then $5+2=7$ on the first courier, so $L=7$ and the
+ratio is $7/6$. For $m=2$ the bound \eqref{eq:lpt} reads $4/3-1/6=7/6$, so the ratio meets it with
+equality and no better worst-case guarantee can be claimed for LPT alone. The refinement recovers the
+optimum here --- LPT $7$, final $6$ --- which is exactly the kind of repair it is meant to perform.
+
+%--------------------------------------------------------------------
+\section{Complexity}
+
+Reading the input touches $3+k+2n$ tokens, which is $O(n+k)$ for a linear scan over the byte buffer,
+and accumulating the weights is $O(n)$. Sorting the $k$ buildings costs $O(k\log k)$ comparisons of
+integers. The main loop performs $k$ extract-min and $k$ insertions on a heap of size $m$, which is
+$O(k\log m)$; the total is $O(n+k\log k+k\log m)=O(n+k\log k)$, since $m\le k$ whenever the heap
+matters and $\log m\le\log k$; when $m>k$ the heap never exceeds $k$ entries, so the bound holds
+either way. On the largest allowed instance, with $n=2\cdot10^5$, $k=10^5$ and $m=10^5$, the sort
+dominates with about $1.7\cdot10^6$ comparisons.
+
+The refinement adds at most six rounds. Each round builds a heap of the $m$ courier loads and scans a
+bounded candidate list, so a round costs $O(m)$ plus a constant-size scan, independent of $k$; six
+rounds are therefore $O(m)$ in total, below the sort, and in practice most instances stop after the
+first round.
+
+The tokenised input holds $3+k+2n$ Python integers, the weight array $k$, the heap $m$, the assignment
+$k$ and the sort order $k$: $O(n+k+m)$ machine words, which is about $4\cdot10^5$ entries at the
+limits --- a few tens of megabytes with Python object overhead, but nothing that scales worse than the
+input itself.
+
+%--------------------------------------------------------------------
+\section{Test Evidence}
+
+Every run below used the checker \texttt{tools/check.py} shipped with the project. It recomputes the
+courier loads from the printed assignment, compares them with the printed makespan, and --- when an
+\texttt{.out} file exists --- checks the factor as well.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{llrrrrl}
+\toprule
+Case & Instance & $n$ & $m$ & $k$ & Makespan / $\OPT$ & Ratio \\
+\midrule
+Sample 1 & \texttt{A-sample-1.in} & 5 & 2 & 3 & $7/7$ & 1.000 \\
+Sample 2 & \texttt{A-sample-2.in} & 7 & 2 & 5 & $6/6$ & 1.000 \\
+Practice & \texttt{A-practice.in} & 40 & 6 & 12 & $169/169$ & 1.000 \\
+Own test & \texttt{my-test.in} & 5 & 2 & 5 & $10/10$ & 1.000 \\
+Max scale & \texttt{A-scale.in} & 200000 & 2000 & 50000 & $6820$ (no $\OPT$) & $\le1.0024$ \\
+\bottomrule
+\end{tabular}
+\caption{Expected and actual results. The last ratio is taken against the lower bound $W/m$, not
+against a known optimum, and it therefore bounds the true ratio from above.}
+\end{table}
+
+The three supplied cases are accepted by the checker with exit code zero. The practice instance
+reaches its recorded optimum $169$, sample 1 reaches $7$, and sample 2 reaches $6$ after the refinement
+of Section~2.3, the case where plain LPT prints $7$. Sample 1 is also the case where the two lines of
+output have to be consistent: the program prints $7$ and the assignment $1\,2\,2$, whose heaviest load
+is $7$.
+
+\subsection{A hand-made instance}
+
+For a test of my own I built the instance $m=2$ with five buildings of weights $5,5,4,4,2$, no docking
+time and one parcel per building, so $w_b=t_b$; it is the file \texttt{my-test.in}.
+
+The optimum can be read off. The total is $20$, so $\OPT\ge10$ by the averaging bound; the split
+$\{5,5\}$ against $\{4,4,2\}$ gives $10$ and $10$, hence $\OPT=10$. No plan can be below $10$, because
+the two couriers must share the twenty minutes, and the split reaches it.
+
+LPT sorts to $5,5,4,4,2$ and alternates between the two couriers. The first two buildings give
+$5\mid5$; the first $4$ goes to the lighter courier, which makes $9\mid5$; the second $4$ goes to the
+other, making $9\mid9$; and the $2$ lands on the first courier again, so plain LPT prints $11$ with
+loads $11\mid9$. The refinement then swaps the
+weight-$5$ building of the critical courier for a weight-$4$ building of the other, which leaves $10$
+and $10$, and the program prints $10$ with the assignment $2\,2\,1\,1\,1$; the checker accepts it with
+\texttt{--opt 10} and ratio $1.000$. That is a swap the pass happened to find rather than a guarantee:
+a local move can stall when every candidate change either raises the maximum or leaves it unchanged,
+and Section~\ref{sec:quality} measures how often that happens.
+
+\subsection{Degenerate input}
+
+Three extra runs exercise the cases the statement calls out, and the checker accepts all of them. With
+$k=1$ and $m=10^5$ the single building weighs $30$, the program prints $30$ and courier $1$, and the
+other $99999$ couriers stay idle. With $m=1$ and all weights zero it prints $0$ and the assignment
+$1\,1$, the degenerate case where the makespan is zero and every building still has to be printed.
+With $k=3$, $m=5$ and weights $3,4,0$ it prints $4$ (the heaviest building alone already forces $4$)
+and the assignment $2\,1\,3$, including the zero-weight building assigned to its own courier.
+
+%--------------------------------------------------------------------
+\section{Scale Comparison and Reproduction}
+\label{sec:quality}
+
+\subsection{Measured runs}
+
+Both required files were run with \texttt{python A.py < data/<file> > out}, five repetitions each, and
+the median wall-clock time is reported. The end-to-end figure includes interpreter start-up; the
+\emph{solve-only} figure was measured inside one process with \texttt{time.perf\_counter()} around the
+parse, the sort, the heap loop and the refinement, which removes the roughly $0.07$\,s of interpreter
+start-up.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Input & $n$ & $m$ & $k$ & End-to-end (median) & Solve only \\
+\midrule
+\texttt{A-practice.in} & 40 & 6 & 12 & 0.0987\,s & 0.00007\,s \\
+\texttt{A-scale.in} & 200000 & 2000 & 50000 & 0.4815\,s & 0.3301\,s \\
+\bottomrule
+\end{tabular}
+\caption{Wall-clock time on the two prescribed inputs.}
+\end{table}
+
+The practice run reproduces the recorded optimum: makespan $169$, ratio $169/169=1.0$. The scale run
+prints makespan $6820$; its total weight is $13\,607\,665$, so $W/m=6803.83$ and $6820/6803.83=1.0024$,
+which means the plan is within $0.24\%$ of the averaging bound and therefore within $0.24\%$ of the
+unknown optimum. Feasibility was confirmed by the checker, which recomputed the same $6820$.
+
+The measured growth matches $O(n+k\log k+k\log m)$. The scale instance has $12.6$ times more buildings
+and $333$ times more parcels than the practice one, and its solve-only time is $0.3301$\,s against
+$0.00007$\,s: the absolute cost is dominated by parsing $4\cdot10^5$ tokens and by sorting $5\cdot10^4$
+weights, which is what the complexity section predicts, while the heap contributes only
+$\log_2 2000\approx11$ comparisons per building. Per building the sort, the heap loop and the refinement
+cost about $6.6\,\mu$s at $k=5\cdot10^4$, and the run stays comfortably inside the time limit.
+
+The end-to-end numbers differ far less (factor $4.9$) than the solve-only numbers (factor
+$\approx5\cdot10^3$), because at this size the interpreter start-up of about $0.07$\,s is a fixed cost
+that hides the algorithmic difference; this is why both figures are reported rather than only the
+end-to-end one. No compilation is involved, since the implementation is interpreted Python.
+
+\subsection{How close to optimal}
+
+The worst-case analysis says nothing about typical inputs, and the assignment only asks for a bound,
+but the quality of the printed plan is easy to measure. Two experiments were run; both scripts are in
+the archive.
+
+\emph{Against the exact optimum.} For $k\le12$ the optimum was computed exactly by a dynamic program
+over subsets, $O(3^k)$ per instance and $m$ machines, and three algorithms were compared on the same
+instances: plain list scheduling in input order, LPT, and LPT followed by the refinement. Weights are
+uniform on $1,\dots,100$.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{rrrrrll}
+\toprule
+$k$ & $m$ & instances & list & LPT & LPT + refine & optimal (list / LPT / refine) \\
+\midrule
+8 & 2 & 200 & 1.0796 & 1.0173 & 1.0041 & 7\% / 29\% / 57\% \\
+8 & 3 & 200 & 1.1539 & 1.0242 & 1.0037 & 2\% / 41\% / 84\% \\
+10 & 2 & 200 & 1.0638 & 1.0127 & 1.0034 & 4\% / 16\% / 49\% \\
+10 & 3 & 200 & 1.1362 & 1.0257 & 1.0075 & 0\% / 17\% / 52\% \\
+10 & 5 & 200 & 1.2031 & 1.0024 & 1.0011 & 4\% / 94\% / 95\% \\
+12 & 3 & 60 & 1.1133 & 1.0249 & 1.0061 & 0\% / 12\% / 40\% \\
+12 & 5 & 60 & 1.2293 & 1.0282 & 1.0076 & 0\% / 52\% / 72\% \\
+\bottomrule
+\end{tabular}
+\caption{Mean ratio to the exact optimum and the share of instances solved optimally.}
+\end{table}
+
+The ordering is the one the worst-case analysis suggests. Unsorted list scheduling is between $6\%$ and
+$23\%$ above the optimum on average and almost never optimal; LPT is within $0.2$--$2.8\%$; the
+refinement halves or removes what remains and reaches the exact optimum on $40$--$95\%$ of instances.
+The hardest family is small $m$ with small $k$, which is also where the tight example of Section~3.6
+lives: with five jobs split over two couriers there is little freedom left for a local move, while with
+$m=5$ the refinement reaches the optimum on $95\%$ of instances.
+
+\emph{Against the averaging lower bound.} Beyond $k=12$ the exact optimum is out of reach, so the runs
+below are compared with $W/m$, a lower bound on $\OPT$ and therefore an upper bound on the true gap.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & $m$ & list & LPT & LPT + refine & seconds (LPT / refine) \\
+\midrule
+1000 & 5 & 1.0005 & 1.0000 & 1.0000 & 0.001 / 0.001 \\
+1000 & 40 & 1.0489 & 1.0002 & 1.0002 & 0.002 / 0.002 \\
+10000 & 20 & 1.0017 & 1.0000 & 1.0000 & 0.021 / 0.046 \\
+50000 & 500 & 1.0129 & 1.0001 & 1.0001 & 0.144 / 0.032 \\
+\bottomrule
+\end{tabular}
+\caption{Mean ratio to $W/m$ on instances too large for an exact optimum.}
+\end{table}
+
+At these sizes every LPT plan is already within $0.02\%$ of the lower bound, so neither algorithm has
+room to improve and the ratios differ only because the bound itself is loose. The timings are the
+useful part of the table: the whole assignment still takes milliseconds at $k=5\cdot10^4$, and the
+refinement adds at most $0.05$\,s because it stops after its first round on instances this balanced.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/gap.png}
+\caption{Top: survival curves of the gap to the exact optimum on $400$ random instances with $k=10$,
+$m=3$; a point $(x,y)$ means that a share $y$ of instances is more than $x\%$ above the optimum.
+Bottom: share of instances solved exactly, by instance family, for LPT and for LPT with the refinement.}
+\end{figure}
+
+\subsection{A bin-packing heuristic for comparison}
+
+The algorithms above are combinatorial rules. The obvious alternative for this problem is to binary
+search a capacity $L$ and test it with first-fit decreasing (FFD): sort the buildings, place each into
+the first courier with room, and shrink $L$ while the packing succeeds. A segment tree over the courier
+loads makes each packing $O(k\log m)$, so one capacity test is cheap, but the search multiplies that by
+$\log$ of the gap between the lower bound $W/m$ and the incumbent. Both methods were run on the same
+instances.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+& \multicolumn{2}{c}{mean ratio to $\OPT$} & \multicolumn{2}{c}{large instances: seconds} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$k$ / $m$ & LPT + refine & best of the two & LPT + refine & binary search + FFD \\
+\midrule
+8 / 3 & 1.0034 & 1.0010 & --- & --- \\
+10 / 3 & 1.0068 & 1.0039 & --- & --- \\
+12 / 5 & 1.0057 & 1.0014 & --- & --- \\
+\midrule
+$10^3$ / 40 & --- & --- & 0.00 & 0.03 \\
+$5\cdot10^4$ / 500 & --- & --- & 0.17 & 0.61 \\
+$2\cdot10^5$ / 2000 & --- & --- & 0.80 & 6.04 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison with a first-fit decreasing heuristic driven by a binary search on the capacity.}
+\end{table}
+
+
+
+The heuristic is better, but only just: it wins on about one instance in eight and improves the mean
+gap by $0.2$--$0.4$ percentage points, while costing about seven times more at the largest size, and it
+carries no guarantee at all --- FFD can fail to place the last building into any courier that respects
+the tested capacity, and the search then has to climb back. Since the assignment scores feasibility and
+the bound, the shipped program stays with LPT plus the refinement, which is both faster and provably
+within $4/3$.
+
+\subsection{Reproduction}
+
+All timings were produced on Windows 11 (build 10.0.26200), AMD Ryzen 7 5800H (8 cores / 16 threads,
+3.2\,GHz), 15.87\,GB RAM, CPython 3.12.7 (Anaconda distribution), single-threaded, no other load of
+note. The archive contains \texttt{A.py}, the two required inputs under \texttt{data/}, the sample
+outputs, my own test, the shipped checker and four scripts: \texttt{scale\_experiment.py} (end-to-end
+timings), \texttt{measure\_inproc.py} (solve-only timings), \texttt{quality\_experiment.py} (the two
+tables above) and \texttt{make\_figures.py} (the figure). From the directory that contains
+\texttt{data/}:
+
+\begin{lstlisting}[style=code,numbers=none]
+python A.py < data/A-sample-1.in > A-sample-1.actual
+python tools/check.py data/A-sample-1.in A-sample-1.actual
+python A.py < data/A-sample-2.in > A-sample-2.actual
+python tools/check.py data/A-sample-2.in A-sample-2.actual
+python A.py < data/A-practice.in > A-practice.actual
+python tools/check.py data/A-practice.in A-practice.actual
+python A.py < my-test.in > my-test.actual
+python tools/check.py my-test.in my-test.actual --opt 10
+python A.py < data/A-scale.in > A-scale.actual
+python scale_experiment.py
+python measure_inproc.py
+python quality_experiment.py
+\end{lstlisting}
+
+
+
+
+The archive holds \texttt{report.pdf}, \texttt{A.py}, the four supplied inputs under \texttt{data/} with the outputs produced on them, the shipped checker, and the four scripts named above; \texttt{README.md} maps each file to its role and repeats the commands.
+\end{document}
