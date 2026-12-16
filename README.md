@@ -62,25 +62,6 @@ CSC5051 自然语言处理/      自然语言处理：Lecture、作业与 Final 
 - 「0.资料」里的在线资源（港中深 AI 平台、彭总 MAIR 汇总）在 [0.资料/README](0.资料/README.md) 里有详细说明。
 - 可复用的技能（邮件整理、课件下载）在 [0.资料/Skill/](0.资料/Skill/README.md)，装到 `~/.dsh/skills/` 即可使用。
 
-## 参与整理
-
-- 发起、选题与校对：**Yuxuan-Leo**
-- 结构化整理、索引与文字校对：[![DeepSeek](https://img.shields.io/badge/DeepSeek-Harness-4D6BFE?logo=deepseek&logoColor=white)](https://www.deepseek.com/)（DeepSeek Harness 智能体）
-
-> 课程内容、课件与作业版权归授课教师与学校所有，这里只做访问方式的整理。
-
-## DDA5001-LiXiao 机器学习（李肖老师班）
-- `Content/` 讲义、作业、期末项目与其它材料
-- `Information/` 课程信息
-- `Tutorial Recordings/` 三次 Tutorial 录屏（Tutorial 1 分卷，见目录内 README）
-- `复习资料/机器学习期末复习手册.pdf`：某匿名大佬整理，**未经允许禁止外传**
-
-> 另见 `DDA5001-DAI 机器学习（代忠祥）/`（同课程另一班）与根目录 `README.md` 的选课说明。
-
-
-
-
-
 ## 许可
 
 - 本仓库中的**脚本、模板与整理工作**采用 [MIT License](LICENSE)。
