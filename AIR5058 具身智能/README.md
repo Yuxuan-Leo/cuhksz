@@ -5,7 +5,7 @@
 ## 内容
 
 ```
-AIR5058/
+AIR5058 具身智能/
 ├─ Content/                  课堂讲义
 │  ├─ Course Outline.pdf
 │  ├─ Lec1 - Intro.pdf

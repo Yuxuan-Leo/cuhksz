@@ -1,4 +1,4 @@
-﻿# DDA5001 · 机器学习（LiXiao 班）
+# DDA5001 · 机器学习（LiXiao 班）
 
 香港中文大学（深圳）2026 Fall「机器学习」课程资料整理。
 讲义与作业版权归授课教师与学校所有，仅供个人学习。
@@ -6,7 +6,7 @@
 ## 目录
 
 ```
-DDA5001-LiXiao/
+DDA5001-LiXiao 机器学习（李肖）/
 ├─ Content/
 │  ├─ Lecture Slides/     slides1–11（含 annotated L01 / L02）+ 补充证明材料
 │  ├─ Homework/           HW1–HW3 题目与答案；Assignment 1 / 2 的代码压缩包
@@ -26,7 +26,7 @@ DDA5001-LiXiao/
   https://github.com/Yuxuan-Leo/cuhksz/releases/tag/dda5001-tutorials
 - `复习资料/机器学习期末复习手册.pdf` 由**某匿名大佬**整理，
   **未经允许，禁止外传**，请勿转载到公开平台或再分发。
-- 另一班资料见 `../DDA5001-DAI/`。
+- 另一班资料见 `../DDA5001-DAI 机器学习/`。
 
 ## 期末考试（来自 L04 邮件 2026-12-12）
 

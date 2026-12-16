@@ -7,7 +7,7 @@
 ## 内容
 
 ```
-CSC5041/
+CSC5041 数据库导论/
 ├─ Assignments/               Assignment 1 / 2 题目
 ├─ Final Exam Reference/      助教发的期末参考卷（2023–2026 三套）+ 2025 卷逐题解析 + 当学期 Quiz 答案
 └─ Slides & Tutorials/        22 份课件与教程（按讲课顺序编号）
