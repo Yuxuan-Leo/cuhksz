@@ -29,7 +29,7 @@
   └─ 彭总的 MAIR 资料汇总  飞书多维表格，内容全但更新偏慢
 CIE6004 计算机视觉/        计算机视觉课程资料（按周整理；大文件见 Release）
 AIR5058 具身智能/          具身智能：讲义 + 两个仿真 lab 的代码、报告与演示
-DDA5001-DAI 机器学习/      机器学习：Week 1–12 讲义、Tutorial、五次作业与项目
+DDA5001-DAI 机器学习（代忠祥）/  机器学习：Week 1–12 讲义、Tutorial、五次作业与项目
 DDA5001-LiXiao 机器学习（李肖）/  机器学习（LiXiao 班）：讲义、作业、项目、复习手册；Tutorial 录屏见 Release
 CSC5041 数据库导论/        数据库导论：22 份课件/教程、两次作业、课程项目包与期末参考卷（含 2025 卷逐题解析）
 CSC5001 算法设计与分析/    算法设计与分析：讲义、Tutorial、Exam_Practice、四个 Project；Final Review 复习课
@@ -74,7 +74,7 @@ CSC5051 自然语言处理/      自然语言处理：Lecture、作业与 Final 
 - `Tutorial Recordings/` 三次 Tutorial 录屏（Tutorial 1 分卷，见目录内 README）
 - `复习资料/机器学习期末复习手册.pdf`：某匿名大佬整理，**未经允许禁止外传**
 
-> 另见 `DDA5001-DAI 机器学习/`（同课程另一班）与根目录 `README.md` 的选课说明。
+> 另见 `DDA5001-DAI 机器学习（代忠祥）/`（同课程另一班）与根目录 `README.md` 的选课说明。
 
 
 
