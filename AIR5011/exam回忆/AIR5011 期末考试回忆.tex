@@ -11,7 +11,7 @@
 
 \title{\bfseries AIR5011 Deep Learning 期末考试回忆（整理稿）}
 \author{}
-\date{整理日期：2026-12-16 \quad|\quad 状态：初稿，持续补充中（第 2 版）}
+\date{整理日期：2026-12-16 \quad|\quad 状态：初稿，持续补充中（第 4 版）}
 
 \begin{document}
 \maketitle
@@ -22,6 +22,7 @@
 素材来源：同学们考后的微信回忆；聊天与语音转写文字逐条保留，见附录 A--D。
 本稿只做归类与排版，不编造题目；未回忆到的题号、题干、选项、分值一律标「待补」。
 为保护隐私，聊天对象以「同学 A / B / C / 闺蜜」代称。
+\textbf{题号为整理用自动编号（随机顺序），不对应原卷题号。}
 \end{quote}
 
 \section*{P1 · 题目与分值（回忆版）}
@@ -29,150 +30,75 @@
 \textbf{考试范围}：Topic 1--10 每一章都有考到；比较靠后的章节（自监督学习、视觉-语言、GNN 等）细节题偏多。
 同学 B 还提到「除了样题里面的内容，然后还有那个 Transformer 的 encoder 和 coder 的东西」——样题内容与额外考点都出现过。
 
-\textbf{题型与题量}：同学 A 答复「16+6」，后又补充算分原话「16*4+6*6」「分值」——即
-\textbf{16 道选择题 $\times$4 分 + 6 道大题 $\times$6 分 = 100 分}。结合补充备注「中间几张对应大题」，本稿按
-\textbf{16 道选择题 + 6 道大题（共 22 题）} 记录。
+\textbf{题型与题量（按用户最新备注）}：\textbf{大题只有 1 道，为 CNN（计算）；其余都是单选和多选。}
+同学 A 的原话「16+6」「16*4+6*6」「分值」保留；16、6、4、6 分别对应哪个题型/小问尚未确认，本稿不擅自换算。
 选择题中既有单选也有多选（同学 A 明确说 QKV 那题「这是个多选」，GRU 那题是单选）。
 
 \vspace{2pt}
 {\footnotesize
-\begin{longtable}{@{}p{1.3cm}p{3.1cm}p{10.2cm}p{1.2cm}@{}}
+\begin{longtable}{@{}p{1.6cm}p{3.2cm}p{9.8cm}p{2.0cm}@{}}
 \toprule
 题型 & 题量 & 已回忆到的考点摘要 & 分值 \\
 \midrule
 \endhead
-选择题 & 16（含单选、多选） & DL 基础与训练（首目标、早停/学习率、warmup）、CNN 输出与参数量（单选 3）、RNN/LSTM/GRU（fast RNN、LSTM 作用、GRU 两个门）、Attention QKV 来源（多选）、词袋模型/Word2Vec、视觉任务与分割（两人并排图）、TP 公式计算、GCN、Faster R-CNN、自监督学习、ViT/GNN、视觉-语言（「vitberd」代表模型，单选，选项含 GPT-2） & 4 分/题，共 64 分 \\
-大题 & 6 & Transformer encoder/decoder（BERT、GPT-2 属于 encoder-only / decoder-only / encoder-decoder）、「VI bird v bird」如何融合图像特征、GNN/GCN、Faster R-CNN、LSTM 的门与 LSTM 简化版、word2vec（疑似 CBOW/Skip-gram） & 6 分/题，共 36 分 \\
+选择题（单选/多选） & 同学 A 原话「16+6」（具体拆分待确认） & DL 基础与训练（首目标、早停/学习率、warmup）、CNN 输出与参数量、RNN/LSTM/GRU（fast RNN、LSTM 作用、GRU 两个门）、Attention QKV 来源（多选）、词袋模型/Word2Vec、视觉任务与分割（两人并排图）、TP/FP 指标、GCN/GNN、Faster R-CNN、自监督学习、ViT/GNN、Transformer（BERT/GPT-2 encoder-decoder 辨析）、「vitberd」代表模型 & 同学 A 原话「16*4+6*6」（对应关系待确认） \\
+大题 & 1（CNN 计算） & 给出步长、卷积核、输入、填充，计算卷积输出与参数量等 & 待补 \\
 \bottomrule
 \end{longtable}
 }
 
 \noindent\small
-注：按当前回忆，卷积输出/参数量、TP 公式等计算内容都出现在选择题中；本稿不额外增加「计算题」板块。
-题目具体归属（选择/大题）与大题题号仍以更多同学回忆为准。
+注：用户最新备注明确\textbf{大题就一个 CNN}，此前「中间几张是大题」的归类不再采用；除 CNN 大格外，其余回忆到的考点全部归入选择题。
+用户最初要求「P1 是题目分，不加一个计算题」——本稿 P1 只列题型/分值概况，计算题内容放到大题一节，不单独新增「计算题」板块。
 
 \newpage
-\section*{1. 选择题回忆}
-
-\subsection*{1.1 深度学习基础与训练}
-\begin{itemize}
-\item \textbf{单选 1}：深度学习（DL）的首要目标是什么。（同学 A）
-\item \textbf{单选 2}：训练集和测试集错误率都很高，原因是什么；此前记到的选项涉及「早停还是增大学习率」，具体选项记不清。后来补充：第二题选项记得「A、C 是 overfitting（原文 overfiting），然后后面加一个方法」；「B 是 unfitting，早停」；「D 是 unfitting，加一个方法，但是这个是对的方法，是哪个方法忘了」。（同学 A，原话见附录 A；正确答案待确认）
-\item \textbf{单选}：学习率预热是什么意思——同学的描述是「训练开始前缓慢提高学习率那个」。（同学 A）
-\end{itemize}
-
-\subsection*{1.2 CNN / 卷积计算}
-\begin{itemize}
-\item \textbf{单选 3}：计算卷积之后的输出是什么样（输出尺寸），以及用了多少参数。（同学 A）
-\item \textbf{卷积计算选择题}：「最简单的那种，告诉你步长，告诉你卷积核，告诉你输入，告诉你填充，让你计算」；同学 C 明确说这些「都是选择」。（同学 C）
-\item \textbf{CNN 相关}：还考了「（迭代器的？）计算」「层数和参数量」「步长和填充」；被问「迭代器？」时答「CNN 把」「不是卷积核」「Cnn」。（同学 C，原话见附录 C）
-\end{itemize}
-
-\subsection*{1.3 RNN / LSTM / GRU}
-\begin{itemize}
-\item \textbf{fast RNN 也考了}。同学 A 忘了题干，只记得选项：「a rnn 吧啦吧啦，bcd 都是 fast rnn 吧啦啦」。（当时被追问是考过程还是对比 RNN，未获确认。）
-\item \textbf{LSTM 的作用}（作为一道题被提到）。（同学 A）
-\item \textbf{单选}：GRU 的两个门叫什么——同学 A 回答「update 和 reset」。
-\end{itemize}
-
-\subsection*{1.4 Attention / Transformer}
-\begin{itemize}
-\item \textbf{多选}：self-attention 的 Q、K、V 来自哪里。其中一个选项是「q来自decode kv来自encode」；其他选项没记住。（同学 A）
-\end{itemize}
-
-\subsection*{1.5 Embedding / 词表示}
-\begin{itemize}
-\item 有一道关于 embedding 的题「考的很细」，同学 A 不会所以没记住；被问是否 word2vec 那个时回答「好像是」。
-\item \textbf{词袋模型考了}；同学 C 提到 Word2Vec（原文写作「Word2vc」），并答「多远」（疑似「多元」，即 n-gram 的多元？）；被问「那不是 embedding 部分的么」时回答「对对」。（同学 C）
-\item \textbf{TP 的公式考了个计算}。（同学 C，原话）
-\end{itemize}
-
-\subsection*{1.6 视觉任务与指标}
-\begin{itemize}
-\item 题目给出\textbf{一张两个人并排站的图}，选项分别涉及：（同学 A）
-\begin{itemize}
-\item A：image classification，可以划分两人中间的位置；
-\item B：同学忘了是什么，「可以框出两个人」；
-\item C：语义分割；
-\item D：「实力分割」（原文如此，应为实例分割）。
-\end{itemize}
-\item 题干未回忆。
-\item 同学 C：\textbf{Faster R-CNN 考了}（原文「Fastrcnn考了」）。
-\item \textbf{单选}：还考了一个「\textbf{vitberd} 的代表模型是什么」；选项记得 \textbf{C 是 GPT-2}。（同学 A，原话见附录 A；原文 vitberd，疑似 ViLBERT / ViT-BERT 等，待确认）
-\item 闺蜜回忆：\textbf{ViT}、\textbf{GNN}，并说「我感觉就是我做的这个pdf里的」——指她最后做的复习 PDF（用户备注）。（闺蜜）
-\item 指标：「lom（好像是这个缩写的计算」→「什么 TP，F P 那个」→ 被问「那四个指标么」时回答「对」。（同学 A）结合同学 C 的「TP 的公式考了个计算」，推测与 TP/FP 等指标公式计算有关，具体指标待确认。
-\end{itemize}
-
-\subsection*{1.7 GNN / 图神经网络}
-\begin{itemize}
-\item \textbf{GCN 考了某一步的步骤}，问你是怎么做的。（同学 A）
-\item 考了\textbf{图网络是做什么的}，也是细节题。（同学 A）
-\item 闺蜜提到 \textbf{GNN}（见上）。（闺蜜）
-\end{itemize}
-
-\subsection*{1.8 自监督学习}
-\begin{itemize}
-\item 考了\textbf{自监督学习是怎么做的}。（同学 A）
-\item 有一题问\textbf{自监督学习怎么选训练集}；A 选项大意是：从数据集里挑出两张有人工标注、同 label 的图？（同学 A，待核对）
-\end{itemize}
-
-\subsection*{1.9 其他涉及到的考点}
-\begin{itemize}
-\item 同学 B（大题回忆）还提到：Transformer encoder/decoder 中 BERT、GPT-2 的归类；「VI bird v bird」如何融合图像特征；GCN、Faster R-CNN 考得有点多；LSTM 考得很多（含简化版）；word2vec（详见第 2 节）。
-\end{itemize}
-
-\newpage
-\section*{2. 大题回忆}
+\section*{1. 选择题回忆（随机顺序 · 自动编号）}
 
 \begin{quote}
 \small
-说明：用户备注，中间几张截图对应的是大题。以下按同学 B、C 的原话整理，题号与每道大题的小问待确认。
+编号 Q1、Q2……仅为整理序号，不对应原卷题号；顺序随机。
+已明确题型的注明【单选】或【多选】，未注明的标【单选/多选待确认】。
+每条的来源见括号；原始对话见附录 A--D。
 \end{quote}
 
-\subsection*{2.1 Transformer encoder / decoder（BERT、GPT-2 辨析）}
-原话：「除了样题里面的内容，然后还有那个 Transformer 的 encoder 和 coder 的东西。就比如说问你 BERT，然后 GPT2 那些东西，哪个是 encoder only，哪个是 decoder 的，然后哪个是 encoder decoder.」（同学 B）
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.6em,itemsep=4pt]
+\item \textbf{【多选】} self-attention 的 Q、K、V 来自哪里——其中一个选项是「q来自decode kv来自encode」；其他选项没记住。（同学 A）
+\item \textbf{【单选/多选待确认】} 词袋模型——「词袋模型考了」；被问「那不是embedding部分的么」时回答「对对」。（同学 C）
+\item \textbf{【单选】} GRU 的两个门叫什么——同学 A 回答「update 和 reset」。（同学 A）
+\item \textbf{【单选/多选待确认】} Transformer encoder / decoder 辨析——BERT、GPT2 等哪个是 encoder only，哪个是 decoder，哪个是 encoder decoder。（同学 B）
+\item \textbf{【单选】} 学习率预热（warmup）是什么意思——同学的描述是「训练开始前缓慢提高学习率那个」。（同学 A）
+\item \textbf{【单选/多选待确认】} fast RNN——同学 A 忘了题干，只记得选项：「a rnn 吧啦吧啦，bcd 都是 fast rnn 吧啦吧啦」。（同学 A）
+\item \textbf{【单选/多选待确认】} GCN / GNN——GCN「考了某一步的步骤问你怎么做的」；「考了一个图网络是怎么干嘛的？也是细节题」；同学 B 说 GCN「考的好像也有点多」；闺蜜提到 GNN。（同学 A、B、闺蜜）
+\item \textbf{【单选 1】} 深度学习（DL）的首要目标是什么。（同学 A）
+\item \textbf{【单选/多选待确认】} 指标计算（TP / FP 等）——「lom（好像是这个缩写的计算」；「什么TP，F P那个」；被问「那四个指标么」时回答「对」。同学 C：「TP 的公式考了个计算」。（同学 A、C）
+\item \textbf{【单选/多选待确认】} ViT / 视觉-语言特征融合——「VI bird v bird，它是怎么融合那个图像的特征的?」（同学 B 语音转写原文）；闺蜜提到「ViT」，并说「我感觉就是我做的这个pdf里的」（指复习 PDF，用户备注）。（同学 B、闺蜜）
+\item \textbf{【单选/多选待确认】} 自监督学习——考了「自监督学习是怎么做的」；有一题问自监督学习怎么选训练集；A 选项大意：从数据集里挑出两张有人工标注、同 label 的图？（同学 A，待核对）
+\item \textbf{【单选/多选待确认】} LSTM 的门——「LSTM 有几个门分别是什么门」；「LSTM 的简化版，它有两个门」（同学 B 忘了是哪两个门）。（同学 B）
+\item \textbf{【单选/多选待确认】} 两人并排图的视觉任务——A：image classification 可以划分两人中间的位置；B：同学忘了是什么，「可以框出两个人」；C：语义分割；D：「实力分割」（原文如此，应为实例分割）。题干未回忆。（同学 A）
+\item \textbf{【单选/多选待确认】} Word2Vec / embedding——同学 A：有一道 embedding 的题「考的很细」，不会所以没记住；被问是否 word2vec 那个时回答「好像是」。同学 C：「Word2vc」「多远」（疑似「多元」，即 n-gram 的多元？）；被问「那不是embedding部分的么」回答「对对」。同学 B（语音）：疑似在说 word2vec 的 CBOW / 中心词 / 上下文（原话见附录 B）。（同学 A、B、C）
+\item \textbf{【单选/多选待确认】} Faster R-CNN——同学 C：「Fastrcnn考了」；同学 B 语音：「faster faster RCNRCN……考的好像也有点多」。（同学 B、C）
+\item \textbf{【单选 2】} 训练集和测试集错误率都很高，原因是什么——此前记到的选项涉及「早停还是增大学习率」；后来补充选项：「A、C 是 overfitting（原文 overfiting），然后后面加一个方法」；「B 是 unfitting，早停」；「D 是 unfitting，加一个方法，但是这个是对的方法，是哪个方法忘了」。（同学 A；正确答案待确认）
+\item \textbf{【单选】} 「vitberd」的代表模型是什么——选项记得 C 是 GPT-2。（同学 A；原文 vitberd，疑似 ViLBERT / ViT-BERT 等，待确认）
+\item \textbf{【单选/多选待确认】} LSTM 的作用。（同学 A）
+\end{enumerate}
 
-\subsection*{2.2 「VI bird v bird」如何融合图像特征}
-原话：「还有什么 VI bird v bird，它是怎么融合那个图像的特征的?」（同学 B；语音转写原文如此，具体模型名待确认，可能是 ViT / ViLBERT 一类）
-
-同学 A 后来补充了一道\textbf{单选}「vitberd 的代表模型是什么」（选项 C 为 GPT-2）；是否与此题相关或以另一道选择题出现，待确认。
-
-说明：同学 A 补充的「16*4+6*6」说明大题共 6 道、每题 6 分。按同学 B 回忆到的 6 个主题，本稿把大题暂对应为：Transformer encoder/decoder、ViT 特征融合、GCN、Faster R-CNN、LSTM、word2vec；具体题号与是否一一对应待题干确认。
-
-\subsection*{2.3 GNN / GCN}
-原话：「还有那个什么图神经网络 GCN 还是什么东西 graptional network，还有那个 faster faster RCNRCN 这两个东西考的好像也有点多，但是我都没记，我记不住啊，我操，根本就不想背。」（同学 B）
-
-同学 A 另说：「GCN 考了某一步的步骤问你怎么做的」；「图网络是怎么干嘛的？也是细节题」（见第 1.7 节）。闺蜜提到 GNN（见第 1.6 节）。
-
-\subsection*{2.4 Faster R-CNN}
-仍出自同学 B 同一段语音：「……还有那个 faster faster RCNRCN 这两个东西考的好像也有点多……」（同学 B）
-
-同学 C 也提到「Fastrcnn 考了」（见第 1.6 节）。具体题干（问的是什么）待补。
-
-\subsection*{2.5 LSTM 的门与 LSTM 简化版}
+\section*{2. 大题回忆（1 道 · CNN 计算）}
 \begin{itemize}
-\item 原话：「还有那个 LSTM 考的也很多，LSTM 还有个 LSTM 的简化版对。」（同学 B）
-\item 原话：「对呀，他就问你那个 LSTM 有几个门分别是什么门? 然后那个 LSTM 的简化版，它有两个门，但是我忘记是哪两个门了，而且我根本就没有用过。然后我就也不想弄太多脑容量准备着。」（同学 B）
-\end{itemize}
-
-\subsection*{2.6 word2vec}
-原话：「对，还有那个 work to victor to victor to 一个是 C，一个是就一个是多个词预测中性，一个中性词也考一下。」（同学 B）
-语音转写较模糊，疑似在说 word2vec：一个是 CBOW（上下文预测中心词），一个是中心词预测上下文；具体选项/题干待确认。
-同学 C 也提到「词袋模型考了」「Word2vc」，但无法确定是同一题还是另一道选择题。
-
-\subsection*{2.7 其他}
-\begin{itemize}
-\item 同学 C 提到「Fastrcnn 考了」「TP 的公式考了个计算」「层数和参数量」「步长和填充」「卷积输出计算」，并说「都是选择」；这些应在选择题中，不单独计入大题。
-\item 待补：6 道大题的完整题干、小问、选项与题号。
+\item \textbf{用户最新备注}：大题就一个 CNN，其余都是单选和多选。
+\item \textbf{同学 C 的描述}：「最简单的那种，告诉你步长，告诉你卷积核，告诉你输入，告诉你填充」「让你计算」；她并说「都是选择」——关于此题是选择还是大题，按用户最新备注「唯一大题是 CNN」处理；该描述可能指同一考点的选择题，或指 CNN 大题的某个小问，待确认。
+\item \textbf{同学 A 的线索}：「第三题是算卷积之后的输出是啥样的以及用了多少参数」——她先说「单选第一题」「第二题」「第三题」，此处是否即该 CNN 大题待确认。
+\item \textbf{可能考点}：卷积输出尺寸（含 stride / padding）、参数量计算；具体输入/卷积核/步长/填充的数字未回忆到。
+\item \textbf{分值与问法}：待补；同学 A 的「16*4+6*6」是否包含该大题（或「6*6」是否指该大题的 6 个小问）待确认。
 \end{itemize}
 
 \section*{3. 整体考情}
 \begin{itemize}
 \item 每一章都有考到；比较靠后的章节（自监督学习、视觉-语言、GNN 等）细节题较多。（同学 A）
 \item 有好几题都是考具体过程；每个选项可能各讲一件不同的事情；PPT 涵盖的挺多，但考细节的地方没覆盖到。（同学 A）
-\item 同学 B：除了样题内容，还包括 Transformer encoder/decoder、BERT/GPT-2 归类；GCN、Faster R-CNN 考得有点多；LSTM 考得很多（含简化版）；「我记不住啊，我操，根本就不想背」（原话）。
+\item 同学 B：除了样题内容，还包括 Transformer encoder/decoder、BERT/GPT-2 归类；GCN、Faster R-CNN 考得有点多；LSTM 考得很多（含简化版）；「我记不住啊，我操，根本就不想背」（原话）。以上按用户最新备注均归选择题（唯一大题是 CNN）。
 \item 同学 C：她回忆到的考点「都是选择」；「三短一长选最长」「兄弟真没太看明白题」「实在」「脑子有点不好用」（原话）。
 \item 闺蜜：ViT、GNN，「我感觉就是我做的这个pdf里的」（用户备注：指最后做的复习 PDF）。
+\item 用户最新备注：\textbf{大题仅 1 道 CNN，其余均为单选/多选}；本稿选择题目录采用随机顺序并自动编号，不对应原卷题号。
 \end{itemize}
 
 \newpage
@@ -351,10 +277,11 @@
 \newpage
 \section*{待补充清单}
 \begin{itemize}
-\item[$\boxtimes$] 题型题量：16 道选择题 + 6 道大题（共 22 题）；分值：16$\times$4 + 6$\times$6 = 100 分
-\item[$\boxtimes$] 选择题与大题的分值
-\item[$\square$] 第 2 题的正确答案与方法（选项见第 1.1 节）
-\item[$\square$] 大题 6 道的完整题干、小问、选项（题号与上述 6 个主题是否一一对应待确认）
+\item[$\boxtimes$] 大题：只 1 道，CNN（用户确认）；其余都是单选和多选
+\item[$\square$] 选择题题量/分值：同学 A 原话「16+6」「16*4+6*6」的具体拆分（16、6、4、6 分别对应什么）待确认
+\item[$\square$] CNN 大题的完整题干、数字、问法与分值（「6*6」是否为 6 个小问）
+\item[$\square$] 第 2 题的正确答案与方法（选项见 Q16）
+\item[$\square$] 各选择题的正确答案与更多选项
 \item[$\square$] 「VI bird v bird」对应的模型名（ViT / ViLBERT / 其他？）
 \item[$\square$] 「vitberd」（同学 A 打出的原文）对应的是哪个模型（ViLBERT / ViT-BERT / encoder-decoder 等？）
 \item[$\square$] 「lom」与「TP 的公式」对应的具体指标（TP/FP/TN/FN？precision/recall/F1？）
