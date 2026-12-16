@@ -29,8 +29,9 @@
 \textbf{考试范围}：Topic 1--10 每一章都有考到；比较靠后的章节（自监督学习、视觉-语言、GNN 等）细节题偏多。
 同学 B 还提到「除了样题里面的内容，然后还有那个 Transformer 的 encoder 和 coder 的东西」——样题内容与额外考点都出现过。
 
-\textbf{题型与题量}：同学 A 答复「16+6」；结合补充备注「中间几张对应大题」，本稿暂按
-\textbf{16 道选择题 + 6 道大题（共 22 题）} 记录，有待确认。
+\textbf{题型与题量}：同学 A 答复「16+6」，后又补充算分原话「16*4+6*6」「分值」——即
+\textbf{16 道选择题 $\times$4 分 + 6 道大题 $\times$6 分 = 100 分}。结合补充备注「中间几张对应大题」，本稿按
+\textbf{16 道选择题 + 6 道大题（共 22 题）} 记录。
 选择题中既有单选也有多选（同学 A 明确说 QKV 那题「这是个多选」，GRU 那题是单选）。
 
 \vspace{2pt}
@@ -40,8 +41,8 @@
 题型 & 题量 & 已回忆到的考点摘要 & 分值 \\
 \midrule
 \endhead
-选择题 & 16（待确认；含单选、多选） & DL 基础与训练（首目标、早停/学习率、warmup）、CNN 输出与参数量（单选 3）、RNN/LSTM/GRU（fast RNN、LSTM 作用、GRU 两个门）、Attention QKV 来源（多选）、词袋模型/Word2Vec、视觉任务与分割（两人并排图）、TP 公式计算、GCN、Faster R-CNN、自监督学习、ViT/GNN、视觉-语言（「vitberd」代表模型，单选，选项含 GPT-2） & 待补 \\
-大题 & 6（待确认） & Transformer encoder/decoder（BERT、GPT-2 属于 encoder-only / decoder-only / encoder-decoder）、「VI bird v bird」如何融合图像特征、GNN/GCN、Faster R-CNN、LSTM 的门与 LSTM 简化版、word2vec（疑似 CBOW/Skip-gram） & 待补 \\
+选择题 & 16（含单选、多选） & DL 基础与训练（首目标、早停/学习率、warmup）、CNN 输出与参数量（单选 3）、RNN/LSTM/GRU（fast RNN、LSTM 作用、GRU 两个门）、Attention QKV 来源（多选）、词袋模型/Word2Vec、视觉任务与分割（两人并排图）、TP 公式计算、GCN、Faster R-CNN、自监督学习、ViT/GNN、视觉-语言（「vitberd」代表模型，单选，选项含 GPT-2） & 4 分/题，共 64 分 \\
+大题 & 6 & Transformer encoder/decoder（BERT、GPT-2 属于 encoder-only / decoder-only / encoder-decoder）、「VI bird v bird」如何融合图像特征、GNN/GCN、Faster R-CNN、LSTM 的门与 LSTM 简化版、word2vec（疑似 CBOW/Skip-gram） & 6 分/题，共 36 分 \\
 \bottomrule
 \end{longtable}
 }
@@ -56,7 +57,7 @@
 \subsection*{1.1 深度学习基础与训练}
 \begin{itemize}
 \item \textbf{单选 1}：深度学习（DL）的首要目标是什么。（同学 A）
-\item \textbf{单选 2}：训练集和测试集错误率都很高，原因是什么；此前记到的选项涉及「早停还是增大学习率」，具体选项记不清。后来补充：第二题选项记得「A、C 是 overfitting（原文 overfiting），然后后面加一个方法」；「B 是 unfitting，早停」。（同学 A，原话见附录 A）
+\item \textbf{单选 2}：训练集和测试集错误率都很高，原因是什么；此前记到的选项涉及「早停还是增大学习率」，具体选项记不清。后来补充：第二题选项记得「A、C 是 overfitting（原文 overfiting），然后后面加一个方法」；「B 是 unfitting，早停」；「D 是 unfitting，加一个方法，但是这个是对的方法，是哪个方法忘了」。（同学 A，原话见附录 A；正确答案待确认）
 \item \textbf{单选}：学习率预热是什么意思——同学的描述是「训练开始前缓慢提高学习率那个」。（同学 A）
 \end{itemize}
 
@@ -136,26 +137,33 @@
 
 同学 A 后来补充了一道\textbf{单选}「vitberd 的代表模型是什么」（选项 C 为 GPT-2）；是否与此题相关或以另一道选择题出现，待确认。
 
-\subsection*{2.3 GNN / GCN 与 Faster R-CNN}
+说明：同学 A 补充的「16*4+6*6」说明大题共 6 道、每题 6 分。按同学 B 回忆到的 6 个主题，本稿把大题暂对应为：Transformer encoder/decoder、ViT 特征融合、GCN、Faster R-CNN、LSTM、word2vec；具体题号与是否一一对应待题干确认。
+
+\subsection*{2.3 GNN / GCN}
 原话：「还有那个什么图神经网络 GCN 还是什么东西 graptional network，还有那个 faster faster RCNRCN 这两个东西考的好像也有点多，但是我都没记，我记不住啊，我操，根本就不想背。」（同学 B）
 
-同学 C 也提到「Fastrcnn 考了」。
+同学 A 另说：「GCN 考了某一步的步骤问你怎么做的」；「图网络是怎么干嘛的？也是细节题」（见第 1.7 节）。闺蜜提到 GNN（见第 1.6 节）。
 
-\subsection*{2.4 LSTM 的门与 LSTM 简化版}
+\subsection*{2.4 Faster R-CNN}
+仍出自同学 B 同一段语音：「……还有那个 faster faster RCNRCN 这两个东西考的好像也有点多……」（同学 B）
+
+同学 C 也提到「Fastrcnn 考了」（见第 1.6 节）。具体题干（问的是什么）待补。
+
+\subsection*{2.5 LSTM 的门与 LSTM 简化版}
 \begin{itemize}
 \item 原话：「还有那个 LSTM 考的也很多，LSTM 还有个 LSTM 的简化版对。」（同学 B）
 \item 原话：「对呀，他就问你那个 LSTM 有几个门分别是什么门? 然后那个 LSTM 的简化版，它有两个门，但是我忘记是哪两个门了，而且我根本就没有用过。然后我就也不想弄太多脑容量准备着。」（同学 B）
 \end{itemize}
 
-\subsection*{2.5 word2vec}
+\subsection*{2.6 word2vec}
 原话：「对，还有那个 work to victor to victor to 一个是 C，一个是就一个是多个词预测中性，一个中性词也考一下。」（同学 B）
 语音转写较模糊，疑似在说 word2vec：一个是 CBOW（上下文预测中心词），一个是中心词预测上下文；具体选项/题干待确认。
 同学 C 也提到「词袋模型考了」「Word2vc」，但无法确定是同一题还是另一道选择题。
 
-\subsection*{2.6 其他}
+\subsection*{2.7 其他}
 \begin{itemize}
 \item 同学 C 提到「Fastrcnn 考了」「TP 的公式考了个计算」「层数和参数量」「步长和填充」「卷积输出计算」，并说「都是选择」；这些应在选择题中，不单独计入大题。
-\item 待补：6 道大题的完整题干与分值。
+\item 待补：6 道大题的完整题干、小问、选项与题号。
 \end{itemize}
 
 \section*{3. 整体考情}
@@ -250,6 +258,9 @@
 70 & 同学 A & 第二题选项我记得 \\
 71 & 同学 A & AC，是overfiting，然后后面加一个方法 \\
 72 & 同学 A & B是unfitting，早停 \\
+73 & 同学 A & D是unfitting，加一个方法但是这个是对的方法是哪个方法忘了 \\
+74 & 同学 A & 16*4+6*6 \\
+75 & 同学 A & 分值 \\
 \bottomrule
 \end{longtable}
 }
@@ -340,9 +351,10 @@
 \newpage
 \section*{待补充清单}
 \begin{itemize}
-\item[$\square$] 确认题型题量（16 道选择题 + 6 道大题？）
-\item[$\square$] 选择题与大题的分值
-\item[$\square$] 大题 6 道的完整题干、小问、选项
+\item[$\boxtimes$] 题型题量：16 道选择题 + 6 道大题（共 22 题）；分值：16$\times$4 + 6$\times$6 = 100 分
+\item[$\boxtimes$] 选择题与大题的分值
+\item[$\square$] 第 2 题的正确答案与方法（选项见第 1.1 节）
+\item[$\square$] 大题 6 道的完整题干、小问、选项（题号与上述 6 个主题是否一一对应待确认）
 \item[$\square$] 「VI bird v bird」对应的模型名（ViT / ViLBERT / 其他？）
 \item[$\square$] 「vitberd」（同学 A 打出的原文）对应的是哪个模型（ViLBERT / ViT-BERT / encoder-decoder 等？）
 \item[$\square$] 「lom」与「TP 的公式」对应的具体指标（TP/FP/TN/FN？precision/recall/F1？）
