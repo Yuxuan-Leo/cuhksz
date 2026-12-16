@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,longtable,array,tabularx,xcolor,amssymb}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=2pt}
+\pagestyle{plain}
+
+\title{\bfseries AIR5011 Deep Learning 期末考试回忆（整理稿）}
+\author{}
+\date{整理日期：2026-12-16 \quad|\quad 状态：初稿，持续补充中}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{quote}
+\small
+素材来源：同学微信回忆（聊天文字逐条保留，见附录 A）。本稿只做归类与排版，不编造题目；
+未回忆到的题号、题干、选项、分值一律标「待补」。
+\end{quote}
+
+\section*{P1 · 题目与分值（回忆版）}
+
+\textbf{考试范围}：Topic 1--10 每一章都有考到；比较靠后的章节（自监督学习、视觉-语言、GNN 等）细节题偏多。
+
+\textbf{题型与题量}：同学答复「16+6」。结合同课程复习资料中模拟卷的结构描述（16 单选 + 6 多选），
+本稿暂按 \textbf{16 道单选 + 6 道多选（共 22 题）} 记录，有待确认。
+
+\vspace{2pt}
+{\footnotesize
+\begin{longtable}{@{}p{1.15cm}p{1.1cm}p{3.7cm}p{8.7cm}p{1.1cm}@{}}
+\toprule
+\# & 题型 & 考点 & 同学回忆要点 & 分值 \\
+\midrule
+\endhead
+单选 1 & 单选 & 深度学习基础概念 & 「dl 的首要目标是什么」 & 待补 \\
+单选 2 & 单选 & 训练/测试错误率都高；早停 vs 增大学习率 & 「第二题是训练集测试级错误率都很高是为什么，以及需要早停还是增大学习率?」（记不清选项） & 待补 \\
+单选 3 & 单选 & 卷积输出尺寸与参数量 & 「第三题是算卷积之后的输出是啥样的以及用了多少参数」 & 待补 \\
+待补 & 单选 & GRU 的两个门 & 回答「update 和 reset」 & 待补 \\
+待补 & 单选 & 学习率预热（warmup） & 「训练开始前缓慢提高学习率那个」 & 待补 \\
+待补 & 多选 & self-attention 中 Q/K/V 的来源 & 选项之一「q来自decode kv来自encode」；其他选项没记住 & 待补 \\
+待补 & 待确认 & GCN 某一步的步骤 & 「GCN考了某一步的步骤问你怎么做的」 & 待补 \\
+待补 & 待确认 & fast RNN & 「fast RNN 也考了」；选项 a 为 RNN，bcd 都是 fast RNN & 待补 \\
+待补 & 待确认 & 两人并排图像的视觉任务 & A 图像分类可以划分两人中间的位置；B（记不清）可框出两人；C 语义分割；D「实力分割」 & 待补 \\
+待补 & 待确认 & 评价指标计算（同学记作「lom」，提及 TP、FP） & 「什么 TP，F P 那个」「那四个指标么」 & 待补 \\
+待补 & 待确认 & LSTM 的作用 & 「LSTM的作用」 & 待补 \\
+待补 & 待确认 & Embedding 细节（疑似 word2vec） & 「embedding 有个考的很细我不会所以没记住」 & 待补 \\
+待补 & 待确认 & 图网络（GNN）的作用 & 「考了一个图网络是怎么干嘛的？也是细节题」 & 待补 \\
+待补 & 待确认 & 自监督学习怎么做、如何选训练集 & A 选项大意：从数据集里挑两张有人工标注且同 label 的图？ & 待补 \\
+\bottomrule
+\end{longtable}
+}
+
+\noindent\small
+注：回忆中没有提到独立计算大题，本表不额外加入计算题；卷面涉及的卷积输出/参数量计算来自单选第 3 题的回忆。
+
+\newpage
+\section*{1. 分章节回忆}
+
+\subsection*{1.1 深度学习基础与训练}
+\begin{itemize}
+\item \textbf{单选 1}：深度学习（DL）的首要目标是什么。
+\item \textbf{单选 2}：训练集和测试集错误率都很高，原因是什么；选项中涉及「早停还是增大学习率」，具体选项记不清。
+\item \textbf{单选}：学习率预热是什么意思——同学的描述是「训练开始前缓慢提高学习率那个」。
+\end{itemize}
+
+\subsection*{1.2 CNN 与卷积计算}
+\begin{itemize}
+\item \textbf{单选 3}：计算卷积之后的输出是什么样（输出尺寸），以及用了多少参数。
+\end{itemize}
+
+\subsection*{1.3 RNN / LSTM / GRU}
+\begin{itemize}
+\item \textbf{fast RNN 也考了}。同学忘了题干，只记得选项：「a rnn 吧啦吧啦，bcd 都是 fast rnn 吧啦啦」。（当时被追问是考过程还是对比 RNN，未获确认。）
+\item \textbf{LSTM 的作用}（作为一道题被提到）。
+\item \textbf{单选}：GRU 的两个门叫什么——同学回答「update 和 reset」。
+\end{itemize}
+
+\subsection*{1.4 Attention / Transformer}
+\begin{itemize}
+\item \textbf{多选}：self-attention 的 Q、K、V 来自哪里。其中一个选项是「q来自decode kv来自encode」；其他选项没记住。
+\end{itemize}
+
+\subsection*{1.5 Embedding / 词表示}
+\begin{itemize}
+\item 有一道关于 embedding 的题「考的很细」，同学不会所以没记住；被问是否 word2vec 那个时回答「好像是」。
+\end{itemize}
+
+\subsection*{1.6 视觉任务}
+\begin{itemize}
+\item 题目给出\textbf{一张两个人并排站的图}，选项分别涉及：
+\begin{itemize}
+\item A：image classification，可以划分两人中间的位置；
+\item B：同学忘了是什么，「可以框出两个人」；
+\item C：语义分割；
+\item D：「实力分割」（原文如此，应为实例分割）。
+\end{itemize}
+\item 题干未回忆。
+\end{itemize}
+
+\subsection*{1.7 GNN / 图神经网络}
+\begin{itemize}
+\item \textbf{GCN 考了某一步的步骤}，问你是怎么做的。
+\item 考了\textbf{图网络是做什么的}，也是细节题。
+\end{itemize}
+
+\subsection*{1.8 自监督学习}
+\begin{itemize}
+\item 考了\textbf{自监督学习是怎么做的}。
+\item 有一题问\textbf{自监督学习怎么选训练集}；A 选项大意是：从数据集里挑出两张有人工标注、同 label 的图？（待核对）
+\end{itemize}
+
+\subsection*{1.9 评价指标（未确认）}
+\begin{itemize}
+\item 同学提到「lom（好像是这个缩写的计算」，随后说「什么 TP，F P 那个」；被问「那四个指标么」时回答「对」。
+\item 推测是围绕 TP/FP 等指标的计算题，具体指标与题干待补。
+\end{itemize}
+
+\subsection*{1.10 整体考情}
+\begin{itemize}
+\item 每一章都有考到；比较靠后的章节细节题较多。
+\item 有好几题都是考具体过程。
+\item 「因为他可能每一个选项都讲了一件不同的事情。」
+\item PPT 涵盖的挺多，但考细节的地方没覆盖到。
+\end{itemize}
+
+\newpage
+\section*{附录 A · 原始回忆（逐条原话）}
+
+{\small
+按聊天顺序整理，尽量保留原字、原标点、原错别字；未做纠错，存疑处见正文标注。
+
+\begin{longtable}{@{}p{0.7cm}p{1.1cm}p{14.2cm}@{}}
+\toprule
+\# & 说话人 & 原话 \\
+\midrule
+\endhead
+1 & 我 & 一共20个选择么 \\
+2 & 同学 & GCN考了某一步的步骤问你怎么做的 \\
+3 & 同学 & 16+6 \\
+4 & 同学 & lom（好像是这个缩写的计算 \\
+5 & 我 & 这是 \\
+6 & 我 & 干啥的 \\
+7 & 我 & 我好像没听过这个词 \\
+8 & 同学 & 什么TP，F P那个 \\
+9 & 我 & 噢噢 那四个指标么 \\
+10 & 同学 & LSTM的作用 \\
+11 & 同学 & 对（回复「那四个指标么」） \\
+12 & 我 & 收到 \\
+13 & 同学 & fast RNN \\
+14 & 同学 & 也考了 \\
+15 & 我 & 这个是考过程么 \\
+16 & 我 & fastrnn \\
+17 & 我 & 还是说对比rcnn \\
+18 & 同学 & 忘了题干是什么了，选项是a rnn吧啦吧啦，bcd都是fast rnn吧啦吧啦 \\
+19 & 同学 & 考了给你一张图两个人并排站 \\
+20 & 我 & 可以可以 \\
+21 & 同学 & a image classification可以划分两人中间的位置 \\
+22 & 同学 & B 是什么来着可以框出两个人 \\
+23 & 同学 & C是语义分割 \\
+24 & 同学 & D是实力分割 \\
+25 & 我 & 收到 \\
+26 & 同学 & 单选第一题是dl的首要目标是什么 \\
+27 & 同学 & 第二题是训练集测试级错误率都很高是为什么， \\
+28 & 同学 & 以及需要早停还是增大学习率? \\
+29 & 同学 & 记不清了这个选项 \\
+30 & 我 & 可以的 \\
+31 & 同学 & 第三题是算卷积之后的输出是啥样的以及用了多少参数 \\
+32 & 同学 & qkv也考了 \\
+33 & 同学 & 考了那个self attentionqkv来自哪里? \\
+34 & 同学 & 其中一个选项 \\
+35 & 同学 & q来自decode kv来自encode \\
+36 & 同学 & 这是个多选 \\
+37 & 我 & 111 \\
+38 & 同学 & 别的选项有点没记住 \\
+39 & 同学 & 单选考了一个gru的两个门叫什么 \\
+40 & 我 & 可以（同学昵称略） \\
+41 & 我 & 你这很详细了 \\
+42 & 同学 & update和reset \\
+43 & 我 & 111 \\
+44 & 同学 & 考了一个学习率预热是什么意思 \\
+45 & 同学 & 单选 \\
+46 & 同学 & 就是训练开始前缓慢提高学习率那个 \\
+47 & 我 & 收到 \\
+48 & 同学 & embedding有个考的很细我不会所以没记住 \\
+49 & 我 & word2vec那个嘛 \\
+50 & 同学 & 好像是 \\
+51 & 我 & okok \\
+52 & 同学 & 有好几题都是考具体过程的 \\
+53 & 我 & 噢噢 \\
+54 & 同学 & 我没看，所以都选的最长的 \\
+55 & 我 & 那复习的话 是以PPT为主的么 \\
+56 & 同学 & ppt涵盖的挺多的，但是考细节的地方没覆盖到 \\
+57 & 我 & 好家伙 \\
+58 & 同学 & 考了一个图网络是怎么干嘛的？也是细节题 \\
+59 & 同学 & 整体来说，每一章都有考到吧 \\
+60 & 同学 & 比较靠后的，我感觉考的细节题还挺多的 \\
+61 & 同学 & 因为他可能每一个选项都讲了一件不同的事情 \\
+62 & 同学 & 自监督学习也考了，考的好像是自监督学习是怎么做的吧 \\
+63 & 同学 & 我记得A选项好像是自监督学习，是从数据集里挑出两张人工标注好的同label的图? \\
+64 & 同学 & 我记得那题自监督学习就是问他自己是怎么选训练集的? \\
+65 & 我 & 好滴 \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{待补充清单}
+\begin{itemize}
+\item[$\square$] 确认题型题量（16 单选 + 6 多选？总题数？）
+\item[$\square$] 各题型分值
+\item[$\square$] 单选 2、fast RNN、GCN、LSTM、embedding、自监督学习等题目的完整题干与选项
+\item[$\square$] 「lom」对应的指标名称（TP/FP/TN/FN？precision/recall？）
+\item[$\square$] 视觉任务题的题干、B 选项与图
+\item[$\square$] 更多同学的回忆（可继续并入本表与附录）
+\end{itemize}
+
+\end{document}

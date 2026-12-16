@@ -33,7 +33,7 @@ DDA5001-DAI/              机器学习：Week 1–12 讲义、Tutorial、五次�
 DDA5001-LiXiao/           机器学习（LiXiao 班）：讲义、作业、项目、复习手册；Tutorial 录屏见 Release
 CSC5041/                 数据库导论：22 份课件/教程、两次作业、课程项目包与期末参考卷（含 2025 卷逐题解析）
 CSC5001/                 算法设计与分析：讲义、Tutorial、Exam_Practice、四个 Project；Final Review 复习课
-AIR5011/                 深度学习：Topic 1–10 讲义、Tutorial、作业与期末项目；复习手册 + 2025 样卷
+AIR5011/                 深度学习：Topic 1–10 讲义、Tutorial、作业与期末项目；复习手册、2025 样卷与期末回忆（初稿）
 CSC5051/                 自然语言处理：Lecture、作业与 Final Project 资料
 ```
 
