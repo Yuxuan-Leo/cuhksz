@@ -1,0 +1,45 @@
+\begin{hwproblem}{作业 1 · Q3\quad 标准正交基与正交矩阵（Orthonormal basis and orthogonal matrices）[15 分]}
+(1) 设
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol{u}_1=\begin{bmatrix}\tfrac{2}{3}\\\tfrac{1}{3}\\\tfrac{2}{3}\end{bmatrix},\qquad \boldsymbol{u}_2=\begin{bmatrix}\tfrac{1}{\sqrt{2}}\\0\\-\tfrac{1}{\sqrt{2}}\end{bmatrix},\qquad \boldsymbol{u}_3=\begin{bmatrix}\tfrac{1}{3\sqrt{2}}\\-\tfrac{4}{3\sqrt{2}}\\\tfrac{1}{3\sqrt{2}}\end{bmatrix}.$}\end{center}
+
+证明 $\{\boldsymbol{u}_1,\boldsymbol{u}_2,\boldsymbol{u}_3\}$ 是 $\mathbb{R}^3$ 的一组标准正交基。
+
+(2) 设
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol{x}=\begin{bmatrix}1\\2\\3\end{bmatrix}.$}\end{center}
+
+把 $\boldsymbol{x}$ 表示为 $\{\boldsymbol{u}_1,\boldsymbol{u}_2,\boldsymbol{u}_3\}$ 的线性组合，并计算其欧几里得范数 $\|\boldsymbol{x}\|$。[5 分]
+
+(3) 设
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q=[\boldsymbol{u}_1\ \boldsymbol{u}_2\ \boldsymbol{u}_3].$}\end{center}
+
+证明 $Q$ 是正交矩阵，从而 $Q^{-1}=Q^{\mathsf T}$。[5 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 先验证各向量为单位长度：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|\boldsymbol{u}_1\|^2=\frac{4}{9}+\frac{1}{9}+\frac{4}{9}=1,\qquad \|\boldsymbol{u}_2\|^2=\frac{1}{2}+0+\frac{1}{2}=1,\qquad \|\boldsymbol{u}_3\|^2=\frac{1}{18}+\frac{16}{18}+\frac{1}{18}=1,$}\end{center}
+
+再验证两两正交：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol{u}_1^{\mathsf T}\boldsymbol{u}_2=\frac{2}{3}\cdot\frac{1}{\sqrt{2}}+0+\frac{2}{3}\left(-\frac{1}{\sqrt{2}}\right)=0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol{u}_1^{\mathsf T}\boldsymbol{u}_3=\frac{2-4+2}{9\sqrt{2}}=0,\qquad \boldsymbol{u}_2^{\mathsf T}\boldsymbol{u}_3=\frac{1}{\sqrt{2}}\cdot\frac{1}{3\sqrt{2}}+0+\left(-\frac{1}{\sqrt{2}}\right)\frac{1}{3\sqrt{2}}=0.$}\end{center}
+
+因此 $\{\boldsymbol{u}_1,\boldsymbol{u}_2,\boldsymbol{u}_3\}$ 是 $\mathbb{R}^3$ 的一组标准正交基。
+
+(2) 对 $\boldsymbol{x}=\begin{bmatrix}1\\2\\3\end{bmatrix}$，由于基是标准正交的，其系数为 $\alpha_i=\boldsymbol{u}_i^{\mathsf T}\boldsymbol{x}$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha_1=\frac{10}{3},\qquad \alpha_2=-\sqrt{2},\qquad \alpha_3=-\frac{4}{3\sqrt{2}}.$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol{x}=\frac{10}{3}\boldsymbol{u}_1-\sqrt{2}\,\boldsymbol{u}_2-\frac{4}{3\sqrt{2}}\boldsymbol{u}_3.$}\end{center}
+
+由于基标准正交，$\|\boldsymbol{x}\|^2=\alpha_1^2+\alpha_2^2+\alpha_3^2=14$，故 $\|\boldsymbol{x}\|=\sqrt{14}$。
+
+(3) 令 $Q=[\boldsymbol{u}_1\ \boldsymbol{u}_2\ \boldsymbol{u}_3]$。由于各列标准正交，$Q^{\mathsf T}Q=I_3$；因此 $Q$ 是正交矩阵，且 $Q^{-1}=Q^{\mathsf T}$。
+\end{hwsolution}

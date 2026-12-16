@@ -1,0 +1,778 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.35cm,top=2.1cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,positioning,arrows}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SE}{\mathrm{SE}(3)}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\ct}{\cos\theta}
+\newcommand{\st}{\sin\theta}
+\newcommand{\cA}{\cos\alpha}
+\newcommand{\sA}{\sin\alpha}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\rank}{\operatorname{rank}}
+
+% ---------------------------------------------------------------- styling
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.6ex \@plus -.2ex \@minus -.2ex}{0.9ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.2ex \@plus -.2ex \@minus -.2ex}{0.5ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.2ex \@plus .2ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\renewcommand{\thesection}{Q\arabic{section}}
+\renewcommand{\thesubsection}{(\alph{subsection})}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+% proof environment (amsthm unavailable in this installation)
+\newenvironment{proof}[1][Proof]
+  {\par\vspace{0.6ex}\noindent\textit{#1.}\ \ignorespaces}
+  {\unskip\nobreak\hfill$\square$\par\vspace{0.5ex}}
+
+% run-in "remark" block (no amsthm available)
+\newenvironment{rmk}[1]
+  {\par\vspace{0.7ex}\noindent\textbf{#1}\ \ignorespaces}
+  {\par\vspace{0.5ex}}
+
+\pagestyle{myheadings}
+\markright{\footnotesize AIR5023 --- Math Fundamentals for Robotics\hfill Assignment 2\hfill}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=2pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ================================================================ title
+\begin{center}
+{\Large\bfseries AIR5023 --- Math Fundamentals for Robotics}\\[2pt]
+{\Large\bfseries Assignment 2: Solutions}\\[8pt]
+{\normalsize Yuxuan LIU \quad$\cdot$\quad Student ID 226040546 \quad$\cdot$\quad 6 November 2026}
+\end{center}
+
+\vspace{-2pt}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{8pt}
+
+% ================================================================ Q1
+\section{Denavit--Hartenberg convention proof}
+\vspace{4pt}
+
+\subsection*{Setting and strategy}
+
+Frame $0$ has origin $o_0$ and axes $x_0,y_0,z_0$; frame $1$ has origin $o_1$ and axes $x_1,y_1,z_1$. The pose of
+frame 1 is the homogeneous matrix
+\begin{equation}
+A=\begin{bmatrix} R & p\\ 0\T & 1\end{bmatrix}\in\SE,\qquad R\in\SO,\quad p\in\R^3,
+\label{eq:block}
+\end{equation}
+which maps coordinates of a point written in frame 1 into frame 0, and the four operations that the D--H factorisation
+is built from are
+\begin{equation}
+\begin{gathered}
+R_{z,\theta}=\begin{bmatrix} c & -s & 0 & 0\\ s & c & 0 & 0\\ 0 & 0 & 1 & 0\\ 0&0&0&1\end{bmatrix},\qquad
+\mathrm{Trans}_{z,d}=\begin{bmatrix} 1&0&0&0\\ 0&1&0&0\\ 0&0&1&d\\ 0&0&0&1\end{bmatrix},\\[4pt]
+\mathrm{Trans}_{x,a}=\begin{bmatrix} 1&0&0&a\\ 0&1&0&0\\ 0&0&1&0\\ 0&0&0&1\end{bmatrix},\qquad
+R_{x,\alpha}=\begin{bmatrix} 1&0&0&0\\ 0&c_\alpha&-s_\alpha&0\\ 0&s_\alpha&c_\alpha&0\\ 0&0&0&1\end{bmatrix},
+\end{gathered}
+\label{eq:elems}
+\end{equation}
+with $c\equiv c_\theta$ and $s\equiv s_\theta$; throughout, $c_\theta\equiv\cos\theta$,
+$s_\theta\equiv\sin\theta$, and in Q2 also $c_{12}\equiv\cos(\theta_1+\theta_2)$,
+$s_{12}\equiv\sin(\theta_1+\theta_2)$.
+
+Everything below is written in frame-$0$ coordinates, which costs nothing but keeps $A$ an ordinary $4\times4$
+matrix. I take
+\begin{equation}
+o_0=0,\qquad x_0=\ee_1,\qquad y_0=\ee_2,\qquad z_0=\ee_3 .
+\label{eq:wlog}
+\end{equation}
+The rotation block of $A$ has the axes of frame 1 as its columns,
+\begin{equation}
+R=\big[\,x_1\;\;y_1\;\;z_1\,\big],\qquad R\T R=I,\quad \det R=1,
+\label{eq:Rcols}
+\end{equation}
+and the translation block is the position of the frame-1 origin,
+\begin{equation}
+p=o_1-o_0=o_1 .
+\label{eq:p}
+\end{equation}
+Because $(R,p)$ and the frame pair determine each other, saying that every $A$ obeying (DH1)--(DH2) factorises as
+$R_{z,\theta}\mathrm{Trans}_{z,d}\mathrm{Trans}_{x,a}R_{x,\alpha}$ is the same as saying $(\theta,a,d,\alpha)$ is a
+valid coordinate system on that set of poses; part~(2) adds that it is non-redundant.
+
+The construction has four moves. Condition (DH1) fixes $\theta$ by forcing $x_1$ to be $x_0$ rotated about $z_0$.
+Condition (DH2) then hands over the intersection point of the two axis lines, and with it $a$ and $d$. What survives
+after removing the $z$-rotation must be a rotation about $x_1$, which is $\alpha$. Uniqueness is the same reading
+run backwards.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.35,>=latex,font=\small]
+  % oblique view: x0 -> right, z0 -> up, y0 -> into the page (dashed)
+  \coordinate (O)  at (0,0);
+  \coordinate (Q)  at (0,2.15);
+  \coordinate (P1) at (1.74,2.53);
+  \coordinate (Zt) at (2.43,3.69);
+  \draw[->] (O)--(0,3.35) node[left,font=\footnotesize]{$z_0$};
+  \draw[->] (O)--(2.45,0) node[below,font=\footnotesize]{$x_0$};
+  \draw[->,dashed,black!45] (O)--(0.68,0.54) node[above right=-1pt,font=\footnotesize]{$y_0$};
+  % common normal = x1 direction, from Q through o1
+  \draw[dashed,black!55] (Q)--(0.58,2.28);
+  \draw[->] (Q)--(2.53,2.71) node[below right=-2pt,font=\footnotesize]{$x_1$};
+  % z1 = z0 rotated by alpha about x1
+  \draw[->,thick] (P1)--(Zt) node[right,font=\footnotesize]{$z_1$};
+  % theta between x0 and x1 (about z0)
+  \draw[->] (1.30,0) arc (0:12.4:1.30);
+  \node[font=\footnotesize,below right=-1pt] at (1.44,0.19) {$\theta$};
+  % alpha between z0 (translated to o1) and z1
+  \draw[gray,dashed] (P1)--(1.74,3.30);
+  \draw[->] (1.74,3.00) arc (90:59.5:0.85);
+  \node[font=\footnotesize,right=1pt] at (2.36,2.98) {$\alpha$};
+  % translations d and a
+  \draw[<->] (-0.42,0)--(-0.42,2.15) node[midway,left,font=\footnotesize]{$d$};
+  \draw[<->] (0.10,1.75)--(1.84,2.13) node[midway,below right=-2pt,font=\footnotesize]{$a$};
+  % p = o1 - o0
+  \draw[->,dashed,black!55] (O)--(P1) node[midway,above left=-1pt,font=\footnotesize]{$p$};
+  \fill (O) circle (1.7pt); \fill (Q) circle (1.7pt); \fill (P1) circle (1.7pt);
+  \node[font=\footnotesize,below left=-1pt] at (O) {$o_0$};
+  \node[font=\footnotesize,above left=-2pt] at (Q) {$Q$};
+  \node[font=\footnotesize,right=4pt] at (P1) {$o_1$};
+\end{tikzpicture}
+\caption{Geometry of the D--H assumptions (oblique view; $y_0$ points into the page). (DH1) makes
+$x_1$ a pure rotation of $x_0$ about $z_0$ by $\theta$; (DH2) places the common normal along $x_1$, so that the path
+$o_0\to Q$ ($=d$ along $z_0$) followed by $Q\to o_1$ ($=a$ along $x_1$) reconstructs $p$. The $z_1$ axis is $z_0$
+tilted by $\alpha$ about $x_1$.}
+\end{figure}
+
+\subsection{Existence of $(\theta,a,d,\alpha)$}
+
+\paragraph{Step 1: $\theta$ follows from (DH1).}
+By \eqref{eq:wlog}, $z_0=\ee_3$, and (DH1) says $x_1\perp z_0$, so
+\begin{equation}
+x_1\T \ee_3 = 0 \quad\Longrightarrow\quad x_1=(x_{1x},\,x_{1y},\,0)\T .
+\end{equation}
+Since $x_1$ is a unit vector, $x_{1x}^2+x_{1y}^2=1$, so there is a number $\theta$ with
+\begin{equation}
+x_1 = (\cos\theta,\;\sin\theta,\;0)\T = R_{z,\theta}\,\ee_1 ,
+\label{eq:theta}
+\end{equation}
+namely $\theta=\operatorname{atan2}(x_{1y},x_{1x})$, defined modulo $2\pi$. This is all (DH1) is used for: it is
+what makes $x_1$ a rotation of $x_0$ about $z_0$ alone, so that the first column of $R_{z,\theta}R_{x,\alpha}$ can
+reproduce it.
+
+\paragraph{Step 2: $a$ and $d$ follow from (DH2).}
+Let $\ell_0=\{o_0+t z_0: t\in\R\}$ be the line through $o_0$ along $z_0$ and
+$\ell_1=\{o_1+s x_1: s\in\R\}$ the line through $o_1$ along $x_1$. Condition (DH2) says
+$\ell_0\cap\ell_1\neq\varnothing$. Pick an intersection point $Q$. Since $x_1\perp z_0$ and both are unit vectors, the
+two lines are not parallel, so $Q$ is unique and the scalars
+\begin{equation}
+d:=Q\T z_0 \quad(\text{as } Q\in\ell_0,\ Q=o_0+d\,z_0=d\,\ee_3),\qquad
+s:=(Q-o_1)\T x_1 \quad(\text{as } Q-o_1\parallel x_1)
+\end{equation}
+are well defined. From $Q=o_1+s x_1=d\,\ee_3$,
+\begin{equation}
+o_1 \;=\; d\,\ee_3 - s\,x_1 .
+\end{equation}
+Setting $a:=-s$ and using \eqref{eq:p} with \eqref{eq:theta},
+\begin{equation}
+p \;=\; o_1 \;=\; a\,x_1 + d\,z_0
+\;=\; a\begin{bmatrix}\ct\\ \st\\ 0\end{bmatrix}+d\begin{bmatrix}0\\0\\1\end{bmatrix}
+\;=\;\begin{bmatrix} a\,\ct\\ a\,\st\\ d\end{bmatrix}.
+\label{eq:pform}
+\end{equation}
+Since $x_1\perp z_0$, \eqref{eq:pform} is an orthogonal decomposition of $p$, so $a=p\cdot x_1$ and $d=p\cdot z_0$.
+The same line shows why (DH2) is the natural hypothesis: $(a,d)$ exist exactly when
+$p\in\operatorname{span}\{x_1,z_0\}$. The sign $a=-s$ is the usual convention, with $a$ the signed distance from the
+$z_0$ axis to $o_1$ along $x_1$ and $d$ the signed distance from $o_0$ to $Q$ along $z_0$.
+
+\paragraph{Step 3: only $\alpha$ is left.}
+Define
+\begin{equation}
+M \;:=\; R_{z,-\theta}\,R .
+\label{eq:M}
+\end{equation}
+Since $R_{z,-\theta},R\in\SO$, also $M\in\SO$, and by \eqref{eq:theta} its first column is
+\begin{equation}
+M\ee_1 = R_{z,-\theta}\,x_1 = R_{z,-\theta}R_{z,\theta}\ee_1=\ee_1 .
+\end{equation}
+
+\begin{lemma}
+\label{lem:M}
+Let $M=[m_1\;m_2\;m_3]\in\SO$ with $m_1=\ee_1$. Then there is a unique angle $\alpha\in(-\pi,\pi]$ with
+$M=R_{x,\alpha}$.
+\end{lemma}
+
+\begin{proof}
+Orthonormality of the columns gives $m_1\T m_2=m_1\T m_3=0$, so the first component of $m_2$ and of $m_3$ vanishes:
+$m_2=(0,m_{22},m_{32})\T$, $m_3=(0,m_{23},m_{33})\T$. What remains of $M$ is the $2\times2$ block
+\begin{equation}
+N=\begin{bmatrix} m_{22} & m_{23}\\ m_{32} & m_{33}\end{bmatrix}
+=\begin{bmatrix} \ee_2\T m_2 & \ee_2\T m_3\\ \ee_3\T m_2 & \ee_3\T m_3\end{bmatrix}.
+\end{equation}
+Since $M\T M=I$ and $\det M=1$ with $m_1=\ee_1$, expanding $\det M$ along the first column gives $\det N=1$, while
+$N\T N=I_2$ comes from $M\T M=I$. So $N\in\mathrm{SO}(2)$, and every element of $\mathrm{SO}(2)$ is a plane
+rotation, $N=\begin{bmatrix} c_\alpha & -s_\alpha\\ s_\alpha & c_\alpha\end{bmatrix}$ for a unique
+$\alpha\in(-\pi,\pi]$. Therefore $M=R_{x,\alpha}$ with $(c_\alpha,s_\alpha)=(M_{22},M_{32})$, i.e.\
+$\alpha=\operatorname{atan2}(M_{32},M_{22})$.
+\end{proof}
+
+\paragraph{Step 4: assemble.}
+The translation parts of $R_{z,\theta}$ and $R_{x,\alpha}$ vanish, so
+\begin{align}
+\mathrm{Trans}_{z,d}\,\mathrm{Trans}_{x,a}
+&=\begin{bmatrix} I & (a,0,d)\T\\ 0\T & 1\end{bmatrix},\\
+R_{z,\theta}\,\mathrm{Trans}_{z,d}\,\mathrm{Trans}_{x,a}
+&=\begin{bmatrix} R_{z,\theta} & R_{z,\theta}(a,0,d)\T\\ 0\T & 1\end{bmatrix},\\
+R_{z,\theta}\,\mathrm{Trans}_{z,d}\,\mathrm{Trans}_{x,a}\,R_{x,\alpha}
+&=\begin{bmatrix} R_{z,\theta}R_{x,\alpha} & R_{z,\theta}(a,0,d)\T\\ 0\T & 1\end{bmatrix}.
+\label{eq:assembled}
+\end{align}
+Now \eqref{eq:M} gives $R_{z,\theta}R_{x,\alpha}=R_{z,\theta}M=R$, and
+\begin{equation}
+R_{z,\theta}\begin{bmatrix}a\\0\\d\end{bmatrix}
+= a\,R_{z,\theta}\ee_1 + d\,R_{z,\theta}\ee_3
+= a\,x_1 + d\,z_0 \;\overset{\eqref{eq:pform}}{=}\; p .
+\end{equation}
+Substituting into \eqref{eq:assembled} gives $R_{z,\theta}\mathrm{Trans}_{z,d}\mathrm{Trans}_{x,a}R_{x,\alpha}=A$,
+the claimed factorisation. Expanding the rotation product,
+\begin{equation}
+R_{z,\theta}R_{x,\alpha}
+=\begin{bmatrix} \ct & -\st & 0\\ \st & \ct & 0\\ 0&0&1\end{bmatrix}
+ \begin{bmatrix} 1&0&0\\ 0&\cA&-\sA\\ 0&\sA&\cA\end{bmatrix}
+=\begin{bmatrix} \ct & -\st\cA & \st\sA\\ \st & \ct\cA & -\ct\sA\\ 0 & \sA & \cA\end{bmatrix},
+\end{equation}
+and collecting \eqref{eq:pform} as last column reproduces Equation~(1) of the assignment:
+\begin{equation}
+A=\begin{bmatrix}
+\ct & -\st\cA & \st\sA & a\,\ct\\
+\st & \ct\cA & -\ct\sA & a\,\st\\
+0 & \sA & \cA & d\\
+0&0&0&1
+\end{bmatrix}.
+\label{eq:eq1}
+\end{equation}
+
+\begin{rmk}{\textbf{Remark (what the order means).}}
+Read \eqref{eq:assembled} left to right. Turn about $z_0$ by $\theta$ until the current $x$ sits on $x_1$; slide $d$
+along $z_0$ to the foot $Q$ of the common normal; slide $a$ along $x_1$ to reach $o_1$; tilt about $x_1$ by $\alpha$
+until the current $z$ sits on $z_1$. None of the four can be moved: $a$ measures along $x_1$ only once the
+$z$-rotation has put $x$ there, and $\alpha$ is a rotation about $x_1$ only once the $x$-translation has put the
+intermediate origin on that line. The same asymmetry puts $d$ in the third slot of the translation column while $a$
+is multiplied by $c_\theta$ and $s_\theta$.
+\end{rmk}
+
+\subsection{Uniqueness of $(\theta,a,d,\alpha)$}
+
+\begin{proposition}
+\label{prop:uniq}
+Let $A$ satisfy (DH1)--(DH2) and suppose
+\begin{equation*}
+A=R_{z,\theta}\mathrm{Trans}_{z,d}\mathrm{Trans}_{x,a}R_{x,\alpha}
+ =R_{z,\theta'}\mathrm{Trans}_{z,d'}\mathrm{Trans}_{x,a'}R_{x,\alpha'} .
+\end{equation*}
+Then $\theta\equiv\theta'\ (\mathrm{mod}\ 2\pi)$, $\alpha\equiv\alpha'\ (\mathrm{mod}\ 2\pi)$, $a=a'$ and $d=d'$.
+\end{proposition}
+
+\begin{proof}
+Compare the expanded form \eqref{eq:eq1} entry by entry.
+
+\emph{(i) $\theta$.} Only $\theta$ and $\alpha$ enter the rotation block, and its first column is
+\begin{equation}
+R\,\ee_1=\big(\ct,\;\st,\;0\big)\T ,
+\end{equation}
+independent of $a,d,\alpha$. Since the first column of $A$ is $R\ee_1=x_1$, we get
+$(\cos\theta',\sin\theta')=(\cos\theta,\sin\theta)$ and therefore $\theta'=\theta+2k\pi$; taking both angles in the
+same half-open interval of length $2\pi$ gives $\theta'=\theta$. No non-degeneracy assumption is needed, because the
+first column of the product never degenerates.
+
+\emph{(ii) $\alpha$.} With $\theta$ fixed, compare row 3 of the second and third columns of the rotation block:
+\begin{equation}
+A_{32}=\sin\alpha'=\sin\alpha,\qquad A_{33}=\cos\alpha'=\cos\alpha ,
+\end{equation}
+so $(\cos\alpha',\sin\alpha')=(\cos\alpha,\sin\alpha)$ and $\alpha'=\alpha$ in $(-\pi,\pi]$. Rows 1--2 of those
+columns impose nothing further, being functions of the already-fixed $\theta,\alpha$.
+
+\emph{(iii) $a$ and $d$.} Compare the last column of \eqref{eq:eq1}:
+\begin{equation}
+A_{14}=a'\ct=a\,\ct,\qquad A_{24}=a'\st=a\,\st,\qquad A_{34}=d'=d .
+\end{equation}
+The third equation gives $d'=d$. For $a$, multiply the first equation by $\ct$ and the second by $\st$ and add, using
+$\ct^2+\st^2=1$: $a'=A_{14}\ct+A_{24}\st=p\cdot x_1=a$. Multiplying rather than dividing keeps the argument valid when
+$\theta=\pm\pi/2$, where $\ct=0$.
+\end{proof}
+
+\begin{rmk}{\textbf{Remark (why both hypotheses are needed).}}
+Proposition~\ref{prop:uniq} says $(\theta,a,d,\alpha)\mapsto A$ is injective on the admissible set; with the
+construction of part~(1) it is a bijection, so the D--H parameters of a frame pair satisfying (DH1)--(DH2) are well
+defined and can be recovered from $A$ alone by the formulas of Steps 1--3. Neither hypothesis can be dropped. If (DH1)
+fails, $x_1$ has a non-zero $z_0$ component, and the first column of \eqref{eq:eq1} cannot have one, its third entry
+being always zero. If (DH2) fails, $p$ has a component along $x_1\times z_0$ that \eqref{eq:pform} cannot represent:
+take $R=I$, $p=(0,1,1)\T$, which satisfies (DH1) but not (DH2), and \eqref{eq:eq1} would demand $a\st=1$, $a\ct=0$, i.e.\
+$a=\pm1$, $\theta=\pm\pi/2$, contradicting $R\ee_1=\ee_1$.
+\end{rmk}
+
+% ================================================================ Q2
+\section{Two-link planar arm: Jacobian analysis}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.2,>=latex,font=\small]
+  % link 1 at 45 deg (3.6), link 2 at 75 deg (2.4)
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (45:3.6);
+  \coordinate (B) at ($(A)+(75:2.4)$);
+  \draw[->] (O)--(4.9,0) node[right,font=\footnotesize]{$x$};
+  \draw[->] (O)--(0,5.9) node[above,font=\footnotesize]{$y$};
+  \draw[ultra thick] (O)--(A);
+  \draw[ultra thick] (A)--(B);
+  % extended first link, for the measurement of theta_2
+  \draw[dashed,black!45] (A)--($(A)+(45:1.95)$);
+  % projections of o_2
+  \draw[dashed,black!45] (B)--($(B|-,0)$);
+  \draw[dashed,black!45] (0,4.863)--(B);
+  \draw[->,thick,blue!60!black] (1.25,0) arc (0:45:1.25);
+  \node[font=\footnotesize,blue!60!black] at (1.62,0.62) {$\theta_1$};
+  \draw[->,thick,blue!60!black] ($(A)+(45:1.05)$) arc (45:75:1.05);
+  \node[font=\footnotesize,blue!60!black,anchor=west] at ($(A)+(58:1.30)$) {$\theta_2$};
+  \node[font=\footnotesize,above left=-1pt] at ($(O)!0.5!(A)$) {$L_1$};
+  \node[font=\footnotesize,right=5pt] at ($(A)!0.30!(B)$) {$L_2$};
+  \fill (O) circle (2pt); \fill (A) circle (2pt); \fill (B) circle (2.2pt);
+  \node[font=\footnotesize,below left=-1pt] at (O) {$o_0$};
+  \node[font=\footnotesize,below] at ($(A)+(0,-0.22)$) {$o_1$};
+  \node[font=\footnotesize,right=3pt] at (B) {$o_2=(x,y)$};
+\end{tikzpicture}
+\caption{The 2-link planar arm at the given configuration ($\theta_1=45^\circ$, $\theta_2=30^\circ$): base $o_0$,
+elbow $o_1$, tool centre point $o_2$.}
+\end{figure}
+
+With $L_1=L_2=1\,\mathrm{m}$ and $(\theta_1,\theta_2)=(45^\circ,30^\circ)$ the forward kinematics is
+\begin{equation}
+f(\theta_1,\theta_2)=\begin{bmatrix} L_1c_1+L_2c_{12}\\ L_1s_1+L_2s_{12}\end{bmatrix},
+\label{eq:fk}
+\end{equation}
+with $c_1=s_1=\tfrac{\sqrt2}{2}$, $c_{12}=\cos75^\circ=\tfrac{\sqrt6-\sqrt2}{4}$ and
+$s_{12}=\sin75^\circ=\tfrac{\sqrt6+\sqrt2}{4}$.
+
+\subsection{Definition of the Jacobian: rows, columns, dimensions}
+
+For $n$ joints and a task map $f:\R^n\to\R^m$, the (geometric) Jacobian collects the first partial derivatives,
+\begin{equation}
+J(\theta)=\frac{\partial f}{\partial\theta}\in\R^{m\times n},\qquad
+J_{ij}=\frac{\partial f_i}{\partial\theta_j},
+\qquad\text{so that}\qquad
+\dot x = J(\theta)\,\dot\theta .
+\label{eq:defJ}
+\end{equation}
+It maps joint velocities to tool velocities. Being first order, it says nothing about positions and everything about the
+pose it is evaluated at: the same arm has a different Jacobian at every configuration, and the two spaces it connects
+are the tangent space of the configuration space and the task-velocity space $\R^m$.
+
+\paragraph{Dimensions.} The task is the planar position $f=(x,y)\T$, so $m=2$, and the arm has two revolute joints, so
+$n=2$:
+\begin{equation}
+J(\theta_1,\theta_2)\in\R^{2\times2}:\quad \boxed{\ \text{2 rows}\ \times\ \text{2 columns}\ } .
+\end{equation}
+In general $J$ is $m\times n$, e.g.\ $6\times6$ for a spatial arm with a full-pose task. Adding the tool orientation
+$\varphi=\theta_1+\theta_2$ as a third task coordinate would give a $3\times2$ Jacobian with third row $(1,1)$; the two
+position rows derived below would not change.
+
+\paragraph{Meaning of the rows.} Row $i$ holds $\partial f_i/\partial\theta_j$, $j=1,\dots,n$, i.e.\ the gradient of the
+$i$-th task coordinate. Applied to a joint-rate vector it returns how fast that coordinate moves, so a row is a
+functional on joint rates, not a vector in joint space. If a row is small compared with the others, or nearly parallel
+to another row, that task direction is poorly resolved by the arm. Rows carry task units per radian.
+
+\paragraph{Meaning of the columns.} Column $j$ is $\partial f/\partial\theta_j$: the tool velocity obtained by moving
+joint $j$ alone at unit rate. For a revolute joint it has a closed geometric form (both joints of the planar arm turn
+about $z_{j-1}=\ee_3$)
+\begin{equation}
+J_{:,j}=\Big[\,z_{j-1}\times\big(o_n-o_{j-1}\big)\Big]_{xy}
+=\begin{bmatrix} -(y_n-y_{j-1})\\ \phantom{-}(x_n-x_{j-1})\end{bmatrix},
+\label{eq:colgeom}
+\end{equation}
+a vector perpendicular to the line from joint $j$ to the tool, whose length is the distance
+$|o_n-o_{j-1}|$ ($=r=\|o_2\|$ for joint~1, $=L_2$ for joint~2). The columns are the unit actions the arm has: their
+span is the set of achievable tool velocities, of dimension $\rank J$, and the null space is the set of joint motions
+that move the tool nowhere. So the number of independent columns is the number of end-effector degrees of freedom at
+that pose, and a dependence among the columns is a kinematic singularity.
+
+\paragraph{Two consequences.} The transpose appears in statics, $\tau=J\T F$: columns act on forces, rows on joint
+torques, which is the dual of \eqref{eq:defJ}. And since $J$ enters the resolved-rate law $\dot\theta=J^{\dagger}\dot
+x_d$, the geometry of its rows and columns decides both whether a commanded tool velocity can be produced and how large
+the joint rates have to be.
+
+\subsection{Derivation and numerical evaluation}
+
+Differentiating \eqref{eq:fk} term by term (link~1 does not depend on $\theta_2$; $\theta_2$ enters only through
+$\theta_1+\theta_2$):
+\begin{equation}
+\frac{\partial x}{\partial\theta_1}=-L_1s_1-L_2s_{12},\qquad
+\frac{\partial x}{\partial\theta_2}=-L_2s_{12},\qquad
+\frac{\partial y}{\partial\theta_1}=\phantom{-}L_1c_1+L_2c_{12},\qquad
+\frac{\partial y}{\partial\theta_2}=\phantom{-}L_2c_{12},
+\end{equation}
+so that
+\begin{equation}
+J(\theta_1,\theta_2)=\begin{bmatrix}
+-L_1s_1-L_2s_{12} & -L_2s_{12}\\
+\phantom{-}L_1c_1+L_2c_{12} & \phantom{-}L_2c_{12}
+\end{bmatrix}.
+\label{eq:Jgen}
+\end{equation}
+With $L_1=L_2=1$, $c_1=s_1=\frac{\sqrt2}{2}$, $c_{12}=\frac{\sqrt6-\sqrt2}{4}\approx0.2588190$ and
+$s_{12}=\frac{\sqrt6+\sqrt2}{4}\approx0.9659258$, the first-column entries collapse to
+$\frac{\sqrt2}{2}+\frac{\sqrt6+\sqrt2}{4}=\frac{3\sqrt2+\sqrt6}{4}$, giving
+\begin{equation}
+J=\begin{bmatrix}
+-\dfrac{3\sqrt2+\sqrt6}{4} & -\dfrac{\sqrt6+\sqrt2}{4}\\[9pt]
+\phantom{-}\dfrac{\sqrt6+\sqrt2}{4} & \phantom{-}\dfrac{\sqrt6-\sqrt2}{4}
+\end{bmatrix}
+=\begin{bmatrix}
+-1.6730326 & -0.9659258\\
+\phantom{-}0.9659258 & \phantom{-}0.2588190
+\end{bmatrix}\ \big[\mathrm{m/rad}\big].
+\label{eq:Jnum}
+\end{equation}
+Its determinant is
+\begin{equation}
+\det J=J_{11}J_{22}-J_{12}J_{21}
+=-\frac{(3\sqrt2+\sqrt6)(\sqrt6-\sqrt2)}{16}+\frac{(\sqrt6+\sqrt2)^2}{16}
+=\frac{-4\sqrt3+\big(8+4\sqrt3\big)}{16}=\frac12 ,
+\label{eq:det}
+\end{equation}
+Using $(3\sqrt2+\sqrt6)(\sqrt6-\sqrt2)=3\sqrt{12}-6+6-\sqrt{12}=4\sqrt3$ and $(\sqrt6+\sqrt2)^2=8+4\sqrt3$, this agrees
+with the general identity $\det J=L_1L_2\sin\theta_2=\sin30^\circ=\tfrac12$.
+
+\paragraph{Cross-checks.} Formula \eqref{eq:colgeom} rebuilds \eqref{eq:Jnum}: the tool is at
+$(x,y)=(0.9659,\,1.6730)$, so column~1 is $(-1.6730,\,0.9659)\T$, and the elbow-to-tool vector is
+$(\cos75^\circ,\sin75^\circ)=(0.2588,0.9659)$, so column~2 is $(-0.9659,\,0.2588)\T$. A complex-step derivative of
+\eqref{eq:fk} matches \eqref{eq:Jnum} to $1.1\times10^{-16}$. Each column is perpendicular to its joint-to-tool vector,
+as a revolute joint demands, and column~2 has length $L_2=1$.
+
+\subsection{Pseudo-inverse and the Moore--Penrose conditions}
+
+Since $\det J=\tfrac12\neq0$, $J$ is square and nonsingular, so the pseudo-inverse is the ordinary inverse, taken from
+the adjugate:
+\begin{equation}
+\begin{aligned}
+J^{\dagger}=J^{-1}&=\frac{1}{\det J}\begin{bmatrix} J_{22} & -J_{12}\\ -J_{21} & J_{11}\end{bmatrix}
+=2\begin{bmatrix} \phantom{-}0.2588190 & 0.9659258\\ -0.9659258 & -1.6730326\end{bmatrix}\\[2pt]
+&=\begin{bmatrix}
+\phantom{-}0.5176381 & \phantom{-}1.9318517\\
+-1.9318517 & -3.3460652
+\end{bmatrix}\ \big[\mathrm{rad/m}\big].
+\end{aligned}
+\label{eq:Jinv}
+\end{equation}
+The same matrix follows from the closed form for the 2-link arm,
+\begin{equation}
+J^{-1}=\frac{1}{L_1L_2s_2}\begin{bmatrix} L_2c_{12} & L_2s_{12}\\ -(L_1c_1+L_2c_{12}) & -(L_1s_1+L_2s_{12})\end{bmatrix},
+\label{eq:Jinvgen}
+\end{equation}
+which for $L_1=L_2=1$, $s_2=\tfrac12$ reads $2\big[\begin{smallmatrix}0.2588&0.9659\\-0.9659&-1.6730\end{smallmatrix}\big]$,
+identical to \eqref{eq:Jinv}. Note that $J^{\dagger}\neq J\T$ here, $J$ being far from orthogonal:
+$J\T J=\begin{bmatrix}3.7321&1.8660\\1.8660&1.0000\end{bmatrix}\neq I$, with diagonal entries $r^2=2+2\cos30^\circ$ and
+$L_2^2$.
+
+\paragraph{The four Moore--Penrose conditions.} For a nonsingular square matrix $JJ^{\dagger}=JJ^{-1}=I_2$ and
+$J^{\dagger}J=J^{-1}J=I_2$, so substituting:
+\begin{align}
+JJ^{\dagger}J &= I_2\,J=J, &
+J^{\dagger}JJ^{\dagger} &= I_2\,J^{\dagger}=J^{\dagger},\\
+(JJ^{\dagger})\T &= I_2\T=I_2=JJ^{\dagger}, &
+(J^{\dagger}J)\T &= I_2\T=I_2=J^{\dagger}J .
+\end{align}
+All four hold, and at full rank on a square matrix they hold trivially: once $JJ^{\dagger}=I_2$ is given, the definition
+has nothing left to say. Numerically, with $J$ from \eqref{eq:Jnum} and $J^{\dagger}$ from \eqref{eq:Jinv},
+\begin{equation}
+\big\|JJ^{\dagger}J-J\big\|_\infty,\quad
+\big\|J^{\dagger}JJ^{\dagger}-J^{\dagger}\big\|_\infty,\quad
+\big\|(JJ^{\dagger})\T-JJ^{\dagger}\big\|_\infty,\quad
+\big\|(J^{\dagger}J)\T-J^{\dagger}J\big\|_\infty
+\;\le\;10^{-12},
+\end{equation}
+indeed $JJ^{\dagger}=J^{\dagger}J=I_2$ to machine precision, and \eqref{eq:Jinv} matches
+\texttt{numpy.linalg.pinv}$(J)$ to $8.9\times10^{-16}$.
+
+\begin{rmk}{\textbf{Remark (what the conditions mean).}}
+$JJ^{\dagger}$ is the orthogonal projector onto $\operatorname{range}(J)$ and $J^{\dagger}J$ the orthogonal projector
+onto $\operatorname{range}(J\T)$, the row space. Conditions 3--4 say these projectors are symmetric, i.e.\ orthogonal
+and not oblique; conditions 1--2 say $J^{\dagger}$ inverts $J$ on those subspaces. When $J$ is singular the unique
+matrix satisfying all four is $J^{\dagger}=V\Sigma^{+}U\T$ from the SVD $J=U\Sigma V\T$, and it gives the minimum-norm
+least-squares joint velocity: among all joint rates that reproduce the achievable part of $\dot x$, the one of smallest
+$\|\dot\theta\|$. For this arm at $\theta_2=30^\circ$ the singular values are $\sigma=(2.1630,\,0.2312)$, so a commanded
+tool velocity in the weak direction is amplified by $1/\sigma_{\min}\approx4.3$ in joint space, which is the first sign
+of the ill-conditioning taken up next.
+\end{rmk}
+
+\subsection{Singular configurations}
+
+A configuration is \emph{singular} when $J$ drops rank, $\rank J<\min(m,n)=2$; for this square $2\times2$ Jacobian that
+is equivalent to $\det J=0$. By \eqref{eq:det} and the general identity,
+\begin{equation}
+\det J(\theta_1,\theta_2)=L_1L_2\sin\theta_2=0
+\quad\Longleftrightarrow\quad
+\boxed{\ \theta_2\in\{0,\ \pi\}\ (\mathrm{mod}\ 2\pi)\ }
+\label{eq:sing}
+\end{equation}
+for $L_1,L_2>0$. The set itself is easy to describe.
+
+The singular set does not depend on $\theta_1$ or on the individual link lengths. That has to be so: rotating the whole
+arm about the base rotates the task space with it. Geometrically the set is the workspace boundary itself, the circles
+$r=L_1+L_2$ (fully stretched, $\theta_2=0$) and $r=|L_1-L_2|$ (fully folded, $\theta_2=\pi$), where
+$r=\|o_2\|=\sqrt{L_1^2+L_2^2+2L_1L_2\cos\theta_2}$; for $L_1=L_2$ the inner circle shrinks to the point $r=0$ at the
+base. Both cases are the collinear ones, links parallel ($\theta_2=0$) or antiparallel ($\theta_2=\pi$), which is why
+the two columns of $J$ become dependent: both joints can only push the tool along one line, one direction of motion is
+lost, and the arm has one instantaneous degree of freedom instead of two.
+
+\paragraph{Case $\theta_2=0$ (stretched).} The tool sits on the outer boundary at $r=L_1+L_2=2\,\mathrm{m}$ and radially
+outward motion is impossible. The columns are parallel,
+$J_{:,1}=\frac{L_1+L_2}{L_2}J_{:,2}=2J_{:,2}$ for equal links, so $\rank J=1$. The range space is the single tangential
+direction $\operatorname{span}\{(-s_1,c_1)\T\}$ and the left null vector is the radial unit vector $(c_1,s_1)\T$: no
+tool velocity with a radial component can be produced. Dually, through $\tau=J\T F$, a purely radial tool force
+requires zero joint torque, so the arm cannot hold radial load at the boundary. The null space is one-dimensional: with
+$J=\begin{bmatrix}-(L_1+L_2)s_1 & -L_2s_1\\ (L_1+L_2)c_1 & L_2c_1\end{bmatrix}$,
+\begin{equation}
+J\dot\theta=0\ \Longrightarrow\ (L_1+L_2)\dot\theta_1=-L_2\dot\theta_2
+\ \Longrightarrow\ \dot\theta\propto\big(L_2,\;-(L_1+L_2)\big)\T\overset{L_i=1}{=}\big(1,\,-2\big)\T ,
+\end{equation}
+i.e.\ swinging the shoulder forward while folding the elbow backward leaves the tool instantaneously fixed. That is the
+radial direction going missing at full extension.
+
+\paragraph{Case $\theta_2=\pi$ (folded).} The links are antiparallel and the tool sits at $r=|L_1-L_2|$, the base itself
+when $L_1=L_2$. Then $o_2=o_0$ and the first column $J_{:,1}=(-(y_2-y_0),\,x_2-x_0)\T$ vanishes identically, so joint~1
+alone moves nothing. For equal links $J=\begin{bmatrix}0&s_1\\0&-c_1\end{bmatrix}$, still of rank~1, both columns along
+$(s_1,-c_1)\T$; the sign flip relative to $\theta_2=0$ is real, the tangential directions of the two links now oppose
+each other. The null space is $\dot\theta\propto(L_2,\,L_1-L_2)\T=(1,0)\T$: turning the shoulder with the elbow locked
+keeps the tool at the base. Here the self-motion is continuous, the arm spinning as a rigid body about the tool, not
+merely instantaneous.
+
+\paragraph{Numerical manifestations.} As $\theta_2\to\{0,\pi\}$, $\sigma_{\min}\to0$ and
+\begin{equation}
+\kappa(J)=\frac{\sigma_{\max}}{\sigma_{\min}}\to\infty,\qquad
+w=\sqrt{\det(JJ\T)}=|\det J|=L_1L_2\,|\sin\theta_2|\to0\ \ (\text{manipulability}),
+\end{equation}
+so $J^{\dagger}=V\Sigma^{+}U\T$ blows up: a bounded commanded tool velocity can demand unbounded joint rates (radially
+at full stretch, infinite $\dot\theta$), and poses close to singular are numerically worthless. The pose in this problem
+has $\theta_2=30^\circ$, so $|\sin\theta_2|=\tfrac12$, $w=0.5$ and $\kappa=9.36$: well conditioned, and a full
+$30^\circ$ away from the outer singularity, even though the tool radius $r=2\cos15^\circ=1.9319\,\mathrm{m}$ is only
+$6.8\,\mathrm{cm}$ inside the boundary $r=2\,\mathrm{m}$. Distance to the boundary in Cartesian space is therefore a bad
+measure of conditioning; the link alignment $\theta_2$ is the right one. The usual remedy is the damped pseudo-inverse
+$J^{\dagger}_{\lambda}=J\T(JJ\T+\lambda^2I)^{-1}$, which stays bounded and pays for it in accuracy.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{@{}L{1.3cm}L{5.9cm}L{8.1cm}@{}}
+\toprule
+$\theta_2$ & geometry & Jacobian (equal links, $\theta_1$ arbitrary) \\
+\midrule
+$0$ & stretched, $r=L_1+L_2$ (outer boundary) & rank 1; columns $\parallel(-s_1,c_1)\T$; null $(1,-2)\T$ \\
+$\pi$ & folded, $r=|L_1-L_2|$ (inner boundary) & rank 1; $J_{:,1}=0$; null $(1,0)\T$ \\
+$\pm\pi/2$ & square elbow & rank 2; $\det J=\pm1$; $w=1$ (maximal manipulability) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ================================================================ Q3
+\section{One-DOF planar arm: dynamics}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.15,>=latex,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (E) at (40:4.2);
+  \coordinate (C) at (40:2.1);
+  \draw[thick] (O)--(E);
+  \draw[->] (O)--(5.0,0) node[right,font=\footnotesize]{$x$};
+  \draw[->,thick,blue!60!black] (1.40,0) arc (0:40:1.40);
+  \node[font=\footnotesize,blue!60!black] at (1.06,0.36) {$\theta$};
+  \node[font=\footnotesize,above left=-1pt] at (40:3.0) {$L$};
+  \draw[->,thick] (C)--($(C)+(0,-0.95)$) node[right=1pt,font=\footnotesize]{$mg$};
+  \node[font=\footnotesize,above left=-1pt] at (C) {$C$};
+  \draw[->,thick,red!70!black] (55:0.66) arc (55:118:0.66);
+  \node[font=\footnotesize,red!70!black] at (150:0.92) {$\tau$};
+  \fill (O) circle (2pt); \fill (C) circle (1.8pt);
+  \node[font=\footnotesize,below left=-1pt] at (O) {$O$};
+\end{tikzpicture}
+\caption{Free-body picture. Gravity acts along $-y$; $\theta$ is measured from the horizontal $+x$ axis, positive
+counter-clockwise, so the centre of mass is at $r_c=\frac{L}{2}(\cos\theta,\sin\theta)$ and $\tau$ is the actuator
+torque applied at the joint.}
+\end{figure}
+
+\paragraph{Assumptions and conventions.} The link is a uniform rigid rod of length $L$ and mass $m$, with moment of
+inertia $I_c=\frac{1}{12}mL^2$ about its centre of mass, the axis being normal to the plane of motion. It turns in the
+vertical plane about a fixed frictionless revolute joint at $O$, and gravity $g$ points along $-\ee_2$. As in
+Figure~2, $\theta$ is measured from the horizontal and is positive counter-clockwise. The convention matters: measured
+from the vertical instead, every $\cos\theta$ below would become $\sin\theta$.
+
+With the rotating basis $e_r=(\cos\theta,\sin\theta)\T$, $e_\theta=(-\sin\theta,\cos\theta)\T$ (so
+$\dot e_r=\dot\theta e_\theta$, $\dot e_\theta=-\dot\theta e_r$) and $\ell=\frac{L}{2}$, the centre of mass is at
+$r_c=\ell e_r$, hence
+\begin{equation}
+v_c=\ell\dot\theta\,e_\theta,\qquad
+a_c=\ell\ddot\theta\,e_\theta-\ell\dot\theta^2\,e_r .
+\label{eq:ac}
+\end{equation}
+
+\subsection{Newton--Euler formulation}
+
+\paragraph{Newton's equation (translation of the centre of mass).} The external forces are the joint reaction $R$ at
+$O$ and gravity $-mg\,\ee_2$ at $C$. With \eqref{eq:ac},
+\begin{equation}
+R - mg\,\ee_2 = m a_c = m\ell\ddot\theta\,e_\theta - m\ell\dot\theta^2\,e_r .
+\end{equation}
+Writing $\ee_2=\sin\theta\,e_r+\cos\theta\,e_\theta$, since $\ee_2\cdot e_r=\sin\theta$ and
+$\ee_2\cdot e_\theta=\cos\theta$, and collecting components,
+\begin{equation}
+R=\underbrace{\big(mg\sin\theta-m\ell\dot\theta^2\big)}_{\text{radial}}\;e_r
++\underbrace{\big(m\ell\ddot\theta+mg\cos\theta\big)}_{\text{tangential}}\;e_\theta .
+\label{eq:R}
+\end{equation}
+The radial part carries the centripetal term and the radial part of gravity; the tangential part is what the joint has
+to supply to accelerate the centre of mass against the tangential component of gravity. Note that $R$ is not what the
+actuator provides. The actuator provides the moment $\tau$ about $O$.
+
+\paragraph{Euler's equation (rotation about the centre of mass).} About $C$, gravity has no moment (it acts there) and
+two things remain: the reaction $R$, applied at $-\ell e_r$ relative to $C$, and the actuator torque $\tau$. With the
+planar cross product $u\times v=u_xv_y-u_yv_x$ and $e_r\times e_\theta=1$,
+\begin{equation}
+M_C=\tau+\big(-\ell e_r\big)\times R=\tau-\ell\,\big(e_r\times R\big)
+=\tau-\ell\,R_\theta=\tau-\ell\big(m\ell\ddot\theta+mg\cos\theta\big),
+\end{equation}
+so $M_C=I_c\ddot\theta$ reads $\tau-\ell(m\ell\ddot\theta+mg\cos\theta)=I_c\ddot\theta$, i.e.
+\begin{equation}
+\boxed{\ \tau=\Big(I_c+m\ell^2\Big)\ddot\theta+mg\ell\cos\theta
+=\frac{mL^2}{3}\,\ddot\theta+\frac{mgL}{2}\cos\theta\ }
+\label{eq:tau1}
+\end{equation}
+using $I_c=\frac{1}{12}mL^2$, $\ell=\frac{L}{2}$ and $I_c+m\ell^2=\big(\frac{1}{12}+\frac14\big)mL^2=\frac13mL^2$ by the
+parallel-axis theorem, or directly $I_O=\int_0^L\frac{m}{L}s^2\D s=\frac13mL^2$.
+
+\paragraph{Independent check: moments about the fixed pivot.} About $O$ the reaction drops out, since it acts there, and
+only $\tau$ and gravity are left:
+\begin{equation}
+\tau+\big(\ell e_r\big)\times\big(-mg\,\ee_2\big)=I_O\ddot\theta
+\quad\Longrightarrow\quad
+\tau-mg\ell\cos\theta=\tfrac13mL^2\ddot\theta ,
+\end{equation}
+since $(\ell e_r)\times(-mg\ee_2)=-\ell mg\,(e_r\times\ee_2)=-\ell mg\cos\theta$. This reproduces \eqref{eq:tau1}, and
+the reason the two routes agree is visible here: the moment of $R$ about $C$ in the first route is what turns $I_c$ into
+$I_O$.
+
+\subsection{Lagrangian formulation}
+
+Take the horizontal line through $O$ as the zero of potential energy. The kinetic energy comes either from the rigid-body
+formula,
+\begin{equation}
+E_k=\tfrac12 I_O\dot\theta^2=\tfrac16 mL^2\dot\theta^2 ,
+\end{equation}
+or by integrating over the link, which is a check and shows $I_O$ once more: a mass element $\D m=\frac{m}{L}\D s$ at
+distance $s$ from $O$ moves with speed $s\dot\theta$, so
+\begin{equation}
+E_k=\int_0^L \tfrac12\big(s\dot\theta\big)^2\frac{m}{L}\D s
+=\frac{m\dot\theta^2}{2L}\int_0^L s^2\D s
+=\frac{m\dot\theta^2}{2L}\cdot\frac{L^3}{3}=\frac16mL^2\dot\theta^2 . \checkmark
+\end{equation}
+The potential energy is that of the centre of mass, at height $y_c=\ell\sin\theta$, so
+\begin{equation}
+E_p=mg\,\ell\sin\theta=\frac{mgL}{2}\sin\theta .
+\end{equation}
+The Lagrangian is then
+\begin{equation}
+\mathcal{L}=E_k-E_p=\frac16mL^2\dot\theta^2-\frac{mgL}{2}\sin\theta ,
+\end{equation}
+and its partials are
+\begin{equation}
+\frac{\partial\mathcal{L}}{\partial\dot\theta}=\frac13mL^2\dot\theta,\qquad
+\frac{\D}{\D t}\frac{\partial\mathcal{L}}{\partial\dot\theta}=\frac13mL^2\ddot\theta,\qquad
+\frac{\partial\mathcal{L}}{\partial\theta}=-\frac{mgL}{2}\cos\theta .
+\end{equation}
+The Euler--Lagrange equation for the actuated coordinate,
+$\tau=\frac{\D}{\D t}\frac{\partial\mathcal{L}}{\partial\dot\theta}-\frac{\partial\mathcal{L}}{\partial\theta}$, gives
+\begin{equation}
+\boxed{\ \tau=\frac{mL^2}{3}\,\ddot\theta+\frac{mgL}{2}\cos\theta\ }
+\label{eq:tau2}
+\end{equation}
+which is \eqref{eq:tau1} again. In the standard manipulator form
+$M(\theta)\ddot\theta+C(\theta,\dot\theta)\dot\theta+G(\theta)=\tau$, this reads
+\begin{equation}
+M(\theta)=\frac{mL^2}{3},\qquad C(\theta,\dot\theta)=0,\qquad G(\theta)=\frac{mgL}{2}\cos\theta .
+\label{eq:std}
+\end{equation}
+
+\subsection{Remarks on the two formulations}
+
+\begin{itemize}
+\item \emph{Consistency.} Both routes give the same $\tau(\theta,\ddot\theta)$. The Lagrangian one never brings in the
+joint reaction, which is the quantity that makes the Newton--Euler bookkeeping delicate; the Newton--Euler
+one, conversely, hands over the reaction \eqref{eq:R} for free.
+\item \emph{Energy balance.} Multiplying \eqref{eq:tau2} by $\dot\theta$ gives
+$\tau\dot\theta=\frac{\D}{\D t}\big(\frac16mL^2\dot\theta^2+\frac{mgL}{2}\sin\theta\big)=\dot E_k+\dot E_p$, i.e.\ the
+actuator power equals the rate of change of total mechanical energy, as it must in a frictionless system.
+\item \emph{Gravity term.} $G(\theta)=\frac{mgL}{2}\cos\theta$ is largest at $\theta=0$, where the link is horizontal
+and the lever arm longest ($G=\frac{mgL}{2}$), vanishes at $\theta=\pm90^\circ$, where the link is vertical and the line
+of action passes through the pivot, and changes sign below the horizontal, since gravity then pulls the link the other
+way. The static holding torque is just $\tau=G(\theta)$. With $\theta$ measured from the vertical the same physics
+would read $G=\frac{mgL}{2}\sin\theta$.
+\item \emph{Structure.} One degree of freedom leaves no Coriolis or centrifugal terms ($C=0$) and a constant $M$
+($\dot M=0$), so the model is a rigid body in a potential field, with the configuration dependence of the gravity torque
+as its only nonlinearity.
+\end{itemize}
+
+% ================================================================ appendix
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{(\arabic{subsection})}
+\section{Numerical and symbolic verification}
+
+Every closed-form result above was checked independently in Python (\texttt{sympy} for exact algebra, \texttt{numpy}
+for numerics). The table lists what was tested and what came out.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{@{}L{6.6cm}L{3.6cm}L{5.0cm}@{}}
+\toprule
+\textbf{Check} & \textbf{Method} & \textbf{Outcome} \\
+\midrule
+$R_{z,\theta}\mathrm{Trans}_{z,d}\mathrm{Trans}_{x,a}R_{x,\alpha}$ equals Eq.~(1) & symbolic difference & identically $0$ \\
+(DH1) holds automatically in the factorisation & 2000 random DH frames & $x_1\T z_0=0$ in all \\
+$(\theta,a,d,\alpha)$ from $A$ rebuilds $A$ & formulas of Steps 1--3 & max error $4.4\times10^{-16}$ \\
+uniqueness of $(\theta,a,d,\alpha)$ & 371 restarts, least-squares fit & no alien parameter set \\
+$J$ from partials vs.\ geometric columns & formula \eqref{eq:colgeom} & exact agreement \\
+$J$ from partials vs.\ numerical derivative & complex step, $h=10^{-20}$ & diff $1.1\times10^{-16}$ \\
+$\det J=L_1L_2\sin\theta_2$ & symbolic and numeric & $\tfrac12$ ($=\sin30^\circ$) \\
+$J^{\dagger}$ from adjugate vs.\ \texttt{pinv} & numeric & diff $8.9\times10^{-16}$ \\
+four Moore--Penrose conditions & symbolic ($JJ^{\dagger}=I$), residuals & $\le10^{-12}$ \\
+singular set & symbolic $\det J$, random scans, SVD & $\theta_2\in\{0,\pi\}$ only \\
+$\sigma,\kappa,w$ at the given pose & SVD of $J$ & $2.1630,\ 0.2312$; $\kappa=9.36$; $w=0.5$ \\
+left null vector at $\theta_2=0$ & null space of $J\T$ & $(0.7071,0.7071)\T$ (radial) \\
+$\tau$ Newton--Euler vs.\ Lagrange & symbolic difference of \eqref{eq:tau1}, \eqref{eq:tau2} & identically $0$ \\
+$E_k$ rigid body vs.\ integral over the link & symbolic integration & $\tfrac16mL^2\dot\theta^2$ both \\
+energy balance & $\frac{\D}{\D t}(E_k+E_p)-\tau\dot\theta$ & identically $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent All identities were checked symbolically (\texttt{sympy}, exact arithmetic, so a zero residual is a proof) and
+numerically in double precision. Residuals quoted as $\le10^{-12}$ are at the level of round-off; each row compares two
+independent computations of the same quantity.
+
+\end{document}

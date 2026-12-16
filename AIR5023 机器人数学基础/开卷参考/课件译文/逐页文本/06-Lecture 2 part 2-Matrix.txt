@@ -1,0 +1,510 @@
+[[第 1 页]]
+
+1 Representations of Vectors, Matrix Representation
+2 Eigenvalues and Eigenvectors
+
+[[第 2 页]]
+
+Basis and Representations of Vectors
+Definition
+Let (X , F) be a vector space with basis v := {v 1 , v 2 ,
+write x ∈ X as a unique linear combination of the basis vectors,
+x = α1 v 1 +
+ 
+α1
+ α2 
+ 
+[x]v :=  .  ∈ F n
+ .. 
+αn
+is the representation of x with respect to the basis v.
+
+[[第 3 页]]
+
+Deal with Vectors as if They were n-tuples
+Example
+Take F = R and X = R2×2 . Compute the representation of
+[ ]
+2 3
+x=
+5 8
+using [bases: ] [ ] [ ] [ ]
+1 1 0 2 0 1 3 0 1 4 0 0
+w = ,w = ,w = ,w =
+0 0 1 0 −1 1 0 1
+Everything has its coordinates in the space!
+
+[[第 4 页]]
+
+Change of Bases
+Question: Let {u 1 ,
+(X , F). What is the relation between [x]u and [x]ū ?
+
+[[第 5 页]]
+
+Change of Bases
+Question: Let {u 1 ,
+(X , F). What is the relation between [x]u and [x]ū ?
+Theorem
+There exists an invertible matrix P, with coefficients in F, such
+that ∀x ∈ (X , F), [x]ū = P[x]u , where P = [P1 P2 · · · Pn ]
+and its i th column is given by Pi := [u i ]ū ∈ F n , and [u i ]ū is the
+representation of u i with respect to ū.
+Similarly, there exists an invertible matrix
+P̄ = [P̄1 P̄2 · · · P̄n ] with P̄i = [ū i ]u , the presentation of ū i
+with respect to u, and
+P · P̄ = P̄ · P = I
+
+[[第 6 页]]
+
+Still Refer to this Example
+Consider a conventional right-handed Cartesian coordinate system
+XYZ . Now we transform it to a new coordinate system X ′ Y ′ Z ′ by
+rotating the coordinate axes through an angle θ about the z-axis. Let
+P be a point (x, y, z) in the first coordinate system. What is P’s
+coordinate (x ′ , y ′ , z ′ ) in X ′ Y ′ Z ′ ?
+
+[[第 7 页]]
+
+Question Let {u1 , · · · , un } and {u1 , · · · , un } be two bases for (X , F). Is there a relation between [x]u and [x]u ? There is, via the
+change of basis matrix.
+Proof of the Theorem
+Theorem
+⇥ 2.40 There ⇤exists an invertible matrix P , with coefficients in F, such that 8x 2 (X , F), [x]u = P [x]u , where, P =
+P1 P2 · · · Pn and its ith column is given by Pi := [ui ]u 2 F n , and [ui ]u is the representation of ui with respect to u.
+⇥ ⇤
+Similarly, there exists an invertible matrix P = P 1 P 2 · · · P n with P i =[ui ]u , the representation of ui with respect to u,
+and P · P = P · P = I.
+Proof: We can express x 2 X in terms of both bases, x = ↵1 u1 + · · · + ↵n un = ↵1 u1 + · · · + ↵n un , so that
+2 3 2 3
+↵1 ↵1
+6 ↵2 7 6 ↵2 7
+6 7 6 7
+↵ := 6 . 7 := [x]u and ↵ := 6 . 7 = [x]u
+4 .. 5 4 .. 5
+↵n ↵n
+From the linearity of the representation operation,
+hX
+n i n
+X n
+X
+↵ := [x]u = ↵ i ui = ↵i [ui ]u = ↵i Pi = P ↵. (2.1)
+u
+i=1 i=1 i=1
+Therefore, ↵ := P ↵ = P [x]u . Similarly,
+hX
+n i n
+X n
+X
+↵ = [x]u = ↵ i ui = ↵i [ui ]u = ↵i P i = P ↵, (2.2)
+u
+i=1 i=1 i=1
+yielding ↵ = P ↵. Combining (2.1) and (2.2) gives ↵ = P P ↵ and ↵ = P P ↵. Because this holds for all x, and hence for all ↵ =
+and ↵, we deduce P P = P P = I.
+In conclusion, P is the inverse of P (P = P 1
+). ⌅
+Example 2.41 For F = R and X = R2⇥2 , find the change of basis matrices. . . .
+⇢   
+1 0 0 1 0 0 0 0 School of Science and Engineering
+u= , , ,
+0 0
+
+[[第 8 页]]
+
+Representations of Vectors, Matrix [x]u =
+↵ =Representation ↵ i ui = ↵i [ui ]u Eigenvalues
+= i =Eigenvectors
+↵i Pand P ↵,
+u
+i=1 i=1 i=1
+g ↵ = P ↵. Combining (2.1) and (2.2) gives ↵ = P P ↵ and ↵ = P P ↵. Because this holds for
+we deduce P P = P P = I.
+clusion, P is the inverse of P (P = P 1
+).
+Example
+ple 2.41 For F = R and X = R2⇥2 , find the change of basis matrices.
+⇢   
+1 0 0 1 0 0 0 0
+u= , , ,
+0 0 0 0 1 0 0 1
+⇢   
+1 0 0 1 0 1 0 0
+u= , , ,
+0 0 1 0 1 0 0 1
+on: We have following relations:
+↵ = P ↵, Pi = [ui ]u , ↵ = P ↵, P i = [ui ]u
+1 1
+P = P, P =P
+lly, one computes the easier of P and P , and then computes the other by matrix inversion. For
+te P because the required representations can be computed by inspection.
+2
+3 2
+3
+
+[[第 9 页]]
+
+Linear Operators
+Definition
+Let (X , F) and (Y, F) be vector spaces. L : X → Y is a linear
+operator if for all x, z ∈ X , α, β ∈ F ,
+L(αx + βz) = αL(x) + βL(z)
+• L(x + z) = L(x) + L(z)
+• L(αx) = αL(x)
+
+[[第 10 页]]
+
+Examples for Linear Operators
+Example
+(a) Let A be an n × m matrix with coefficients in F . Show that
+L : F m → F n by L(x) = Ax, is a linear operator.
+(b) Let X = { polynomials of degree ≤ 3}, F = R, Y = X . Show that
+L : X → Y by p ∈ X , L(p) := dt
+d
+p(t), is a linear operator.
+
+[[第 11 页]]
+
+Examples for Linear Operators
+Example
+(a) Let A be an n × m matrix with coefficients in F . Show that
+L : F m → F n by L(x) = Ax, is a linear operator.
+(b) Let X = { polynomials of degree ≤ 3}, F = R, Y = X . Show that
+L : X → Y by p ∈ X , L(p) := dt
+d
+p(t), is a linear operator.
+Solution:
+(a) L(αx + βz) := A(αx + βz) = αAx + βAz =: αL(x) + βL(z).
+d d d
+(b) From Calculus, we note that dt (αp(t) + βq(t)) = α dt p(t) + β dt q(t), and
+hence the result.
+
+[[第 12 页]]
+
+Matrix Representation
+Definition
+Let (X , F) and (Y, F) be finite dimensional vector spaces, and
+L : X → Y be a linear operator.
+{ A }matrix representation
+{ of L} with
+respect to a basis u := u 1 ,
+Y is an n × m matrix A, with coefficients in F, such that
+∀x ∈ X , [L(x)]v = A[x]u .
+
+[[第 13 页]]
+
+Matrix Representation
+Definition
+Let (X , F) and (Y, F) be finite dimensional vector spaces, and
+L : X → Y be a linear operator.
+{ A }matrix representation
+{ of L} with
+respect to a basis u := u 1 ,
+Y is an n × m matrix A, with coefficients in F, such that
+∀x ∈ X , [L(x)]v = A[x]u .
+Theorem
+Let (X , F) and (Y, F) be { 1finite dimensional
+} vector spaces, L : X → Y
+a linear
+{ operator, } u := u ,
+a basis for X and
+v := [ v 1 ,
+] for Y, then L has a matrix representation
+A = A1 · · · Am , where the i th column of A is given by
+Ai := [L (u i )]v , 1 ≤ i ≤ m.
+
+[[第 14 页]]
+
+Proof
+Proof: x ∈ X , we write x = α1 u 1 + · · · + αm u m so that its representation is
+ 
+α1
+ α2 
+ 
+[x]u =  .  ∈ Fm
+
+ . 
+αm
+As in the theorem, we define
+[ ( )]
+i
+Ai = L u , 1 ≤ i ≤ m.
+v
+Using linearity ( )
+1 m
+L(x) = L α1 u + · · · + αm u
+( ) ( m)
+1
+= α1 L u + · · · + αm L u .
+Hence, computing representations, we have
+[ ( ) ( m )]
+1
+[L(x)]v = α1 L u + · · · + αm L u
+v
+[ ( )] [ ( m )]
+1
+= α1 L u + · · · + αm L u v
+v
+= α1 A1 + · · · + αm Am
+ 
+α1
+ α2 
+[ ] 
+= A1 A2 ··· Am  .  = A[x]u .
+ . 
+ . 
+αm
+
+[[第 15 页]]
+
+Example of Matrix Represnetation
+Example
+( )
+Let (X , F) = R2 , R , and define L : R2 → R2 by [ ]
+1
+L (e1 ) = 3e1 + 4e2 , L (e2 ) = −e1 + 6e2 , where e1 = and
+[ ] 0
+0
+e2 = are the canonical basis elements.
+1
+(a) What is the matrix representation of L with respect to {e1 , e2 } ?
+{ }
+(b) What is the matrix representation of L with respect to v 1 , v 2
+where v 1 = e1 + e2 , v 2 = 3e1 − 4e2 ?
+
+[[第 16 页]]
+
+Solution
+(a) Let A = matrix representation of L. Then the i th column of
+A = [L (ei )]{e1 ,e2 } . Hence,
+[ ]
+3
+[L (e1 )]{e1 ,e2 } =
+4
+[ ]
+−1
+[L (e2 )]{e1 ,e2 } =
+6
+[ ]
+3 −1
+=⇒ A = .
+4 6
+
+[[第 17 页]]
+
+Solution
+(b)
+
+L v 1 = L (e1 + e2 ) = 2e1 + 10e2
+
+L v = L (3e1 − 4e2 ) = 13e1 − 12e2
+2
+ 
+L v 1 {v 1 ,v 2 } = ? To find it, write
+        
+2 1 3 1 3 ā11
+= ā11 +ā21 =
+10 1 −4 1 −4 ā12
+| {z } | {z }
+v1 v2
+   
+ā11 1 38
+=⇒ =
+ā12 7 −18
+Similarly      
+13 1 3
+= ā12 + ā22
+−12 1 −4
+   
+ā12 1 16
+=⇒ =
+ā22 7 25
+and hence  
+1 38 16
+Ā = .
+7 −8 25 . . .
+
+[[第 18 页]]
+
+Proposition
+{ , 1F) be an }
+Let (X finite dimensional
+{ 1 vector} space, with bases
+u := u ,
+n
+identity operator, that is, ∀x ∈ X , L(x) := Id(x) := x. Then the
+matrix representation of L is the change of basis matrix.
+
+[[第 19 页]]
+
+Proposition
+{ , 1F) be an }
+Let (X finite dimensional
+{ 1 vector} space, with bases
+u := u ,
+n
+identity operator, that is, ∀x ∈ X , L(x) := Id(x) := x. Then the
+matrix representation of L is the change of basis matrix.
+That is, essentially, change of basis within the same
+vector space.
+Proof: [L(x)]v = A[x]u ⇐⇒ [Id(x)]v = A[x]u
+⇐⇒ [x]v = A[x]u ⇐⇒ A = P the change of basis matrix.
+
+[[第 20 页]]
+
+1 Representations of Vectors, Matrix Representation
+2 Eigenvalues and Eigenvectors
+
+[[第 21 页]]
+
+Definitions
+Definition
+Let A be an n × n matrix with complex coefficients. A scalar
+λ ∈ C is an eigenvalue (e-value) of A, if there exists a non-zero
+vector v ∈ Cn such that Av = λv. Any such vector v is called
+an eigenvector (e-vector) associated with λ.
+
+[[第 22 页]]
+
+Definitions
+Definition
+Let A be an n × n matrix with complex coefficients. A scalar
+λ ∈ C is an eigenvalue (e-value) of A, if there exists a non-zero
+vector v ∈ Cn such that Av = λv. Any such vector v is called
+an eigenvector (e-vector) associated with λ.
+To calcluate e-values:
+∃v ̸= 0 s.t. Av = λv
+⇐⇒ ∃v ̸= 0 s.t. (λI − A)v = 0
+⇐⇒ det(λI − A) = 0
+To calculate e-vectors:
+Eigenvectors are not unique (αv is also an eigenvector).
+
+[[第 23 页]]
+
+Example
+Example
+[ ]
+0 1
+Find the e-values and e-vectors for A = .
+−1 0
+
+[[第 24 页]]
+
+Example
+Example
+[ ]
+0 1
+Find the e-values and e-vectors for A = .
+−1 0
+[ ]
+0 1
+Solution: A = =⇒ det(λI − A) = λ2 + 1 = 0. Therefore, the
+−1 0
+eigenvalues are λ1 = j, λ2 = −j.
+To find eigenvectors, we need to solve (A − λi I ) v i = 0. The eigenvectors are
+[ ] [ ]
+1 1 2 1
+v = ,v = .
+j −j
+Note that both eigenvalues and eigenvectors are complex conjugate pairs.
+
+[[第 25 页]]
+
+Understanding Eigenvalues and Eigenvectors
+
+[[第 26 页]]
+
+Understanding Eigenvalues and Eigenvectors
+
+[[第 27 页]]
+
+Understanding Eigenvalues and Eigenvectors
+
+[[第 28 页]]
+
+Understanding Eigenvalues and Eigenvectors
+
+[[第 29 页]]
+
+Understanding Eigenvalues and Eigenvectors
+
+[[第 30 页]]
+
+Applications
+• Principle Component Analysis (PCA)
+• Image Processing and Computer Vision
+• Robot Control!
+• ...
+
+[[第 31 页]]
+
+Characteristic Polynominal
+Definition
+∆(λ) := det(λI − A) is called the characteristic polynomial.
+∆(λ) = 0 is called the characteristic equation. By the
+Fundamental Theorem of Algebra, ∆(λ) can be factored as
+∆(λ) = (λ − λ1 )m1 (λ − λ2 )m2 · · · (λ − λp )mp
+where λ1 , · · · , λp are the distinct eigenvalues (roots), mi is the
+algebraic multiplicity of λi , and m1 + m2 + · · · + mp = n. The
+geometric multiplicity of λi is defined as
+ηi := dim null (A − λi I ).
+
+[[第 32 页]]
+
+One Step Further
+Theorem
+Let A be an n × n matrix with coefficients in R or C. If the
+e-values {λ1 ,
+1 ≤ i ̸= j ≤ n, then the e-vectors v 1 ,
+independent in (Cn , C).
+Restatement of the theorem:
+{ }
+If the e-values {λ1 ,
+basis for (Cn , C).
+
+[[第 33 页]]
+
+Similar Matrics
+Definition
+Two n × n matrices A and B are similar if there exists an
+invertible n × n matrix P such that B = P · A · P −1 .
+P is called a similarity matrix.
+Definition
+An n × n matrix A {is said to have}a full set of e-vectors if
+there exists a basis v 1 , v 2 ,
+Av i = λi v i , 1 ≤ i ≤ n.
+Theorem
+An n × n matrix A has a full set of e-vectors if, and only if, it is
+similar to a diagonal matrix. And when this happens, the
+entries on the diagonal matrix are e-values of A. . . .
+
+[[第 34 页]]
+
+Similar Matrics
+Lemma
+Suppose that A is a real n × m matrix. Then,
+( )
+• If λ is a non-zero e-value of A⊤ A with e-vector v, then λ
+( )
+is also an e-value of AA⊤ with e-vector Av.
+( )
+• If λ is a non-zero e-value of AA⊤ with e-vector v, then λ
+( ⊤ )
+is also an e-value of A A with e-vector A⊤ v.
+Proof:
+() ( )
+AA⊤ (Av) = A A⊤ A v = A(λv) = λ(Av),
+( )
+and thus λ is an e-value of AA⊤ with e-vector Av.
+
+[[第 35 页]]
+
+Rank
+Definition
+Let A be an n × m matrix with coefficients in R or C. The rank
+of A is equal to the number of linearly independent columns.
+• If M is square, then rank(M ) equals the number of
+non-zero e-values.
+• For an n × m real matrix A,
+( ) ( ) ( )
+rank(A) = rank A⊤ A = rank AA⊤ = rank A⊤ . Hence,
+A⊤ A and AA⊤ have the same number of non-zero e-values.

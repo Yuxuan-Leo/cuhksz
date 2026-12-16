@@ -1,0 +1,633 @@
+[[第 1 页]]
+
+Observers
+
+[[第 2 页]]
+
+Outline
+• Observability
+• Observers
+• Luenberger observer
+• Separation principle
+Reference textbook (D&P)
+Dullerud and Paganini, A Course in Robust Control Theory:
+A Convex Approach. Springer.
+
+[[第 3 页]]
+
+Autonomous systems
+The most general form of a linear dynamical system we would like to
+study is:
+ẋ(t) = Ax(t) + Bu(t), x(0) = x0 ,
+y(t) = Cx(t) + Du(t).
+It maps the input signal u to an output signal y.
+Analysis: autonomous systems
+Systems of the form (A, 0, I , 0):
+ẋ(t) = Ax(t), x(0) = x0 ,
+map an initial condition x0 to the signal x.
+• Property of interest: internal stability
+• Analysis: eigenvalues, Lyapunov equation, Lyapunov function,
+LMI
+
+[[第 4 页]]
+
+Systems with inputs
+Analysis: what does manipulating u allow us to do?
+ẋ(t) = Ax(t) + Bu(t), x(0) = 0,
+maps the signal u to x(T ) = xd .
+• Properties of interest: reachability, controllability, stabilizability
+• Analysis: rank test, controllability Gramian, LMIs
+
+[[第 5 页]]
+
+Synthesis
+• State feedback control: design a control law u(t) = Kx(t) that
+makes
+ẋ(t) = (A + BK )x(t) internally stable.
+• Minimum norm control: design a control law u(t) that solves
+minimize ∥u∥L2 (−∞,0]
+subject to Ψc u = x0
+• Linear quadratic regulator: design a control law u0 , u1 ,
+minimize
+X
+T−1
+minimize T
+(xkT Qxk + ukT Ruk ) + xT Q f xT
+u0 ,u1 ,...,uT−1
+k=0
+s.t. xk+1 = Axk + Buk , k = 1,
+
+[[第 6 页]]
+
+State feedback State feedback
+• •Given
+given mminputs, we make
+can can
+inputs, the closed-loop
+we make stable?
+the closed-loop stable?
+• •The
+the controller is a static gain, F that acts upon the state
+controller is a static gain, F , that acts upon the state.
+ẋ = Ax + Bu
+u x
+F
+recap
+
+[[第 7 页]]
+
+Motivation
+Motivation
+wedodesign
+How dohow controller
+we designaa controller if we if wemeasure
+cannot
+can’t measure the states?
+the states?
+we measurey,
+If we ifmeasure canwewe
+y, can estimate
+estimate x? x?
+Observability 6
+
+[[第 8 页]]
+
+Output feedback controlOutput feedback control
+architecture of an observer-based controller
+Architecture of an observer-based controller
+•
+• How how do we design such a controller?
+do we design such a controller?
+• can is stabilize the system?
+• Can it stabilize the system?
+Observability 7
+
+[[第 9 页]]
+
+Observability
+Observability can be considered as the dual problem to controllability.
+Consider a system with no inputs:
+ẋ(t) = Ax(t), x(0) = x0 ,
+y(t) = Cx(t).
+The solution only depends on the initial condition x0 :
+y(t) = Ce At x0 , t ≥ 0.
+Definition
+(C , A) is observable if x0 can be determined by observing y over some
+time interval.
+
+[[第 10 页]]
+
+Canonical example
+Consider the 2-state, single-output system (A, C ):
+      
+ẋ1 a 0 x1   x1
+= 1 , y= c 0 .
+ẋ2 a2 a3 x2 x2
+
+[[第 11 页]]
+
+Canonical example
+Consider the 2-state, single-output system (A, C ):
+      
+ẋ1 a 0 x1   x1
+= 1 , y= c 0 .
+ẋ2 a2 a3 x2 x2
+• x1 (t) = e a1 t x1 (0) and so y(t) = ce a1 t x1 (0)
+• x2 (0) cannot be inferred from y ⇐⇒ (C , A) is not observable
+Our goal is to define a test to determine when (C , A) is observable.
+
+[[第 12 页]]
+
+Unobservable points
+Unobservable points
+We can overload the idea to points in the state space.
+we can overload the idea to points in the state space
+Definition
+The point x0 is unobservable if
+Definition
+the point x0 is unobservable if
+x0= x0 =⇒
+x(0) =x(0) y(t)= =
+=⇒ y(t) t. all t.
+0 allfor
+0 for
+• if the state space contains no unobservable points then the system is observable
+• If the state space contains no unobservable points then the system
+Observability 10
+is observable.
+
+[[第 13 页]]
+
+Example
+Example
+Consider two identical water tanks, containing equal volumes of
+water t = identical
+at two
+consider 0. water tanks, containing equal volumes of water at t = 0
+y(t) = x2 (t) − x1 (t) = 0 for all t
+y(t) = x2 (t) − x1 (t) = 0 for all t.
+ 
+  c
+Any c
+points ofofthe
+any points the x0 =x0 = arec unobservable
+form
+form are unobservable
+points points.
+c
+Unobservable points
+unobservable points have
+have beenbeen
+identified =⇒ the =⇒
+identified theis system
+system is unobservable.
+unobservable
+
+[[第 14 页]]
+
+Observability theory
+Theorem
+The following statements are equivalent:
+1 The system (A, C ) is observable.
+2 The system (AT , C T ) is controllable.
+
+[[第 15 页]]
+
+Observability theory
+Theorem
+The following statements are equivalent:
+1 The system (A, C ) is observable.
+2 The system (AT , C T ) is controllable.
+Proof. Condition 2 holds when
+ 
+Z = C T AT C T ··· (AT )n−1 C T
+is full rank, which is true iff Z T is full rank. Clearly Z T is the
+observability matrix. □
+Consequences
+• We do not need to develop any new theory.
+• The tools/tests for controllability can be repurposed.
+
+[[第 16 页]]
+
+Observability operator
+Consider the autonomous system
+ẋ(t) = Ax(t), y(t) = Cx(t), x(0) = x0 ∈ Cn .
+Assume that A is Hurwitz. Define the observability operator
+Ψo : Cn −→ L2 [0, ∞)
+by (
+Ψo Ce At x0 , for t ≥ 0,
+x0 7−→
+0, otherwise.
+• Defines a map: y = Ψo x0
+• Observability ⇐⇒ null(Ψo ) = 0 (regardless of stability)
+• A Hurwitz ensures y ∈ L2 [0, ∞); Ψo is a bounded linear operator.
+• The adjoint Ψ∗o : L2 [0, ∞) → Cn is, for each z ∈ L2 [0, ∞):
+Z ∞
+∗
+Ψ∗o z = e A τ C ∗ z(τ ) dτ.
+0
+
+[[第 17 页]]
+
+Tests for observability
+Define the observability matrix
+
+C
+ 
+ CA2 
+ CA 
+CCA :=  .
+ . 
+ .. 
+CAn−1
+Analogous to controllability, the following equivalent conditions determine if
+(C , A) is observable:
+• rank(CCA ) = n ⇐⇒ range(CCA ) = Rn
+• null(Ψo ) = 0
+• range(Y ) = Rn , where
+Z ∞
+T
+Y = e τ A C T Ce τ A dτ .
+| 0
+{z }
+Ψ∗
+o Ψo
+
+[[第 18 页]]
+
+Some intuition
+• Unlike in the controllability case, we will not actually derive the fact that
+ 
+C
+ CA 
+ 2 
+ 
+null(Ψo ) = null C ∩ · · · ∩ null CA n−1
+= null  CA  .
+ . 
+ .. 
+CAn−1
+| {z }
+CCA
+• While it is not difficult to prove, it does not really provide any intuition.
+• Instead, we will consider the discrete system
+xk+1 = Axk + Buk ,
+yk = Cxk + Duk ,
+from k = 0 to k = tf .
+
+[[第 19 页]]
+
+Discrete-time output equations
+Writing out the recursive solution for y:
+y0 = C x0 + Du0 ,
+y1 = CAx0 + CBu0 + Du1 ,
+y2 = CA2 x0 + CABu0 + CBu1 + Du2 ,
+y(tf ) = CAtf x0 + CAtf −1 Bu0 + · · · + CButf −1 + Dutf .
+The only unknown is x0 , so we can form the system of equations
+   
+C y0 − Du0
+ CA   y1 − CBu0 − Du1 
+   
+ CA2   y − CABu − CBu − Du 
+  x0 =  2 0 1 2
+.
+ .   . 
+ ..   .. 
+tf −1
+CA tf
+ytf − CA Bu0 − · · · − CButf −1 − Dutf
+
+[[第 20 页]]
+
+Recovering the initial state
+There exists a unique solution x0 if and only if the coefficient matrix
+ 
+C
+ CA 
+ 
+ CA2 
+  =: Otf is full rank.
+ . 
+ .. 
+CAtf
+Cayley–Hamilton tells us that for tf ≥ n, Otf is full rank if and only if
+ 
+C
+ CA 
+ 
+ CA2 
+  =: CCA is full rank.
+ . 
+ .. 
+CAn−1
+For convenience, relabel CCA as O: if Ox0 = 0, then x0 is unobservable.
+
+[[第 21 页]]
+
+Observability ellipsoid Observability ellipsoid
+set set
+The the of of initial states
+initial which
+states which produce
+produce an output
+an output y with ∥y∥y with kyk 2 [0,∞)
+L2 [0,∞) ≤L1 is ≤ 1 is
+characterized
+characterizedbyby n o
+EoEo=={x x∈∈CCnn || kΨ [0,∞)≤≤
+xk2L2L22[0,∞)
+∥Ψoox∥ 1 1}
+m
+⇕
+{x{x∈∈CCnn || xx∗∗Yx
+Yx≤≤1}
+1}.
+• λi is an eigenvalue of Y
+• λi is an eigenvalue of Y .
+• if, for any i, λi = 0, then (A, C) is not observable
+• If, for any i, λi = 0, then (A, C ) is not observable.
+[image from Sanjay Lall, Stanford]
+[Image from Sanjay Lall, Stanford]
+Observability 18
+
+[[第 22 页]]
+
+Observability wrap up
+For all systems, there exists an invertible T such that
+" #
+e 11
+A 0 h i
+TAT −1
+= e , CT −1
+= e1
+C 0 ,
+A21 A e 22
+e1 ) is observable.
+e 11 , C
+where (A
+Theorem
+The following statements are equivalent:
+1 (A, C ) is observable.
+2 The eigenvalues of A + LC can be freely assigned by suitable choice of L.
+3 (A∗ , C ∗ ) is controllable.
+e 22 is Hurwitz if and only if
+4 The matrix A
+ 
+A − λI
+rank =n for all λ ∈ C+ .
+C
+
+[[第 23 页]]
+
+Observers
+Observers
+Observers (aka
+Observers state
+(aka state estimators)
+estimators)
+A dynamical system with an output designed to track x(t).
+a dynamical system with an output designed to track x(t)
+Why do we need an observer?
+Why do we need an observer?
+can design a controller of the form u(t) = Kx(t), ... but we can only measure y(t)
+We canwedesign a controller of the form u(t) = Kx(t), but we can only
+measure y(t).
+Observers 20
+
+[[第 24 页]]
+
+Problem formulation
+Given the system Problem formulation
+given the system
+ẋ(t) = Ax(t) + Bu(t), x(0) = x0 ,
+y(t) = Cx(t) + Du(t),
+ẋ(t) = Ax(t) + Bu(t) x(0) = x0
+construct an asymptotic approximation of x given u and y, with no knowledge
+y(t) = Cx(t) + Du(t)
+of x0 .
+construct an asymptotic approximation of x given u and y, with no knowledge of x0
+An observer is a isdynamical
+an observer system
+a dynamical system with:
+with:
+• Inputs: u(t), y(t)
+• inputs: u(t), y(t)
+• Output: x̂(t)
+• output: x̂(t)such x̂(t)
+thatx̂(t)
+such that − x(t)
+− x(t) →t →
+→ 0 as 0∞ t→
+as for ∞ for
+all x(0), w(0), x(0),
+alland u w(0), and
+u
+define the error as e(t) = x(t) − x̂(t), then the error dynamics are:
+Define the error as e(t) = x(t) − x̂(t); the error dynamics are:
+˙
+ė(t) = ẋ(t) − x̂(t)
+˙
+ė(t) = ẋ(t) − x̂(t).
+Observers 21
+
+[[第 25 页]]
+
+Existence
+For all systems, there exists a coordinate transformation such that
+" #
+e
+A 0 h i
+TAT −1 = e 11
+, CT −1
+= e1 0 .
+C
+A21 A e 22
+Definition
+e 22 is Hurwitz, (A, C ) is said to be detectable.
+When A
+
+[[第 26 页]]
+
+Existence
+For all systems, there exists a coordinate transformation such that
+" #
+e
+A 0 h i
+TAT −1 = e 11
+, CT −1
+= e1 0 .
+C
+A21 A e 22
+Definition
+e 22 is Hurwitz, (A, C ) is said to be detectable.
+When A
+Theorem  
+A B
+An observer for the system exists if and only if (A, C ) is
+C D
+detectable.
+
+[[第 27 页]]
+
+Observer structure: General form
+An observer is a dynamical system with its own state w:
+ẇ(t) = Mw(t) + Ny(t) + Pu(t), w(0) = w0 ,
+x̂(t) = Qw(t) + Ry(t) + Su(t).
+• We require the error
+t→∞
+x̂(t) − x(t) −−−→ 0
+for all initial conditions x(0), w(0), and inputs u.
+• The observer should be internally stable.
+• Assume the state dimension of the observer is the same as the
+system.
+
+[[第 28 页]]
+
+Observer design
+Choose (M , N , P, Q, R, S) such that the error dynamics converge to zero:
+
+˙
+ẋ(t) − x̂(t) = Ax(t) + Bu(t) − Q ẇ(t) + Rẏ(t) + S u̇(t) .
+Some tedious algebra later:
+˙
+ẋ(t) − x̂(t) = Ae(t) + Bw(t) + CRy(t) + Du(t) + E u̇(t),
+where
+A = A + RCA − QNC ,
+B = AQ + RCAQ − QNCQ − QM ,
+C = A + RCA − QNC ,
+D = B + RCB − QP − QND, E = −(S + RD).
+Idea
+Choice of (M , N , P, Q, R, S) sets B, C, D, E to zero and renders
+ė(t) = Ae(t) Hurwitz.
+
+[[第 29 页]]
+
+The Luenberger observer
+Recall the structure of the observer:
+ẇ(t) = Mw(t) + Ny(t) + Pu(t), w(0) = w0 ,
+x̂(t) = Qw(t) + Ry(t) + Su(t).
+• Set Q = I , R = 0, S = 0. The observer reduces to
+˙
+x̂(t) = M w(t) + N y(t) + Pu(t).
+• Error dynamic matrices reduce to
+A = A − NC, B = A − NC − M,
+C = A − NC, D = B − P − N D.
+
+[[第 30 页]]
+
+The Luenberger observer
+Setting
+N = −L, M = A + LC , P = B + LD,
+the error dynamics reduce to
+ė(t) = Ae(t) = (A + LC )e(t).
+The observer becomes
+˙
+x̂(t) = (A + LC )x̂(t) − Ly(t) + (B + LD)u(t).
+
+[[第 31 页]]
+
+The Luenberger observer
+Setting
+N = −L, M = A + LC , P = B + LD,
+the error dynamics reduce to
+ė(t) = Ae(t) = (A + LC )e(t).
+The observer becomes
+˙
+x̂(t) = (A + LC )x̂(t) − Ly(t) + (B + LD)u(t).
+We can interpret this by rearranging terms:
+output prediction
+z }| { 
+˙
+x̂(t) = Ax̂(t) + Bu(t) + L C x̂(t) + Du(t) −y(t) .
+| {z } | {z }
+propagate estimate correction
+Challenge: How do we choose L such that A + LC is Hurwitz?
+
+[[第 32 页]]
+
+Observer based controllers
+State feedback: design K such that A + BK is stable.
+P ≻ 0, AP + PAT + BZ + Z T B ≺ 0, K = ZP −1 .
+
+[[第 33 页]]
+
+Observer based controllers
+State feedback: design K such that A + BK is stable.
+P ≻ 0, AP + PAT + BZ + Z T B ≺ 0, K = ZP −1 .
+Observer design: design L such that A + LC is stable.
+W ≻ 0, AT W + WA + C T V + V T C ≻ 0, L = W −1 Z T .
+The two problems are essentially the same: note the eigenvalues of
+(A + LC )T are the same as those of AT + C T LT .
+
+[[第 34 页]]
+
+Observer based controllers
+State feedback: design K such that A + BK is stable.
+P ≻ 0, AP + PAT + BZ + Z T B ≺ 0, K = ZP −1 .
+Observer design: design L such that A + LC is stable.
+W ≻ 0, AT W + WA + C T V + V T C ≻ 0, L = W −1 Z T .
+The two problems are essentially the same: note the eigenvalues of
+(A + LC )T are the same as those of AT + C T LT .
+Question: We can design a full state controller and an observer which
+converges to the state. But is the combined system stable?
+
+[[第 35 页]]
+
+Separation Principle
+Theorem
+Given the open-loop system
+ẋ(t) = Ax(t) + Bu(t), x(0) = x0 ,
+y(t) = Cx(t) + Du(t),
+the controller
+˙
+x̂(t) = (A + LC + BF + LDF )x̂(t) − Ly(t),
+u(t) = F x̂(t),
+is such that the closed-loop system has eigenvalues at exactly the eigenvalues
+of A + BF and A + LC .
+Note: For the choice of u = F x̂, we have
+˙
+x̂(t) = (A + LC )x̂(t) − Ly(t) + (B + LD)u(t),
+which is the Luenberger observer!
+
+[[第 36 页]]
+
+Separation Principle: Controller architecture
+
+[[第 37 页]]
+
+Separation Principle: Proof
+• The open-loop state equation is ẋ(t) = Ax(t) + Bu(t) and the controller
+is u(t) = F x̂:
+ẋ(t) = Ax(t) + BF x̂.
+• The state equation for the Luenberger observer is
+˙
+x̂(t) = (A + LC )x̂(t) − Ly(t) + (B + LD)u(t).
+• Substitute y = Cx + Du and u = F x̂ to get
+
+˙
+x̂(t) = (A + LC )x̂(t) − L Cx(t) + Du(t) + (B + LD)u(t).
+• Combine into one system:
+    
+ẋ(t) A BF x(t)
+= .
+˙
+x̂(t) −LC A + LC + BF x̂(t)
+
+[[第 38 页]]
+
+Separation Principle: Proof (continued)
+• From the previous slide:
+ 
+A BF
+−LC A + LC + BF
+• Define the transformation
+ 
+I −I
+T= .
+0 I
+Then
+   
+A BF −1 A + LC 0
+T T = ,
+−LC A + LC + BF −LC A + BF
+which has the desired eigenvalue structure.

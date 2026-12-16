@@ -1,0 +1,206 @@
+[[第 1 页]]
+
+1 About this Course
+2 Why Math? What Math?!
+
+[[第 2 页]]
+
+1 About this Course
+2 Why Math? What Math?!
+
+[[第 3 页]]
+
+Course Objectives
+Objectives: This course aims to equip students with fundamental
+math knowledge and understanding its applications in robotics. The
+course includes three topics: (1) matrix and linear algebra, (2)
+numerical methods and optimization, (3) probability and statistics.
+This is a math course, but we emphasize on understanding why it is
+required in robotics. Through lectures, students will be able to bridge
+math with real-world robotic applications.
+PS: This is a graduate-level course. You are encouraged to explore
+contents beyond the lectures.
+PS again: This is a MATH course. No matter how hard I am trying
+to make this interesting and attractive, it is still essentially after all a
+MATH course!
+
+[[第 4 页]]
+
+Related Courses
+• Carnegie Mellon University: Math Fundamentals for
+Robotics
+https://www.cs.cmu.edu/~me/811/
+• University of Michigan: (ROB501) Mathematics for
+Robotics
+https://robotics.umich.edu/academics/courses/
+https://github.com/michiganrobotics/rob501
+• Other engineering math courses.
+
+[[第 5 页]]
+
+Assessment Scheme (tentative)
+• Assignments (30%)
+o 10% × 3 assigments throughout the semester
+• Term project (30%)
+o Proposal (5%)
+- You can choose to: 1) present your own research topic, or
+2) present a published paper on robotics topics. A one-page
+proposal (or chosen paper) is required for each student.
+Must be individual work - no teamup.
+o Final report (10%)
+- To submit a final report introducing the background your
+topic (e.g., the kinematics of a robot manipulator), the
+math modeling or solution to it, and emphasize on the
+relation between in-class math knowledge and real-world
+robotic applications.
+o Presentation (15%)
+- Each student will give a presentation before the final exam.
+• Final exam (40%)
+o Typical hand written closed-book math exam.. . .
+
+[[第 6 页]]
+
+Course Outline (tentative)
+Week 1 Introduction and mathematical proof methods
+Week 2 Fundamentals of linear algebra
+Week 3 Inner product space and least squares
+Week 4 Matrix factorization
+Week 5 Robot kinematics modeling
+Week 6 Solution for inverse kinematics problems
+Week 7 Differential equations and robot dynamics
+Week 8 Robot control
+Week 9 Modern control theory for robot control
+Week 10 Robot state estimation
+Week 11 Probability and stochastic processes
+Week 12 Kalman filter
+Week 13 Final presentation
+Week 14 Final review and Q&A . . .
+
+[[第 7 页]]
+
+Reference Books
+ROB 501
+Mathematics
+for Robotics
+Jessy Grizzle
+Director, Michigan Robotics
+ROB501 Math for Robotics, by Jessy Grizzle Chinese textbook, Tsinghua
+(University of Michigan) University Press
+https://github.com/michiganrobotics/ (ISBN9787302559696)
+rob501/tree/main/Textbook
+
+[[第 8 页]]
+
+Reference Books
+by Timothy Barfoot (University of Toronto), Cambridge University Press
+http://asrl.utias.utoronto.ca/~tdb/bib/barfoot_ser17.pdf
+
+[[第 9 页]]
+
+Reference Books
+by Gilbert Strang (MIT), Cambridge University Press
+https://math.mit.edu/~gs/everyone/
+https://github.com/kenjihiranabe/The-Art-of-Linear-Algebra
+
+[[第 10 页]]
+
+Reference Reading - My Personal Recommendations
+(ISBN: 9787115509345)
+Math for Deep Learning. Lay language! Easy to understand!
+
+[[第 11 页]]
+
+Reference Reading - My Personal Recommendations
+Understanding Matrics. Chinese blog by myan
+https://blog.csdn.net/myan/article/details/647511
+Highly highly highly recommend.
+
+[[第 12 页]]
+
+Reference Reading - My Personal Recommendations
+Understanding Matrics. Chinese blog by myan
+Highly highly highly recommend.
+
+[[第 13 页]]
+
+1 About this Course
+2 Why Math? What Math?!
+
+[[第 14 页]]
+
+Why am I taking this course?
+Because...
+• The schoold told me to take it. It is required by the MAIR
+programme.
+
+[[第 15 页]]
+
+Why am I taking this course?
+Because...
+• The schoold told me to take it. It is required by the MAIR
+programme.
+• Math is important for robots.
+
+[[第 16 页]]
+
+Why am I taking this course?
+Because...
+• The schoold told me to take it. It is required by the MAIR
+programme.
+• Math is important for robots.
+• I love robots and I love math!
+
+[[第 17 页]]
+
+Why am I taking this course?
+Because...
+• The schoold told me to take it. It is required by the MAIR
+programme.
+• Math is important for robots.
+• I love robots and I love math!
+• I am good at math.
+
+[[第 18 页]]
+
+Let us look at robots first
+Industrial robot manipulators Humanoid robots (e.g., Atlas)
+Drones Robots at smaller scales
+
+[[第 19 页]]
+
+From the perspective of elements for robots
+• Sensing and perception
+- Sensor signal processing
+- Vision? Lidar? Gryoscope? Force?
+- Multi-modal data fusion
+- SLAM (Simultaneous localization and mapping)?
+- ...
+• Planning and control
+- Task allocation
+- Obstacle avoidance, trajectory planning
+- Planning under uncertainty
+- Controller design: space state matrix? stability proof?
+- ...
+• Actuation
+- System kinematics and/or dynamic modeling
+- Force and torque analysis
+- Actuation mechanisms? hydraulic? fluid dynamics?
+- ... .
+
+[[第 20 页]]
+
+A typical "Robot": MIT Cheetah
+https://github.com/mit-biomimetics/Cheetah-Software
+G. Bledt, M. J. Powell, B. Katz, J. Di Carlo, P. M. Wensing and S. Kim, "MIT Cheetah 3: Design and
+Control of a Robust, Dynamic Quadruped Robot," 2018 IEEE/RSJ International Conference on Intelligent
+Robots and Systems (IROS), Madrid, Spain, 2018, pp. 2245-2252, doi: 10.1109/IROS.2018.8593885.
+
+[[第 21 页]]
+
+A Brief Summary
+• General course information, outline, and assessment
+• Math is useful everywhere, but we emphasize on its
+appliations in robotics.
+• You are encouraged to ask why.
+• Hope today’s examples can answer your question: why I
+am taking this course.

@@ -1,0 +1,314 @@
+[[第 1 页]]
+
+Lecture 8: Robot Control
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 Robot Control
+2 Example: Visual Servo Control
+3 Example: PID Control
+
+[[第 3 页]]
+
+Robot Control
+Control tasks: to cause the robot to perform desired behaviors,
+including
+• desired location;
+• desired orientation;
+• desired velocity, acceleration;
+• desired trajectory;
+• desired force;
+• ...
+
+[[第 4 页]]
+
+Planning vs Control
+• Planning: to give a command - what is the desired behavior?
+• Control: to implement the command - physically perform and
+achieve the desired behavior
+
+[[第 5 页]]
+
+Topics in Control Theory
+控制系统研究的两大课题
+控制系统的分析 控制系统的综合
+状态空 间描述 控制系统 的设计
+反馈的思想
+系统响应分析
+系统结构分析 状态反馈 输出反馈
+动态补偿 观测器设计
+能控性 能观性
+解耦设计
+稳定性 . . .
+
+[[第 6 页]]
+
+Control Theory vs Robot Control
+control theory
+robot control
+
+[[第 7 页]]
+
+Mathematical Tools for Control
+Mathematical Tools:
+• Matrix
+• Linear Matrix Inequality (LMI) - more reading
+• Differential Equations
+• Laplace Transfrom
+• Z-Transform (for discrete time control) - more reading
+By analysis approaches:
+• (Complex) Frequency domain (复) 频域 - classical control
+theory 古典控制理论
+• Time domain 时域 - modern control theory 现代控制理论
+
+[[第 8 页]]
+
+Mathematical Tools for Control - Cont’d
+Linear vs Non-Linear:
+Definition
+Linear control systems: when the system being studied can be
+modeled mathematically by linear differential equations.
+Definition
+Non-Linear control systems: when the system being studied is
+modeled mathematically by non-linear differential equations.
+Non-linear control systems are usually linearized for controller
+design.
+
+[[第 9 页]]
+
+Open-Loop Control vs. Closed-Loop Control
+Open-Loop Control (no feedback):
+Closed-Loop Control (with feedback):
+
+[[第 10 页]]
+
+The Mathematical Nature of Control
+1 The system dynamics is first described using differential
+equations (modelling process);
+2 Design a controller to modify or change the system
+dynamic behavior;
+3 So that: the error converges according to our desire;
+4 Finally, the system behaves according to our desire.
+
+[[第 11 页]]
+
+1 Robot Control
+2 Example: Visual Servo Control
+3 Example: PID Control
+
+[[第 12 页]]
+
+Example: Visual Servo Control
+Visual Servo Control: using computer vision data in the servo loop
+to control the motion of a robot.
+References (also uploaded to BB, free feel to use them as your term project):
+1 S. Hutchinson, G. Hager, and P. Corke, “A Tutorial on Visual Servo
+Control,”IEEE Trans. Robot. Autom., vol. 12, no. 5, pp. 651–670, 1996.
+2 F. Chaumette and S. Hutchinson, “Visual servo control. I. Basic
+approaches,”IEEE Robot. Autom. Mag., vol. 13, no. 4, pp. 82–90, 2006.
+3 F. Chaumette and S. Hutchinson, “Visual servo control. II. Advanced
+approaches,”IEEE Robot. Autom. Mag., vol. 14, no.
+1, pp. 109–118, 2007..
+
+[[第 13 页]]
+
+Formulation of the Mathematical Problem
+The aim of control is to develop a control law to minimize an
+error e(t):
+e(t) = s(t) − s∗
+where:
+• s∗ : desired values of the features;
+• s(t): image features, usually computed by image
+measurements, camera intrinsic parameters, and/or 3D
+model of objects
+For simplicity, consider:
+• Fixed goal pose, and a motionless target (s∗ is constant);
+• The camera is attached to the end-effector of a 6-DOF arm.
+
+[[第 14 页]]
+
+A Simple Solution: Velocity Controller
+Assume we know the relationship between ṡ and vc :
+ṡ = Lvc
+where
+• L is feature Jacobian matrix;
+• vc is the spatial velocity of the camera
+Then the relationship between camera velocity and the time
+variation of the error is obtained:
+ė = Lvc
+By assuming an exponential decoupled decrease of the error
+ė = −λe, a proportional control law is obtained:
+vc = −λL−1 e . . .
+
+[[第 15 页]]
+
+Memos
+• Verify the solution for the differential equation ė = −λe.
+• A Moore-Penrose pseudo-inverse of L is used more often in
+reality.
+• Methods for approximating L and L+ ?
+
+[[第 16 页]]
+
+1 Robot Control
+2 Example: Visual Servo Control
+3 Example: PID Control
+
+[[第 17 页]]
+
+Example Model of a Second-Order Linear System
+Known values:
+• m: mass of the block
+• k: stiffness of the spring
+• b: coefficient of friction
+Thus, System Dynamics Model:
+mẍ + bẋ + kx = 0 . . .
+
+[[第 18 页]]
+
+Open-Loop Behavior
+System Dynamics Model:
+mẍ + bẋ + kx = 0
+Characteristic equation:
+ms 2 + bs + k = 0
+Roots (also called poles 极点):
+√
+b b2 − 4mk
+s1 = − +
+2m √ 2m
+b b2 − 4mk
+s2 = − −
+2m 2m
+
+[[第 19 页]]
+
+Open-Loop Behavior - Three Cases: Overdamped
+1. Overdamped 过阻尼: when b2 > 4mk.
+Friction dominates, and sluggish behavior results.
+
+[[第 20 页]]
+
+Open-Loop Behavior - Three Cases: Underdamped
+2. Underdamped 欠阻尼: when b2 < 4mk.
+Stiffness dominates, and oscillatory behavior results.
+
+[[第 21 页]]
+
+Open-Loop Behavior - Three Cases: Critically Damped
+3. Critically damped 临界阻尼: when b2 = 4mk.
+Friction and stiffness are “balanced”, yielding the fastest
+possible nonoscillatory response.
+
+[[第 22 页]]
+
+Numerical Examples
+The block is initially at rest, and is released from the position
+x = −1.
+• m = 1, b = 5, k = 6, then motion of system for t ≥ 0:
+x(t) = −3e −2t + 2e −3t
+• m = 1, b = 1, k = 1, then motion of system for t ≥ 0:
+√ (√ )
+2 3 −t 3 ◦
+x(t) = e 2 cos t + 120
+3 2
+• m = 1, b = 4, k = 4, then motion of system for t ≥ 0:
+x(t) = (−1 − 2t)e −2t
+
+[[第 23 页]]
+
+Closed-Loop Control
+Now we use a sensor to measure x, and an actuator to apply a
+force f to the block.
+Dynamics becomes:
+mẍ + bẋ + kx = f
+
+[[第 24 页]]
+
+Control Law
+Controller Design
+Propose a control law, which computes the output force based
+on sensor feedback:
+f = −kp x − kv ẋ
+Then dynamics of the closed-loop system:
+mẍ + bẋ + kx = −kp x − kv ẋ
+Or
+mẍ + (b + kv ) ẋ + (k + kp ) x = 0
+We are controlling the system by adjusting kp and kd !
+
+[[第 25 页]]
+
+Control Diagram
+The controller forms a closed-loop system, whose dynamics can
+be adjusted by changing our controller gains kp and kv .
+
+[[第 26 页]]
+
+Control Law Partitioning
+As an alternative way of designing the control law for system:
+mẍ + bẋ + kx = f
+Decompose the controller into two parts:
+f = αf ′ + β
+where
+• α, β uses prior knowledge of system parameters (m, b, k)
+• f ′ focuses on feedback to modify the behavior of system
+Choosing α = m and β = bẋ + kx, system equation becomes:
+ẍ = f ′
+
+[[第 27 页]]
+
+Control Law Partitioning
+Equivalent diagram, but this simplies our controller design!
+
+[[第 28 页]]
+
+From Control a Single Position to Trajectory Following
+Now our task is to control the block to follow a trajectory, xd (t).
+Assumptions:
+• The trajectory is smooth (ẋd , and ẍd both exist);
+• xd , ẋd , and ẍd is provided at all time t.
+Controller Design
+Define the servo error between desired and actual trajectory as
+e = xd − x. Then a control law is designed as:
+f ′ = ẍd + kv ė + kp e
+The controller will lead to
+ë + kv ė + kp e = 0
+
+[[第 29 页]]
+
+Trajectory Following Controller
+
+[[第 30 页]]
+
+Disturbance Rejection
+Further consider the reality that our system/plant is subject to
+external disturbance force or noise fdist .
+Assuming the simplest case that fdist is a constant, then
+steady-state (ė = ë = 0) error is: e = fdist /kp . . .
+
+[[第 31 页]]
+
+Eliminating Steady-State Error by Adding Integral Term
+Controller Design
+Design a new control law:
+∫
+f ′ = ẍd + kv ė + kp e + ki edt
+Then the error equation becomes:
+∫
+ë + kv ė + kp e + ki edt = fdist
+Hence, for a constant disturbance fdist , the error becomes:
+e + kv ë + kp ė + ki e = ḟdist = 0
+At steady-state,
+e=0 . . .
+
+[[第 32 页]]
+
+PID Controller
+Controller Design
+The famous PID (Proportional-Integral-Derivative) controller:
+∫
+u = kp e + ki edt + kd ė
+where
+• kp : proportional gain
+• ki : integral gain
+• kd : derivative gain

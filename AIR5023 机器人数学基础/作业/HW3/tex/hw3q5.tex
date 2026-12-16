@@ -1,0 +1,27 @@
+\begin{hwproblem}{作业 3 · Q5\quad 高斯分布的期望与协方差 [15 分]}
+高斯分布又称正态分布，在机器人中常用来建模传感器测量噪声与初始机器人位置估计。它为表示传感器数据与机器人定位中的不确定性提供了数学框架。通过假定传感器测量噪声和初始估计服从高斯分布，机器人算法可以有效地刻画并处理环境中的不确定性。对于高斯随机变量 $x \sim \mathcal{N}(\mu, \Sigma)$，证明
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbb{E}[xx^\top] = \Sigma + \mu\mu^\top$}\end{center}
+
+（15 分）
+\end{hwproblem}
+
+\begin{hwsolution}
+由协方差的定义
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Sigma = \mathbb{E}\big[(x-\mu)(x-\mu)^\top\big] = \mathbb{E}\big[xx^\top - x\mu^\top - \mu x^\top + \mu\mu^\top\big] = \mathbb{E}[xx^\top] - \mathbb{E}\big[x\mu^\top + \mu x^\top\big] + \mu\mu^\top$}\end{center}
+
+利用期望的线性性与 $\mathbb{E}[x] = \mu$（$\mu$ 为常向量，转置可取到期望之外）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbb{E}[x\mu^\top] = \mathbb{E}[x]\,\mu^\top = \mu\mu^\top,\qquad \mathbb{E}[\mu x^\top] = \mu\,\mathbb{E}[x]^\top = \mu\mu^\top$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Sigma = \mathbb{E}[xx^\top] - \mu\mu^\top - \mu\mu^\top + \mu\mu^\top = \mathbb{E}[xx^\top] - \mu\mu^\top$}\end{center}
+
+移项即得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbb{E}[xx^\top] = \Sigma + \mu\mu^\top$}\end{center}
+
+证毕。
+\end{hwsolution}

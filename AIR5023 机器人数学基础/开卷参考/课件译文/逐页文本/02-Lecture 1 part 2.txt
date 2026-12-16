@@ -1,0 +1,622 @@
+[[第 1 页]]
+
+1 Pronunciation
+2 Vocabulary
+3 Proof Techniques in Math
+
+[[第 2 页]]
+
+Examples from Literature
+Article
+The International Journal of
+Robotics Research
+Robust feedback motion planning via 2023, Vol. 42(9) 655–688
+© The Author(s) 2023
+contraction theory Article reuse guidelines:
+sagepub.com/journals-permissions
+DOI: 10.1177/02783649231186165
+journals.sagepub.com/home/ijr
+Sumeet Singh1 , Benoit Landry1, Anirudha Majumdar2 ,
+Jean-Jacques Slotine3,* and Marco Pavone1,*
+Abstract
+3120 We present a framework for online generation of robust motion plans for robotic TRANSACTIONS
+IEEEsystems ON ROBOTICS,
+with nonlinear dynamicsVOL. 39, NO.
+to 4, AUGUST 2023
+subject
+bounded disturbances, control constraints, and online state constraints such as obstacles. In an offline phase, one computes
+the structure of a feedback controller that can be efficiently implemented online to track any feasible nominal trajectory.
+A Distributed, Event-Triggered, Adaptive Controller
+The offline phase leverages contraction theory, specifically, Control Contraction Metrics, and convex optimization to
+characterize a fixed-size “tube” that the state is guaranteed to remain within while tracking a nominal trajectory
+(representing the center of the tube). In the online phase, when the robot is faced with obstacles, a motion planner uses such
+for Cooperative Manipulation With Rolling Contacts
+a tube as a robustness margin for collision checking, yielding nominal trajectories that can be safely executed, that is,
+tracked without collisions under disturbances. In contrast to recent work on robust online planning using funnel libraries,
+our approach is not restricted to a fixed library of maneuvers computed offline and is thus particularly well-suited to
+Wenceslao Shaw Cortez , Christos K. Verginis , Member, IEEE, and Dimos V. Dimarogonas , Fellow, IEEE
+applications such as UAV flight in densely cluttered environments where complex maneuvers may be required to reach a
+goal. We demonstrate our approach through numerical simulations of planar and 3D quadrotors, and hardware results on
+a quadrotor platform navigating a complex obstacle environment while subject to aerodynamic disturbances. The results
+demonstrate the ability of our approach to jointly balance motion safety and efficiency for agile robotic systems.
+Abstract—We present a distributed, event-triggered, and adap-
+2720 tive control algorithm for cooperative object manipulation with IEEE TRANSACTIONS ON ROBOTICS, VOL. 39, NO. 4, AUGUST 2023
+rolling contacts and unknown dynamic parameters. Whereas con-
+Keywords
+ventional cooperative manipulation
+Aerial robotics, methods
+cognitive control require rigid
+architectures, contactrobotics, field and service robotics, mechanisms, design, and
+cognitive
+points, our approach exploits rolling robotsend-effectors
+effects of passive
+Offline Time-Independent Multiagent Path Planning
+control, motion control, underactuated
+and does not require force/torque sensing. The removal of rigidity
+allows for more modular grasping, increased application to more
+object types, and online adjustment of the grasp. The proposed
+control algorithm Keisuke
+1. Introduction
+exhibits the Okumura , Graduate
+following properties: Student
+1) it is dis- anyMember,
+feasible nominal François
+IEEE,trajectory Bonnet
+in the absence ,of distur-
+tributed, inDespite
+the sense that the robotic own bances. Additionally, the offline computation yields a fixed-
+significant Yasumasa
+progress in agents of motion their
+Tamura
+the fieldcalculate , Member,
+planning, IEEE, and Xavier Défago
+size invariant “tube” (akin to.a funnel)
+. . that
+. can
+the under
+control signal, problemanofevent-triggered communication
+safe real-time planning for robotsscheme.
+with around any nominal trajectory as a guaranteed collision-free
+Such a scheme reduces the interagent communication requirements . . . .
+nonlinear and underactuated dynamics subject to uncer-
+with respect to continuous communication schemes; 2) it uses envelope in the presence of bounded disturbances. In the
+tainty has remained an outstanding challenge. A key dif- online phase, when the robot is faced
+an online adaptation mechanism to accommodate for unknown School of Science
+with obstacles, one and Engineering
+ficulty is thatexamines
+study uncertainty and disturbances in the dynamics a tube as [1], aims toduring
+which margin collision-free paths on
+find collision
+Abstract—This
+dynamic parameters of the objecta andnovel agents andproblem
+theplanning for can
+3) it adapts finding (MAPF)
+use such a robustness
+Mathmultiple agents
+existing force
+thatus
+internal cannot
+force
+for
+to reason about
+share Robotics
+controllers theguarantee
+holding
+to notube)
+resources,
+“funnel” (or named
+slip of possible
+Offline checking,
+throughout (i.e.,leading
+graphs thus discretized workspaces).
+to nominal In can
+trajectories that MAPF,be a plan (i.e., a
+
+[[第 3 页]]
+
+1 Pronunciation
+2 Vocabulary
+3 Proof Techniques in Math
+
+[[第 4 页]]
+
+Pronunciation of Math Symbols
+Some References:
+http://www.uefap.com/speaking/symbols/symbols.htm
+https://www.rpi.edu/dept/math/ms_graduate/resources/
+SayingMath.pdf
+https:
+//par.cse.nsysu.edu.tw/link/math-pronunciation.pdf
+
+[[第 5 页]]
+
+A\B
+Pronunciation B / the diÆerence between AProof
+A minusVocabulary and Techniques
+B in Math
+A£B A cross B / the cartesian product of A and B
+Pronunciation of Real Numbers
+3. Real numbers
+x+1 x plus one
+x°1 x minus one
+x±1 x plus or minus one
+xy xy / x multiplied by y
+(x ° y)(x + y) x minus y, x plus y
+x
+x over y
+y
+= the equals sign
+x=5 x equals 5 / x is equal to 5
+x 6= 5 x (is) not equal to 5
+1
+
+[[第 6 页]]
+
+Pronunciation of Real Number - cont’d
+x¥y x is equivalent to (or identical with) y
+x 6¥ y x is not equivalent to (or identical with) y
+x>y x is greater than y
+x∏y x is greater than or equal to y
+x<y x is less than y
+x∑y x is less than or equal to y
+0<x<1 zero is less than x is less than 1
+0∑x∑1 zero is less than or equal to x is less than or equal to 1
+|x| mod x / modulus x
+x 2
+x squared / x (raised) to the power 2
+x 3
+x cubed
+x 4
+x to the fourth / x to the power four
+xn x to the nth / x to the power n
+x °n
+x to the (power) minus n . . .
+p
+x Fundamentals (square)
+for Robotics 7 / 28
+
+[[第 7 页]]
+
+x3
+Pronunciation x cubedVocabulary Proof Techniques in Math
+x 4
+x to the fourth / x to the power four
+Pronunciation of Real Number - cont’d
+n
+x x to the nth / x to the power n
+x°n x to the (power) minus n
+p
+x (square) root x / the square root of x
+p
+3
+x cube root (of) x
+p
+4
+x fourth root (of) x
+p
+n
+x nth root (of) x
+(x + y) 2
+x plus y all squared
+≥ x ¥2
+x over y all squared
+y
+n! n factorial
+x̂ x hat
+x̄ x bar
+x̃ x tilde
+xi xi / x subscript i / x su±x i / x sub i
+n
+X . . .
+ai i / the
+the sum from i equals one to n aSchool sum asandi runs
+of Science from 1
+Engineering
+Math Fundamentals for Robotics
+
+[[第 8 页]]
+
+8 for all
+Pronunciation
+p)q of pSets
+implies q / if p, then q
+p,q p if and only if q /p is equivalent to q / p and q are equivalent
+2. Sets
+x2A x belongs to A / x is an element (or a member) of A
+x2
+/A x does not belong to A / x is not an element (or a member) of A
+AΩB A is contained in B / A is a subset of B
+AæB A contains B / B is a subset of A
+A\B A cap B / A meet B / A intersection B
+A[B A cup B / A join B / A union B
+A\B A minus B / the diÆerence between A and B
+A£B A cross B / the cartesian product of A and B
+3. Real numbers
+x+1 x plus one
+x°1 x minus one . . .
+± x plus or minus one School of Science and Engineering
+xyMath Fundamentals multiplied by y
+/ xRobotics
+xy for 9 / 28
+
+[[第 9 页]]
+
+xi xi / x subscript i / x su±x i / x sub i
+Pronunciation
+Xn of Linear Algebra
+ai the sum from i equals one to n ai / the sum as i runs from 1
+i=1
+4. Linear algebra
+kxk the norm (or modulus) of x
+°°!
+OA OA / vector OA
+OA OA / the length of the segment OA
+A T
+A transpose / the transpose of A
+A °1
+A inverse / the inverse of A
+2
+
+[[第 10 页]]
+
+Pronunciation of Logic
+∃ there exists
+∀ for all
+∼ logically not
+p =⇒ q p implies q / if p, then q
+p ⇐⇒ q p if and only if q / p and q are equivalent
+q =⇒ p converse(逆命题) of p =⇒q
+
+[[第 11 页]]
+
+Pronunciation of Functions
+5. Functions
+f (x) f x / f of x / the function f of x
+f :S!T a function f from S to T
+x 7! y x maps to y / x is sent (or mapped) to y
+f 0 (x) f prime x / f dash x / the (first) derivative of f with respect to x
+f 00 (x) f double–prime x / f double–dash x / the second derivative of f with
+respect to x
+f 000 (x) f triple–prime x / f triple–dash x / the third derivative of f with respect
+to x
+f (4) (x) f four x / the fourth derivative of f with respect to x
+@f
+the partial (derivative) of f with respect to x1
+@x1
+@2f
+the second partial (derivative) of f with respect to x1
+@x21
+Z 1
+the integral from zero to infinity
+0
+lim the limit as x approaches zero
+x!0
+lim the limit as x approaches zero from above
+x!+0 . . .
+the limit as x approaches zero from below
+Math Fundamentals for Robotics 12 / 28
+
+[[第 12 页]]
+
+@ f x plus one Vocabulary
+f Ä1 (x)
+Pronunciation the secondofpartial
+f inverse x to x1Techniques in Math
+(derivative) of f with respectProof
+@x21 1
+(z)
+Z 1 = (7
+f 0 + z)f of z equals the quantity seven plus z raised to the one over z power
+z
+prime, or the- derivative
+f
+Pronunciation fFunctions
+of the cont’d of f , or the first derivative of f
+integral from zero to infinity
+0 f (x)
+0
+f prime of x, or the derivative of f with respect to x, or
+lim X 1 first as
+thelimit
+the derivative of f with
+x approaches zerorespect to x
+x!0
+xi
+f (x)
+00
+lim i=1 thelimit
+the secondas derivative withfrom
+of fzero
+x approaches respect to x
+above
+x!+0
+df
+lim dx Fi Dequals
+“D limit
+• the sum the
+from as xor
+X”, thetoderivative
+one infinity
+approaches ofof
+zero x ftowith
+from the irespect to x, or
+below
+x!°0 the first derivative of f with respect to x
+• the sum of the quantity x to the i, for i equals one to infinity
+loge y d2 f log y to the base e / log to the base e of y / natural log (of) y
+2 “D” squared “F D X” squared, or the second derivative of f with respec
+ln y dx log y to the base e / log to the base e of y / natural log (of) y
+y = (x Ä 2)(x+1) y equals the quantity x minus two (pause) all raised to the quantity
+x x plus oneoften have their own way of pronouncing mathematical expres-
+lim mathematicians
+Individual
+x!1 sin x
+sions and in many1 cases there is no generally accepted “correct” pronunciation.
+f (z) = (7 + z) z f of z equals the quantity seven plus z raised to the one over z power
+• the limit as x goes to infinity of x over sine x
+Distinctions made in writing are often not made explicit in speech; thus the sounds f x may
+• the limit as xof:tends °°!
+be interpreted as any f x, to
+f (x), fx , FofX,x Fdivided
+infinity X, F Xby. sine
+The x diÆerence is usually made clear
+by the
+1 context; it is only when confusion may occur, or where he/she wishes to emphasise
+X
+xi that the mathematician will use the longer forms: f multiplied by x, the function
+the point,
+x, f subscript x, line F X, the length of the segment F X, vector F X.
+f ofi=1
+Xn í ìí ì
+Similarly, 2i 2
+a mathematician is unlikely to make any distinction in speech (except sometimes
+lim
+• the insum fromn i equals one to infinity of x to the i such as the following:
+a diÆerence
+n!1
+i=1
+intonation
+n or length of pauses) between pairs
+• the sum of the quantity x to the i, for i equals one to infinity
++ (y + z)
+• the limit as n goes toxinfinity, and
+of the sum(x + y).i +
+from equals
+.
+. z . . to
+n, of two i over n times two p over n p
+ax + b and ax + b
+n goes
+the limit as for
+to infinity,
+Robotics sum aof the quantity two i
+n°1 13 / 28
+x
+
+[[第 13 页]]
+
+1 Pronunciation
+2 Vocabulary
+3 Proof Techniques in Math
+
+[[第 14 页]]
+
+Vocabulary
+• Definition 定义: an explanation of the mathematical meaning of a
+word.
+• Theorem 定理: a statement that has been proven to be true.
+• Proof 证明: the explanation of why a statement is true.
+• Proposition 命题: a less important but nonethess interesting true state-
+ment.
+• Lemma 引理: a true statement used in proving other true state-
+ments (i.e., a less important theorem that is helpful
+in the proof of other results).
+• Corollary 推论: a true statement that is simple deduction from a the-
+orem or proposition.
+• Conjecture 猜想: a statement believed to be true, but for which we
+have no proof.
+• Axiom 公理: a basic assumption about a mathematical situation
+(a statement we assume to be
+. . true).
+
+[[第 15 页]]
+
+Examples
+Definition 定义
+A statement is a sentence that is either true or false but not
+both.
+
+[[第 16 页]]
+
+Examples
+Definition 定义
+A statement is a sentence that is either true or false but not
+both.
+Theorem 定理
+N, considered as a subset of R, is not bounded above.
+Zhuoran Zhang School of Science and Engineering
+
+[[第 17 页]]
+
+Examples
+Definition 定义
+A statement is a sentence that is either true or false but not
+both.
+Theorem 定理
+N, considered as a subset of R, is not bounded above.
+Corollary 推论
+Z is not bounded above.
+
+[[第 18 页]]
+
+Examples - cont’d
+Proposition 命题
+For each ε > 0, there exists n ∈ N such that n1 < ε.
+
+[[第 19 页]]
+
+Examples - cont’d
+Proposition 命题
+For each ε > 0, there exists n ∈ N such that n1 < ε.
+Lemma 引理
+Lemmas are considered to be less important than propositions.
+But the distinctions between categories are rather blurred.
+There is no formal distinction among a lemma, a proposition,
+and a theorem.
+
+[[第 20 页]]
+
+Examples - cont’d
+Axiom 公理
+In a plane, given a line and a point not on it, at most one line
+parallel to the given line can be drawn through the point.
+
+[[第 21 页]]
+
+Examples - cont’d
+Axiom 公理
+In a plane, given a line and a point not on it, at most one line
+parallel to the given line can be drawn through the point.
+Axiom 公理
+For symbol +, it has the property of a + b = b + a.
+
+[[第 22 页]]
+
+Examples - cont’d
+Axiom 公理
+In a plane, given a line and a point not on it, at most one line
+parallel to the given line can be drawn through the point.
+Axiom 公理
+For symbol +, it has the property of a + b = b + a.
+Conjecture 猜想
+Goldbach Conjecture: at least it seems that every number
+that is greater than 2 is the sum of three primes.
+
+[[第 23 页]]
+
+1 Pronunciation
+2 Vocabulary
+3 Proof Techniques in Math
+
+[[第 24 页]]
+
+Overview
+1 Direct Proof
+2 Proof by Exhaustion
+3 Proof by Contrapositive
+4 Proof by Induction
+5 Proof by Contradiction
+
+[[第 25 页]]
+
+Direct Proof 直接证明
+Principle: To prove using logic, and the given assumptions,
+definitions, axioms, and already known theorems.
+Example
+Prove that the sum of two odd integers is even.
+Zhuoran Zhang School of Science and Engineering
+
+[[第 26 页]]
+
+Direct Proof 直接证明
+Principle: To prove using logic, and the given assumptions,
+definitions, axioms, and already known theorems.
+Example
+Prove that the sum of two odd integers is even.
+Proof:
+Let n1 and n2 be odd integers. Then by the definition of odd,
+there exist integers k1 and k2 such that
+n1 = 2k1 + 1
+n2 = 2k2 + 1
+Then n1 + n2 = 2(k1 + k2 + 1) is even.
+
+[[第 27 页]]
+
+Proof by Exhaustion, or Proof by Cases 穷举法
+Principle: To prove that the set of cases is exhaustive
+(contains a finite number of cases), then prove each case
+separately.
+Example
+Prove that if an integer is a perfect cube, then it must be either
+a multiple of 9, 1 more than a multiple of 9, or 1 less than a
+multiple of 9.
+
+[[第 28 页]]
+
+Proof by Exhaustion, or Proof by Cases 穷举法
+Principle: To prove that the set of cases is exhaustive
+(contains a finite number of cases), then prove each case
+separately.
+Example
+Prove that if an integer is a perfect cube, then it must be either
+a multiple of 9, 1 more than a multiple of 9, or 1 less than a
+multiple of 9.
+Proof:
+• Case 1: n = 3p, then n 3 = 27p3 , which is a multiple of 9.
+• Case 2: n = 3p + 1, then n 3 = 27p3 + 27p2 + 9p + 1, which
+is 1 more than a multiple of 9.
+• Case 3: n = 3p − 1, then n 3 = 27p3 − 27p2 + 9p − 1, which
+is 1 less than a multiple of 9. . . .
+
+[[第 29 页]]
+
+Proof by Exhaustion, or Proof by Cases 穷举法
+A climbing-toy example: how many colors are there?
+
+[[第 30 页]]
+
+Proof by Exhaustion, or Proof by Cases 穷举法
+Example
+The famous four color theorem: Given any separation of the
+plane into contiguous regions, called a “map”, the regions can
+be colored using at most four colors so that no two adjacent
+regions have the same color.
+https://en.wikipedia.org/wiki/Four_color_theorem
+Proof by computer which reduces the problem to 1482 map
+configurations, then each configuration was checked and proved.
+
+[[第 31 页]]
+
+Proof by Contrapositive 通过逆否命题证明
+Principle: To prove p =⇒ q, we prove its contrapositive
+∼ q =⇒ ∼ p is true.
+Example
+Let n be an integer. Prove that if n 2 is even, then n is even.
+
+[[第 32 页]]
+
+Proof by Contrapositive 通过逆否命题证明
+Principle: To prove p =⇒ q, we prove its contrapositive
+∼ q =⇒ ∼ p is true.
+Example
+Let n be an integer. Prove that if n 2 is even, then n is even.
+Proof:
+Let n be an odd number, then
+n 2 = (2k + 1)2 = 4k 2 + 4k + 1 = 2(2k 2 + 2k) + 1(k ∈ Z) is odd.
+Therefore, if n is odd, then n 2 is odd.
+If n 2 is even, then n is even.
+
+[[第 33 页]]
+
+Proof by Induction 数学归纳法
+Principle:
+Let P(n) denote a statement about the natural numbers with the
+following properties:
+(a) Base case: P(1) is true
+(b) Induction hypothesis: If P(k) is true, then P(k + 1) is true.
+Then P(n) is true for all n ≥ 1.
+Example
+Prove that for all n ≥ 1, we have 1 + 3 + 5 + · · · + (2n − 1) = n 2 .
+
+[[第 34 页]]
+
+Proof by Contradiction 反证法
+Principle: To prove p is a true statement:
+1 assume p is false,
+2 then deduce a statement R that both R and ∼ R are true
+(contradiction),
+3 the contradiction means our assumption is wrong, then p
+must be true.
+Example
+√
+Prove 2 is an irrational number.

@@ -1,0 +1,260 @@
+[[第 1 页]]
+
+Lecture 11: Probability for Stochastic Estimation
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 Stochastic Estimation
+2 Probability and Random Variables
+
+[[第 3 页]]
+
+State Estimation for Different Systems
+Dynamical systems:
+• Deterministic system: no randomness involved in the
+development of future states of the system (covered in Lec.
+10)
+the same initial states will always generate the same results
+• Stochastic system: randomness involved in the
+development of future states of the system or process
+(today’s focus)
+noise, uncertainty ...
+
+[[第 4 页]]
+
+Stochastic Process in Robotics
+
+[[第 5 页]]
+
+Example Stochastic Process in Robot Localization
+https://clearpathrobotics.com/blog/2016/06/working-robot-localization-package/
+
+[[第 6 页]]
+
+Example: Estimating Location of Mouse Pointer
+https://github.com/yanfeit/Kalman-Filter
+
+[[第 7 页]]
+
+State-Space Model with Noise
+State-space model of a deterministic system/process:
+ẋ = Ax + Bu
+y = Cx
+Now consider Noise:
+ẋ = Ax + Bu + w
+y = Cx + v
+where
+• w is process noise;
+• v is measurement noise.
+
+[[第 8 页]]
+
+State-Space Model with Noise - Cont’d
+Discrete-time form:
+xk = Ak xk−1 + Bk uk + wk
+yk = Ck xk + vk
+In literature, different symbols are often used: e.g., output
+model (observation model) changed to:
+xk = Fk xk−1 + Bk uk + wk
+zk = H k x k + v k
+where symbols are often used interchangeably
+• Ak ⇔ Fk
+• zk ⇔ y k
+• Ck ⇔ Hk . . .
+
+[[第 9 页]]
+
+The Example of Kalman Filter
+A Kalman Filter is an optimal filter that minimizes the
+posterior estimate error for a linear system with Guassian noise.
+
+[[第 10 页]]
+
+1 Stochastic Estimation
+2 Probability and Random Variables
+
+[[第 11 页]]
+
+Probability Density Function
+A random variable, x, is distributed according to a particular
+probability density function (PDF).
+Axiom
+Axiom of total probability: Let p(x) be a probability
+density function for a random variable, x, over the interval
+[a, b]. Then p(x) satisfies
+∫ b
+p(x)dx = 1
+a
+
+[[第 12 页]]
+
+2.1 Probability Density Functions
+Probability
+2.1.1 Definitions
+say that a random variable, x, is distributed according to a par-
+WeDefinition
+ticular ⇥ ⇤ Let
+PDF.
+Probability p(x) beasa the
+is defined PDF for under
+area the random variable,
+the density x, over the
+function.
+interval a, b . This is a non-negative function that
+For example, the probability that x lies between c and satisfies
+d, Pr(c ≤ x ≤ d), is givenZ by b
+p(x) dx = 1. (2.1)
+a ∫ d
+≤ x ≤ofd)total
+Pr(caxiom
+That is, it satisfies the p(x)dx
+= probability. Note that this is
+c
+probability density, not probability.
+Z b F
+p(x) p(x) dx = 1 p(x) Pr(c  x  d) P
+a o
+i
+P
+b
+x x s
+a b a .
+c
+d
+b
+(
+
+[[第 13 页]]
+
+Conditioned PDF
+Definition
+Let p(x|y) be a PDF over x ∈ [a, b] conditioned on y ∈ [r, s]
+such that ∫ b
+(∀y) p(x|y)dx = 1
+a
+
+[[第 14 页]]
+
+Joint Probability Density
+Definition
+For N -dimensional continuous variables x = (x1 , x2 ,
+where xi ∈ [ai , bi ], the joint probability is denoted as
+p(x1 , x2 ,
+Then the axiom of total probability becomes:
+∫ b ∫ bN ∫ b2 ∫ b1
+p(x)dx = ··· p (x1 , x2 ,
+a aN a2 a1
+
+[[第 15 页]]
+
+Bayes’ Rule
+• We can factor a joint probability density of x and y into a
+conditional and non-conditional factor:
+p(x, y) = p(x|y)p(y) = p(y|x)p(x)
+• If x and y are statistically independent, then
+p(x, y) = p(x)p(y)
+Theorem
+Bayes’ rule:
+p(y|x)p(x)
+p(x|y) =
+p(y)
+
+[[第 16 页]]
+
+Bayesian Inference 贝叶斯推断
+Bayesian inference is an important application of Bayes’ rule.
+p(y|x)p(x)
+p(x|y) =
+p(y)
+A typical physical meaning in robot state estimation:
+• p(x|y): the PDF of state x under certein measurement or
+observation y, containing a posteriori information
+• p(x): a prior PDF of the robot state, encapsulating a
+priori information
+• p(y|x): sensor model, the PDF of observation y under
+different state x
+• p(y): the PDF of sensor measurment or observation y
+
+[[第 17 页]]
+
+A Poriori and A Poseriori
+From Merriam-Webster dictionary:
+a poriori: 先验的, adjective
+• relating to or derived by reasoning from self-evident
+propostions
+a posteriori: 后验的, adjective
+• relating to or derived by reasoning from observed facts
+
+[[第 18 页]]
+
+Probability Moments
+• The zeroth probability moment: 1, obtained by the axiom
+of total probability
+∫ b
+p(x)dx = 1
+a
+• The first probability moment: mean, µ
+∫
+µ = E[x] = xp(x)dx
+• The second probability moment: covariance matrix, Σ
+[ ]
+Σ = E (x − µ)(x − µ)T
+
+[[第 19 页]]
+
+Gaussian PDF
+Gaussian PDF in one dimension:
+x ∼ N (µ, σ) Primer on Probability Th
+✓ ◆
+p(x) p(x|µ, 2
+)= p
+1
+exp
+1 (x µ)2
+2 2
+2⇡ 2
+x
+µ
+We maywhere
+also write that x is normally (a.k.a., Gaussian) distrib
+• µ: mean
+ing the following notation:
+• σ : variance
+2
+• σ: standard deviation . . .
+x ⇠ N (µ, ⌃) . . . .
+
+[[第 20 页]]
+
+Multivariate Gaussian PDF
+A multivariate Gaussian PDF, p(x|µ, Σ), over the random
+variable, x ∈ RN , may be expressed as
+( )
+1 1
+p(x|µ, Σ) = √ exp − (x − µ)T Σ−1 (x − µ) ,
+(2π)N det Σ 2
+where
+• µ ∈ RN is the mean
+• Σ ∈ RN ×N is the covariance matrix 协方差矩阵
+(symmetric, positive-definite)
+
+[[第 21 页]]
+
+Multivariate Gaussian PDF - Cont’d
+For a multivariate Gaussian PDF, we have
+∫ ∞ ( )
+1 1 T −1
+µ = E[x] = x√ exp − (x − µ) Σ (x − µ) dx
+−∞ (2π)N det Σ 2
+and
+[ ]
+Σ =E (x − µ)(x − µ)T
+∫ ∞
+1
+= (x − µ)(x − µ)T √
+−∞ (2π)N det Σ
+( )
+1
+× exp − (x − µ)T Σ−1 (x − µ) dx
+2

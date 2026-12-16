@@ -1,0 +1,349 @@
+[[第 1 页]]
+
+Lecture 6: Inverse Kinematics
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 Inverse Kinematics - IK
+2 Analytical Solution
+
+[[第 3 页]]
+
+Forward and Inverse Kinematics
+The forward kinematics problem:
+• given the positions of all of the joints and the values of all
+of the geometric link parameters,
+• to find the position and orientation of the end-effector
+relative to the base.
+• there is only one solution.
+The inverse kinematics problem:
+• given the position and orientation of the end-effector
+relative to the base and the values of all of the geometric
+link parameters,
+• to find the values of the joint positions.
+• there is often more than one solution.
+
+[[第 4 页]]
+
+Joint Variables
+Revolute and Prismatic joints are one degree of freedom (DOF) joints;
+hence, they can be described using a single numeric value called a
+joint variable (qi : joint variable for joint i)
+• Revolute: qi = θi : angle of rotation of link i relative to link i − 1
+• Prismatic: qi = di : displacement of link i relative to link i − 1
+
+[[第 5 页]]
+
+Inverse Kinematics Problem
+Suppose P is a point on end-effector (frame {6}) and has local
+coordinates 6 x (relative to end-effector frame). From forward
+kinematics, we know that P has coordinates relative to our base
+(world frame) {0}:
+0
+x = 0 T 6 (q)6 x
+Note joint variables qi are known values in forward kinematics and is
+embedded in the transofrmation matrix T.
+Inverse Kinematics Problem:
+Given desired coordinates of P in the base/world frame to be 0 d,
+the inverse kinematics problem is to compute some qi such that
+0
+T 6 (q)6 x = 0 d
+
+[[第 6 页]]
+
+Example of Cartesian Manipulator
+We hope all inverse kinematics problems are so simple to solve!
+
+[[第 7 页]]
+
+However, in Reality...
+y = sin(x) y = cos(x) y = cos(x1 + x2 + x3 +
+y = arcsin(x) y = arccos(x) y = arctan(x)
+
+[[第 8 页]]
+
+The PUMA560 Example
+ 
+r11 r12 r13 px
+ r21 r22 r23 py 
+0
+T6 =  
+ r31 r32 r33 pz 
+0 0 0 1 . . .
+
+[[第 9 页]]
+
+The PUMA560 Example - Cont’d
+r11 = c1 [c23 (c4 c5 c6 − s4 s5 ) − s23 s5 c5 ] + s1 (s4 c5 c6 + c4 s6 )
+r21 = s1 [c23 (c4 c5 c6 − s4 s6 ) − s23 s5 c6 − c1 (s4 c5 c6 + c4 s6 )
+r31 = −s23 (c4 c5 c6 − s4 s6 ) − c23 s5 c6
+r12 = c1 [c23 (−c4 c5 s6 − s4 c6 ) + s23 s5 s6 ] + s1 (c4 c6 − s4 c5 s6 )
+r22 = s1 [c23 (−c4 c5 s6 − s4 c6 ) + s23 s5 s6 ] − c1 (c4 c6 − s4 c5 s6 )
+r32 = −s23 (−c4 c5 s6 − s4 c6 ) + c23 s5 s6
+r13 = −c1 (c23 c4 s5 + s23 c5 ) − s1 s4 s5
+r23 = −s1 (c23 c4 s5 + s23 c5 ) + c1 s4 s5
+r33 = s23 c4 s5 − c23 c5
+px = c1 [a2 c2 + a3 c23 − d4 s23 ] − d3 s1
+py = s1 [a2 c2 + a3 c23 − d4 s23 ] + d3 c1
+pz = −a3 s23 − a2 s2 − d4 c23
+
+[[第 10 页]]
+
+Memos on Solutions
+• Does a solution even exist?
+• Dealing with transcendental functions often gives us
+multiple solutions.
+• Methods for solving the inverse kinematics problems?
+
+[[第 11 页]]
+
+Existence of Solutions - Workspace
+In general, workspace refers to the volume of space that the
+end-effector of the manipulator can reach.
+Definition
+Reachable workspace 可达工作空间: volume of space that
+the manipulator can reach with at least one orientation.
+Definition
+Dextrous workspace 灵活工作空间: volume of space that the
+robot end-effector can reach with all orientations.
+that is, At each point in the dextrous workspace, the
+end-effector can be arbitrarily oriented.
+
+[[第 12 页]]
+
+Examples - Workspace
+Consider:
+L1 = L2 ? L1 ̸= L2 Can θ1 , θ2 each rotate 360◦ ?
+
+[[第 13 页]]
+
+Multiple Solutions
+
+[[第 14 页]]
+
+Multiple Solutions - Cont’d
+A planar arm with three revolue joints.
+
+[[第 15 页]]
+
+Multiple Solutions - Cont’d
+Choose one of the solutions according to:
+• The closest one so the robot does not need to move that much.
+• Physical constraints such as the motion range of each joint.
+• Obstacle avoidance.
+
+[[第 16 页]]
+
+Methods for Solving the Inverse Kinematics Problems
+• Analytical methods
+• Numerical methods
+• Data-Driven methods
+• Hybrid methods
+• ...
+
+[[第 17 页]]
+
+1 Inverse Kinematics - IK
+2 Analytical Solution
+
+[[第 18 页]]
+
+Example: Inverse Kinematics Problem
+
+[[第 19 页]]
+
+Algebraic Solution
+Thinking about the wrist frame relative to the base frame, we
+have
+ 
+c123 −s123 0 l1 c1 + l2 c12
+ s123 c123 0 l1 s1 + l2 s12 
+Base
+TWrist = 0 T3 = 
+ 0
+
+
+0 1 0
+0 0 0 1
+Assuming θ1 + θ2 + θ3 = ϕ (i.e., transformations have been
+performed in the wrist frame), we have:
+ 
+cϕ −sϕ 0 x
+ sϕ cϕ 0 y 
+Base
+TWrist = 
+ 0
+
+0 1 0 
+0 0 0 1
+
+[[第 20 页]]
+
+Algebraic Solution - Cont’d
+Now we have a set of four nonlinear equations that must be
+solved for θ1 , θ2 , θ3 :
+cϕ = c123
+sϕ = s123
+x = l1 c1 + l2 c12
+y = l1 s1 + l2 s12
+Square both x and y gives
+x 2 + y 2 = l12 + l22 + 2l1 l2 c2
+Solving for c2 gives
+x 2 + y 2 − l12 − l22
+c2 =
+2l1 l2
+
+[[第 21 页]]
+
+Algebraic Solution - Cont’d
+Remark
+Check the reachable workspace (existence of solution) for
+x 2 + y 2 − l12 − l22
+c2 =
+2l1 l2
+Remark
+Remember −1 ≤ cos θ ≤ 1
+
+[[第 22 页]]
+
+Algebraic Solution - Cont’d
+Knowing c2 , we can write s2 :
+√
+s2 = ± 1 − c22
+Then calculate θ2 using the two-argument arctangent routine:
+θ2 = Atan 2 (s2 , c2 )
+Remark
+• Here we already have multiple solutions.
+x 2 + y 2 − l12 − l22
+• Solving θ2 = cos−1 ( ) gives the same
+2l1 l2
+multiple solutions.
+• Each θ2 corresponds to a set of θ1 , θ3 .
+
+[[第 23 页]]
+
+Algebraic Solution - Cont’d
+To solve for θ1 , rewrite the equations into:
+x = k1 c1 − k2 s1
+y = k1 s 1 + k2 c1
+where
+k1 = l1 + l2 c2
+k2 = l2 s2
+√
+If r = + k12 + k22 and γ = Atan 2 (k2 , k1 ), then
+k1 = r cos γ
+k2 = r sin γ
+Further rewrite the equations:
+x
+= cos γ cos θ1 − sin γ sin θ1
+r
+y
+= cos γ sin θ1 + sin γ cos θ1
+r . . .
+
+[[第 24 页]]
+
+Algebraic Solution - Cont’d
+So:
+x
+cos (γ + θ1 ) =
+r
+y
+sin (γ + θ1 ) =
+r
+Using the two-argument arctangent, we get:
+(y x )
+γ + θ1 = Atan 2 , = Atan 2(y, x)
+r r
+Finally,
+θ1 = Atan 2(y, x) − Atan 2 (k2 , k1 )
+Remark
+It is typical with manipulators that have two or more links
+moving in a plane that,in the course of solution, expresions for
+sums of joint angles arise. . . .
+
+[[第 25 页]]
+
+Geometric Solution
+Trying to decompose the spatial geometry of the arm into
+several plane-geometry problems. Easy particularly when
+αi = 0◦ or ± 90◦ .
+
+[[第 26 页]]
+
+Geometric Solution - Cont’d
+From geometry:
+x 2 + y 2 = l12 + l22 + 2l1 l2 cos θ2
+Then
+x 2 + y 2 − l12 − l22
+θ2 = cos−1 ( )
+2l1 l2
+can be solved.
+
+[[第 27 页]]
+
+Geometric Solution - Cont’d
+For θ1 : again from geometry:
+y
+tan α =
+x
+l2 sin θ2
+tan β =
+l2 cos θ2 + l1
+Also θ1 = α − β, then θ1 can be solved:
+y l2 sin θ2
+−
+x l2 cos θ2 + l1 y (l2 cos θ2 + l1 ) − xl2 sin θ2
+tan θ1 = =
+y l2 sin θ2 x (l2 cos θ2 + l1 ) + yl2 sin θ2
+1+
+x l2 cos θ2 + l1
+
+[[第 28 页]]
+
+Useful Tricks to Convert Transcendental into Polynomial
+The following substitutions yield an expression in terms of a single
+variable u:
+θ
+u = tan
+2
+1 − u2
+cos θ =
+1 + u2
+2u
+sin θ =
+1 + u2
+Example
+a cos θ + b sin θ = c
+=⇒ a(1 − u 2 ) + 2bu = c(1 + u 2 )
+√
+θ b ± b2 + a 2 − c 2
+=⇒ u = tan =
+2 a+c
+
+[[第 29 页]]
+
+Pieper’s Criterion/Theorem/Solution for Analytical Solutions
+Theorem
+For manipulators with six DOFs, if three consecutive axes intersect at
+a point, then an analytical solution (closed-form solution) exists.
+Remark
+• Gives a sufficient condition.
+• Guiding the design of modern industrial manipulators.
+
+[[第 30 页]]
+
+Pieper’s Criterion/Theorem/Solution for Analytical Solutions
+Theorem
+For manipulators with six DOFs, if three consecutive axes intersect at
+a point, then an analytical solution (closed-form solution) exists.
+Remark
+• Gives a sufficient condition.
+• Guiding the design of modern industrial manipulators.
+• Check the wrist frames {4}, {5}, {6} in examples on Pages 7 & 8!
+• Origin of frames {4}, {5}, {6} all locates at the intersection point.
+• Decouple inverse kinematics into two sub-problems (translation
+and rotaiton).
+• Solve translation 0 P4ORG = 0 T1 1 T2 2 T3 3 P4ORG = [x, y, z, 1]T
+• Solve roration (e.g.,using Euler angles). . . .

@@ -1,0 +1,327 @@
+[[第 1 页]]
+
+Lecture 7: Dynamics
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 Robot Dynamics
+2 Dynamics of Rigid Bodies
+
+[[第 3 页]]
+
+Kinematics 运动学 and Dynamics 动力学
+Definition
+Kinematics: the branch of mechanics concerned with the motion of
+objects without reference to the forces which cause the motion.
+• ‘geometry of motion’, described using rigid transformations of
+the links
+• e.g., where is the end-effector (such as a gripper) relative to the
+base of the manipulator? what direction is the end-pointer
+pointing?
+Definition
+Dynamics: the branch of mechanics concerned with the motion of
+bodies under the action of forces.
+• dynamic equations of motion provide the relations between
+actuation and contact forces acting on robot mechanisms, and
+the acceleration and motion trajectories that result.
+
+[[第 4 页]]
+
+Revisiting Jacobian in the Force Domain
+Principle of virtual work 虚功原理:
+Work done in Cartesian space = Work done in joint space
+F · δχ = τ · δq
+where,
+• F is a 6 × 1 force-moment vector acting on the end-effector
+• δχ is a 6 × 1 infinitesimal Cartesian displacement of the
+end-effector
+• τ is a 6 × 1 vector of torques at the joints
+• δq is a 6 × 1 vector of infinitesimal joint displacements
+
+[[第 5 页]]
+
+Revisiting Jacobian - Cont’d
+Rewriting the dot product as:
+F T δχ = τ T δq
+Recall Jacobian:
+δχ = J δq
+hence,
+F T J δθ = τ T δq
+which must hold for all δq, then:
+FTJ = τT
+Transposing both sides gives:
+τ = JTF
+
+[[第 6 页]]
+
+Revisiting Jacobian - Cont’d
+τ = JTF
+Remark
+• The Jacobian transpose maps Cartesian forces acting at
+the hand into equivalent joint torques.
+• Allows us to convert a Cartesian quantity into a joint-space
+quantity without calculating any inverse kinematic
+functions.
+• Further reading: check for transpose Jacobian as a
+solution to inverse kinematics problems.
+
+[[第 7 页]]
+
+Problems to Solve in Dynamics
+• Calculate how the robot will move under application of a
+set of joint torques or external forces.
+o given a torque or force vector, calculate the resulting
+motion of the manipulator;
+o similiar to forward kinematics;
+o useful for robot simulation.
+• Calculate the required joint torques or external forces for
+the robot to reach a desired/given trajectory point.
+o similar to inverse kinematics;
+o useful for robot control.
+
+[[第 8 页]]
+
+Dynamics Involves more than Manipulators
+Space robots (玉兔) Mobile robots (ASCENTO)
+Flying robots (canfly) Microscale robots (helical)
+
+[[第 9 页]]
+
+Mathematical Tools
+Mathematical Tools for Dynamics Formulation:
+• Newton-Euler equations
+o Newton equations (translation)
+o Euler equations (rotation)
+• Lagrangian euqations
+o Model dynamics from the perspective of energy
+Both tools will give you the same results (dynamics equations).
+
+[[第 10 页]]
+
+1 Robot Dynamics
+2 Dynamics of Rigid Bodies
+
+[[第 11 页]]
+
+Describing Motion - Differentiation of Position Vectors
+Derivative of a vector Q relative to frame {B}:
+dB B Q(t + ∆t) − B Q(t)
+B
+VQ = Q = lim
+dt ∆t→0 ∆t
+It is important to indicate the frame in which the vector is
+differentiated.
+When expressed in terms of frame {A}:
+( ) Ad
+A B B
+VQ = Q
+dt
+For simplicity, we usually write and use the right-side notation:
+( )
+A B
+VQ = A R B B VQ
+
+[[第 12 页]]
+
+Linear Velocity Alone
+Frame {B} is translating with velocity A VBORG relative to frame {A}.
+Assuming the orientation A RB is not changing with time,
+A
+VQ = A VBORG + A RB B VQ
+
+[[第 13 页]]
+
+Describing Motion - Angular Velocity Vector Alone
+• Angular velocity vector Ω is a vector
+• The direction of A ΩB indicates the instantaneous axis of
+rotation of {B} relative to {A};
+• The magnitude of A ΩB indicates the speed of rotation.
+Frame {B} is rotating with angular velocity A ΩB relative to frame {A}
+
+[[第 14 页]]
+
+Rotation Velocity
+• Consider rotation only: Vector B Q, fixed in frame {B}, is rotating
+with respect to frame {A} with angular velocity A ΩB .
+• Viewed within frame {B}, B VQ = 0
+• How does a vector change with time as viewed from {A}? In
+other words, what is A VQ ? .
+
+[[第 15 页]]
+
+Rotation Velocity Viewed from Frame {A}
+
+[[第 16 页]]
+
+Rotation Velocity - Cont’d
+Viewed from frame {A}:
+1 The differential change in A Q must be perpendicular to
+both A ΩB and A Q.
+2 The magnitude of the differential change is
+|∆Q| = (|A Q| sin θ)(|A ΩB |∆t)
+Hence, we have the cross-product form:
+A
+VQ = A ΩB × A Q
+
+[[第 17 页]]
+
+Rotation Velocity - Cont’d General Case
+Now consider a more general case, where the vector Q is also changing
+with respect to frame {B}, not fixed anymore, then we add a
+component: ( )
+A
+VQ = A B VQ + A Ω B × A Q
+Rewrite it into:
+A
+VQ = A RB B VQ + A ΩB × A RB B Q
+Further consider a more general case, where the origins are translating
+(not coincident):
+A
+VQ = A VBORG + A RB B VQ + A ΩB × A RB B Q
+↑ The final result for the derivative of a vector in a moving frame as
+seen from a stationary frame. . . .
+
+[[第 18 页]]
+
+Another Understanding of Angular Velocity
+Our rotation matrix R is an orthogonal matrix, hence:
+RRT = I3×3
+Differentiating gives:
+ṘRT + RṘT = 03×3
+which can also be written as:
+( )T
+ṘRT + ṘRT = 03×3
+Define
+S = ṘRT
+then
+S + S T = 03×3
+S is a skew-symmetric matrix and S = ṘR−1 .
+
+[[第 19 页]]
+
+Another Understanding of Angular Velocity - Cont’d
+Now consider a vector B P fixed in frame {B}, then its
+description in frame {A} is:
+A
+P = A RB B P
+If frame {B} is rotating (i.e., the derivative A RB is nonzero),
+then A P will be changing even though B P is constant; that is,
+˙ BP
+A˙P = A R
+B
+or in notation for velocity:
+A ˙ BP
+VP = A RB
+
+[[第 20 页]]
+
+Another Understanding of Angular Velocity - Cont’d
+˙ B P by substituting for B P:
+Rewrite A VP = A R B
+A ˙ A R−1 A P
+VP = A RB B
+Finally we have: A VP = A SB A P
+This skew-symmetric matrix S is called the angular velocity
+matrix.
+
+[[第 21 页]]
+
+Another Understanding of Angular Velocity - Cont’d
+If we assign the elements in the skew-symmetric matrix S as
+ 
+0 −Ωx Ωy
+S =  Ωx 0 −Ωx 
+−Ωy Ωx 0
+and define the 3 × 1 column vector
+ 
+Ωx
+Ω =  Ωy 
+Ωz
+then it is obvious that for an arbitary vector P, we have:
+SP = Ω × P
+Finally, it comes back to the cross-product form on slide 16:
+A
+VP = A Ω B × A P . . .
+
+[[第 22 页]]
+
+From Velocity to Acceleration
+At any instant, the linear and angular velocity vectors have
+derivatives that are called the linear acceleration B V̇Q and
+angular acceleration A Ω̇B , respectively.
+B V (t + ∆t) − B V (t)
+B dB Q Q
+V̇Q = VQ = lim
+dt ∆t→o ∆t
+dA A Ω (t + ∆t) − A Ω (t)
+A B B
+Ω̇B = ΩB = lim
+dt ∆t→o ∆t
+
+[[第 23 页]]
+
+Linear Acceleration
+First consider the case where origins are coincident:
+A
+VQ = A RB B VQ + A ΩB × A RB B Q
+Differentiating gives,
+d (A B ) d (A B )
+A
+V̇Q = RB VQ + A Ω̇B × A RB B Q + A ΩB × RB Q
+dt dt
+Because origins are coincident, we can rewrite the first equation:
+d A d
+A
+VQ = ( Q) = (A RB B Q) = A RB B VQ + A ΩB × A RB B Q
+dt dt
+
+[[第 24 页]]
+
+Linear Acceleration - Cont’d
+Substituting into the differentiating gives:
+A
+V̇Q =A RB B V̇Q + 2A ΩB × A RB B VQ
+( )
++ A Ω̇B × A RB B Q + A ΩB × A ΩB × A RB B Q
+General form: generalizing to the case where the origins are
+not coincident, we add one term, which finally gives the linear
+acceleration of the origin of Frame {B}:
+A
+V̇Q = A V̇BORG +A RB B V̇Q + 2A ΩB × A RB B VQ
+( )
++ A Ω̇B × A RB B Q + A ΩB × A ΩB × A RB B Q
+
+[[第 25 页]]
+
+Linear Acceleration - Cont’d
+A special case is when B Q is constant, meaning
+B
+VQ = B V̇Q = 0
+The final form simplies to
+( )
+A
+V̇Q = A V̇BORG + A ΩB × A
+ΩB × A RB B Q + A Ω̇B × A RB B Q
+Remark
+• Simplified form is used to calculate the linear acceleration
+of a manipulator with rotational joints.
+• When a prismatic joint is also present, the general form
+will be used.
+
+[[第 26 页]]
+
+Angular Acceleration
+Consider the case in which {B} is rotating relative to {A} with
+B and {C } is rotating relative to {B} with ΩC .
+AΩ B
+To calculate A ΩC , we sum the vectors in frame {A}:
+A
+Ω C = A Ω B + A RB B Ω C
+Differentiating gives:
+A d (A B )
+Ω̇C = A Ω̇B + RB Ω C
+dt
+Final form:
+A
+Ω̇C = A Ω̇B + A RB B Ω̇C + A ΩB × A RB B ΩC

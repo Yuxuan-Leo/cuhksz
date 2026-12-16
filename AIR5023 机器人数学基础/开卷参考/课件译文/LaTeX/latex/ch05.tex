@@ -1,0 +1,738 @@
+\chapter{机器人正运动学}
+
+
+\section{运动学基础（上）}
+
+\slabpage{1}\subsection*{第 5 讲：机器人运动学（Lecture 5: Robot Kinematics）}
+
+Xiaoqiang JI
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 背景（Background）
+  \item 2 位置与姿态的表示（Representation of Position and Orientation）
+  \item 3 齐次变换（Homogeneous Transformation）
+\end{itemize}
+
+\slabpage{3}\subsection*{运动学（Kinematics）与动力学（Dynamics）}
+
+\textbf{定义}
+
+运动学（kinematics）：力学的一个分支，研究物体的运动，而不涉及引起该运动的力。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item “运动的几何”，用连杆（link）的刚体变换来描述
+  \item 例如：末端执行器（end-effector，例如夹爪）相对于机械臂（manipulator）的基座位于何处？末端指向器指向哪个方向？
+\end{itemize}
+
+\textbf{定义}
+
+动力学（dynamics）：力学的一个分支，研究物体在力的作用下的运动。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 动力学的运动方程给出作用在机器人机构上的驱动力与接触力，以及由此产生的加速度与运动轨迹之间的关系……
+\end{itemize}
+
+\slabpage{4}\subsection*{正运动学与逆运动学（Forward and Inverse Kinematics）}
+
+正运动学（forward kinematics）问题：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 给定所有关节的位置以及所有几何连杆参数的取值，
+  \item 求末端执行器相对于基座（base）的位置（position）与姿态（orientation）。
+  \item 只有唯一解。
+\end{itemize}
+
+逆运动学（inverse kinematics）问题：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 给定末端执行器相对于基座的位置与姿态，以及所有几何连杆参数的取值，
+  \item 求各关节位置的取值。
+  \item 往往有不止一个解。
+\end{itemize}
+
+\slabpage{5}\subsection*{真实示例：机械臂与末端执行器（Real-World Examples: Manipulators and End-Effectors）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 串联机械臂（Serial Manipulator）
+  \item 并联机械臂（Parallel Manipulator）
+\end{itemize}
+
+（图：串联机械臂与并联机械臂的实物对照，说明两种结构形式的差异。）
+
+\slabpage{6}\subsection*{真实示例：串联机械臂（Real-World Examples: Serial Manipulator）}
+
+（图：串联机械臂的实物示例。）
+
+\slabpage{7}\subsection*{真实示例：并联机械臂（Real-World Examples: Parallel Manipulator）}
+
+（图：并联机械臂的实物示例。）
+
+\slabpage{8}\subsection*{真实示例：末端执行器（Real-World Examples: End-Effectors）}
+
+（图：末端执行器的实物示例。）
+
+\slabpage{9}\subsection*{机器人机械臂（Robot Manipulator）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 机器人机械臂是一条运动链（kinematic chain）。即由成对的刚体构成的组合体，这些刚体之间可以通过机械约束相对运动。
+  \item 这些刚体称为连杆。
+  \item 这些机械约束称为关节（joint）。
+\end{itemize}
+
+\slabpage{10}\subsection*{关节的类型（Type of Joints）}
+
+大多数机械臂的关节属于一两种类型
+
+例如：旋转关节（revolute joint）与移动关节（prismatic joint）
+
+\slabpage{11}\subsection*{关节变量（Joint Variables）}
+
+旋转关节与移动关节都是单自由度（degree of freedom, DOF）关节；因此它们可以用一个数值来描述，这个数值称为关节变量（joint variable）（$q_i$：第 $i$ 个关节的关节变量）
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 旋转关节：$q_i = \theta_i$：连杆 $i$ 相对于连杆 $i-1$ 的旋转角度
+  \item 移动关节：$q_i = d_i$：连杆 $i$ 相对于连杆 $i-1$ 的位移
+\end{itemize}
+
+\slabpage{12}\subsection*{机械臂构型示例：笛卡尔机械臂（Example Manipulator Configuration: Cartesian Manipulator）}
+
+（图：笛卡尔机械臂的构型示例。）
+
+\slabpage{13}\subsection*{机械臂构型示例：关节型机械臂（Example Manipulator Configuration: Articulated Manipulator）}
+
+（图：关节型机械臂的构型示例。）
+
+\slabpage{14}\subsection*{机械臂构型示例：球面机械臂（Example Manipulator Configuration: Spherical Manipulator）}
+
+（图：球面机械臂的构型示例。）
+
+\slabpage{15}\subsection*{机械臂构型示例：SCARA 机械臂（Example Manipulator Configuration: SCARA Manipulator）}
+
+（图：SCARA 机械臂的构型示例。）
+
+\slabpage{17}\subsection*{机器人位姿（Robot Pose）}
+
+\textbf{定义}
+
+刚体在空间中的位置与姿态统称为位姿（pose）。
+
+\textbf{注记}（Remark）
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 描述一个位姿所需的最少坐标数目是六。
+  \item 我们在刚体内部建立一个固连的坐标系（frame），而位姿总是相对于另一个刚体来表达的；因此，一个刚体的位姿可以表示为一个坐标系相对于另一个坐标系的位姿。
+\end{itemize}
+
+\slabpage{18}\subsection*{位置与位移（Position and Displacement）}
+
+\textbf{定义}
+
+坐标系（coordinate reference frame）$i$ 由一个原点（记为 $O_i$）和一组正交的基向量（记为 $(\hat{x}_i, \hat{y}_i, \hat{z}_i)$）组成，它们都固连于某个特定的刚体。
+
+\textbf{定义}
+
+坐标系 $i$ 的原点相对于坐标系 $j$ 的位置可以记为 $3 \times 1$ 向量
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^j p_i = \begin{bmatrix} {}^j p_{ix} \\ {}^j p_{iy} \\ {}^j p_{iz} \end{bmatrix}$}\end{center}
+
+该式用一个列向量给出点 ${}^j p_i$ 的三个分量，即原点 $O_i$ 在坐标系 $j$ 中的三个坐标。
+
+\textbf{注记}
+
+要习惯这种记号。也存在不同的记号，但在任何记号中，$p_{ix}$ 都不表示 $p_i$ 的 $x$ 次幂。
+
+\slabpage{19}\subsection*{平移的解释 - 1（Interpretation of Translation - 1）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 平移向量 ${}^j d_i$ 可以解释为坐标系 $\{i\}$ 在坐标系 $\{j\}$ 中表达的位置
+\end{itemize}
+
+坐标系 $\{1\}$ 在 $\{0\}$ 中表达的位置：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 d_1 = o_1 - o_0 = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix} - \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix}$}\end{center}
+
+该式说明平移向量等于两个原点位置向量之差，即用坐标系 $\{1\}$ 的原点位置减去坐标系 $\{0\}$ 的原点位置。
+
+\slabpage{20}\subsection*{平移的解释 - 2（Interpretation of Translation - 2）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 平移向量 ${}^j d_i$ 可以解释为把一个点从坐标系 $\{i\}$ 变换到坐标系 $\{j\}$ 的坐标变换
+\end{itemize}
+
+点 ${}^1 p$ 在 $\{0\}$ 中的表达：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 p_1 = {}^0 d_1 + {}^1 p_1 = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 4 \\ 1 \\ 0 \end{bmatrix}$}\end{center}
+
+该式说明：把 ${}^1 p$ 在坐标系 $\{1\}$ 中的坐标加上平移向量，就得到同一个点在坐标系 $\{0\}$ 中的坐标。
+
+\slabpage{21}\subsection*{平移的解释 - 3（Interpretation of Translation - 3）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 平移向量 ${}^j d_i$ 可以解释为一个算子，它取一个点并把该点移动到同一坐标系中的新点
+\end{itemize}
+
+点 ${}^0 q$ 在 $\{0\}$ 中的表达：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 q = {}^0 d + {}^0 p = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} -1 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}$}\end{center}
+
+该式说明：在同一坐标系内，把平移向量加到原有点上，就得到被移动后的新点。
+
+\slabpage{22}\subsection*{姿态与旋转（Orientation and Rotation）}
+
+表示姿态与旋转的方式：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 旋转矩阵（rotation matrix）
+  \item 欧拉角（Euler angles）
+  \item 固定角（fixed angles）
+  \item 轴角（angle-axis）
+  \item 四元数（quaternions）
+\end{itemize}
+
+一种表示可以转换为另一种表示。
+
+\slabpage{23}\subsection*{旋转矩阵（Rotation Matrix）}
+
+\textbf{定义}
+
+坐标系 $i$ 相对于坐标系 $j$ 的姿态，可以通过把基向量 $[\hat{x}_i\ \hat{y}_i\ \hat{z}_i]$ 用基向量 $[\hat{x}_j\ \hat{y}_j\ \hat{z}_j]$ 表示来记出。这样得到 ${}^j\hat{x}_i$、${}^j\hat{y}_i$、${}^j\hat{z}_i$，把它们合写成一个 $3 \times 3$ 矩阵，就称为旋转矩阵。
+
+${}^j R_i$ 的各分量是两个坐标系基向量的内积（dot product）。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^j R_i = \begin{bmatrix} \hat{x}_i \cdot \hat{x}_j & \hat{y}_i \cdot \hat{x}_j & \hat{z}_i \cdot \hat{x}_j \\ \hat{x}_i \cdot \hat{y}_j & \hat{y}_i \cdot \hat{y}_j & \hat{z}_i \cdot \hat{y}_j \\ \hat{x}_i \cdot \hat{z}_j & \hat{y}_i \cdot \hat{z}_j & \hat{z}_i \cdot \hat{z}_j \end{bmatrix}$}\end{center}
+
+\slabpage{24}\subsection*{旋转矩阵（Rotation Matrix）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 坐标系 $i$ 绕 $\hat{z}_j$ 轴旋转角度 $\theta$ 的基本旋转为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R_Z(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 坐标系 $i$ 绕 $\hat{y}_j$ 轴旋转角度 $\theta$ 的基本旋转为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R_Y(\theta) = \begin{bmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 坐标系 $i$ 绕 $\hat{x}_j$ 轴旋转角度 $\theta$ 的基本旋转为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R_X(\theta) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{bmatrix}$}\end{center}
+
+\slabpage{25}\subsection*{旋转矩阵的解释 - 1（Interpretation of Rotation Matrix - 1）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 旋转矩阵 ${}^j R_i$ 可以解释为坐标系 $\{i\}$ 在坐标系 $\{j\}$ 中表达的姿态
+\end{itemize}
+
+坐标系 $\{1\}$ 在 $\{0\}$ 中表达的姿态：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 R_1 = \begin{bmatrix} x_1 \cdot x_0 & y_1 \cdot x_0 \\ x_1 \cdot y_0 & y_1 \cdot y_0 \end{bmatrix}$}\end{center}
+
+该式用两坐标系基向量的内积给出旋转矩阵的元素。
+
+\slabpage{26}\subsection*{旋转矩阵的解释 - 2（Interpretation of Rotation Matrix - 2）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 旋转矩阵 ${}^j R_i$ 可以解释为把一个点从坐标系 $\{i\}$ 变换到坐标系 $\{j\}$ 的坐标变换
+\end{itemize}
+
+点 ${}^1 p$ 在 $\{0\}$ 中的表达：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 p_1 = {}^0 R_1 {}^1 p_1 = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix}$}\end{center}
+
+该式说明：用旋转矩阵左乘点在坐标系 $\{1\}$ 中的坐标，就得到同一个点在坐标系 $\{0\}$ 中的坐标。
+
+\slabpage{27}\subsection*{旋转矩阵的解释 - 3（Interpretation of Rotation Matrix - 3）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 旋转矩阵 ${}^j R_i$ 可以解释为一个算子，它取一个点并把该点旋转到同一坐标系中的新点
+\end{itemize}
+
+点 ${}^0 q$ 在 $\{0\}$ 中的表达：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 q = {}^0 R {}^0 p = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix}$}\end{center}
+
+该式说明：在同一坐标系内，用旋转矩阵作用于原有点，就得到旋转后的新点。
+
+\slabpage{28}\subsection*{旋转矩阵的性质（Properties of Rotation Matrices）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $R^T = R^{-1}$
+  \item $R$ 的各列正交（orthogonal）
+  \item $R$ 的每一列都是单位向量（unit vector）
+  \item $\det R = 1$
+\end{itemize}
+
+\slabpage{29}\subsection*{旋转矩阵的组合（Combining Rotation Matrices）}
+
+旋转矩阵通过简单的矩阵乘法组合，于是坐标系 $i$ 相对于坐标系 $k$ 的姿态可以表示为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^k R_i = {}^k R_j {}^j R_i$}\end{center}
+
+\slabpage{30}\subsection*{用欧拉角表示姿态（Representation of Orientation by Euler Angles）}
+
+\textbf{定义}
+
+作为最小表示，坐标系 $i$ 相对于坐标系 $j$ 的姿态可以记为三个角构成的向量 $[\alpha, \beta, \gamma]$。当每个角都表示绕一个运动坐标系的某根轴的旋转时，这三个角称为欧拉角。
+
+\textbf{注记}
+
+顺序很重要！
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 用 $[\alpha, \beta, \gamma]$ 表示 Z-Y-X 欧拉角，并取运动坐标系 $i$ 与固定坐标系 $j$ 初始时重合
+  \item $\alpha$ 是绕坐标系 $i$ 的 $\hat{z}$ 轴的旋转
+  \item $\beta$ 是绕坐标系 $i$ 已旋转后的 $\hat{y}$ 轴的旋转
+  \item $\gamma$ 是绕坐标系 $i$ 两次旋转后的 $\hat{x}$ 轴的旋转
+\end{itemize}
+
+\slabpage{31}\subsection*{旋转矩阵与欧拉角（Rotation Matrix and Euler Angles）}
+
+Z-Y-X 欧拉角 $[\alpha, \beta, \gamma]$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^j R_i = \begin{bmatrix} \cos\alpha & -\sin\alpha & 0 \\ \sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} \cos\beta & 0 & \sin\beta \\ 0 & 1 & 0 \\ -\sin\beta & 0 & \cos\beta \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\gamma & -\sin\gamma \\ 0 & \sin\gamma & \cos\gamma \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \begin{bmatrix} \cos\alpha\cos\beta & -\sin\alpha & \cos\alpha\sin\beta \\ \sin\alpha\cos\beta & \cos\alpha & \sin\alpha\sin\beta \\ -\sin\beta & 0 & \cos\beta \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\gamma & -\sin\gamma \\ 0 & \sin\gamma & \cos\gamma \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \begin{bmatrix} c_\alpha c_\beta & c_\alpha s_\beta s_\gamma - s_\alpha c_\gamma & c_\alpha s_\beta c_\gamma + s_\alpha s_\gamma \\ s_\alpha c_\beta & s_\alpha s_\beta s_\gamma + c_\alpha c_\gamma & s_\alpha s_\beta c_\gamma - c_\alpha s_\gamma \\ -s_\beta & c_\beta s_\gamma & c_\beta c_\gamma \end{bmatrix}$}\end{center}
+
+该式把 Z-Y-X 欧拉角对应的旋转矩阵依次写成三个基本旋转的乘积，并逐步合并为最终的三行三列形式。
+
+缩写：$c_x = \cos x$，$s_x = \sin x$
+
+\slabpage{33}\subsection*{平移与旋转之间的两难（Dilemma for Translation and Rotation）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 平移用向量表示
+  \item 向量加法
+  \item 旋转用矩阵表示
+  \item 矩阵与矩阵相乘、矩阵与向量相乘
+  \item 希望平移与旋转有一种统一的表示
+  \item 显然向量加法对旋转不适用
+  \item 能否用矩阵乘法来表示平移？
+\end{itemize}
+
+\slabpage{34}\subsection*{齐次变换（Homogeneous Transformation）}
+
+\textbf{目的}：用齐次变换把位置向量与旋转矩阵组合成一种紧凑的记号。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 相对于 $i$ 坐标系表达的任意向量 ${}^i r$，只要已知 $i$ 坐标系相对于 $j$ 坐标系的位置与姿态，就可以相对于 $j$ 坐标系表达。
+  \item 坐标系 $i$ 的原点相对于坐标系 $j$ 的位置可以记为向量 ${}^j p_i = ({}^j p_{ix}, {}^j p_{iy}, {}^j p_{iz})^T$，而坐标系 $i$ 相对于坐标系 $j$ 的姿态可以记为旋转矩阵 ${}^j R_i$。
+  \item 因此，
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^j r = {}^j R_i {}^i r + {}^j p_i$}\end{center}
+
+\slabpage{35}\subsection*{齐次变换矩阵（Homogeneous Transformation Matrix）}
+
+重写上述方程，可得：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} {}^j r \\ 1 \end{bmatrix} = \begin{bmatrix} {}^j R_i & {}^j p_i \\ 0^T & 1 \end{bmatrix} \begin{bmatrix} {}^i r \\ 1 \end{bmatrix}$}\end{center}
+
+其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^j T_i = \begin{bmatrix} {}^j R_i & {}^j p_i \\ 0^T & 1 \end{bmatrix}$}\end{center}
+
+是 $4 \times 4$ 的齐次变换矩阵；而
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} {}^i r \\ 1 \end{bmatrix}, \quad \begin{bmatrix} {}^j r \\ 1 \end{bmatrix}$}\end{center}
+
+称为位置向量 ${}^i r$ 与 ${}^j r$ 的齐次表示。
+
+\slabpage{36}\subsection*{用齐次变换求解正运动学（Solving Forward Kinematics via Homogeneous Transformation）}
+
+最后，我们就可以像使用 $3 \times 3$ 旋转矩阵那样，用简单的矩阵乘法来完成坐标系的变换！
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^k T_i = {}^k T_j {}^j T_i$}\end{center}
+
+正运动学由下式求解：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0 T_6 = {}^0 T_1 {}^1 T_2 {}^2 T_3 {}^3 T_4 {}^4 T_5 {}^5 T_6$}\end{center}
+
+\section{更多正运动学内容（下）}
+
+\slabpage{1}\subsection*{第 5 讲：正运动学（More Forward Kinematics）}
+
+Xiaoqiang JI
+
+\slabpage{2}\subsection*{目录}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 齐次变换（Homogeneous Transformation）
+  \item 2 Denavit-Hartenberg 参数（Denavit-Hartenberg Parameters）
+\end{itemize}
+
+\slabpage{3}\subsection*{解决旋转与平移统一表示的困境}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 考虑用一个平移向量 $d$ 去移动一个点 $p$：（注意，上一讲中我们用记号 ${}^{j}p_i$ 来表示这个平移向量）
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p + d = \begin{bmatrix} p_x \\ p_y \\ p_z \end{bmatrix} + \begin{bmatrix} d_x \\ d_y \\ d_z \end{bmatrix} = \begin{bmatrix} p_x + d_x \\ p_y + d_y \\ p_z + d_z \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 用矩阵与向量相乘是做不到这一点的
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} ? & ? & ? \\ ? & ? & ? \\ ? & ? & ? \end{bmatrix}\begin{bmatrix} p_x \\ p_y \\ p_z \end{bmatrix} = \begin{bmatrix} p_x + d_x \\ p_y + d_y \\ p_z + d_z \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 这一句在问：能不能找到一个固定的矩阵，使得乘以点 $p$ 的坐标后恰好得到 $p+d$；由于常数项 $d$ 无法被线性地塞进一个 3$\times$3 矩阵，答案是否定的，这正是需要引入齐次变换的原因。
+\end{itemize}
+
+\slabpage{4}\subsection*{齐次变换的另一种理解}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 考虑一个增广向量 $p_h$ 和一个增广矩阵 $D$：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p_h = \begin{bmatrix} p_x \\ p_y \\ p_z \\ 1 \end{bmatrix}, \qquad D = \begin{bmatrix} 1 & 0 & 0 & d_x \\ 0 & 1 & 0 & d_y \\ 0 & 0 & 1 & d_z \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 于是我们可以改写为：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle D p_h = \begin{bmatrix} 1 & 0 & 0 & d_x \\ 0 & 1 & 0 & d_y \\ 0 & 0 & 1 & d_z \\ 0 & 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} p_x \\ p_y \\ p_z \\ 1 \end{bmatrix} = \begin{bmatrix} p_x + d_x \\ p_y + d_y \\ p_z + d_z \\ 1 \end{bmatrix}$}\end{center}
+
+\slabpage{5}\subsection*{齐次变换的另一种理解（续）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 3$\times$3 旋转矩阵 $R_{3\times3}$ 的增广形式：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R = \begin{bmatrix} R_{3\times3} & 0 \\ 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 从而
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow R p_h = \begin{bmatrix} R_{3\times3} & 0 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} p_x \\ p_y \\ p_z \\ 1 \end{bmatrix} = \begin{bmatrix} R_{3\times3}\, p \\ 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 这一页说明：把 $R_{3\times3}$ 的右下角补上 1、其余位置补 0，得到增广矩阵，它作用在增广向量上时只旋转前三个分量、保持第四个分量（齐次坐标的 1）不变。
+\end{itemize}
+
+\slabpage{6}\subsection*{齐次变换的另一种理解（续）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow T = DR$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \begin{bmatrix} 1 & 0 & 0 & d_x \\ 0 & 1 & 0 & d_y \\ 0 & 0 & 1 & d_z \\ 0 & 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} R_{3\times3} & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} R_{3\times3} & d \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 这样就回到了第 5 讲第 1 部分第 35 页上的形式：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{j}T_i = \begin{bmatrix} {}^{j}R_i & {}^{j}p_i \\ 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 这一页说的是：把"先旋转、再平移"拆成两个增广矩阵 $D$ 与 $R$ 的乘积，其乘积正是带平移列 $d$ 的齐次变换矩阵。
+\end{itemize}
+
+\slabpage{7}\subsection*{增广矩阵的例子}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 绕某根轴做简单旋转的齐次变换也记作 Rot，例如绕轴 $\hat{z}$ 旋转 $\theta$：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Rot(\hat{z},\theta) = \begin{bmatrix} \cos\theta & -\sin\theta & 0 & 0 \\ \sin\theta & \cos\theta & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 类似地，沿某根轴做简单平移的齐次变换也记作 Trans，例如沿轴 $\hat{x}$ 平移 $d$：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Trans(\hat{x},d) = \begin{bmatrix} 1 & 0 & 0 & d \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item ……
+\end{itemize}
+
+\slabpage{8}\subsection*{逆变换}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 矩阵 ${}^{j}T_i$ 把向量从坐标系 $i$ 变换到坐标系 $j$。
+  \item 它的逆 ${}^{j}T_i^{-1}$ 把向量从坐标系 $j$ 变换到坐标系 $i$。
+  \item 也就是说，它"撤销"了原来的变换。
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{j}T_i^{-1} = {}^{i}T_j = \begin{bmatrix} {}^{j}R_i^{T} & -{}^{j}R_i^{T}\,{}^{j}p_i \\ 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{9}\subsection*{逆变换}
+
+\textbf{Remark（注记）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 为了更好理解，先看一个简化形式：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T = \begin{bmatrix} R & d \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 上三角矩阵的逆：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle U = \begin{bmatrix} A & C \\ 0 & B \end{bmatrix} \Rightarrow U^{-1} = \begin{bmatrix} A^{-1} & -A^{-1} C B^{-1} \\ 0 & B^{-1} \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $R$ 是正交矩阵（$R^{-1} = R^{T}$）
+  \item 于是
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T^{-1} = \begin{bmatrix} R^{T} & -R^{T} d \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{10}\subsection*{借助齐次变换求解正运动学}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 最后，正如 3$\times$3 旋转矩阵的情形一样，我们可以仅通过简单的矩阵乘法来变换坐标系！
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{k}T_i = {}^{k}T_j\,{}^{j}T_i$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 正运动学（forward kinematics）由此求解：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{0}T_6 = {}^{0}T_1\,{}^{1}T_2\,{}^{2}T_3\,{}^{3}T_4\,{}^{4}T_5\,{}^{5}T_6$}\end{center}
+
+\slabpage{11}\subsection*{齐次变换的解释}
+
+\textbf{Example（例）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 假设坐标系 $\{1\}$ 相对坐标系 $\{0\}$ 发生了旋转和平移。那么 $\{1\}$ 在 $\{0\}$ 中表达的位姿是什么？
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{0}T_1 = ?$}\end{center}
+
+\slabpage{12}\subsection*{左乘与固定坐标系解释}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 固定坐标系解释（对变换矩阵左乘，绕固定坐标系 $\rightarrow$ 左乘）：
+  \item 不改变任何坐标系，而是在最初的那个固定坐标系中表达所有位姿，这类似于第 5.1 讲第 21 页和第 27 页上的"解释 3"
+  \item 第 1 步：在 $\{0\}$ 中旋转，得到 $\{0'\}$ $\Rightarrow$ $R$
+  \item 第 2 步：然后在 $\{0\}$ 中平移 $\{0'\}$，得到 $\{1\}$ $\Rightarrow$ $DR$
+\end{itemize}
+
+\slabpage{13}\subsection*{右乘与运动坐标系解释}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 运动坐标系解释（对变换矩阵右乘，绕运动坐标系 $\rightarrow$ 右乘）：
+  \item 先改变一个坐标系以建立一个新的坐标系，然后在该新坐标系（运动坐标系）之内／相对它来表达位姿，这类似于第 5.1 讲第 20 页和第 26 页上的"解释 2"
+  \item 第 1 步：在 $\{0\}$ 中平移，得到 $\{0'\}$ $\Rightarrow$ ${}^{0}D_{0'}$
+  \item 第 2 步：然后在 $\{0'\}$ 中旋转 $\{0'\}$，得到 $\{1\}$ $\Rightarrow$ ${}^{0}D_{0'}\,{}^{0'}R_1$
+\end{itemize}
+
+\slabpage{15}\subsection*{连杆与关节}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $n$ 个关节（joint），$n+1$ 个连杆（link）
+  \item 连杆 0 是固定的（即基座）
+  \item 关节 $i$ 把连杆 $i-1$ 与连杆 $i$ 连接起来，也就是说，当关节 $i$ 被驱动时，连杆 $i$ 随之运动。
+\end{itemize}
+
+\slabpage{16}\subsection*{建立坐标系}
+
+（图：为串联运动链的各连杆建立附体坐标系的示意图，该页仅有图题"建立坐标系"，图中具体细节未在文本中给出。）
+
+\slabpage{17}\subsection*{DH 参数}
+
+\textbf{Problem（问题）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们应该如何把坐标系固连到各串联连杆上？
+  \item 随意放吗？
+  \item 最好让它方便，而且参数不要太多（少于 6 个）
+\end{itemize}
+
+\slabpage{18}\subsection*{DH 参数}
+
+\textbf{Problem（问题）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们应该如何把坐标系固连到各串联连杆上？
+  \item 随意放吗？
+  \item 最好让它方便，而且参数不要太多（少于 6 个）
+\end{itemize}
+
+\textbf{Solution（解答）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item Denavit J and Hartenberg RS, "A kinematic notation for lower-pair mechanisms based on matrices." Trans ASME J. Appl. Mech, 23:215–221, 1955
+  \item 该文描述了一种约定，用于标准化地在串联连杆机构的各连杆上固连坐标系。
+  \item 这是把参考坐标系固连到串联机械臂（serial manipulator）各连杆上、并计算坐标系之间变换的常用约定。
+\end{itemize}
+
+\slabpage{19}\subsection*{DH 原始论文}
+
+（图：Denavit 与 Hartenberg 1955 年原始论文的页面截图，该页仅有图题"The Original DH Paper"，图中具体内容未在文本中给出。）
+
+\slabpage{20}\subsection*{DH 原始论文}
+
+（图：Denavit 与 Hartenberg 原始论文的另一页截图，该页仅有图题"The Original DH Paper"，图中具体内容未在文本中给出。）
+
+\slabpage{21}\subsection*{视频演示}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 视频资源：https://www.youtube.com/watch?v=rA9tm0gTln8
+\end{itemize}
+
+\slabpage{22}\subsection*{Denavit-Hartenberg 坐标系}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 两条 DH 假设（约束）：
+  \item (DH1) 轴 $x_1$ 垂直于轴 $z_0$
+  \item (DH2) 轴 $x_1$ 与轴 $z_0$ 相交 ……
+\end{itemize}
+
+\slabpage{23}\subsection*{DH 参数}
+
+\textbf{Theorem（定理）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 两条 DH 假设（约束）：
+  \item (DH1) 轴 $x_1$ 垂直于轴 $z_0$
+  \item (DH2) 轴 $x_1$ 与轴 $z_0$ 相交
+  \item 若 DH1 与 DH2 成立，则存在唯一的数 $a$、$d$、$\theta$、$\alpha$，使得
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T = R_{z,\theta}\, Trans_{z,d}\, Trans_{x,a}\, R_{x,\alpha}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 其中：
+  \item $a$：连杆长度（link length）（也用符号 $r$ 表示，以免与 $\alpha$ 混淆）
+  \item $\alpha$：连杆扭转角（link twist）
+  \item $d$：连杆偏距（link offset）
+  \item $\theta$：关节角（joint angle）
+  \item 证明见 https://users.cs.duke.edu/\%7Ebrd/Teaching/Bio/asmb/current/Papers/chap3-forward-kinematics.pdf
+\end{itemize}
+
+\slabpage{24}\subsection*{DH 坐标与参数}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $a$：（连杆长度）公垂线的长度。假定是旋转关节（revolute joint），它就是绕前一个 $z$ 轴的半径。
+  \item $\alpha$：（连杆扭转角）绕公垂线的角度，从旧的 $z$ 轴到新的 $z$ 轴。
+  \item $d$：（连杆偏距）沿前一个 $z$ 轴、到公垂线处的偏移量。
+  \item $\theta$：（关节角）绕前一个 $z$ 轴的角度，从旧的 $x$ 轴到新的 $x$ 轴。
+\end{itemize}
+
+\slabpage{25}\subsection*{DH 坐标系下的齐次变换矩阵}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{i-1}T_i = Rot(z,\theta_i)\, Trans(z,d_i)\, Trans(x,a_i)\, R(x,\alpha_i)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \begin{bmatrix} c\theta_i & -s\theta_i & 0 & 0 \\ s\theta_i & c\theta_i & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & d_i \\ 0 & 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 0 & a_i \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & c\alpha_i & -s\alpha_i & 0 \\ 0 & s\alpha_i & c\alpha_i & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \begin{bmatrix} c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i \\ s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i \\ 0 & s\alpha_i & c\alpha_i & d_i \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item ……
+  \item 这一页把四个基本变换（绕 $z$ 轴转 $\theta_i$、沿 $z$ 轴移 $d_i$、沿 $x$ 轴移 $a_i$、绕 $x$ 轴转 $\alpha_i$）依次相乘，合并成一个 4$\times$4 矩阵。
+\end{itemize}
+
+\slabpage{26}\subsection*{热身例 1：平面肘形机械臂}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 所有 $z$ 轴都指向页面外。
+\end{itemize}
+
+（图：平面两连杆肘形机械臂的示意图，图中仅给出上述一句说明，其余细节未在文本中给出。）
+
+\slabpage{27}\subsection*{热身例 1（续）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 连杆参数：（$\ast$ 表示连杆变量）
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{0}T_1 = A_1 = \begin{bmatrix} c_1 & -s_1 & 0 & a_1 c_1 \\ s_1 & c_1 & 0 & a_1 s_1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad {}^{1}T_2 = A_2 = \begin{bmatrix} c_2 & -s_2 & 0 & a_2 c_2 \\ s_2 & c_2 & 0 & a_2 s_2 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{0}T_2 = {}^{0}T_1\,{}^{1}T_2 = \begin{bmatrix} c_{12} & -s_{12} & 0 & a_1 c_1 + a_2 c_{12} \\ s_{12} & c_{12} & 0 & a_1 s_1 + a_2 s_{12} \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{28}\subsection*{例 2：三连杆圆柱机械臂}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们应该怎样放置坐标系呢？！
+\end{itemize}
+
+\slabpage{29}\subsection*{第 1 步：为每个坐标系选定 z 轴}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\hat{z}_i$：关节 $i+1$ 的驱动轴
+\end{itemize}
+
+\slabpage{30}\subsection*{第 1 步：为每个坐标系选定 z 轴}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们此时还不知道各坐标系的原点在哪里；到这一步为止，我们所知道的只是每个 $z_i$ 都沿着某根关节轴指向。
+\end{itemize}
+
+（图：三连杆圆柱机械臂上各 $z$ 轴标注的示意图，图中仅作此说明，其余细节未在文本中给出。）
+
+\slabpage{31}\subsection*{第 2 步：建立坐标系 \{0\}}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 把原点 $O_0$ 放在 $z_0$ 上的任意位置；（位置的选择通常很明显）
+  \item 2 选择 $x_0$ 与 $y_0$，使 $\{0\}$ 构成右手系；（同样，方向的选择通常很明显）
+\end{itemize}
+
+\slabpage{32}\subsection*{第 3 步：迭代构造坐标系 \{1\}、\{2\}、…、\{n−1\}}
+
+（图：逐步构造坐标系 $\{1\}$、$\{2\}$、…、$\{n-1\}$ 的过程图示之一，该页只有图示，图中具体细节未在文本中给出。）
+
+\slabpage{33}\subsection*{第 3 步：迭代构造坐标系 \{1\}、\{2\}、…、\{n−1\}}
+
+（图：迭代构造过程图示的继续，该页只有图示，图中具体细节未在文本中给出。）
+
+\slabpage{34}\subsection*{第 3 步：迭代构造坐标系 \{1\}、\{2\}、…、\{n−1\}}
+
+（图：迭代构造过程图示的继续，该页只有图示，图中具体细节未在文本中给出。）
+
+\slabpage{35}\subsection*{第 3 步：迭代构造坐标系 \{1\}、\{2\}、…、\{n−1\}}
+
+（图：迭代构造过程图示的继续，该页只有图示，图中具体细节未在文本中给出。）
+
+\slabpage{36}\subsection*{第 3 步：迭代构造坐标系 \{1\}、\{2\}、…、\{n−1\}}
+
+（图：迭代构造过程图示的继续，该页只有图示，图中具体细节未在文本中给出。）
+
+\slabpage{37}\subsection*{第 3 步：迭代构造坐标系 \{1\}、\{2\}、…、\{n−1\}}
+
+（图：迭代构造过程图示的最后一页，该页只有图示，图中具体细节未在文本中给出。）
+
+\slabpage{38}\subsection*{第 4 步：放置末端执行器坐标系}
+
+（图：在机械臂末端放置末端执行器（end-effector）坐标系的示意图，该页仅有图题，图中具体细节未在文本中给出。）
+
+\slabpage{39}\subsection*{第 5 步：求 DH 参数}
+
+（图：在已建立的坐标系上标出 DH 参数 $a$、$d$、$\theta$、$\alpha$ 的示意图，该页仅有图题，图中具体数值未在文本中给出。）
+
+\slabpage{40}\subsection*{第 6 步：计算变换}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 一旦 DH 参数已知，构造总的变换就很容易了
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{0}T_1 = R_{z,\theta_1} T_{z,d_1} T_{x,a_1} R_{x,\alpha_1} = \begin{bmatrix} c_1 & -s_1 & 0 & 0 \\ s_1 & c_1 & 0 & 0 \\ 0 & 0 & 1 & d_1 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{41}\subsection*{第 6 步：计算变换}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{1}T_2 = R_{z,\theta_2} T_{z,d_2} T_{x,a_2} R_{x,\alpha_2} = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & -1 & 0 & d_2 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{42}\subsection*{第 6 步：计算变换}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{2}T_3 = R_{z,\theta_3} T_{z,d_3} T_{x,a_3} R_{x,\alpha_3} = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & d_3 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{43}\subsection*{第 6 步：计算变换}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 最后，
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{0}T_3 = {}^{0}T_1\,{}^{1}T_2\,{}^{2}T_3 = \begin{bmatrix} c_1 & 0 & -s_1 & -s_1 d_3 \\ s_1 & 0 & c_1 & c_1 d_3 \\ 0 & -1 & 0 & d_1 + d_2 \\ 0 & 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\begin{hwslot}
+\input{hw/tex/hw2q1}
+\end{hwslot}
+

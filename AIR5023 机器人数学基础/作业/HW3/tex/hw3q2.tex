@@ -1,0 +1,43 @@
+\begin{hwproblem}{作业 3 · Q2\quad 多输入多输出系统的可控性与可观性 [15 分]}
+课程中我们介绍了单输入单输出线性时不变系统。现在考虑一个多输入多输出线性时不变系统：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot x = \begin{bmatrix}-3&1\\1&-3\end{bmatrix}x + \begin{bmatrix}1&1\\1&1\end{bmatrix}u,\qquad y = \begin{bmatrix}1&1\\1&-1\end{bmatrix}x$}\end{center}
+
+(1) $x$、$u$、$y$ 的维数分别是多少？（5 分）
+
+(2) 系统是否完全可控？（5 分）
+
+(3) 系统是否完全可观？（5 分）
+\end{hwproblem}
+
+\begin{hwsolution}
+记
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \begin{bmatrix}-3&1\\1&-3\end{bmatrix},\qquad B = \begin{bmatrix}1&1\\1&1\end{bmatrix},\qquad C = \begin{bmatrix}1&1\\1&-1\end{bmatrix}$}\end{center}
+
+(1) 维数
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x\in\mathbb{R}^{2\times 1},\qquad u\in\mathbb{R}^{2\times 1},\qquad y\in\mathbb{R}^{2\times 1}$}\end{center}
+
+即状态是 2 维列向量，输入是 2 维列向量（两个输入），输出也是 2 维列向量（两个输出）；相应地 $A\in\mathbb{R}^{2\times 2}$、$B\in\mathbb{R}^{2\times 2}$、$C\in\mathbb{R}^{2\times 2}$。
+
+(2) 完全可控性
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle AB = \begin{bmatrix}-3&1\\1&-3\end{bmatrix}\begin{bmatrix}1&1\\1&1\end{bmatrix} = \begin{bmatrix}-2&-2\\-2&-2\end{bmatrix}$}\end{center}
+
+按 Kalman 秩判据，可控性矩阵为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle M = \begin{bmatrix}B & AB\end{bmatrix} = \begin{bmatrix}1&1&-2&-2\\1&1&-2&-2\end{bmatrix},\qquad \mathrm{rank}\,M = 1 < 2$}\end{center}
+
+秩小于状态维数，故系统不是完全可控的（不可控）。
+
+(3) 完全可观性
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle CA = \begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}-3&1\\1&-3\end{bmatrix} = \begin{bmatrix}-2&-2\\-4&4\end{bmatrix}$}\end{center}
+
+按秩判据，可观性矩阵为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle N = \begin{bmatrix}C\\CA\end{bmatrix} = \begin{bmatrix}1&1\\1&-1\\-2&-2\\-4&4\end{bmatrix},\qquad \mathrm{rank}\,N = 2$}\end{center}
+
+秩等于状态维数，故系统是完全可观的。
+\end{hwsolution}

@@ -1,0 +1,865 @@
+\chapter{内积空间、正交与最小二乘}
+
+
+\section{内积空间（上）}
+
+\slabpage{1}\subsection*{第 3 讲：内积空间（Lecture 3: Inner Product Space）}
+
+Xiaoqiang JI
+
+\slabpage{2}\subsection*{大纲（Outline）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 长度与范数（Length and Norm）
+  \item 内积空间（Inner Product Space）
+  \item 标准正交基（Orthonormal Bases）
+  \item 最小二乘问题（Least Squares Problems）
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 范数与赋范空间（Norm and Normed Spaces）
+  \item 2 回到欧几里得空间（Back to Euclidean Space）
+  \item 3 内积空间（Inner Product Spaces）
+\end{itemize}
+
+\slabpage{4}\subsection*{范数（Norm）与赋范空间（Normed Spaces）}
+
+\textbf{定义} 设 $(X, F)$ 是向量空间，其中域 $F$ 为 $\mathbb{R}$ 或 $\mathbb{C}$。函数 $\|\cdot\| : X \to \mathbb{R}$ 是一个范数，如果它满足：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (a) $\|x\| \ge 0$，$\forall x \in X$，且 $\|x\| = 0 \iff x = 0$。
+  \item (b) 三角不等式：$\|x + y\| \le \|x\| + \|y\|$，$\forall x, y \in X$。
+  \item (c) $\|\alpha x\| = |\alpha| \cdot \|x\|$，$\forall x \in X$，$\alpha \in F$，其中当 $\alpha \in \mathbb{R}$ 时 $|\alpha|$ 表示绝对值，当 $\alpha \in \mathbb{C}$ 时 $|\alpha|$ 表示模。
+\end{itemize}
+
+\textbf{定义} $(X, F, \|\cdot\|)$ 称为赋范空间（normed space）。
+
+\slabpage{5}\subsection*{例子（Examples）}
+
+\textbf{例} (a) 取 $F := \mathbb{R}$ 或 $\mathbb{C}$，$X := F^n$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\|x\|_2 := \left(\sum_{i=1}^{n} |x_i|^2\right)^{1/2}$，欧几里得范数或 2-范数。
+  \item $\|x\|_p := \left(\sum_{i=1}^{n} |x_i|^p\right)^{1/p}$，$1 \le p < \infty$，p-范数。
+  \item $\|x\|_\infty := \max_{1 \le i \le n} |x_i|$，最大范数、上确界范数、$\infty$-范数。
+\end{itemize}
+
+\textbf{例} (b) 取 $F := \mathbb{R}$，$D \subset \mathbb{R}$，$D := [a, b]$，$a < b < \infty$，且 $X := \{f : D \to \mathbb{R} \mid f \text{ 连续}\}$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\|f\|_2 := \left(\int_a^b |f(t)|^2 \, dt\right)^{1/2}$
+  \item $\|f\|_p := \left(\int_a^b |f(t)|^p \, dt\right)^{1/p}$，$1 \le p < \infty$
+  \item $\|f\|_\infty := \max_{a \le t \le b} |f(t)|$，它也可写作 $\|f\|_\infty := \sup_{a \le t \le b} |f(t)|$。
+\end{itemize}
+
+这里 (b) 讨论的是连续函数空间上的范数定义：先是 2-范数，再是一般的 p-范数，最后是用最大值（上确界）定义的 $\infty$-范数。
+
+\slabpage{6}\subsection*{例：二维空间中的距离度量（Example: Measuring Distance in 2D Space）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 欧几里得距离：$d_1\left((x_1, y_1), (x_2, y_2)\right) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
+  \item 曼哈顿距离：$d_2\left((x_1, y_1), (x_2, y_2)\right) = |x_2 - x_1| + |y_2 - y_1|$
+\end{itemize}
+
+\slabpage{8}\subsection*{从欧几里得空间中的点积出发（Starting from Dot Product in Euclidean Space）}
+
+\textbf{定义} 欧几里得空间（Euclidean space）是实数域上的有限维内积空间。
+
+\textbf{注} 当 $\mathbb{R}^n$ 配备向量加法、标量乘法、向量长度与点积的标准运算时，所得的向量空间就是欧几里得 n 维空间（Euclidean n-space）。
+
+\slabpage{9}\subsection*{$\mathbb{R}^n$ 中的长度（Length in $\mathbb{R}^n$）}
+
+长度：$\mathbb{R}^n$ 中向量 $v = (v_1, v_2, \cdots, v_n)$ 的长度由下式给出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|v\| = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2} \quad (\|v\| \text{ 是一个实数})$}\end{center}
+
+注：向量的长度也称为它的范数（norm）。
+
+长度的性质：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\|v\| \ge 0$
+  \item $\|v\| = 1 \Rightarrow v$ 称为单位向量（unit vector）
+  \item $\|v\| = 0$ 当且仅当 $v = 0$
+  \item $\|cv\| = |c| \|v\|$
+\end{itemize}
+
+\slabpage{10}\subsection*{例（Example）}
+
+\textbf{例} (a) 在 $\mathbb{R}^5$ 中，向量 $v = (0, -2, 1, 4, -2)$ 的长度为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|v\| = \sqrt{0^2 + (-2)^2 + 1^2 + 4^2 + (-2)^2} = \sqrt{25} = 5$}\end{center}
+
+\textbf{例} (b) 在 $\mathbb{R}^3$ 中，向量 $v = \left(\frac{2}{\sqrt{17}}, \frac{-2}{\sqrt{17}}, \frac{3}{\sqrt{17}}\right)$ 的长度为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|v\| = \sqrt{\left(\frac{2}{\sqrt{17}}\right)^2 + \left(\frac{-2}{\sqrt{17}}\right)^2 + \left(\frac{3}{\sqrt{17}}\right)^2} = \sqrt{\frac{17}{17}} = 1$}\end{center}
+
+（若 $v$ 的长度为 1，则 $v$ 是单位向量。）
+
+\slabpage{11}\subsection*{单位向量（Unit Vector）}
+
+$\mathbb{R}^n$ 中的标准单位向量：向量中只有一个分量为 1，其余分量均为 0（因此该向量的长度必为 1）。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mathbb{R}^2$：$\{e_1, e_2\} = \{(1, 0), (0, 1)\}$
+  \item $\mathbb{R}^3$：$\{e_1, e_2, e_3\} = \{(1, 0, 0), (0, 1, 0), (0, 0, 1)\}$
+  \item $\mathbb{R}^n$：$\{e_1, e_2, \cdots, e_n\} = \{(1, 0, \cdots, 0), (0, 1, \cdots, 0), \cdots, (0, 0, \cdots, 1)\}$
+\end{itemize}
+
+\textbf{定理} 若 $v$ 是 $\mathbb{R}^n$ 中的非零向量，则向量 $u = \dfrac{v}{\|v\|}$ 的长度为 1，且与 $v$ 方向相同。这个向量 $u$ 称为 $v$ 方向上的单位向量。
+
+该过程称为单位化（normalization）。
+
+\slabpage{12}\subsection*{例（Example）}
+
+（图：本例以图示形式给出，课件文本层未包含例题的具体文字与数值。）
+
+\slabpage{13}\subsection*{两个向量之间的距离（Distance between Two Vectors）}
+
+\textbf{定义} $\mathbb{R}^n$ 中两个向量 $u$ 与 $v$ 之间的距离为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle d(u, v) = \|u - v\|$}\end{center}
+
+距离的性质：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $d(u, v) \ge 0$
+  \item $d(u, v) = 0$ 当且仅当 $u = v$
+  \item $d(u, v) = d(v, u)$
+\end{itemize}
+
+\slabpage{14}\subsection*{$\mathbb{R}^n$ 中的点积（Dot Product in $\mathbb{R}^n$）}
+
+$u = (u_1, u_2, \cdots, u_n)$ 与 $v = (v_1, v_2, \cdots, v_n)$ 的点积返回一个标量
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u \cdot v = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n$}\end{center}
+
+\textbf{注} $u \cdot v$ 是一个实数。
+
+性质：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $u \cdot v = v \cdot u$
+  \item $u \cdot (v + w) = u \cdot v + u \cdot w$
+  \item $c(u \cdot v) = (cu) \cdot v = u \cdot (cv)$
+  \item $v \cdot v = \|v\|^2$
+  \item $v \cdot v \ge 0$，且 $v \cdot v = 0$ 当且仅当 $v = 0$
+\end{itemize}
+
+\slabpage{15}\subsection*{例（Example）}
+
+\textbf{例} 已知 $u \cdot u = 10$，$u \cdot v = -5$，$v \cdot v = 23$。
+
+求 $(u + 2v) \cdot (3u + v)$。
+
+\textbf{解}：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle (u + 2v) \cdot (3u + v) = u \cdot (3u + v) + 2v \cdot (3u + v)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = u \cdot (3u) + u \cdot v + (2v) \cdot (3u) + (2v) \cdot v$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = 3(u \cdot u) + u \cdot v + 6(v \cdot u) + 2(v \cdot v)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = 3(u \cdot u) + 7(u \cdot v) + 2(v \cdot v)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = 3(10) + 7(-5) + 2(23) = 41$}\end{center}
+
+\slabpage{16}\subsection*{柯西-施瓦茨不等式（Cauchy-Schwarz Inequality）}
+
+\textbf{定理} 若 $u$ 与 $v$ 是 $\mathbb{R}^n$ 中的向量，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle |u \cdot v| \le \|u\| \|v\|$}\end{center}
+
+其中 $|u \cdot v|$ 表示 $u \cdot v$ 的绝对值。
+
+\slabpage{17}\subsection*{点积与两个向量之间的夹角（Dot Product and the Angle Between Two Vectors）}
+
+\textbf{注} $\theta$ 的取值范围：$0 \le \theta \le \pi$。
+
+（图：该页以图示说明点积与两向量夹角 $\theta$ 的关系，图中标注了夹角 $\theta$ 的取值范围。）
+
+\slabpage{18}\subsection*{$\mathbb{R}^n$ 中两个非零向量之间的夹角（The Angle between Two Nonzero Vectors in $\mathbb{R}^n$）}
+
+\textbf{注} 零向量与另一个向量之间的夹角没有定义。
+
+（图：该页以图示说明 $\mathbb{R}^n$ 中两个非零向量之间的夹角。）
+
+\slabpage{19}\subsection*{正交向量（Orthogonal Vector）}
+
+\textbf{定义} $\mathbb{R}^n$ 中的两个向量 $u$ 与 $v$ 是正交（垂直）的，如果
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u \cdot v = 0$}\end{center}
+
+\textbf{注} 零向量 $0$ 与任意向量都正交。
+
+\slabpage{20}\subsection*{三角不等式（The Triangle Inequality）}
+
+\textbf{定理} 若 $u$ 与 $v$ 是 $\mathbb{R}^n$ 中的向量，则 $\|u + v\| \le \|u\| + \|v\|$。
+
+（图：该页以三角形图示说明三角不等式。）
+
+\slabpage{21}\subsection*{三角不等式（The Triangle Inequality）}
+
+\textbf{定理} 若 $u$ 与 $v$ 是 $\mathbb{R}^n$ 中的向量，则 $\|u + v\| \le \|u\| + \|v\|$。
+
+\textbf{证明}：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|u + v\|^2 = (u + v) \cdot (u + v)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = u \cdot (u + v) + v \cdot (u + v) = u \cdot u + 2(u \cdot v) + v \cdot v$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \|u\|^2 + 2(u \cdot v) + \|v\|^2 \le \|u\|^2 + 2|u \cdot v| + \|v\|^2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \le \|u\|^2 + 2\|u\| \|v\| + \|v\|^2 \quad \text{(柯西-施瓦茨不等式)}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = (\|u\| + \|v\|)^2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \therefore \|u + v\| \le \|u\| + \|v\|$}\end{center}
+
+\slabpage{22}\subsection*{勾股定理（The Pythagorean Theorem）}
+
+\textbf{定理} 若 $u$ 与 $v$ 是 $\mathbb{R}^n$ 中的向量，则 $u$ 与 $v$ 正交当且仅当
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|u + v\|^2 = \|u\|^2 + \|v\|^2$}\end{center}
+
+\slabpage{23}是时候回到范数（norm）的定义上去了！！！
+
+\slabpage{25}\subsection*{内积（Inner Product）}
+
+\textbf{定义} 设 $(X, \mathbb{C})$ 是向量空间。函数 $\langle \cdot, \cdot \rangle : X \times X \to \mathbb{C}$ 是一个内积，如果：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (a) $\langle a, b \rangle = \langle b, a \rangle$。
+  \item (b) $\langle \alpha_1 x_1 + \alpha_2 x_2, y \rangle = \alpha_1 \langle x_1, y \rangle + \alpha_2 \langle x_2, y \rangle$，
+  \item (c) 对任意 $x \in X$ 有 $\langle x, x \rangle \ge 0$，且 $\langle x, x \rangle = 0 \iff x = 0$。
+\end{itemize}
+
+\slabpage{27}\subsection*{点积与内积（Dot Product and Inner Product）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $u \cdot v$ = 点积（$\mathbb{R}^n$ 上的欧几里得内积）。
+  \item $\langle u, v \rangle$ = 向量空间 $X$ 上的一般内积。
+  \item 与点积类似，$\langle x, x \rangle$ 是一个实数。
+\end{itemize}
+
+\textbf{定义} 带有内积的向量空间称为内积空间（inner product space）。
+
+\textbf{注} 向量空间：$(V, +, \cdot)$；内积空间：$(V, +, \cdot, \langle \cdot, \cdot \rangle)$。
+
+\slabpage{28}\subsection*{例子（Examples）}
+
+\textbf{例} 证明下列函数在 $\mathbb{R}^2$ 上定义了一个内积。给定 $u = (u_1, u_2)$ 与 $v = (v_1, v_2)$，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle u, v \rangle = u_1 v_1 + 2u_2 v_2$}\end{center}
+
+\slabpage{29}\subsection*{例子（Examples）}
+
+\textbf{证明}：(1) $\langle u, v \rangle = u_1 v_1 + 2u_2 v_2 = v_1 u_1 + 2v_2 u_2 = \langle v, u \rangle$
+
+(2) 令 $w = (w_1, w_2)$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow \langle u, v + w \rangle = u_1 (v_1 + w_1) + 2u_2 (v_2 + w_2)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = u_1 v_1 + u_1 w_1 + 2u_2 v_2 + 2u_2 w_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = (u_1 v_1 + 2u_2 v_2) + (u_1 w_1 + 2u_2 w_2)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \langle u, v \rangle + \langle u, w \rangle$}\end{center}
+
+(3) $c\langle u, v \rangle = c(u_1 v_1 + 2u_2 v_2) = (cu_1)v_1 + 2(cu_2)v_2 = \langle cu, v \rangle$
+
+(4) $\langle v, v \rangle = v_1^2 + 2v_2^2 \ge 0$；$\langle v, v \rangle = 0 \Rightarrow v_1^2 + 2v_2^2 = 0 \Rightarrow v_1 = v_2 = 0$（即 $v = 0$）。
+
+\slabpage{32}\subsection*{例子（Examples）}
+
+上述结论可以推广为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle u, v \rangle = c_1 u_1 v_1 + c_2 u_2 v_2 + \cdots + c_n u_n v_n, \quad c_i > 0$}\end{center}
+
+它可以成为 $\mathbb{R}^n$ 上的一个内积。
+
+\textbf{例} 证明下列函数不是 $\mathbb{R}^3$ 上的内积：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle u, v \rangle = u_1 v_1 - 2u_2 v_2 + u_3 v_3$}\end{center}
+
+令 $v = (1, 2, 1)$。
+
+则 $\langle v, v \rangle = (1)(1) - 2(2)(2) + (1)(1) = -6 < 0$。
+
+\slabpage{34}\subsection*{重新审视柯西-施瓦茨不等式（Cauchy-Schwarz Inequality - a Revisit）}
+
+\textbf{定理} 设 $(X, F, \langle \cdot, \cdot \rangle)$ 是内积空间，其中 $F$ 为 $\mathbb{R}$ 或 $\mathbb{C}$。则对所有 $x, y \in X$，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle |\langle x, y \rangle| \le \langle x, x \rangle^{1/2} \langle y, y \rangle^{1/2}$}\end{center}
+
+\textbf{推论} 设 $(X, F, \langle \cdot, \cdot \rangle)$ 是内积空间，其中 $F$ 为 $\mathbb{R}$ 或 $\mathbb{C}$。则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|x\| := \langle x, x \rangle^{1/2} = \sqrt{\langle x, x \rangle}$}\end{center}
+
+是一个范数。
+
+\slabpage{35}\subsection*{重新审视正交向量与标准正交向量（Orthogonal and Orthonormal Vectors - A Revisit）}
+
+\textbf{定义} (a) 两个向量 $x$ 与 $y$ 正交，如果 $\langle x, y \rangle = 0$。记作 $x \perp y$。
+
+(b) 一个向量集合 $S$ 是正交的，如果
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \forall x, y \in S,\; x \neq y \Rightarrow \langle x, y \rangle = 0 \quad (\text{即 } x \perp y)$}\end{center}
+
+(c) 若此外对所有 $x \in S$ 都有 $\|x\| = 1$，则 $S$ 是标准正交集合（orthonormal set）。
+
+\slabpage{36}\subsection*{欧几里得空间与内积空间之间的联系（Connections between Euclidean Space and Inner Product Space）}
+
+（图：该页以图示说明欧几里得空间与内积空间之间的联系，课件文本层未包含图中的具体文字。）
+
+\slabpage{37}\subsection*{欧几里得空间与内积空间之间的联系（Connections between Euclidean Space and Inner Product Space）}
+
+（图：承接上一页，继续以图示说明欧几里得空间与内积空间之间的联系，课件文本层未包含图中的具体文字。）
+
+\slabpage{38}\subsection*{欧几里得空间与内积空间之间的联系（Connections between Euclidean Space and Inner Product Space）}
+
+（图：承接上一页，继续以图示说明欧几里得空间与内积空间之间的联系，课件文本层未包含图中的具体文字。）
+
+\slabpage{39}\subsection*{欧几里得空间与内积空间之间的联系（Connections between Euclidean Space and Inner Product Space）}
+
+（图：承接上一页，继续以图示说明欧几里得空间与内积空间之间的联系，课件文本层未包含图中的具体文字。）
+
+\section{正交与最小二乘（下）}
+
+\slabpage{1}\subsection*{第 3 讲：正交与最小二乘（Lecture 3: Orthogonal and Least Squares）}
+
+Xiaoqiang JI
+
+\slabpage{2}\subsection*{本周大纲（Outline of The Week）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 长度与范数（Length and Norm）
+  \item 内积空间（Inner Product Space）
+  \item 标准正交基（Orthonormal Bases）
+  \item 最小二乘问题（Least Squares Problems）
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 标准正交基与投影（Orthonormal Bases and Projections）
+  \item 2 Gram-Schmidt 过程（Gram-Schmidt Process）
+  \item 3 最小二乘问题（Least Squares Problems）
+\end{itemize}
+
+\slabpage{4}\subsection*{正交投影（Orthogonal Projection）}
+
+正交投影（orthogonal projection）：对于 $\mathbb{R}^n$ 中的点积（dot product）函数，我们定义 $u$ 在 $v$ 上的正交投影为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_v u = av$}\end{center}
+
+（即 $v$ 的某个标量倍数），其系数 $a$ 可推导如下：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle a=\frac{u\cdot v}{v\cdot v}$}\end{center}
+
+对一般内积空间：设 $u$ 与 $v$ 是内积空间 $V$ 中的两个向量。若 $v\neq 0$，则 $u$ 在 $v$ 上的正交投影由下式给出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_v u=\frac{\langle u,v\rangle}{\langle v,v\rangle}\,v$}\end{center}
+
+\slabpage{5}\subsection*{正交投影（Orthogonal Projection）}
+
+\textbf{例（Example）}
+
+在 $\mathbb{R}^3$ 中使用欧几里得内积（Euclidean inner product），求 $u=(6,2,4)$ 在 $v=(1,2,0)$ 上的正交投影。
+
+\textbf{解（Solution）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle u,v\rangle=(6)(1)+(2)(2)+(4)(0)=10$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v,v\rangle=1^2+2^2+0^2=5$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \therefore\ \operatorname{proj}_v u=\frac{\langle u,v\rangle}{\langle v,v\rangle}\,v=\frac{u\cdot v}{v\cdot v}\,v=\frac{10}{5}(1,2,0)=(2,4,0)$}\end{center}
+
+\slabpage{6}\subsection*{正交投影与距离（Orthogonal Projection and Distance）}
+
+设 $u$ 与 $v$ 是内积空间 $V$ 中的两个向量，若 $v\neq 0$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle d\left(u,\operatorname{proj}_v u\right)<d(u,cv),\qquad c\neq\frac{\langle u,v\rangle}{\langle v,v\rangle}$}\end{center}
+
+\slabpage{8}\subsection*{正交向量与标准正交向量（Orthogonal and Orthonormal Vectors）}
+
+\textbf{定义（Definition）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (a) 若 $\langle x,y\rangle=0$，则称两个向量 $x$ 与 $y$ 正交。记作 $x\perp y$。
+  \item (b) 向量集合 $S$ 是正交的（正交集合），若
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \forall x,y\in S,\quad x\neq y\Rightarrow\langle x,y\rangle=0\quad(\text{即 } x\perp y)$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (c) 若此外对所有 $x\in S$ 都有 $\|x\|=1$，则 $S$ 称为标准正交集合（单位正交集合）。
+\end{itemize}
+
+\textbf{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 关于 (b)：若集合中每一对向量都正交，则 $S$ 是正交集合。
+  \item 对 $x\neq 0$，$\dfrac{x}{\|x\|}$ 的范数为 $1$，因为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \left\|\frac{x}{\|x\|}\right\|=\frac{1}{\|x\|}\|x\|=1$}\end{center}
+
+\slabpage{9}\subsection*{正交向量与标准正交向量（Orthogonal and Orthonormal Vectors）}
+
+\textbf{注（Remark）}
+
+正交集合（Orthogonal Set）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S=\{v_1,v_2,\cdots,v_n\}\subseteq V$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v_i,v_j\rangle=0,\quad i\neq j$}\end{center}
+
+标准正交集合（Orthonormal Set）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S=\{v_1,v_2,\cdots,v_n\}\subseteq V$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v_i,v_j\rangle=0,\quad i\neq j$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v_i,v_j\rangle=\langle v_i,v_i\rangle=\|v_i\|^2=1,\quad i=j$}\end{center}
+
+\slabpage{10}\subsection*{例（Example）}
+
+（图：本页只是示例页的标题页，原文除“Example”一词外没有保留任何文字、公式或数据，示例的具体内容以课堂展示的插图与板书为准。）
+
+\slabpage{11}\subsection*{向量相对标准正交基的表示（Vector Representation Relative to an Orthonormal Basis）}
+
+\textbf{定理（Theorem）}
+
+若 $B=\{v_1,v_2,\cdots,v_n\}$ 是内积空间 $V$ 的一组标准正交基（orthonormal basis），则向量 $w$ 关于 $B$ 的唯一坐标表示为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w=\langle w,v_1\rangle v_1+\langle w,v_2\rangle v_2+\cdots+\langle w,v_n\rangle v_n$}\end{center}
+
+\slabpage{12}\subsection*{向量相对标准正交基的表示（Vector Representation Relative to an Orthonormal Basis）}
+
+\textbf{定理（Theorem）}
+
+若 $B=\{v_1,v_2,\cdots,v_n\}$ 是内积空间 $V$ 的一组标准正交基，则向量 $w$ 关于 $B$ 的唯一坐标表示为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w=\langle w,v_1\rangle v_1+\langle w,v_2\rangle v_2+\cdots+\langle w,v_n\rangle v_n$}\end{center}
+
+\textbf{注（Remark）}
+
+换言之，$w$ 关于 $B$ 的坐标矩阵为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [w]_B=\begin{bmatrix}\langle w,v_1\rangle\\ \langle w,v_2\rangle\\ \vdots\\ \langle w,v_n\rangle\end{bmatrix}$}\end{center}
+
+\slabpage{13}\subsection*{证明（Proof）}
+
+$B=\{v_1,v_2,\cdots,v_n\}$ 是 $V$ 的一组标准正交基，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w=k_1v_1+k_2v_2+\cdots+k_nv_n\in V$}\end{center}
+
+由于
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v_i,v_j\rangle=\begin{cases}1,& i=j\\ 0,& i\neq j\end{cases}$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle w,v_i\rangle=\left\langle \left(k_1v_1+k_2v_2+\cdots+k_nv_n\right),v_i\right\rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =k_1\langle v_1,v_i\rangle+\cdots+k_i\langle v_i,v_i\rangle+\cdots+k_n\langle v_n,v_i\rangle=k_i,\quad i=1,\dots,n$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow w=\langle w,v_1\rangle v_1+\langle w,v_2\rangle v_2+\cdots+\langle w,v_n\rangle v_n$}\end{center}
+
+\slabpage{15}\subsection*{例（Example）}
+
+求 $w=(5,-5,2)$ 关于 $\mathbb{R}^3$ 的下列标准正交基的坐标
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle B=\left\{\left(\frac{3}{5},\frac{4}{5},0\right),\ \left(-\frac{4}{5},\frac{3}{5},0\right),\ (0,0,1)\right\}$}\end{center}
+
+\textbf{解（Solution）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle w,v_1\rangle=w\cdot v_1=(5,-5,2)\cdot\left(\frac{3}{5},\frac{4}{5},0\right)=-1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle w,v_2\rangle=w\cdot v_2=(5,-5,2)\cdot\left(-\frac{4}{5},\frac{3}{5},0\right)=-7$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle w,v_3\rangle=w\cdot v_3=(5,-5,2)\cdot(0,0,1)=2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow [w]_B=\begin{bmatrix}-1\\ -7\\ 2\end{bmatrix}$}\end{center}
+
+\slabpage{16}\subsection*{正交补集（Orthogonal Complement）}
+
+\textbf{定义（Definition）}
+
+设 $S$ 是内积空间 $V$ 的一个子空间。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (a) 若 $V$ 中的向量 $v$ 与 $S$ 中每个向量都正交，即 $\langle v,w\rangle=0,\ \forall w\in S$，则称 $v$ 与 $S$ 正交。
+  \item (b) $V$ 中所有与 $S$ 正交的向量构成的集合称为 $S$ 的正交补集
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S^{\perp}=\{v\in V\mid \langle v,w\rangle=0,\ \forall w\in S\}$}\end{center}
+
+\slabpage{17}\subsection*{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $(\{0\})^{\perp}=V$
+  \item $V^{\perp}=\{0\}$
+  \item 设 $S$ 是 $V$ 的子空间：
+  \item 1 $S^{\perp}$ 是 $V$ 的子空间
+  \item 2 $S\cap S^{\perp}=\{0\}$
+  \item 3 $\left(S^{\perp}\right)^{\perp}=S$
+\end{itemize}
+
+\textbf{例（Example）}
+
+若 $V=\mathbb{R}^2$，$S$ 为 $x$ 轴，则
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (1) $S^{\perp}$ 为 $y$ 轴，它是 $\mathbb{R}^2$ 的子空间
+  \item (2) $S\cap S^{\perp}=\{(0,0)\}$
+  \item (3) $\left(S^{\perp}\right)^{\perp}=S$
+\end{itemize}
+
+$\mathbb{R}^2$ 中任何向量都可唯一地写成一个来自 $S$ 的向量与一个来自 $S^{\perp}$ 的向量之和。
+
+\slabpage{18}\subsection*{直和（Direct Sum）}
+
+\textbf{定义（Definition）}
+
+设 $S_1$ 与 $S_2$ 是 $V$ 的两个子空间。若每个向量 $x\in V$ 都能唯一地写成一个来自 $S_1$ 的向量 $v_1$ 与一个来自 $S_2$ 的向量 $v_2$ 之和，即 $x=v_1+v_2$，则称 $V$ 是 $S_1$ 与 $S_2$ 的直和，并可写作
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle V=S_1\oplus S_2$}\end{center}
+
+\slabpage{19}\subsection*{正交子空间的性质（Properties of Orthogonal Subspaces）}
+
+\textbf{定理（Theorem）}
+
+设 $S$ 是 $V$ 的子空间（$V$ 的维数为 $n$）。则下列性质成立：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 $\dim(S)+\dim\left(S^{\perp}\right)=n$
+  \item 2 $V=S\oplus S^{\perp}$
+  \item 3 $\left(S^{\perp}\right)^{\perp}=S$
+\end{itemize}
+
+\textbf{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 以 $xyz$ 空间为例，取 $S$ 为 $xy$ 平面，则 $S^{\perp}$ 为 $z$ 轴。
+  \item 该定理表明，每个内积空间 $V$ 都可表示为一个子空间 $S$ 与其对应的正交补集 $S^{\perp}$ 的直和。
+\end{itemize}
+
+\slabpage{21}\subsection*{向量到子空间 $S$ 的正交投影（Orthogonal Projection of a Vector onto a Subspace $S$）}
+
+把向量到另一向量的正交投影推广为向量到子空间 $S$ 的正交投影：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 向量 $v_1$ 是 $v$ 在子空间 $S$ 上的投影，记作 $v_1=\operatorname{proj}_S v$。
+  \item 2 $v_2=v-v_1=v-\operatorname{proj}_S v$，这意味着向量 $v_2=v-\operatorname{proj}_S v$ 与子空间 $S$ 正交，即 $v_2\in S^{\perp}$。
+\end{itemize}
+
+\textbf{例（Example）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $v=(1,2,3)$，$S$ 为 $xy$ 平面，$S^{\perp}$ 为 $z$ 轴。
+  \item 从几何上看，$v_1=(1,2,0)=\operatorname{proj}_S v$，所以 $v_2=v-v_1=v-\operatorname{proj}_S v=(0,0,3)$。此外 $v_2\perp\operatorname{proj}_S v$，因为 $(0,0,3)\cdot(1,2,0)=0$。
+  \item 由于 $V$ 中任何向量 $v$ 都可表示为 $v_1+v_2$，且 $v_1\in S$、$v_2\in S^{\perp}$，故可得 $V=S\oplus S^{\perp}$。
+\end{itemize}
+
+\slabpage{22}\subsection*{定理（Theorem）}
+
+若 $\{u_1,u_2,\cdots,u_t\}$ 是 $V$ 的子空间 $S$ 的一组标准正交基，且 $v\in V$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_S v=\langle v,u_1\rangle u_1+\langle v,u_2\rangle u_2+\cdots+\langle v,u_t\rangle u_t$}\end{center}
+
+\textbf{证明（Proof）}
+
+设 $v\in V$，$v=v_1+v_2$，其中 $v_1\in S$，$v_2\in S^{\perp}$。$\because\{u_1,u_2,\cdots,u_t\}$ 是 $S$ 的标准正交基，$\therefore$ 可设
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_1=c_1u_1+\cdots+c_tu_t$}\end{center}
+
+从而
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v=v_1+v_2=c_1u_1+\cdots+c_tu_t+v_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v,u_i\rangle=\left\langle \left(c_1u_1+\cdots+c_tu_t+v_2\right),u_i\right\rangle=c_i\langle u_i,u_i\rangle=c_i,\quad i=1,\dots,t$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow \operatorname{proj}_S v=v_1=c_1u_1+\cdots+c_tu_t=\langle v,u_1\rangle u_1+\langle v,u_2\rangle u_2+\cdots+\langle v,$}\end{center}
+
+\slabpage{23}\subsection*{推论（Corollary）}
+
+若 $\{w_1,w_2,\cdots,w_t\}$ 是 $V$ 的子空间 $S$ 的一组正交基，且 $v\in V$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_S v=\frac{\langle v,w_1\rangle}{\langle w_1,w_1\rangle}w_1+\frac{\langle v,w_2\rangle}{\langle w_2,w_2\rangle}w_2+\cdots+\frac{\langle v,w_t\rangle}{\langle w_t,w_t\rangle}w_t$}\end{center}
+
+\textbf{证明（Proof）}
+
+若取
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_1=\frac{w_1}{\|w_1\|},\quad u_2=\frac{w_2}{\|w_2\|},\quad \cdots,\quad u_t=\frac{w_t}{\|w_t\|}$}\end{center}
+
+则可得到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_S v=\langle v,u_1\rangle u_1+\langle v,u_2\rangle u_2+\cdots+\langle v,u_t\rangle u_t$}\end{center}
+
+用 $\dfrac{w_i}{\|w_i\|}$ 替换 $u_i$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v,u_i\rangle u_i=\left\langle v,\frac{w_i}{\|w_i\|}\right\rangle\frac{w_i}{\|w_i\|}=\frac{\langle v,w_i\rangle}{\|w_i\|^2}w_i=\frac{\langle v,w_i\rangle}{\langle w_i,w_i\rangle}w_i$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow \operatorname{proj}_S v=\frac{\langle v,w_1\rangle}{\langle w_1,w_1\rangle}w_1+\frac{\langle v,w_2\rangle}{\langle w_2,w_2\rangle}w_2+\cdots+\frac{\langle v,w_t\rangle}{\langle w_t,w_t\rangle}w_t$}\end{center}
+
+\slabpage{24}\subsection*{到子空间上的投影（Projection onto a Subspace）}
+
+\textbf{例（Example）}
+
+$w_1=(0,3,1)$，$w_2=(2,0,0)$，$v=(1,1,3)$。求 $v$ 在子空间 $W=\operatorname{span}(\{w_1,w_2\})$ 上的投影。
+
+\textbf{解（Solution）}
+
+$\{w_1,w_2\}$ 是 $W$ 的一组正交基，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \{u_1,u_2\}=\left\{\frac{w_1}{\|w_1\|},\frac{w_2}{\|w_2\|}\right\}=\left\{\left(0,\frac{3}{\sqrt{10}},\frac{1}{\sqrt{10}}\right),(1,0,0)\right\}$}\end{center}
+
+是 $W$ 的一组标准正交基，于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_W v=\langle v,u_1\rangle u_1+\langle v,u_2\rangle u_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =\frac{6}{\sqrt{10}}\left(0,\frac{3}{\sqrt{10}},\frac{1}{\sqrt{10}}\right)+(1,0,0)=\left(1,\frac{9}{5},\frac{3}{5}\right)$}\end{center}
+
+\slabpage{25}\subsection*{正交投影与距离（Orthogonal Projection and Distance）}
+
+\textbf{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 左图：在 $u$ 的所有标量倍数 $cu$ 中，$v$ 在 $u$ 上的正交投影是与 $v$ 最接近的那一个。
+  \item 右图：在子空间 $S$ 的所有向量中，向量 $\operatorname{proj}_S v$ 是与 $v$ 最接近的向量。
+\end{itemize}
+
+（图：左右两幅示意图分别对应“投影到向量”和“投影到子空间”两种情形。）
+
+\slabpage{26}\subsection*{正交投影与距离（Orthogonal Projection and Distance）}
+
+\textbf{定理（Theorem）}
+
+设 $S$ 是内积空间 $V$ 的子空间，$v\in V$。则对所有满足 $u\neq\operatorname{proj}_S v$ 的 $u\in S$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \left\|v-\operatorname{proj}_S v\right\|<\|v-u\|$}\end{center}
+
+或写成
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \left\|v-\operatorname{proj}_S v\right\|=\min_u\|v-u\|$}\end{center}
+
+\slabpage{28}\subsection*{求标准正交基的几何直观（Geometric Intuition to Find an Orthonormal Basis）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow\ \left\{\frac{w_1}{\|w_1\|},\frac{w_2}{\|w_2\|}\right\}\ \text{是}\ \mathbb{R}^2\ \text{的一组标准正交基}$}\end{center}
+
+（图：本页用示意图说明如何由正交基 $\{w_1,w_2\}$ 通过单位化得到标准正交基。）
+
+\slabpage{29}\subsection*{Gram-Schmidt 标准正交化过程（Gram-Schmidt Orthonormalization Process）}
+
+设 $B=\{v_1,v_2,\cdots,v_n\}$ 是内积空间 $V$ 的一组基。令
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_1=v_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_2=v_2-\operatorname{proj}_{S_1}v_2=v_2-\frac{\langle v_2,w_1\rangle}{\langle w_1,w_1\rangle}w_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_3=v_3-\operatorname{proj}_{S_2}v_3=v_3-\frac{\langle v_3,w_1\rangle}{\langle w_1,w_1\rangle}w_1-\frac{\langle v_3,w_2\rangle}{\langle w_2,w_2\rangle}w_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \vdots$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_n=v_n-\operatorname{proj}_{S_{n-1}}v_n=v_n-\sum_{i=1}^{n-1}\frac{\langle v_n,w_i\rangle}{\langle w_i,w_i\rangle}w_i$}\end{center}
+
+其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S_1=\operatorname{span}(\{w_1\}),\quad S_2=\operatorname{span}(\{w_1,w_2\}),\ \cdots$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow B'=\{w_1,w_2,\cdots,w_n\}\ \text{是正交基}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow B''=\left\{\frac{w_1}{\|w_1\|},\frac{w_2}{\|w_2\|},\cdots,\frac{w_n}{\|w_n\|}\right\}\ \text{是标准正交基}$}\end{center}
+
+\slabpage{30}\subsection*{注（Remark）}
+
+到子空间上的正交投影，实际上就是到该子空间的一组正交基中各向量的正交投影之和。
+
+\slabpage{31}\subsection*{例（Example）}
+
+对 $\mathbb{R}^3$ 的下列基 $B$（$v_1,v_2,v_3$）应用 Gram-Schmidt 过程
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle B=\{(1,1,0),(1,2,0),(0,1,2)\}$}\end{center}
+
+\slabpage{32}\subsection*{解（Solution）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_1=v_1=(1,1,0)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_2=v_2-\frac{v_2\cdot w_1}{w_1\cdot w_1}w_1=(1,2,0)-\frac{3}{2}(1,1,0)=\left(-\frac{1}{2},\frac{1}{2},0\right)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w_3=v_3-\frac{v_3\cdot w_1}{w_1\cdot w_1}w_1-\frac{v_3\cdot w_2}{w_2\cdot w_2}w_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =(0,1,2)-\frac{1}{2}(1,1,0)-\frac{1/2}{1/2}\left(-\frac{1}{2},\frac{1}{2},0\right)=(0,0,2)$}\end{center}
+
+正交基
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow B'=\{w_1,w_2,w_3\}=\left\{(1,1,0),\left(-\frac{1}{2},\frac{1}{2},0\right),(0,0,2)\right\}$}\end{center}
+
+标准正交基
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow B''=\left\{\frac{w_1}{\|w_1\|},\frac{w_2}{\|w_2\|},\frac{w_3}{\|w_3\|}\right\}=\left\{\left(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}},0\right),\left(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}},0\right),(0,0,1)\right\}$}\end{center}
+
+\slabpage{33}\subsection*{Gram-Schmidt 过程的另一种形式（An Alternative Form of Gram-Schmidt Process）}
+
+设 $B=\{v_1,v_2,\cdots,v_n\}$ 是内积空间 $V$ 的一组基。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_1=\frac{w_1}{\|w_1\|}=\frac{v_1}{\|v_1\|}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_2=\frac{w_2}{\|w_2\|},\quad \text{其中 } w_2=v_2-\langle v_2,u_1\rangle u_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_3=\frac{w_3}{\|w_3\|},\quad \text{其中 } w_3=v_3-\langle v_3,u_1\rangle u_1-\langle v_3,u_2\rangle u_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \vdots$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_n=\frac{w_n}{\|w_n\|},\quad \text{其中 } w_n=v_n-\sum_{i=1}^{n-1}\langle v_n,u_i\rangle u_i$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow \{u_1,u_2,\cdots,u_n\}\ \text{是 } V \text{ 的一组标准正交基}$}\end{center}
+
+\slabpage{35}\subsection*{最小二乘问题（Least Squares Problems）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Ax=b\quad(\text{一个线性方程组})$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\times n\qquad n\times 1\qquad m\times 1$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 当方程组相容（consistent）时，可以解出 $x$；
+  \item 当方程组不相容时，只能求方程组的“最佳可能”解，即求一个 $x$，使得 $Ax$ 与 $b$ 之间的差（或称误差）最小。
+\end{itemize}
+
+\textbf{注（Remark）}
+
+线性方程组 $Ax=b$ 相容，当且仅当 $b$ 属于 $A$ 的列空间（column space）。
+
+\slabpage{36}\subsection*{基本子空间（Fundamental Subspaces）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 列空间（Column Space），$CS(A)$
+  \item 行空间（Row Space），$CS(A^T)$
+  \item 零空间（Null Space），$NS(A)$
+  \item 左零空间（Left Null Space），$NS(A^T)$
+\end{itemize}
+
+\textbf{定理（Theorem）}
+
+若 $A$ 是 $m\times n$ 矩阵，则
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 $CS(A)\perp NS\left(A^T\right)$（或写作 $CS(A)^{\perp}=NS\left(A^T\right)$）
+  \item 2 $CS(A)\oplus NS\left(A^T\right)=\mathbb{R}^m$（因为 $CS(A)\oplus CS(A)^{\perp}=\mathbb{R}^m$）
+  \item 3 $CS\left(A^T\right)\perp NS(A)$（或写作 $CS\left(A^T\right)^{\perp}=NS(A)$）
+  \item 4 $CS\left(A^T\right)\oplus NS(A)=\mathbb{R}^n$（因为 $CS\left(A^T\right)\oplus CS\left(A^T\right)^{\perp}=\mathbb{R}^n$）
+\end{itemize}
+
+务必查看！必读！非常有帮助！
+
+https://github.com/kenjihiranabe/The-Art-of-Linear-Algebra
+
+\slabpage{37}\subsection*{最小二乘解（Least Squares Solution）}
+
+给定含 $n$ 个未知量的 $m$ 个线性方程构成的方程组 $Ax=b$，最小二乘问题（least squares problem）是求 $\mathbb{R}^n$ 中的一个向量 $x$，使 $Ax$ 与 $b$ 之间的距离 $\|Ax-b\|$（相对于 $\mathbb{R}^n$ 中的欧几里得内积）最小。这样的向量称为 $Ax=b$ 的最小二乘解。
+
+\textbf{注（Remark）}
+
+“最小二乘”一词来源于：极小化 $\|Ax-b\|$ 等价于极小化
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|Ax-b\|^2=(Ax-b)^T(Ax-b)$}\end{center}
+
+而它是一个误差平方和。
+
+\slabpage{38}\subsection*{章节过渡页（Orthonormal Bases and Projections / Gram-Schmidt Process / Least Squares Problems）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 标准正交基与投影（Orthonormal Bases and Projections）
+  \item Gram–Schmidt 正交化过程（Gram-Schmidt Process）
+  \item 最小二乘问题（Least Squares Problems）
+\end{itemize}
+
+\slabpage{39}\subsection*{注（Remark）}
+
+求 $Ax=b$ 的最小二乘解这一问题，等价于求相应的正规方程组（normal system）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^TA\hat x=A^Tb$}\end{center}
+
+的精确解。
+
+关于最小二乘解的定理：
+
+\textbf{定理（Theorem）}
+
+对任意线性方程组 $Ax=b$，相应的正规方程组
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^TA\hat x=A^Tb$}\end{center}
+
+总是相容的，且该正规方程组的所有解都是 $Ax=b$ 的最小二乘解。换言之，若 $W$ 是 $A$ 的列空间，$\hat x$ 是 $Ax=b$ 的最小二乘解，则 $b$ 在 $W$ 上的正交投影就是 $A\hat x$，即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_W b=A\hat x$}\end{center}
+
+\slabpage{40}\subsection*{正规方程的定理（Theorem for the Normal Equation）}
+
+\textbf{定理（Theorem）}
+
+若 $A$ 是 $m\times n$ 矩阵，且其列向量线性无关，则对每个 $m\times 1$ 向量 $b$，线性方程组 $Ax=b$ 都有唯一的最小二乘解。该解由
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat x=\left(A^TA\right)^{-1}A^Tb$}\end{center}
+
+给出。同时，若 $W$ 表示 $A$ 的列空间，则 $b$ 在 $W$ 上的正交投影为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_W b=A\hat x=A\left(A^TA\right)^{-1}A^Tb$}\end{center}
+
+\slabpage{41}\subsection*{求解正规方程组（Solving the Normal Equations）}
+
+\textbf{例（Example）}
+
+求下列方程组 $Ax=b$ 的最小二乘解
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix}1&1\\ 1&2\\ 1&3\end{bmatrix}\begin{bmatrix}c_0\\ c_1\end{bmatrix}=\begin{bmatrix}0\\ 1\\ 3\end{bmatrix}$}\end{center}
+
+并求 $b$ 在 $A$ 的列空间上的正交投影。
+
+\slabpage{42}\subsection*{解（Solution）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^TA=\begin{bmatrix}1&1&1\\ 1&2&3\end{bmatrix}\begin{bmatrix}1&1\\ 1&2\\ 1&3\end{bmatrix}=\begin{bmatrix}3&6\\ 6&14\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^Tb=\begin{bmatrix}1&1&1\\ 1&2&3\end{bmatrix}\begin{bmatrix}0\\ 1\\ 3\end{bmatrix}=\begin{bmatrix}4\\ 11\end{bmatrix}$}\end{center}
+
+相应的正规方程组
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^TA\hat x=A^Tb,\qquad \begin{bmatrix}3&6\\ 6&14\end{bmatrix}\begin{bmatrix}\hat c_0\\ \hat c_1\end{bmatrix}=\begin{bmatrix}4\\ 11\end{bmatrix}$}\end{center}
+
+$Ax=b$ 的最小二乘解
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat x=\begin{bmatrix}\hat c_0\\ \hat c_1\end{bmatrix}=\begin{bmatrix}-\frac{5}{3}\\ \frac{3}{2}\end{bmatrix}$}\end{center}
+
+\slabpage{43}\subsection*{解（续）（Solution - Cont'd）}
+
+$b$ 在 $A$ 的列空间上的正交投影
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_{CS(A)}b=A\hat x=\begin{bmatrix}1&1\\ 1&2\\ 1&3\end{bmatrix}\begin{bmatrix}-\frac{5}{3}\\ \frac{3}{2}\end{bmatrix}=\begin{bmatrix}-\frac{1}{6}\\ \frac{8}{6}\\ \frac{17}{6}\end{bmatrix}$}\end{center}
+
+\textbf{注（Remark）}
+
+先对 $CS(A)$ 作 Gram-Schmidt 过程求出一组正交基，再直接计算 $\operatorname{proj}_{CS(A)}b$，会得到相同的结果。
+
+\slabpage{44}\subsection*{重要说明（Important Remarks）}
+
+（图：本页为“重要说明”的标题页，原文标题之外未保留正文文字，具体内容为正课中对最小二乘部分要点的汇总。）
+
+\slabpage{45}\subsection*{重要说明（续）（Important Remarks - Cont'd）}
+
+（图：本页为“重要说明”的续页标题，原文标题之外未保留正文文字，具体内容为对上一页要点的继续汇总。）
+
+\begin{hwslot}
+\input{hw/tex/hw1q2}
+\end{hwslot}
+
+
+\begin{hwslot}
+\input{hw/tex/hw1q3}
+\end{hwslot}
+
+
+\begin{hwslot}
+\input{hw/tex/hw1q4}
+\end{hwslot}
+

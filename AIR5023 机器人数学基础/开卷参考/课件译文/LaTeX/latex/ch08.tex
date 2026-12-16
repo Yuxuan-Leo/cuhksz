@@ -1,0 +1,753 @@
+\chapter{机器人控制}
+
+
+\section{控制基础（上）}
+
+\slabpage{1}\subsection*{第 8 讲：机器人控制（Lecture 8: Robot Control）}
+
+Xiaoqiang JI
+
+\slabpage{2}\subsection*{目录}
+
+1 机器人控制（Robot Control）
+
+2 示例：视觉伺服控制（Visual Servo Control）
+
+3 示例：PID 控制（PID Control）
+
+\slabpage{3}\subsection*{机器人控制（Robot Control）}
+
+控制任务（control task）：使机器人执行期望的行为，包括
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 期望的位置；
+  \item 期望的姿态（orientation）；
+  \item 期望的速度、加速度；
+  \item 期望的轨迹（trajectory）；
+  \item 期望的力；
+  \item ……
+\end{itemize}
+
+\slabpage{4}\subsection*{规划与控制（Planning vs Control）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 规划（planning）：给出一条指令——期望的行为是什么？
+  \item 控制（control）：执行该指令——在物理上实现并达到期望的行为。
+\end{itemize}
+
+\slabpage{5}\subsection*{控制理论中的研究课题（Topics in Control Theory）}
+
+（图：一幅思维导图式的框图，把控制系统研究的两大课题——控制系统的分析与控制系统的综合——及其下属条目用连线组织起来。）
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 控制系统研究的两大课题
+  \item 控制系统的分析
+  \item 控制系统的综合
+  \item 状态空间描述
+  \item 控制系统的设计
+  \item 反馈的思想
+  \item 系统响应分析
+  \item 系统结构分析
+  \item 状态反馈
+  \item 输出反馈
+  \item 动态补偿
+  \item 观测器设计
+  \item 能控性
+  \item 能观性
+  \item 解耦设计
+  \item 稳定性
+  \item ……
+\end{itemize}
+
+\slabpage{6}\subsection*{控制理论与机器人控制（Control Theory vs Robot Control）}
+
+（图：一幅对比示意图，把「控制理论」（control theory）与「机器人控制」（robot control）两个概念并列对照。）
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item control theory：控制理论
+  \item robot control：机器人控制
+\end{itemize}
+
+\slabpage{7}\subsection*{控制所需的数学工具（Mathematical Tools for Control）}
+
+数学工具：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 矩阵（matrix）
+  \item 线性矩阵不等式（Linear Matrix Inequality, LMI）——延伸阅读
+  \item 微分方程（differential equation）
+  \item 拉普拉斯变换（Laplace transform）
+  \item Z 变换（Z-Transform，用于离散时间控制）——延伸阅读
+\end{itemize}
+
+按分析方法划分：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item （复）频域（(complex) frequency domain）——古典控制理论（classical control theory）
+  \item 时域（time domain）——现代控制理论（modern control theory）
+\end{itemize}
+
+\slabpage{8}\subsection*{控制所需的数学工具（续）（Mathematical Tools for Control - Cont'd）}
+
+线性与非线性：
+
+定义
+
+线性控制系统（linear control system）：当所研究的系统可以用线性微分方程进行数学建模时。
+
+定义
+
+非线性控制系统（non-linear control system）：当所研究的系统用非线性微分方程建模时。
+
+非线性控制系统通常会被线性化，以便进行控制器设计。
+
+\slabpage{9}\subsection*{开环控制与闭环控制（Open-Loop Control vs. Closed-Loop Control）}
+
+开环控制（open-loop control，无反馈（feedback））：
+
+闭环控制（closed-loop control，有反馈）：
+
+（图：两幅控制框图的对比——开环控制没有从输出回到输入的反馈回路，闭环控制则含有反馈回路。）
+
+\slabpage{10}\subsection*{控制的数学本质（The Mathematical Nature of Control）}
+
+1 首先用微分方程描述系统动力学（differential equation）（建模过程（modelling process））；
+
+2 设计一个控制器，以修正或改变系统的动态行为；
+
+3 从而使得：误差（error）按照我们的期望收敛；
+
+4 最终，系统按照我们的期望运行。
+
+\slabpage{12}\subsection*{示例：视觉伺服控制（Example: Visual Servo Control）}
+
+视觉伺服控制（visual servo control）：在伺服回路（servo loop）中使用计算机视觉（computer vision）数据来控制机器人的运动。
+
+参考文献（references）（也已上传至 BB，可随意将它们用作你的期末项目（term project））：
+
+1 S. Hutchinson, G. Hager, and P. Corke, "A Tutorial on Visual Servo Control," IEEE Trans. Robot. Autom., vol. 12, no. 5, pp. 651–670, 1996.
+
+2 F. Chaumette and S. Hutchinson, "Visual servo control. I. Basic approaches," IEEE Robot. Autom. Mag., vol. 13, no. 4, pp. 82–90, 2006.
+
+3 F. Chaumette and S. Hutchinson, "Visual servo control. II. Advanced approaches," IEEE Robot. Autom. Mag., vol. 14, no. 1, pp. 109–118, 2007..
+
+\slabpage{13}\subsection*{数学问题的表述（Formulation of the Mathematical Problem）}
+
+控制的目标是设计一个控制律（control law），使误差 $e(t)$ 最小：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle e(t) = s(t) - s^{*}$}\end{center}
+
+其中：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $s^{*}$：特征的期望值；
+  \item $s(t)$：图像特征（image features），通常由图像测量（image measurements）、相机内参（camera intrinsic parameters）和/或物体的三维模型计算得到。
+\end{itemize}
+
+为简化起见，考虑：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 固定的目标位姿（goal pose），以及静止不动的目标（即 $s^{*}$ 为常数）；
+  \item 相机安装在 6 自由度（degree of freedom）机械臂（manipulator）的末端执行器（end-effector）上。
+\end{itemize}
+
+\slabpage{14}\subsection*{一个简单的解决方案：速度控制器（A Simple Solution: Velocity Controller）}
+
+假设我们知道 $\dot{s}$ 与 $v_c$ 之间的关系：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{s} = L v_c$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $L$ 是特征雅可比矩阵（feature Jacobian matrix）；
+  \item $v_c$ 是相机的空间速度（spatial velocity）。
+\end{itemize}
+
+于是可以得到相机速度与误差随时间变化之间的关系：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{e} = L v_c$}\end{center}
+
+假设误差按指数形式解耦衰减 $\dot{e} = -\lambda e$，便得到一个比例控制律（proportional control law）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_c = -\lambda L^{-1} e$}\end{center}
+
+……
+
+\slabpage{15}\subsection*{备注（Memos）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 验证微分方程 $\dot{e} = -\lambda e$ 的解。
+  \item 现实中更常使用 $L$ 的摩尔-彭若斯伪逆（Moore-Penrose pseudo-inverse）。
+  \item 用什么方法近似 $L$ 和 $L^{+}$？
+\end{itemize}
+
+\slabpage{17}\subsection*{二阶线性系统的示例模型（Example Model of a Second-Order Linear System）}
+
+已知量：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $m$：滑块的质量（mass）
+  \item $k$：弹簧的刚度（stiffness）
+  \item $b$：摩擦系数（coefficient of friction）
+\end{itemize}
+
+因此，系统动力学模型为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot{x} + b\dot{x} + kx = 0$}\end{center}
+
+……
+
+\slabpage{18}\subsection*{开环行为（Open-Loop Behavior）}
+
+系统动力学模型：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot{x} + b\dot{x} + kx = 0$}\end{center}
+
+特征方程（characteristic equation）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle ms^{2} + bs + k = 0$}\end{center}
+
+根（也称为极点（poles））：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle s_1 = -\frac{b}{2m} + \frac{\sqrt{b^{2} - 4mk}}{2m}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle s_2 = -\frac{b}{2m} - \frac{\sqrt{b^{2} - 4mk}}{2m}$}\end{center}
+
+\slabpage{19}\subsection*{开环行为——三种情形：过阻尼（Open-Loop Behavior - Three Cases: Overdamped）}
+
+1. 过阻尼（overdamped）：当 $b^{2} > 4mk$ 时。
+
+摩擦占主导，结果是迟缓的行为。
+
+\slabpage{20}\subsection*{开环行为——三种情形：欠阻尼（Open-Loop Behavior - Three Cases: Underdamped）}
+
+2. 欠阻尼（underdamped）：当 $b^{2} < 4mk$ 时。
+
+刚度占主导，结果是振荡的行为。
+
+\slabpage{21}\subsection*{开环行为——三种情形：临界阻尼（Open-Loop Behavior - Three Cases: Critically Damped）}
+
+3. 临界阻尼（critically damped）：当 $b^{2} = 4mk$ 时。
+
+摩擦与刚度达到「平衡」，给出可能的最快的无振荡响应。
+
+\slabpage{22}\subsection*{数值示例（Numerical Examples）}
+
+滑块初始处于静止状态，并从位置 $x = -1$ 处释放。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $m = 1$、$b = 5$、$k = 6$，则系统在 $t \ge 0$ 时的运动为：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x(t) = -3e^{-2t} + 2e^{-3t}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $m = 1$、$b = 1$、$k = 1$，则系统在 $t \ge 0$ 时的运动为：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x(t) = \frac{2\sqrt{3}}{3} e^{-t/2} \cos\left(\frac{\sqrt{3}}{2} t + 120^{\circ}\right)$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $m = 1$、$b = 4$、$k = 4$，则系统在 $t \ge 0$ 时的运动为：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x(t) = (-1 - 2t) e^{-2t}$}\end{center}
+
+\slabpage{23}\subsection*{闭环控制（Closed-Loop Control）}
+
+现在我们用一个传感器（sensor）测量 $x$，并用一个执行器（actuator）对滑块施加力 $f$。
+
+动力学变为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot{x} + b\dot{x} + kx = f$}\end{center}
+
+\slabpage{24}\subsection*{控制律（Control Law）}
+
+控制器设计
+
+提出一个控制律，它根据传感器反馈计算输出的力：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle f = -k_p x - k_v \dot{x}$}\end{center}
+
+于是闭环系统的动力学为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot{x} + b\dot{x} + kx = -k_p x - k_v \dot{x}$}\end{center}
+
+或者
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot{x} + (b + k_v)\dot{x} + (k + k_p)x = 0$}\end{center}
+
+我们正是通过调节 $k_p$ 与 $k_d$ 来控制系统的！
+
+\slabpage{25}\subsection*{控制框图（Control Diagram）}
+
+控制器构成一个闭环系统，其动力学可以通过改变我们的控制器增益（gain）$k_p$ 与 $k_v$ 来调整。
+
+（图：闭环控制的方框图——被控对象与控制器连接成回路，控制器的增益 $k_p$、$k_v$ 决定整个闭环系统的动态特性。）
+
+\slabpage{26}\subsection*{控制律分解（Control Law Partitioning）}
+
+作为为该系统设计控制律的另一种方式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot{x} + b\dot{x} + kx = f$}\end{center}
+
+把控制器分解为两部分：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle f = \alpha f' + \beta$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\alpha$、$\beta$ 利用关于系统参数（$m$、$b$、$k$）的先验知识（prior knowledge）
+  \item $f'$ 专注于反馈，以改变系统的行为
+\end{itemize}
+
+取 $\alpha = m$ 与 $\beta = b\dot{x} + kx$，系统方程变为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \ddot{x} = f'$}\end{center}
+
+\slabpage{27}\subsection*{控制律分解（Control Law Partitioning）}
+
+等效的框图，但这简化了我们的控制器设计！
+
+（图：与上一页等效的控制框图，但把控制器拆成 $\alpha f' + \beta$ 的两部分结构，从而简化控制器设计。）
+
+\slabpage{28}\subsection*{从控制单个位置到轨迹跟踪（From Control a Single Position to Trajectory Following）}
+
+现在我们的任务是控制滑块去跟踪一条轨迹 $x_d(t)$。
+
+假设：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 轨迹是光滑的（$\dot{x}_d$ 与 $\ddot{x}_d$ 均存在）；
+  \item 在所有时刻 $t$ 都提供 $x_d$、$\dot{x}_d$ 与 $\ddot{x}_d$。
+\end{itemize}
+
+控制器设计
+
+定义期望轨迹与实际轨迹之间的伺服误差（servo error）为 $e = x_d - x$。于是控制律设计为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle f' = \ddot{x}_d + k_v \dot{e} + k_p e$}\end{center}
+
+该控制器将导致
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \ddot{e} + k_v \dot{e} + k_p e = 0$}\end{center}
+
+\slabpage{29}\subsection*{轨迹跟踪控制器（Trajectory Following Controller）}
+
+（图：轨迹跟踪控制器的框图，把期望轨迹 $x_d(t)$ 及其导数送入控制器，与实测位置相减得到伺服误差后生成控制输入。）
+
+\slabpage{30}\subsection*{扰动抑制（Disturbance Rejection）}
+
+进一步考虑现实情形：我们的系统/被控对象（plant）受到外部扰动力（disturbance force）或噪声 $f_{dist}$ 的作用。
+
+假设最简单的情形，即 $f_{dist}$ 为常数，则稳态（steady state，$\dot{e} = \ddot{e} = 0$）误差为：$e = f_{dist}/k_p$……
+
+\slabpage{31}\subsection*{通过加入积分项消除稳态误差（Eliminating Steady-State Error by Adding Integral Term）}
+
+控制器设计
+
+设计一个新的控制律：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle f' = \ddot{x}_d + k_v \dot{e} + k_p e + k_i \int e \, dt$}\end{center}
+
+于是误差方程变为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \ddot{e} + k_v \dot{e} + k_p e + k_i \int e \, dt = f_{dist}$}\end{center}
+
+因此，对于常值扰动 $f_{dist}$，误差变为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dddot{e} + k_v \ddot{e} + k_p \dot{e} + k_i e = \dot{f}_{dist} = 0$}\end{center}
+
+在稳态时，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle e = 0$}\end{center}
+
+……
+
+\slabpage{32}\subsection*{PID 控制器（PID Controller）}
+
+控制器设计
+
+著名的 PID（比例-积分-微分，Proportional-Integral-Derivative）控制器：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u = k_p e + k_i \int e \, dt + k_d \dot{e}$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $k_p$：比例增益（proportional gain）
+  \item $k_i$：积分增益（integral gain）
+  \item $k_d$：微分增益（derivative gain）
+\end{itemize}
+
+\section{控制案例分析（下）}
+
+\slabpage{1}\subsection*{第 8 讲：PID 与机械臂案例研究（Lecture 8: Case Study of PID and Manipulator）}
+
+Xiaoqiang JI
+
+\slabpage{2}\subsection*{微分方程（Differential Equations）}
+
+本页是一张“微分方程速查表”（Differential Equations Cheatsheet），内容涉及一阶与二阶方程、常系数方程、欧拉-柯西方程、恰当方程、伯努利方程、待定系数法与常数变易法等；下面按主题列出要点。
+
+\textbf{术语（Jargon）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 通解（General Solution）：一族函数，带有参数。
+  \item 特解（Particular Solution）：不含任意参数。
+  \item 奇解（Singular Solution）：无法由通解得到。
+\end{itemize}
+
+\textbf{线性方程（Linear Equations）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y^{(n)}(x) + a_{n-1}(x)y^{(n-1)}(x) + \cdots + a_1(x)y'(x) + a_0(x)y(x) = f(x)$}\end{center}
+
+\textbf{一阶方程（1st-order）}
+
+$F(y', y, x) = 0$，即 $y' + a(x)y = f(x)$；积分因子 $I.F. = e^{\int a(x)dx}$；解为 $y = C e^{\int a(x)dx}$。
+
+\textbf{变量可分离（Variable Separable）}
+
+$\dfrac{dy}{dx} = f(x, y)$，等价地 $A(x)dx + B(y)dy = 0$；解法：两边分别积分。
+
+\textbf{零次齐次（Homogeneous of degree 0）}
+
+$f(tx, ty) = t^0 f(x, y) = f(x, y)$；判别式：$f(x, y)f_{xy}(x, y) = f_x(x, y)f_y(x, y)$；作代换 $y = xv$，得 $\dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$，从而化为变量可分离方程。
+
+\textbf{恰当方程（Exact）}
+
+$M(x, y)dx + N(x, y)dy = 0$ 可写成 $= dg(x, y)$，当且仅当 $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$；解法：分别求 $\int M\,dx$ 与 $\int N\,dy$，比较后定出 $g(x, y)$。
+
+\textbf{伯努利方程（Bernoulli）}
+
+$y' + p(x)y = q(x)y^n$；解法：作变量代换 $z = y^{1-n}$ 并除以 $y^n$。
+
+\textbf{二阶齐次（2nd-order Homogeneous）}
+
+$F(y'', y', y, x) = 0$，即 $y'' + a(x)y' + b(x)y = 0$；解：$y_h = c_1 y_1(x) + c_2 y_2(x)$。
+
+\textbf{常系数（Constant Coefficients）}
+
+特征方程（A.E.）$\lambda^2 + a\lambda + b = 0$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item A. 实根：$y(x) = C_1 e^{\lambda_1 x} + C_2 e^{\lambda_2 x}$
+  \item B. 单根：$y(x) = C_1 e^{\lambda x} + C_2 x e^{\lambda x}$
+  \item C. 复根：$y(x) = e^{\alpha x}(C_1 \cos \beta x + C_2 \sin \beta x)$，其中 $\alpha = -\dfrac{a}{2}$，$\beta = \dfrac{\sqrt{4b-a^2}}{2}$
+\end{itemize}
+
+\textbf{降阶法（Reduction of Order - Method）}
+
+若已知 $y_1$，令 $y_2 = v y_1$，按 $v''$、$v'$、$v$ 展开，并令 $z = v'$，求解降阶后的方程。
+
+\textbf{朗斯基行列式（Wronskian，线性无关）}
+
+$y_1(x)$ 与 $y_2(x)$ 线性无关，当且仅当
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle W(y_1, y_2)(x) = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix} \neq 0$}\end{center}
+
+\textbf{欧拉-柯西方程（Euler-Cauchy Equation）}
+
+$x^2 y'' + a x y' + b y = 0$，其中 $x \neq 0$；特征方程（A.E.）$\lambda(\lambda - 1) + a\lambda + b = 0$；解取 $y(x) = x^\lambda$ 的形式。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item A. 实根：$y(x) = C_1 x^{\lambda_1} + C_2 x^{\lambda_2}$，$x \neq 0$
+  \item B. 单根：$y(x) = x^\lambda (C_1 + C_2 \ln|x|)$
+  \item C. 复根（$\lambda_{1,2} = \alpha \pm i\beta$）：$y(x) = x^{\alpha}[C_1 \cos(\beta \ln|x|) + C_2 \sin(\beta \ln|x|)]$
+\end{itemize}
+
+\textbf{化为常系数（Reduction to Constant Coefficients）}
+
+用 $x = e^t$、$t = \ln x$，并借助链式法则把方程改写为关于 $t$ 的形式。
+
+\textbf{二阶非齐次（2nd-order Non-Homogeneous）}
+
+$F(y'', y', y, x) = 0$，即 $y'' + a(x)y' + b(x)y = f(x)$；解：$y = y_h + y_p = C_1 y_1(x) + C_2 y_2(x) + y_p(x)$。
+
+\textbf{平移化简（Reduction by Translation）}
+
+$y' = \dfrac{Ax + By + C}{Dx + Ey + F}$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 情形 I：两直线相交——令 $x = X + h$、$y = Y + k$，求出 $h$ 与 $k$，化为变量可分离方程求解后再平移回去。
+  \item 情形 II：两直线平行（$A = B$，$D = E$）——令 $u = Ax + By$，$y' = \dfrac{u' - A}{B}$，解出后回代。
+\end{itemize}
+
+\textbf{情形 III（Case III）}
+
+若 $M = y f(xy)$ 且 $N = x g(xy)$，则 $I(x, y) = \dfrac{1}{xM - yN}$。
+
+\textbf{用积分因子化为恰当方程（Reduction to Exact via Integrating Factor）}
+
+$I(x, y)[M(x, y)dx + N(x, y)dy] = 0$；若 $\dfrac{M_y - N_x}{M} \equiv h(y)$，则 $I(x, y) = e^{\int h(y)dx}$；若 $\dfrac{N_x - M_y}{N} \equiv g(x)$，则 $I(x, y) = e^{\int g(x)dx}$。
+
+\textbf{待定系数法（Method of Undetermined Coefficients / “Guesswork”）}
+
+设 $y(x)$ 与 $f(x)$ 取相同形式，系数待定。可用形式：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $P_n(x)$
+  \item $P_n(x)e^{ax}$
+  \item $e^{ax}(P_n(x)\cos bx + Q_n(x)\sin bx)$
+\end{itemize}
+
+失效情形：若 $f(x)$ 的任何一项是 $y_h$ 的解，则把 $y_p$ 乘以 $x$ 并重复，直到可行。
+
+\textbf{常数变易法（参数变易法，Variation of Parameters / Lagrange Method）}
+
+更一般，但需要先知道 $y_h$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y_p = v_1 y_1 + v_2 y_2 + \cdots + v_n y_n$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_1' y_1 + \cdots + v_n' y_n = 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_1' y_1' + \cdots + v_n' y_n' = 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \cdots + \cdots + \cdots = 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_1' y_1^{(n-1)} + \cdots + v_n' y_n^{(n-1)} = \varphi(x)$}\end{center}
+
+解出所有 $v_i'$ 并积分。
+
+\textbf{叠加原理（Principle of Superposition）}
+
+若 $y'' + ay' + by = f_1(x)$ 的解为 $y_1(x)$，$y'' + ay' + by = f_2(x)$ 的解为 $y_2(x)$，则 $y'' + ay' + by = f(x) = f_1(x) + f_2(x)$ 的解为 $y(x) = y_1(x) + y_2(x)$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 案例研究：PID 控制（Case Study: PID Control）
+  \item 2 案例研究：机械臂控制（Case Study: Manipulator Control）
+  \item 3 系统稳定性（System Stability）
+\end{itemize}
+
+\slabpage{4}\subsection*{PID 控制器（PID Controller）}
+
+\textbf{控制器设计（Controller Design）}
+
+著名的 PID（比例-积分-微分，Proportional-Integral-Derivative）控制器：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u = k_p e + k_i \int e\,dt + k_d \dot e$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $k_p$：比例增益（proportional gain，对应当前）
+  \item $k_i$：积分增益（integral gain，对应过去）
+  \item $k_d$：微分增益（derivative gain，对应未来）
+\end{itemize}
+
+\slabpage{5}\subsection*{二阶系统的典型例子（Typical Example of a Second-Order System）}
+
+已知量：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $m$：物块的质量
+  \item $k$：弹簧的刚度（stiffness）
+  \item $b$：摩擦系数（coefficient of friction）
+\end{itemize}
+
+因此，系统动力学模型（System Dynamics Model）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot x + b\dot x + kx = 0$}\end{center}
+
+\slabpage{6}\subsection*{对控制律的进一步理解（Further Understanding of the Control Law）}
+
+\textbf{控制器设计（Controller Design）}
+
+提出一种控制律，它根据位置传感器的反馈（feedback）计算输出力：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle f = -k_p x - k_d \dot x$}\end{center}
+
+于是闭环系统的动力学为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot x + b\dot x + kx = -k_p x - k_d \dot x$}\end{center}
+
+或写成
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot x + (b + k_d)\dot x + (k + k_p)x = 0$}\end{center}
+
+对闭环系统而言：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $k_p \uparrow$：相当于增大弹簧的刚度
+  \item $k_d \uparrow$：相当于增大摩擦系数
+  \item $k_i$：进一步引入以减小稳态误差（steady-state error）。
+\end{itemize}
+
+\slabpage{7}\subsection*{更多 PID 控制教程 —— 工程应用（More Tutorials on PID Control - Engineering Application）}
+
+一个平衡机器人（balancing robot）的例子：
+
+https://www.youtube.com/watch?v=Gpm-TI21x9s
+
+\slabpage{8}\subsection*{更多 PID 控制教程 —— 参数整定（More Tutorials on PID Control - Parameter Tuning）}
+
+每个参数整定的效果：
+
+https://www.bilibili.com/video/BV15G4y157MC
+
+\slabpage{9}\subsection*{更多 PID 控制教程 —— 理解各个参数（More Tutorials on PID Control - Understanding Each Parameter）}
+
+一个更详细的教程：
+
+https://www.bilibili.com/video/BV1zM4y157pk
+
+\slabpage{11}\subsection*{二连杆机械臂示例（The Two-Link Manipulator Example）}
+
+已知量：$l_1$、$l_2$、$m_1$、$m_2$、$\theta_1$、$\theta_2$、$\dot\theta_1$、$\ddot\theta_1$、$\dot\theta_2$、$\ddot\theta_2$。求动力学（dynamics）方程，即把 $\tau_1$、$\tau_2$ 表示为关节（joint）位置、速度与加速度的函数。
+
+为简单起见，假设所有质量都集中于每个连杆（link）的远端，视为质点。
+
+（图：两连杆平面机械臂的几何示意，标出连杆长度 $l_1$、$l_2$ 与关节角 $\theta_1$、$\theta_2$。）
+
+\slabpage{12}\subsection*{用拉格朗日方程建立动力学（Dynamics Formulation by Lagrangian Equation）}
+
+拉格朗日方程（Lagrangian Equations）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_1 = \frac{d}{dt}\frac{\partial L}{\partial \dot\theta_1} - \frac{\partial L}{\partial \theta_1}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_2 = \frac{d}{dt}\frac{\partial L}{\partial \dot\theta_2} - \frac{\partial L}{\partial \theta_2}$}\end{center}
+
+动力学：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_1 = m_2 l_2^2\left(\ddot\theta_1 + \ddot\theta_2\right) + m_2 l_1 l_2 c_2\left(2\ddot\theta_1 + \ddot\theta_2\right) + (m_1 + m_2) l_1^2 \ddot\theta_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \qquad - m_2 l_1 l_2 s_2 \dot\theta_2^2 - 2 m_2 l_1 l_2 s_2 \dot\theta_1 \dot\theta_2 + m_2 l_2 g c_{12} + (m_1 + m_2) l_1 g c_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_2 = m_2 l_1 l_2 c_2 \ddot\theta_1 + m_2 l_1 l_2 s_2 \dot\theta_1^2 + m_2 l_2 g c_{12} + m_2 l_2^2\left(\ddot\theta_1 + \ddot\theta_2\right)$}\end{center}
+
+\slabpage{13}\subsection*{动力学方程（Dynamics Equations）}
+
+把动力学方程整理成矩阵形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = M(q)\ddot q + V(q, \dot q) + G(q)$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $M(q)$：机械臂的 $n \times n$ 质量矩阵（mass matrix）
+  \item $V(q, \dot q)$：$n \times 1$ 的离心力与科氏力项向量
+  \item $G(q)$：$n \times n$ 的重力项向量
+  \item 本例中 $n = 2$。
+\end{itemize}
+
+一个统一的方程——便于分析。
+
+它显示了动力学的结构，但隐藏了细节。
+
+\slabpage{14}\subsection*{动力学方程（续，Dynamics Equations - Cont’d）}
+
+隐藏的细节：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle M(q) = \begin{bmatrix} l_2^2 m_2 + 2 l_1 l_2 m_2 c_2 + l_1^2 (m_1 + m_2) & l_2^2 m_2 + l_1 l_2 m_2 c_2 \\ l_2^2 m_2 + l_1 l_2 m_2 c_2 & l_2^2 m_2 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle V(q, \dot q) = \begin{bmatrix} -m_2 l_1 l_2 s_2 \dot\theta_2^2 - 2 m_2 l_1 l_2 s_2 \dot\theta_1 \dot\theta_2 \\ m_2 l_1 l_2 s_2 \dot\theta_1^2 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle G(q) = \begin{bmatrix} m_2 l_2 g c_{12} + (m_1 + m_2) l_1 g c_1 \\ m_2 l_2 g c_{12} \end{bmatrix}$}\end{center}
+
+注：任何机械臂的质量矩阵都是对称且正定（positive definite）的，因此总是可逆的。
+
+\slabpage{15}\subsection*{动力学方程（续，Dynamics Equations - Cont’d）}
+
+考虑更一般的形式，其中还包含摩擦力（更接近真实情况）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_{\text{friction}} = F(\theta, \dot\theta)$}\end{center}
+
+因此，运动方程（equation of motion）变为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = M(\theta)\ddot\theta + V(\theta, \dot\theta) + G(\theta) + F(\theta, \dot\theta)$}\end{center}
+
+仍然考虑分块控制器方案（partitioned controller scheme）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = \alpha \tau' + \beta$}\end{center}
+
+如下选择将得到单位质量模型（unit mass model）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha = M(\theta)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \beta = V(\theta, \dot\theta) + G(\theta) + F(\theta, \dot\theta)$}\end{center}
+
+\slabpage{16}\subsection*{控制框图（Control Diagram）}
+
+一个基于模型的机械臂控制系统。
+
+（图：基于模型的机械臂控制框图，由参考输入、前馈/反馈控制律与被控机械臂组成，通过计算力矩或逆动力学思路进行控制。）
+
+\slabpage{17}\subsection*{机械臂的控制（Control of a Manipulator）}
+
+\textbf{控制器设计（Controller Design）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau' = \ddot q_d + K_v \dot E + K_p E$}\end{center}
+
+其中 $E = q_d - q$ 为误差矩阵（error matrix）。
+
+于是闭环系统由误差方程刻画：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \ddot E + K_v \dot E + K_p E = 0$}\end{center}
+
+注意 $K_v$、$K_p$ 都是对角矩阵（本例中为 $2 \times 2$）。对每个关节（joint）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \ddot e_1 + k_{v1}\dot e + k_{k1}e = 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \ddot e_2 + k_{v2}\dot e + k_{k2}e = 0$}\end{center}
+
+\slabpage{19}\subsection*{系统稳定性的初步考察（An Initial Look at System Stability）}
+
+开环动力学（open-loop dynamics）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle m\ddot x + b\dot x + kx = 0$}\end{center}
+
+系统的总能量：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle E = \frac{1}{2} m \dot x^2 + \frac{1}{2} k x^2$}\end{center}
+
+\slabpage{20}\subsection*{系统稳定性的初步考察（续，An Initial Look at System Stability - Cont’d）}
+
+系统的总能量 $E \geq 0$（当然）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle E = \frac{1}{2} m \dot x^2 + \frac{1}{2} k x^2$}\end{center}
+
+总能量的变化率：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot E = m\dot x \ddot x + k x \dot x$}\end{center}
+
+代入 $m\ddot x = -b\dot x - kx$ 得：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot E = -b\dot x^2$}\end{center}
+
+$b$ 总是大于 0，因此：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot E \leq 0$}\end{center}
+
+\slabpage{22}\subsection*{系统稳定性的初步考察（续，An Initial Look at System Stability - Cont’d）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 总能量 $E \geq 0$
+  \item 总能量对时间的导数 $\dot E \leq 0$
+\end{itemize}
+
+除非 $\dot x = 0$，能量总是在离开系统。
+
+然而无论初始位置如何，以任意初始位置或能量出发，系统都会不断损失能量，直到静止下来。
+
+静止位置：（稳态：$\ddot x = 0$，$\dot x = 0$）
+
+因此 $kx = 0 \Rightarrow x = 0$。
+
+这就是著名的李雅普诺夫稳定性判据（Lyapunov stability criterion）！（李雅普诺夫第二方法）
+
+\begin{hwslot}
+\input{hw/tex/hw3q1}
+\end{hwslot}
+
+
+\begin{hwslot}
+\input{hw/tex/hw3q2}
+\end{hwslot}
+
+
+\begin{hwslot}
+\input{hw/tex/hw3q4}
+\end{hwslot}
+

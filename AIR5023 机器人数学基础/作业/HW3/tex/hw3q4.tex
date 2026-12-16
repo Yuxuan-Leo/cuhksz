@@ -1,0 +1,61 @@
+\begin{hwproblem}{作业 3 · Q4\quad 李雅普诺夫稳定性 [15 分]}
+给定系统模型
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot x = \begin{bmatrix}0&2\\-2&-1\end{bmatrix}x,\qquad x = \begin{bmatrix}x_1\\x_2\end{bmatrix}$}\end{center}
+
+(1) 用李雅普诺夫间接法（第一法）验证系统稳定性。（5 分）
+
+(2) 定义李雅普诺夫候选函数 $V(x) = x_1^2 + x_2^2$，用直接法（第二法）验证系统稳定性（提示：还应检查关于 $x_1$ 的条件）。（5 分）
+
+(3) 再找出另一个李雅普诺夫函数 $W(x)$，用直接法验证系统稳定性。（5 分）
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 间接法（第一法）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \det(\lambda I - A) = \begin{vmatrix}\lambda&-2\\2&\lambda+1\end{vmatrix} = \lambda^2 + \lambda + 4 = 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lambda = \frac{-1\pm\sqrt{1-16}}{2} = \frac{-1\pm\sqrt{15}\,i}{2}$}\end{center}
+
+即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lambda_1 = \frac{-1-\sqrt{15}\,i}{2},\qquad \lambda_2 = \frac{-1+\sqrt{15}\,i}{2}$}\end{center}
+
+两个特征值都位于虚轴左侧（实部为 $-\tfrac{1}{2} < 0$），故系统的平衡点是渐近稳定的。
+
+(2) 直接法（第二法）
+
+$V(x) = x_1^2 + x_2^2$ 是正定函数。沿轨迹求导：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot V(x) = \frac{\partial V}{\partial x_1}\frac{dx_1}{dt} + \frac{\partial V}{\partial x_2}\frac{dx_2}{dt} = 2x_1\dot x_1 + 2x_2\dot x_2$}\end{center}
+
+代入 $\dot x_1 = 2x_2$、$\dot x_2 = -2x_1 - x_2$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot V(x) = 2x_1(2x_2) + 2x_2(-2x_1 - x_2) = 4x_1x_2 - 4x_1x_2 - 2x_2^2 = -2x_2^2 \le 0$}\end{center}
+
+$\dot V(x)$ 是半负定的。按题目提示，还需检查 $\dot V = 0$ 时关于 $x_1$ 的条件：$\dot V = 0$ 当且仅当 $x_2 = 0$；若轨迹始终停留在集合 $\{x_2 = 0\}$ 内，则 $x_2 \equiv 0$，由 $\dot x_1 = 2x_2 = 0$ 知 $x_1$ 为常数，再由 $\dot x_2 = -2x_1 - x_2 = -2x_1 \equiv 0$ 得 $x_1 \equiv 0$，即只有原点 $x = 0$ 能一直停留在 $\dot V = 0$ 的集合中。由 LaSalle 不变性原理，系统的平衡点是渐近稳定的。
+
+(3) 另一个李雅普诺夫函数
+
+此小问为开放题，一种标准构造是取二次型函数 $W(x) = x^\top P x$，其中 $P$ 由李雅普诺夫方程
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^\top P + PA = -Q,\qquad Q = I$}\end{center}
+
+确定。设 $P = \begin{bmatrix}p_{11}&p_{12}\\p_{12}&p_{22}\end{bmatrix}$，把 $A^\top P + PA = -I$ 逐元素展开：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle -4p_{12} = -1,\qquad 2p_{11} - p_{12} - 2p_{22} = 0,\qquad 4p_{12} - 2p_{22} = -1$}\end{center}
+
+解得 $p_{12} = \dfrac{1}{4}$、$p_{22} = 1$、$p_{11} = \dfrac{9}{8}$，即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P = \begin{bmatrix}\dfrac{9}{8}&\dfrac{1}{4}\\\dfrac{1}{4}&1\end{bmatrix}$}\end{center}
+
+$P$ 正定（$\Delta_1 = \tfrac{9}{8} > 0$，$\Delta_2 = \tfrac{17}{16} > 0$），于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle W(x) = \frac{9}{8}x_1^2 + \frac{1}{2}x_1x_2 + x_2^2$}\end{center}
+
+是正定函数，且沿轨迹
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot W(x) = \dot x^\top P x + x^\top P \dot x = x^\top (A^\top P + PA)\,x = -(x_1^2 + x_2^2) < 0,\qquad x \ne 0$}\end{center}
+
+即 $\dot W$ 负定，故系统的平衡点是渐近稳定的（用了与 (2) 不同的李雅普诺夫函数，得到同一结论）。
+\end{hwsolution}

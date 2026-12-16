@@ -1,0 +1,89 @@
+\begin{hwproblem}{作业 2 · Q3\quad 单自由度平面机械臂动力学建模 [20 分]}
+考虑一个单自由度平面机械臂，它只有一根长度为 $L$、质量为 $m$ 的刚性连杆（如图 2 所示）。连杆的一端连接在固定的基座上，允许在平面内绕基座以角度 $\theta$ 转动。适用以下假设：
+
+关节是转动关节，且无摩擦。
+
+连杆质量均匀分布，其关于质心的转动惯量为 $I_c=\frac{1}{12}mL^2$。
+
+重力向下作用，加速度为 $g$。
+
+(1) 用 Newton-Euler 方程建立该臂的动力学。[10 分]
+
+(2) 用 Lagrange 方程建立该臂的动力学。[10 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) Newton-Euler 建模
+
+我们对该单自由度平面臂采用 Newton-Euler 递推算法（前向运动学求加速度 + 反向运动学求力/力矩）（坐标系 0：基座坐标系，坐标系 1：末端执行器/连杆 1 坐标系，$z_0=z_1$ 垂直于该平面）。
+
+对基座坐标系，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \omega_0=\begin{bmatrix}0\\0\\0\end{bmatrix},\qquad \dot\omega_0=\begin{bmatrix}0\\0\\0\end{bmatrix},\qquad {}^0\dot v_0=\begin{bmatrix}0\\g\\0\end{bmatrix},\qquad {}^0R_1=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}.$}\end{center}
+
+在末端执行器的坐标系中，我们先将运动学量由坐标系 0 变换到坐标系 1：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\omega_1={}^1R_0\omega_0+\begin{bmatrix}0\\0\\\dot\theta\end{bmatrix}=\begin{bmatrix}0\\0\\\dot\theta\end{bmatrix},\qquad {}^1\dot\omega_1={}^1R_0\dot\omega_0+\begin{bmatrix}0\\0\\\ddot\theta\end{bmatrix}=\begin{bmatrix}0\\0\\\ddot\theta\end{bmatrix},$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot v_1={}^1R_0{}^0\dot v_0=\begin{bmatrix}g\sin\theta\\g\cos\theta\\0\end{bmatrix}.$}\end{center}
+
+质心 $C_1$ 的加速度为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot v_{C_1}={}^1\dot v_1+{}^1\dot\omega_1\times{}^1r_{C_1}+{}^1\omega_1\times\left({}^1\omega_1\times{}^1r_{C_1}\right).$}\end{center}
+
+最后两项计算如下：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot\omega_1\times{}^1r_{C_1}=\begin{bmatrix}0\\0\\\ddot\theta\end{bmatrix}\times\begin{bmatrix}L/2\\0\\0\end{bmatrix}=\begin{bmatrix}0\\(L/2)\ddot\theta\\0\end{bmatrix},$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\omega_1\times\left({}^1\omega_1\times{}^1r_{C_1}\right)=\begin{bmatrix}0\\0\\\ddot\theta\end{bmatrix}\times\left(\begin{bmatrix}0\\0\\\ddot\theta\end{bmatrix}\times\begin{bmatrix}L/2\\0\\0\end{bmatrix}\right)=\begin{bmatrix}-(L/2)\dot\theta^2\\0\\0\end{bmatrix}.$}\end{center}
+
+于是有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot v_{C_1}=\begin{bmatrix}g\sin\theta\\g\cos\theta\\0\end{bmatrix}+\begin{bmatrix}0\\(L/2)\ddot\theta\\0\end{bmatrix}+\begin{bmatrix}-(L/2)\dot\theta^2\\0\\0\end{bmatrix}=\begin{bmatrix}g\sin\theta-\frac{L}{2}\dot\theta^2\\g\cos\theta+\frac{L}{2}\ddot\theta\\0\end{bmatrix}.$}\end{center}
+
+因此作用在连杆 1 上的惯性力为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1F_1=m\cdot{}^1\dot v_{C_1}=m\begin{bmatrix}g\sin\theta-\frac{L}{2}\dot\theta^2\\g\cos\theta+\frac{L}{2}\ddot\theta\\0\end{bmatrix}.$}\end{center}
+
+对反向过程，我们先在坐标系 1 中定义惯性张量
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1I_1=\begin{bmatrix}0&0&0\\0&0&0\\0&0&I_c\end{bmatrix}=\begin{bmatrix}0&0&0\\0&0&0\\0&0&\frac{1}{12}mL^2\end{bmatrix}.$}\end{center}
+
+由 ${}^1f_1={}^1F_1$，关于坐标系 1 原点的惯性力矩为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1n_1={}^1I_1{}^1\dot\omega_1+{}^1\omega_1\times\left({}^1I_1{}^1\omega_1\right)+{}^1r_{C_1}\times{}^1F_1,$}\end{center}
+
+其中各项计算如下：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1I_1{}^1\dot\omega_1=\begin{bmatrix}0&0&0\\0&0&0\\0&0&\frac{1}{12}mL^2\end{bmatrix}\begin{bmatrix}0\\0\\\ddot\theta\end{bmatrix}=\begin{bmatrix}0\\0\\\frac{1}{12}mL^2\ddot\theta\end{bmatrix},$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\omega_1\times\left({}^1I_1{}^1\omega_1\right)=\begin{bmatrix}0\\0\\\dot\theta\end{bmatrix}\times\begin{bmatrix}0\\0\\\frac{1}{12}mL^2\dot\theta\end{bmatrix}=\begin{bmatrix}0\\0\\0\end{bmatrix},$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1r_{C_1}\times{}^1F_1=\begin{bmatrix}L/2\\0\\0\end{bmatrix}\times m\begin{bmatrix}g\sin\theta-\frac{L}{2}\dot\theta^2\\g\cos\theta+\frac{L}{2}\ddot\theta\\0\end{bmatrix}=\begin{bmatrix}0\\0\\m\cdot\frac{L}{2}\left(g\cos\theta+\frac{L}{2}\ddot\theta\right)\end{bmatrix}.$}\end{center}
+
+因此，将各项求和得到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1n_1=\begin{bmatrix}0\\0\\\frac{1}{12}mL^2\ddot\theta\end{bmatrix}+\begin{bmatrix}0\\0\\0\end{bmatrix}+\begin{bmatrix}0\\0\\\frac{mgL}{2}\cos\theta+\frac{mL^2}{4}\ddot\theta\end{bmatrix}=\begin{bmatrix}0\\0\\\frac{mgL}{2}\cos\theta+\frac{1}{3}mL^2\ddot\theta\end{bmatrix}.$}\end{center}
+
+最终得到关节力矩：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_1={}^1n_{1z}=\frac{1}{3}mL^2\ddot\theta+mg\frac{L}{2}\cos\theta.$}\end{center}
+
+(2) Lagrange 建模
+
+质心速度为 $v_c=\frac{L}{2}\dot\theta$，故动能为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T=\frac{1}{2}mv_c^2+\frac{1}{2}I_c\dot\theta^2=\frac{1}{2}m\left(\frac{L}{2}\dot\theta\right)^2+\frac{1}{2}\cdot\frac{1}{12}mL^2\dot\theta^2=\frac{1}{6}mL^2\dot\theta^2.$}\end{center}
+
+令 $V=0$ 取在 $\theta=\pi/2$ 处，则质心高度 $h=\frac{L}{2}\sin\theta$，于是势能为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle V=mg\frac{L}{2}\sin\theta.$}\end{center}
+
+于是有 $L=T-V$（此处 $L$ 为 Lagrange 量）。由 Lagrange 方程 $\frac{d}{dt}\left(\frac{\partial L}{\partial\dot\theta}\right)-\frac{\partial L}{\partial\theta}=\tau$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\left(\frac{1}{3}mL^2\dot\theta\right)-\left(-mg\frac{L}{2}\cos\theta\right)=\tau,$}\end{center}
+
+化简为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau=\frac{1}{3}mL^2\ddot\theta+mg\frac{L}{2}\cos\theta.$}\end{center}
+\end{hwsolution}

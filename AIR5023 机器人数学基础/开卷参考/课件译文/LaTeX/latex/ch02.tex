@@ -1,0 +1,750 @@
+\chapter{线性代数与矩阵}
+
+
+\section{线性代数（上）}
+
+\slabpage{1}什么是矩阵？
+
+\slabpage{2}什么是矩阵？
+
+\textbf{矩阵描述运动！！！}
+
+\slabpage{3}\subsection*{二维坐标变换的热身例子（Warm-Up Example of 2D Coordinate Transformation）}
+
+考虑一个通常的右手笛卡尔坐标系 $XYZ$。现在我们通过绕 $z$ 轴把坐标轴旋转一个角度 $\theta$，将其变换到一个新的坐标系 $X'Y'Z'$。设 $P$ 是第一个坐标系中的点 $(x,y,z)$。那么 $P$ 在 $X'Y'Z'$ 中的坐标 $(x',y',z')$ 是什么？
+
+\slabpage{4}\subsection*{现实世界中更具挑战性的情形（More Challenging Cases in Real World）}
+
+（图：本页只有标题，配图展示现实世界中更复杂的坐标变换与矩阵应用情形，原页没有再给出文字说明。）
+
+\slabpage{5}\subsection*{线性代数与矩阵概览（第 2、3、4 讲）（Overview of Linear Algebra and Matrix (Lectures 2, 3, 4)）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 域与向量空间（Fields and Vector Spaces）
+  \item 子空间（Subspaces）
+  \item 线性组合与线性无关（Linear Combinations and Linear Independence）
+  \item 基向量与维数（Basis Vectors and Dimension）
+  \item 基变换矩阵（Change of Basis Matrix）
+  \item 特征值（eigenvalue）、特征向量（eigenvector）与对角化（diagonalization）
+  \item 内积空间（Inner Product Spaces）
+  \item 格拉姆-施密特过程（Gram Schmidt Process）
+  \item 二次型（quadratic form）、正定矩阵（positive definite matrix）与舒尔补（Schur complement）
+  \item QR、SVD 与 LU 分解
+  \item 案例研究：机器人学中的坐标变换（Case study: Coordinate Transformation in Robotics）
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 域
+  \item 2 线性无关
+  \item 3 基向量与维数
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 域
+  \item 2 线性无关
+  \item 3 基向量与维数
+\end{itemize}
+
+\slabpage{8}\subsection*{2.1 域（Field）}
+
+本课程中我们大多与实数或复数打交道。然而在本章里，为了把你从熟悉的东西中拉开、让你面对比你以往见过的更多抽象，我们要定义一个一般的域，$F$。
+
+第一次学习抽象定义时，最好在脑中保留一个"典型例子"，那个例子就是 $F=\mathbb{R}$。
+
+\textbf{定义 2.1（Chen，第 2 版，第 8 页）}：一个域由一个集合构成，该集合记作 $F$，其元素称为标量（scalar）；另有两个运算，分别称为加法"$+$"与乘法"$\cdot$"；这两个运算定义在 $F$ 上，使得它们满足以下条件：
+
+1. 对于 $F$ 中的每一对元素 $\alpha$ 与 $\beta$，都对应 $F$ 中的一个元素 $\alpha+\beta$，称为 $\alpha$ 与 $\beta$ 的和；同时对应 $F$ 中的一个元素 $\alpha\cdot\beta$（或简写为 $\alpha\beta$），称为 $\alpha$ 与 $\beta$ 的积。
+
+2. 加法与乘法分别满足交换律：对 $F$ 中任意 $\alpha$ 与 $\beta$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha+\beta=\beta+\alpha \qquad \alpha\cdot\beta=\beta\cdot\alpha$}\end{center}
+
+3. 加法与乘法分别满足结合律：对 $F$ 中任意 $\alpha$、$\beta$、$\gamma$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle (\alpha+\beta)+\gamma=\alpha+(\beta+\gamma) \qquad (\alpha\cdot\beta)\cdot\gamma=\alpha\cdot(\beta\cdot\gamma)$}\end{center}
+
+4. 乘法对加法满足分配律：对 $F$ 中任意 $\alpha$、$\beta$、$\gamma$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha\cdot(\beta+\gamma)=(\alpha\cdot\beta)+(\alpha\cdot\gamma)$}\end{center}
+
+5. $F$ 含有一个元素，记作 $0$，又含有一个元素，记作 $1$，使得对 $F$ 中每个 $\alpha$ 都有 $\alpha+0=\alpha$ 且 $1\cdot\alpha=\alpha$。
+
+6. 对 $F$ 中每个 $\alpha$，$F$ 中存在一个元素，使得 $\alpha$ 与该元素之和为 $0$。这个元素称为加法逆元。
+
+7. 对 $F$ 中每个不等于元素 $0$ 的 $\alpha$，$F$ 中存在一个元素，使得 $\alpha$ 与该元素之积为 $1$。这个元素称为乘法逆元。
+
+要说明一个给定的集合是域，你必须检验全部七条公理。要说明某个对象不是域，你只需要指出其中一条公理不成立。
+
+\textbf{例}
+
+\slabpage{9}\subsection*{例（Examples）}
+
+这些是域吗？
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mathbb{R}$
+  \item $\mathbb{C}$
+  \item $\mathbb{Q}$
+  \item $\mathbb{Z}$
+  \item $A=$ $2\times 2$ 实矩阵的集合
+\end{itemize}
+
+\slabpage{10}\subsection*{例（Examples）}
+
+这些是域吗？
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mathbb{R}$ $\checkmark$
+  \item $\mathbb{C}$ $\checkmark$
+  \item $\mathbb{Q}$ $\checkmark$
+  \item $\mathbb{Z}$ $\times$，不满足公理 7
+  \item $A=$ $2\times 2$ 实矩阵的集合 $\times$，不满足公理 2
+\end{itemize}
+
+\slabpage{11}\subsection*{域的例子与非例（Examples of Fields / Non-examples）}
+
+\textbf{域的例子}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mathbb{R}$
+  \item $\mathbb{C}$
+  \item $\mathbb{Q}$
+\end{itemize}
+
+\textbf{非例（Non-examples）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 无理数集合（不满足公理 1）
+  \item $2\times 2$ 实系数矩阵（不满足公理 2）
+  \item $2\times 2$ 实系数对角矩阵（不满足公理 7）
+\end{itemize}
+
+\subsection*{向量空间（Vector Space）}
+
+\textbf{定义 2.2（Chen 第 2 版，第 9 页）}：一个域 $F$ 上的向量空间（vector space，或线性空间 linear space），记作 $(X,F)$，由一个集合（记作 $X$，其元素称为向量 vector）、一个域 $F$，以及两个运算（分别称为向量加法与标量乘法）构成。这两个运算定义在 $X$ 与 $F$ 上，使得它们满足以下全部条件：
+
+1. 对 $X$ 中每一对向量 $v^1$ 与 $v^2$，都对应 $X$ 中的一个向量 $v^1+v^2$，称为 $v^1$ 与 $v^2$ 的和$^1$。
+
+2. 加法满足交换律：对 $X$ 中任意 $v^1$、$v^2$，有 $v^1+v^2=v^2+v^1$。
+
+3. 加法满足结合律：对 $X$ 中任意 $v^1$、$v^2$、$v^3$，有 $(v^1+v^2)+v^3=v^1+(v^2+v^3)$。
+
+4. $X$ 含有一个向量，记作 $0$，使得对 $X$ 中每个 $v$ 都有 $0+v=v$。这个向量 $0$ 称为零向量或原点。
+
+5. 对 $X$ 中每个 $v$，$X$ 中都存在一个向量 $\bar v$，使得 $v+\bar v=0$。
+
+6. 对 $F$ 中每个 $\alpha$ 以及 $X$ 中每个 $v$，都对应 $X$ 中的一个向量 $\alpha\cdot v$，称为 $\alpha$ 与 $v$ 的标量积。
+
+7. 标量乘法满足结合律：对 $F$ 中任意 $\alpha$、$\beta$ 以及 $X$ 中任意 $v$，有 $\alpha\cdot(\beta\cdot v)=(\alpha\cdot\beta)\cdot v$。
+
+8. 标量乘法对向量加法满足分配律：对 $F$ 中任意 $\alpha$ 以及 $X$ 中任意 $v^1$、$v^2$，有 $\alpha\cdot(v^1+v^2)=\alpha\cdot v^1+\alpha\cdot v^2$。
+
+9. 标量乘法对标量加法满足分配律：对 $F$ 中任意 $\alpha$、$\beta$ 以及 $X$ 中任意 $v$，有 $(\alpha+\beta)\cdot v=\alpha\cdot v+\beta\cdot v$。
+
+10. 对 $X$ 中任意 $v$，有 $1\cdot v=v$，其中 $1$ 是 $F$ 中的元素 $1$。
+
+$^1$ 我们用上标 $v^1$、$v^2$、$v^3$ 表示不同的向量；上标并不表示乘幂。
+
+\textbf{例 2.3} 设 $F$ 是一个域，$X$ 是一个向量集合。
+
+1. 每个域都在自身上构成一个向量空间，即 $(F,F)$。例如 $(\mathbb{R},\mathbb{R})$、$(\mathbb{C},\mathbb{C})$、$(\mathbb{Q},\mathbb{Q})$。
+
+2. $(\mathbb{C},\mathbb{R})$，即 $X=\mathbb{C}$、$F=\mathbb{R}$，……
+
+\slabpage{12}\subsection*{例（Examples）}
+
+\textbf{例}
+
+每个域都在自身上构成一个向量空间，即 $(F,F)$；例如 $(\mathbb{R},\mathbb{R})$、$(\mathbb{C},\mathbb{C})$、$(\mathbb{Q},\mathbb{Q})$。
+
+\slabpage{13}设 $t\in D$，则
+
+（a）左边：$[\alpha\cdot(f+g)](t) := \alpha\cdot[f+g](t) = \alpha\cdot[f(t)+g(t)] = \alpha\cdot f(t)+\alpha\cdot g(t)$。
+
+（b）右边：$[\alpha\cdot f+\alpha\cdot g](t) := [\alpha\cdot f](t)+[\alpha\cdot g](t) = \alpha\cdot f(t)+\alpha\cdot g(t)$。
+
+（c）因此，左边 $=$ 右边，证毕。
+
+\textbf{例}
+
+4. 设 $F$ 是一个域，并定义 $X:=F^n$，即写成列向量的 $n$ 元组的集合
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F^n := \left\{ \begin{bmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{bmatrix} \ \middle|\ \alpha_i\in F,\ 1\le i\le n \right\}$}\end{center}
+
+那么 $(F^n,F)$ 在以下运算下是一个向量空间：
+
+（a）向量加法：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{bmatrix} + \begin{bmatrix} \beta_1 \\ \vdots \\ \beta_n \end{bmatrix} = \begin{bmatrix} \alpha_1+\beta_1 \\ \vdots \\ \alpha_n+\beta_n \end{bmatrix}$}\end{center}
+
+（b）标量乘法：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha\cdot x = \begin{bmatrix} \alpha x_1 \\ \vdots \\ \alpha x_n \end{bmatrix}$}\end{center}
+
+5. 用类似的方式，可以取 $X:=F^{n\times m}=\{$系数在 $F$ 中的 $n\times m$ 矩阵$\}$，并以显然的方式定义矩阵乘法与矩阵乘向量。因此，矩阵可以被看作……
+
+\slabpage{14}\subsection*{章节过渡页（Field / Linear Independence / Basis Vectors and Dimension）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 域（Field）
+  \item 线性无关（Linear Independence）
+  \item 基向量与维数（Basis Vectors and Dimension）
+\end{itemize}
+
+\slabpage{15}\subsection*{章节过渡页（与第 14 页相同）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 域（Field）
+  \item 线性无关（Linear Independence）
+  \item 基向量与维数（Basis Vectors and Dimension）
+\end{itemize}
+
+（原课件连续两页为同一组标题的过渡页。）
+
+\slabpage{16}\subsection*{子空间（Subspaces）}
+
+\textbf{定义}
+
+设 $(X,F)$ 是一个向量空间，$Y$ 是 $X$ 的一个子集。如果按照在 $(X,F)$ 中定义的向量加法与标量乘法，$(Y,F)$ 也是一个向量空间，那么 $Y$ 是一个子空间（subspace）。
+
+\slabpage{17}\subsection*{子空间（Subspaces）}
+
+\textbf{定义}
+
+设 $(X,F)$ 是一个向量空间，$Y$ 是 $X$ 的一个子集。如果按照在 $(X,F)$ 中定义的向量加法与标量乘法，$(Y,F)$ 也是一个向量空间，那么 $Y$ 是一个子空间。
+
+\textbf{提示：}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 检验全部 10 条公理。
+  \item 先检验 $0\in Y$。
+\end{itemize}
+
+\slabpage{18}（c）$\forall v^1,v^2\in Y$，$\forall\alpha\in F$，有 $\alpha\cdot v^1+v^2\in Y$。
+
+（d）$\forall v^1,v^2\in Y$，$\forall\alpha_1,\alpha_2\in F$，有 $\alpha_1\cdot v^1+\alpha_2\cdot v^2\in Y$。
+
+因为（a）到（d）彼此等价，所以你可以用（b）到（d）中的任何一条来证明（a）成立。
+
+\textbf{例 2.9}
+
+\textbf{例}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $(X,F):=(\mathbb{R}^2,\mathbb{R})$，$Y:=2\mathbb{R}\subset X$。对 $v^1,v^2\in Y$，有
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \underbrace{\begin{bmatrix} \alpha_1 \\ 2\alpha_1 \end{bmatrix}}_{v^1} + \underbrace{\begin{bmatrix} \alpha_2 \\ 2\alpha_2 \end{bmatrix}}_{v^2} = \begin{bmatrix} \alpha_1+\alpha_2 \\ 2(\alpha_1+\alpha_2) \end{bmatrix} \in Y$}\end{center}
+
+并且对 $v\in Y$ 与 $\alpha\in\mathbb{R}$，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha\cdot v = \alpha\begin{bmatrix} x \\ 2x \end{bmatrix} = \begin{bmatrix} \alpha x \\ 2(\alpha x) \end{bmatrix} \in Y$}\end{center}
+
+因此，由上述命题，$Y$ 是一个子空间。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 域
+  \item 2 线性无关
+  \item 3 基向量与维数
+\end{itemize}
+
+\slabpage{20}\subsection*{线性组合（Linear Combinations）}
+
+\textbf{定义}
+
+设 $(X,F)$ 是一个向量空间。线性组合（linear combination）是指形如 $\alpha_1 v^1+\alpha_2 v^2+\cdots+\alpha_n v^n$ 的有限和，其中 $n\ge 1$，$\alpha_i\in F$，$v^i\in X$。
+
+\slabpage{21}\subsection*{线性组合（Linear Combinations）}
+
+\textbf{定义}
+
+设 $(X,F)$ 是一个向量空间。线性组合是指形如 $\alpha_1 v^1+\alpha_2 v^2+\cdots+\alpha_n v^n$ 的有限和，其中 $n\ge 1$，$\alpha_i\in F$，$v^i\in X$。
+
+\textbf{定义}
+
+一个有限向量集 $v^1,\dots$ ……若存在 $\alpha_1,\dots$ 使得 $\alpha_1 v^1+\alpha_2 v^2+\cdots+\alpha_n v^n=0$，则称该集合线性相关（linearly dependent）；否则，该集合线性无关（linearly independent）。
+
+\slabpage{22}\subsection*{线性无关（Linear Independence）}
+
+对一个有限向量集 $S:=\{v^1,\dots\}$，以下各条彼此等价：
+
+1. 集合 $S$ 线性无关。
+
+2. $\{v^1,\dots\}$ 可以写成 $\{v^1,\dots\}$ 的线性组合。
+
+3. $S$ 的每个（有限）子集都线性无关。
+
+\slabpage{23}\subsection*{张成（Span）}
+
+\textbf{定义}
+
+设 $S$ 是向量空间 $(X,F)$ 的一个子集。$S$ 的张成（span），记作 $\operatorname{span}\{S\}$，是 $S$ 中元素的所有线性组合构成的集合。即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{span}\{S\} := \left\{ x\in X \ \middle|\ \exists n\ge 1,\ \alpha_1,\dots,\alpha_n\in F,\ v^1,\dots,v^n\in S,\ \text{s.t.}\ x=\alpha_1 v^1+\cdots+\alpha_n v^n \right\}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 域
+  \item 2 线性无关
+  \item 3 基向量与维数
+\end{itemize}
+
+\slabpage{25}\subsection*{基向量（Basis Vectors）}
+
+\textbf{定义}
+
+$(X,F)$ 中的一组向量 $B$ 是 $X$ 的基（basis），如果
+
+（a）$B$ 线性无关。
+
+（b）$\operatorname{span}\{B\}=X$。
+
+\slabpage{26}\subsection*{基（Basis）}
+
+\textbf{定义 2.23}：$(X,F)$ 中的一组向量 $B$ 是 $X$ 的基，如果
+
+（a）$B$ 线性无关。
+
+（b）$\operatorname{span}\{B\}=X$。
+
+\textbf{例 2.24} 我们给出若干基的例子。
+
+（a）考虑 $(F^n,F)$，其中 $F$ 是 $\mathbb{C}$、$\mathbb{R}$ 或 $\mathbb{Q}$。集合 $\{e_1,e_2,\dots\}$ 中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle e_1 := \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix},\qquad e_2 := \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix},\qquad \dots$}\end{center}
+
+表达式
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha_1 e_1+\alpha_2 e_2+\cdots+\alpha_n e_n = \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_n \end{bmatrix}$}\end{center}
+
+立即表明 $\{e_1,e_2,\dots\}$ ……
+
+\slabpage{27}\subsection*{基向量——例子（Basis Vectors - Examples）}
+
+（b）$\{j e_1, j e_2,\dots\}$
+
+（c）$\{v^1, v^2,\dots\}$，其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v^1 = \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix},\qquad v^2 = \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 0 \end{bmatrix},\qquad \dots$}\end{center}
+
+你可以利用关系式 $e_1=v^1$、$e_2=v^2-v^1$、……
+
+（d）$\{e_1, e_2,\dots\}$
+
+（e）无限集 $\{1, t,\dots\}$ ……由 $P(t)$ 的定义本身即知。
+
+\textbf{例 2.25} 我们给出两个非基（non-examples of bases）的例子。
+
+（a）$\{e_1, e_2,\dots\}$ ……这里的域是实数！（原文只剩片段"the field is the real numbers!"）
+
+（b）集合 $\{e_1, e_2,\dots\}$ ………因此在 $(\mathbb{C}^n,\mathbb{C})$ 中。（原文此处仅残留"is therefore"与"$(\mathbb{C}^n,\mathbb{C})$"等片段）
+
+\slabpage{28}\subsection*{维数（Dimensions）}
+
+\textbf{定义}
+
+向量空间 $(X,F)$ 具有有限维数 $n>0$，如果
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 存在一个含 $n$ 个线性无关向量的集合，并且
+  \item 任何含 $n+1$ 个或更多向量的集合都线性相关。
+\end{itemize}
+
+\textbf{定义}
+
+如果对每个 $n>0$，$(X,F)$ 中都存在一个含 $n$ 个或更多元素的线性无关集合，那么 $(X,F)$ 是无限维的。
+
+\slabpage{29}\subsection*{维数——例子（Dimensions - Examples）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\dim(F^n,F)=n$
+  \item $\dim(\mathbb{C}^n,\mathbb{R})=2n$
+  \item $\dim(P(t),\mathbb{R})=\infty$
+  \item $\dim(\mathbb{R},\mathbb{Q})=\infty$
+\end{itemize}
+
+\slabpage{30}\subsection*{维数——定理（Dimensions - Theorems）}
+
+\textbf{定理}
+
+设 $(X,F)$ 是一个 $n$ 维向量空间。那么任意 $n$ 个线性无关的向量都构成一组基。
+
+\textbf{定理}
+
+设 $(X,F)$ 是一个以 $\{v^1,\dots\}$ 为基的向量空间，$x\in X$。那么存在唯一的系数 $\alpha_1,\alpha_2,\dots$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x=\alpha_1 v^1+\alpha_2 v^2+\cdots$}\end{center}
+
+\section{矩阵（下）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 向量的表示（Representations of Vectors）、矩阵表示（Matrix Representation）
+  \item 2 特征值与特征向量（Eigenvalues and Eigenvectors）
+\end{itemize}
+
+\slabpage{2}\subsection*{基与向量的表示（Basis and Representations of Vectors）}
+
+\textbf{定义}
+
+设 $(X,\mathbb{F})$ 是带有基（basis）$v := \{v_1, v_2, \dots\}$ 的向量空间（vector space）……把 $x \in X$ 写成基向量的唯一线性组合（linear combination），
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x = \alpha_1 v_1 + \cdots + \alpha_n v_n$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [x]_v := \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_n \end{bmatrix} \in \mathbb{F}^n$}\end{center}
+
+就是 $x$ 关于基 $v$ 的表示（representation）。
+
+\slabpage{3}\subsection*{把向量当作 n 元组来处理（Deal with Vectors as if They were n-tuples）}
+
+\textbf{例}
+
+取 $\mathbb{F} = \mathbb{R}$、$X = \mathbb{R}^{2 \times 2}$。用下列基计算
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x = \begin{bmatrix} 2 & 3 \\ 5 & 8 \end{bmatrix}$}\end{center}
+
+的表示：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle w^{(1)} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},\quad w^{(2)} = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix},\quad w^{(3)} = \begin{bmatrix} 0 & 1 \\ -1 & 1 \end{bmatrix},\quad w^{(4)} = \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$}\end{center}
+
+一切事物在自己的空间里都有自己的坐标！
+
+\slabpage{4}\subsection*{基变换（Change of Bases）}
+
+\textbf{问题：} 设 $\{u_1, \dots\}$是 $(X,\mathbb{F})$ 的基。$[x]_u$ 与 $[x]_{\bar{u}}$ 之间是什么关系？
+
+\slabpage{5}\subsection*{基变换（Change of Bases）}
+
+\textbf{问题：} 设 $\{u_1, \dots\}$是 $(X,\mathbb{F})$ 的基。$[x]_u$ 与 $[x]_{\bar{u}}$ 之间是什么关系？
+
+\textbf{定理}
+
+存在一个元素属于 $\mathbb{F}$ 的可逆矩阵 $P$，使得 $\forall x \in (X,\mathbb{F})$，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [x]_{\bar{u}} = P[x]_u ,$}\end{center}
+
+其中 $P = [P_1\ P_2\ \cdots\ P_n]$，其第 $i$ 列由 $P_i := [u_i]_{\bar{u}} \in \mathbb{F}^n$ 给出，而 $[u_i]_{\bar{u}}$ 是 $u_i$ 关于基 $\bar{u}$ 的表示。
+
+同样地，存在可逆矩阵 $\bar{P} = [\bar{P}_1\ \bar{P}_2\ \cdots\ \bar{P}_n]$，其中 $\bar{P}_i = [\bar{u}_i]_u$ 是 $\bar{u}_i$ 关于基 $u$ 的表示，并且
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P \cdot \bar{P} = \bar{P} \cdot P = I .$}\end{center}
+
+\slabpage{6}\subsection*{仍回到这个例子（Still Refer to this Example）}
+
+考虑一个惯用的右手笛卡尔坐标系（right-handed Cartesian coordinate system）$XYZ$。现在把坐标轴绕 $z$ 轴旋转角度 $\theta$，将其变换到新的坐标系 $X'Y'Z'$。设 $P$ 是在第一个坐标系中的一点 $(x, y, z)$。那么 $P$ 在 $X'Y'Z'$ 中的坐标 $(x', y', z')$ 是什么？
+
+\slabpage{7}\textbf{问题} 设 $\{u_1, \cdots, u_n\}$ 与 $\{\bar{u}_1, \cdots, \bar{u}_n\}$ 是 $(X,\mathbb{F})$ 的两个基。$[x]_u$ 与 $[x]_{\bar{u}}$ 之间有关系吗？有关系，通过基变换矩阵（change of basis matrix）。
+
+\subsection*{定理的证明（Proof of the Theorem）}
+
+\textbf{定理 2.40} 存在一个元素属于 $\mathbb{F}$ 的可逆矩阵 $P$，使得 $\forall x \in (X,\mathbb{F})$，$[x]_{\bar{u}} = P[x]_u$，其中 $P = [P_1\ P_2\ \cdots\ P_n]$，其第 $i$ 列由 $P_i := [u_i]_{\bar{u}} \in \mathbb{F}^n$ 给出，而 $[u_i]_{\bar{u}}$ 是 $u_i$ 关于基 $\bar{u}$ 的表示。
+
+同样地，存在可逆矩阵 $\bar{P} = [\bar{P}_1\ \bar{P}_2\ \cdots\ \bar{P}_n]$，其中 $\bar{P}_i = [\bar{u}_i]_u$ 是 $\bar{u}_i$ 关于基 $u$ 的表示，并且
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P \cdot \bar{P} = \bar{P} \cdot P = I .$}\end{center}
+
+\textbf{证明：} 我们可以用两个基分别表示 $x \in X$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x = \alpha_1 u_1 + \cdots + \alpha_n u_n = \bar{\alpha}_1 \bar{u}_1 + \cdots + \bar{\alpha}_n \bar{u}_n ,$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha := \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_n \end{bmatrix} := [x]_u , \qquad \bar{\alpha} := \begin{bmatrix} \bar{\alpha}_1 \\ \bar{\alpha}_2 \\ \vdots \\ \bar{\alpha}_n \end{bmatrix} = [x]_{\bar{u}} .$}\end{center}
+
+由表示运算的线性性，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \bar{\alpha} := [x]_{\bar{u}} = \left[\sum_{i=1}^{n} \alpha_i u_i\right]_{\bar{u}} = \sum_{i=1}^{n} \alpha_i [u_i]_{\bar{u}} = \sum_{i=1}^{n} \alpha_i P_i = P \alpha . \qquad\text{(2.1)}$}\end{center}
+
+因此 $\bar{\alpha} := P\alpha = P[x]_u$。类似地，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \alpha = [x]_u = \left[\sum_{i=1}^{n} \bar{\alpha}_i \bar{u}_i\right]_u = \sum_{i=1}^{n} \bar{\alpha}_i [\bar{u}_i]_u = \sum_{i=1}^{n} \bar{\alpha}_i \bar{P}_i = \bar{P}\bar{\alpha}, \qquad\text{(2.2)}$}\end{center}
+
+从而 $\alpha = \bar{P}\bar{\alpha}$。把 (2.1) 与 (2.2) 结合，得到 $\alpha = \bar{P}P\alpha$ 以及 $\bar{\alpha} = P\bar{P}\bar{\alpha}$。由于这对所有 $x$ 成立，从而对所有 $\alpha$ 与 $\bar{\alpha}$ 成立，我们推出 $\bar{P}P = P\bar{P} = I$。
+
+总之，$\bar{P}$ 是 $P$ 的逆（$\bar{P} = P^{-1}$）。$\square$
+
+\textbf{例 2.41} 取 $\mathbb{F} = \mathbb{R}$、$X = \mathbb{R}^{2 \times 2}$，求基变换矩阵……
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 重复出现的部分推导：$\bar{\alpha} := [x]_{\bar{u}} = \sum_{i=1}^{n} \alpha_i [u_i]_{\bar{u}} = \sum_{i=1}^{n} \alpha_i P_i = P\alpha$；由 (2.1) 与 (2.2) 推得 $\bar{P}P = P\bar{P} = I$；结论是 $\bar{P}$ 是 $P$ 的逆（$\bar{P} = P^{-1}$）。
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item \textbf{例 2.41}（续）：取 $\mathbb{F} = \mathbb{R}$、$X = \mathbb{R}^{2 \times 2}$，求基变换矩阵。给出的两组基为
+\end{itemize}
+
+\slabpage{8}$$u = \left\{ \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},\ \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix},\ \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix},\ \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix} \right\}$$
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \bar{u} = \left\{ \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},\ \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix},\ \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix},\ \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix} \right\}$}\end{center}
+
+\textbf{解：} 我们有如下关系：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \bar{\alpha} = P\alpha,\quad P_i = [u_i]_{\bar{u}} ; \qquad \alpha = \bar{P}\bar{\alpha},\quad \bar{P}_i = [\bar{u}_i]_u$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \bar{P} = P^{-1},\quad P = \bar{P}^{-1}$}\end{center}
+
+通常先算出 $P$ 与 $\bar{P}$ 中较容易的那一个，再用矩阵求逆算出另一个。例如先算 $\bar{P}$，因为所需的表示可以直接观察得到。
+
+\slabpage{9}\subsection*{线性算子（Linear Operators）}
+
+\textbf{定义}
+
+设 $(X,\mathbb{F})$ 与 $(Y,\mathbb{F})$ 是向量空间。若对所有的 $x, z \in X$、$\alpha, \beta \in \mathbb{F}$，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(\alpha x + \beta z) = \alpha L(x) + \beta L(z),$}\end{center}
+
+则 $L : X \to Y$ 是线性算子（linear operator）。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $L(x + z) = L(x) + L(z)$
+  \item $L(\alpha x) = \alpha L(x)$
+\end{itemize}
+
+\slabpage{11}\subsection*{线性算子的例子（Examples for Linear Operators）}
+
+\textbf{例}
+
+（a）设 $A$ 是元素属于 $\mathbb{F}$ 的 $n \times m$ 矩阵。证明由 $L(x) = Ax$ 定义的 $L : \mathbb{F}^m \to \mathbb{F}^n$ 是线性算子。
+
+（b）设 $X = \{$ 次数不超过 3 的多项式 $\}$、$\mathbb{F} = \mathbb{R}$、$Y = X$。证明由 $p \in X$、$L(p) := \dfrac{d}{dt}p(t)$ 定义的 $L : X \to Y$ 是线性算子。
+
+\textbf{解答：}
+
+（a）$L(\alpha x + \beta z) := A(\alpha x + \beta z) = \alpha Ax + \beta Az =: \alpha L(x) + \beta L(z)$。
+
+（b）由微积分可知 $\dfrac{d}{dt}\left(\alpha p(t) + \beta q(t)\right) = \alpha \dfrac{d}{dt}p(t) + \beta \dfrac{d}{dt}q(t)$，由此即得结论。
+
+\slabpage{13}\subsection*{矩阵表示（Matrix Representation）}
+
+\textbf{定义}
+
+设 $(X,\mathbb{F})$ 与 $(Y,\mathbb{F})$ 是有限维向量空间，$L : X \to Y$ 是线性算子。$L$ 关于 $X$ 的基 $u := \{u_1, \dots, u_m\}$ 与 $Y$ 的基 $v := \{v_1, \dots, v_n\}$ 的矩阵表示是元素属于 $\mathbb{F}$ 的 $n \times m$ 矩阵 $A$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \forall x \in X,\quad [L(x)]_v = A[x]_u .$}\end{center}
+
+\textbf{定理}
+
+设 $(X,\mathbb{F})$ 与 $(Y,\mathbb{F})$ 是有限维向量空间，$L : X \to Y$ 是线性算子，$u := \{u_1, \dots, u_m\}$ 是 $X$ 的基，$v := \{v_1, \dots, v_n\}$ 是 $Y$ 的基，则 $L$ 有矩阵表示
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \begin{bmatrix} A_1 & \cdots & A_m \end{bmatrix},$}\end{center}
+
+其中 $A$ 的第 $i$ 列由
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A_i := [L(u_i)]_v ,\qquad 1 \le i \le m$}\end{center}
+
+给出。
+
+\slabpage{14}\subsection*{证明（Proof）}
+
+\textbf{证明：} 对 $x \in X$，我们写成 $x = \alpha_1 u_1 + \cdots + \alpha_m u_m$，于是它的表示是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [x]_u = \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_m \end{bmatrix} \in \mathbb{F}^m .$}\end{center}
+
+如定理中那样，我们定义
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A_i = \left[L(u_i)\right]_v ,\qquad 1 \le i \le m .$}\end{center}
+
+利用线性性，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(x) = L(\alpha_1 u_1 + \cdots + \alpha_m u_m) = \alpha_1 L(u_1) + \cdots + \alpha_m L(u_m) .$}\end{center}
+
+于是计算表示，得到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [L(x)]_v = \left[\alpha_1 L(u_1) + \cdots + \alpha_m L(u_m)\right]_v = \alpha_1 \left[L(u_1)\right]_v + \cdots + \alpha_m \left[L(u_m)\right]_v$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \alpha_1 A_1 + \cdots + \alpha_m A_m = \begin{bmatrix} A_1 & A_2 & \cdots & A_m \end{bmatrix} \begin{bmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_m \end{bmatrix} = A[x]_u .$}\end{center}
+
+\slabpage{15}\subsection*{矩阵表示的示例（Example of Matrix Representation）}
+
+\textbf{例}
+
+设 $(X,\mathbb{F}) = \left(\mathbb{R}^2, \mathbb{R}\right)$，并由下式定义 $L : \mathbb{R}^2 \to \mathbb{R}^2$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(e_1) = 3e_1 + 4e_2 ,\qquad L(e_2) = -e_1 + 6e_2 ,$}\end{center}
+
+其中 $e_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ 与 $e_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ 是标准基元素（canonical basis elements）。
+
+（a）$L$ 关于 $\{e_1, e_2\}$ 的矩阵表示是什么？
+
+（b）$L$ 关于 $\{v_1, v_2\}$ 的矩阵表示是什么？其中 $v_1 = e_1 + e_2$，$v_2 = 3e_1 - 4e_2$。
+
+\slabpage{16}\subsection*{解答（Solution）}
+
+（a）设 $A$ 是 $L$ 的矩阵表示。那么 $A$ 的第 $i$ 列 $= [L(e_i)]_{\{e_1, e_2\}}$。因此，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \left[L(e_1)\right]_{\{e_1, e_2\}} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \left[L(e_2)\right]_{\{e_1, e_2\}} = \begin{bmatrix} -1 \\ 6 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Longrightarrow \quad A = \begin{bmatrix} 3 & -1 \\ 4 & 6 \end{bmatrix} .$}\end{center}
+
+\slabpage{17}\subsection*{解答（Solution）}
+
+（b）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(v_1) = L(e_1 + e_2) = 2e_1 + 10e_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(v_2) = L(3e_1 - 4e_2) = 13e_1 - 12e_2$}\end{center}
+
+要求 $\left[L(v_1)\right]_{\{v_1, v_2\}} = ?$ 写出来即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} 2 \\ 10 \end{bmatrix} = \bar{a}_{11}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + \bar{a}_{12}\begin{bmatrix} 3 \\ -4 \end{bmatrix} = \underbrace{\begin{bmatrix} 1 & 3 \\ 1 & -4 \end{bmatrix}}_{\begin{bmatrix} v_1 & v_2 \end{bmatrix}} \begin{bmatrix} \bar{a}_{11} \\ \bar{a}_{12} \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Longrightarrow \quad \begin{bmatrix} \bar{a}_{11} \\ \bar{a}_{12} \end{bmatrix} = \frac{1}{7}\begin{bmatrix} 38 \\ -8 \end{bmatrix}$}\end{center}
+
+类似地，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} 13 \\ -12 \end{bmatrix} = \bar{a}_{21}\begin{bmatrix} 1 \\ 1 \end{bmatrix} + \bar{a}_{22}\begin{bmatrix} 3 \\ -4 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Longrightarrow \quad \begin{bmatrix} \bar{a}_{21} \\ \bar{a}_{22} \end{bmatrix} = \frac{1}{7}\begin{bmatrix} 16 \\ 25 \end{bmatrix}$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \bar{A} = \frac{1}{7}\begin{bmatrix} 38 & 16 \\ -8 & 25 \end{bmatrix} . \ \dots$}\end{center}
+
+\slabpage{18}\subsection*{命题（Proposition）}
+
+设 $(X,\mathbb{F})$ 是有限维向量空间，具有基 $u := \{u_1, \dots, u_n\}$ 与 $v := \{v_1, \dots, v_n\}$，并设 $L$ 是恒等算子（identity operator），即 $\forall x \in X$，$L(x) := \mathrm{Id}(x) := x$。那么 $L$ 的矩阵表示就是基变换矩阵。
+
+\slabpage{19}\subsection*{命题（Proposition）}
+
+设 $(X,\mathbb{F})$ 是有限维向量空间，具有基 $u := \{u_1, \dots, u_n\}$ 与 $v := \{v_1, \dots, v_n\}$，并设 $L$ 是恒等算子（identity operator），即 $\forall x \in X$，$L(x) := \mathrm{Id}(x) := x$。那么 $L$ 的矩阵表示就是基变换矩阵。
+
+也就是说，本质上这是同一个向量空间内部的基变换。
+
+\textbf{证明：} $[L(x)]_v = A[x]_u \iff [\mathrm{Id}(x)]_v = A[x]_u \iff [x]_v = A[x]_u \iff A = P$，即基变换矩阵。
+
+\slabpage{22}\subsection*{定义（Definitions）}
+
+\textbf{定义}
+
+设 $A$ 是元素为复数的 $n \times n$ 矩阵。若存在非零向量 $v \in \mathbb{C}^n$ 使得 $Av = \lambda v$，则标量 $\lambda \in \mathbb{C}$ 称为 $A$ 的特征值（eigenvalue，简记 e-value）。任何这样的向量 $v$ 称为与 $\lambda$ 相关联的特征向量（eigenvector，简记 e-vector）。
+
+计算特征值：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \exists v \neq 0 \text{ 使得 } Av = \lambda v \iff \exists v \neq 0 \text{ 使得 } (\lambda I - A)v = 0 \iff \det(\lambda I - A) = 0$}\end{center}
+
+计算特征向量：
+
+特征向量不唯一（$\alpha v$ 也是特征向量）。
+
+\slabpage{23}\subsection*{例（Example）}
+
+\textbf{例}
+
+求 $A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ 的特征值与特征向量。
+
+\slabpage{24}\subsection*{例（Example）}
+
+\textbf{例}
+
+求 $A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$ 的特征值与特征向量。
+
+\textbf{解答：} $A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix} \Longrightarrow \det(\lambda I - A) = \lambda^2 + 1 = 0$。因此特征值为 $\lambda_1 = j$，$\lambda_2 = -j$。
+
+为求特征向量，需要解 $(A - \lambda_i I)v_i = 0$。特征向量为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_1 = \begin{bmatrix} 1 \\ j \end{bmatrix},\qquad v_2 = \begin{bmatrix} 1 \\ -j \end{bmatrix} .$}\end{center}
+
+注意特征值与特征向量都成共轭复数对。
+
+\slabpage{25}\subsection*{理解特征值与特征向量（Understanding Eigenvalues and Eigenvectors）}
+
+\slabpage{26}\subsection*{理解特征值与特征向量（Understanding Eigenvalues and Eigenvectors）}
+
+\slabpage{27}\subsection*{理解特征值与特征向量（Understanding Eigenvalues and Eigenvectors）}
+
+\slabpage{28}\subsection*{理解特征值与特征向量（Understanding Eigenvalues and Eigenvectors）}
+
+\slabpage{29}\subsection*{理解特征值与特征向量（Understanding Eigenvalues and Eigenvectors）}
+
+\slabpage{30}\subsection*{应用（Applications）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 主成分分析（Principle Component Analysis, PCA）
+  \item 图像处理与计算机视觉（Image Processing and Computer Vision）
+  \item 机器人控制！（Robot Control!）
+  \item ……
+\end{itemize}
+
+\slabpage{31}\subsection*{特征多项式（Characteristic Polynomial）}
+
+\textbf{定义}
+
+$\Delta(\lambda) := \det(\lambda I - A)$ 称为特征多项式（characteristic polynomial）。$\Delta(\lambda) = 0$ 称为特征方程（characteristic equation）。由代数基本定理（Fundamental Theorem of Algebra），$\Delta(\lambda)$ 可分解为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Delta(\lambda) = (\lambda - \lambda_1)^{m_1}(\lambda - \lambda_2)^{m_2} \cdots (\lambda - \lambda_p)^{m_p}$}\end{center}
+
+其中 $\lambda_1, \cdots, \lambda_p$ 是互不相同的特征值（根），$m_i$ 是 $\lambda_i$ 的代数重数（algebraic multiplicity），且 $m_1 + m_2 + \cdots + m_p = n$。$\lambda_i$ 的几何重数（geometric multiplicity）定义为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \eta_i := \dim \mathrm{null}\left(A - \lambda_i I\right) .$}\end{center}
+
+\slabpage{32}\subsection*{再进一步（One Step Further）}
+
+\textbf{定理}
+
+设 $A$ 是元素属于 $\mathbb{R}$ 或 $\mathbb{C}$ 的 $n \times n$ 矩阵。若特征值 $\{\lambda_1, \cdots, \lambda_n\}$ 互不相同，即对 $1 \le i \neq j \le n$ 有 $\lambda_i \neq \lambda_j$，则特征向量 $v_1, \cdots, v_n$ 在 $(\mathbb{C}^n, \mathbb{C})$ 中线性无关（linearly independent）。
+
+定理的另一种表述：
+
+若特征值 $\{\lambda_1, \cdots, \lambda_n\}$ 互不相同，则对应的特征向量 $\{v_1, \cdots, v_n\}$ 构成 $(\mathbb{C}^n, \mathbb{C})$ 的一组基（basis）。
+
+\slabpage{33}\subsection*{相似矩阵（Similar Matrices）}
+
+\textbf{定义}
+
+两个 $n \times n$ 矩阵 $A$ 与 $B$ 称为相似的（similar），若存在可逆的 $n \times n$ 矩阵 $P$ 使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle B = P \cdot A \cdot P^{-1} .$}\end{center}
+
+$P$ 称为相似矩阵（similarity matrix）。
+
+\textbf{定义}
+
+$n \times n$ 矩阵 $A$ 称为具有完整的一组特征向量（a full set of e-vectors），若存在一组基 $\{v_1, v_2, \cdots, v_n\}$ 使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A v_i = \lambda_i v_i ,\qquad 1 \le i \le n .$}\end{center}
+
+\textbf{定理}
+
+$n \times n$ 矩阵 $A$ 具有完整的一组特征向量，当且仅当它与一个对角矩阵（diagonal matrix）相似。此时，该对角矩阵对角线上的元素就是 $A$ 的特征值。……
+
+\slabpage{34}\subsection*{相似矩阵（Similar Matrices）}
+
+\textbf{引理（Lemma）}
+
+设 $A$ 是实的 $n \times m$ 矩阵。那么，
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 若 $\lambda$ 是 $A^{\top}A$ 的非零特征值，$v$ 是对应的特征向量，则 $\lambda$ 也是 $AA^{\top}$ 的特征值，对应的特征向量为 $Av$。
+  \item 若 $\lambda$ 是 $AA^{\top}$ 的非零特征值，$v$ 是对应的特征向量，则 $\lambda$ 也是 $A^{\top}A$ 的特征值，对应的特征向量为 $A^{\top}v$。
+\end{itemize}
+
+\textbf{证明：}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle AA^{\top}(Av) = A\left(A^{\top}A\right)v = A(\lambda v) = \lambda(Av),$}\end{center}
+
+因此 $\lambda$ 是 $AA^{\top}$ 的特征值，对应的特征向量为 $Av$。
+
+\slabpage{35}\subsection*{秩（Rank）}
+
+\textbf{定义}
+
+设 $A$ 是元素属于 $\mathbb{R}$ 或 $\mathbb{C}$ 的 $n \times m$ 矩阵。$A$ 的秩（rank）等于其线性无关的列数。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 若 $M$ 是方阵，则 $\mathrm{rank}(M)$ 等于其非零特征值的个数。
+  \item 对 $n \times m$ 实矩阵 $A$，
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{rank}(A) = \mathrm{rank}\left(A^{\top}A\right) = \mathrm{rank}\left(AA^{\top}\right) = \mathrm{rank}\left(A^{\top}\right) .$}\end{center}
+
+因此，$A^{\top}A$ 与 $AA^{\top}$ 具有相同个数的非零特征值。
+
+\begin{hwslot}
+\input{hw/tex/hw1q1}
+\end{hwslot}
+
+
+\begin{hwslot}
+\input{hw/tex/hw3q3}
+\end{hwslot}
+

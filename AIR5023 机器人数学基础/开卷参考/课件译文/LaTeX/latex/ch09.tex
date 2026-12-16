@@ -1,0 +1,565 @@
+\chapter{观测器}
+
+\slabpage{1}\subsection*{观测器（Observers）}
+
+\slabpage{2}\subsection*{目录（Outline）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 可观性（Observability）
+  \item 观测器（Observers）
+  \item 龙伯格观测器（Luenberger observer）
+  \item 分离原理（Separation principle）
+\end{itemize}
+
+参考教材（D\&P）
+
+Dullerud and Paganini, A Course in Robust Control Theory: A Convex Approach. Springer.
+
+\slabpage{3}\subsection*{自治系统（Autonomous systems）}
+
+我们希望研究的最一般的线性动力系统形式是：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t) + B u(t), \quad x(0) = x_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t) = C x(t) + D u(t).$}\end{center}
+
+它把输入信号 $u$ 映射为输出信号 $y$。
+
+\subsection*{分析：自治系统}
+
+形如 $(A, 0, I, 0)$ 的系统：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t), \quad x(0) = x_0,$}\end{center}
+
+把一个初始条件 $x_0$ 映射为信号 $x$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 关注的特性：内部稳定性（internal stability）
+  \item 分析手段：特征值、Lyapunov 方程、Lyapunov 函数、LMI
+\end{itemize}
+
+\slabpage{4}\subsection*{含输入的系统（Systems with inputs）}
+
+分析：操纵 $u$ 能使我们做什么？
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t) + B u(t), \quad x(0) = 0,$}\end{center}
+
+把信号 $u$ 映射到 $x(T) = x_d$。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 关注的特性：可达性、可控性（controllability）、可镇定性
+  \item 分析手段：秩检验、可控性格拉姆（Gramian）矩阵、LMI
+\end{itemize}
+
+\slabpage{5}\subsection*{综合（Synthesis）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 状态反馈控制：设计控制律 $u(t) = K x(t)$，使 $\dot{x}(t) = (A + BK) x(t)$ 内部稳定。
+  \item 最小范数控制：设计控制律 $u(t)$，求解
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \min \|u\|_{L_2(-\infty, 0]} \quad \text{subject to } \Psi_c u = x_0$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 线性二次型调节器：设计控制律 $u_0, u_1, \dots$，求解
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \min_{u_0, u_1, \dots, u_{T-1}} \sum_{k=0}^{T-1} \left( x_k^T Q x_k + u_k^T R u_k \right) + x_T^T Q_f x_T$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \text{s.t. } x_{k+1} = A x_k + B u_k, \quad k = 1, \dots$}\end{center}
+
+\slabpage{6}\subsection*{状态反馈（State feedback）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 给定 $m$ 个输入，我们能否使闭环系统稳定？
+  \item 控制器是一个静态增益 $F$，它作用在状态上。
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x} = A x + B u$}\end{center}
+
+复习（recap）
+
+（图：状态反馈回路示意，输入 $u$ 经静态增益 $F$ 作用于状态 $x$。）
+
+\slabpage{7}\subsection*{动机（Motivation）}
+
+如果无法测量状态，我们如何设计控制器？
+
+如果我们测量 $y$，能否估计 $x$？
+
+\slabpage{8}\subsection*{输出反馈控制（Output feedback control）}
+
+基于观测器的控制器结构。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们如何设计这样一个控制器？
+  \item 它能否使系统稳定？
+\end{itemize}
+
+（图：基于观测器的输出反馈控制器结构框图，由观测器给出状态估计、再以估计状态做反馈。）
+
+\slabpage{9}\subsection*{可观性（Observability）}
+
+可观性可以看作可控性的对偶问题。
+
+考虑一个无输入的系统：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t), \quad x(0) = x_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t) = C x(t).$}\end{center}
+
+它的解只依赖于初始条件 $x_0$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t) = C e^{At} x_0, \quad t \ge 0.$}\end{center}
+
+\textbf{定义}
+
+若通过观测某个时间区间上的 $y$ 能够确定 $x_0$，则称 $(C, A)$ 是可观的。
+
+\slabpage{10}\subsection*{典型例子（Canonical example）}
+
+考虑一个 2 状态、单输出的系统 $(A, C)$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \end{bmatrix} = \begin{bmatrix} a_1 & 0 \\ a_2 & a_3 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}, \quad y = \begin{bmatrix} c & 0 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}.$}\end{center}
+
+\slabpage{11}\subsection*{典型例子（Canonical example）}
+
+考虑一个 2 状态、单输出的系统 $(A, C)$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \end{bmatrix} = \begin{bmatrix} a_1 & 0 \\ a_2 & a_3 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}, \quad y = \begin{bmatrix} c & 0 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}.$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x_1(t) = e^{a_1 t} x_1(0)$，因此 $y(t) = c\, e^{a_1 t} x_1(0)$
+  \item $x_2(0)$ 无法由 $y$ 推断出来 $\iff$ $(C, A)$ 不可观
+\end{itemize}
+
+我们的目标是给出一个判据，用来判定何时 $(C, A)$ 是可观的。
+
+\slabpage{12}\subsection*{不可观测点（Unobservable points）}
+
+我们可以把这一想法扩展应用到状态空间中的点。
+
+\textbf{定义}
+
+若 $x(0) = x_0 \implies y(t) = 0$ 对所有 $t$ 成立，则称点 $x_0$ 是不可观测点。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 如果状态空间中不包含不可观测点，那么该系统是可观的。
+\end{itemize}
+
+\slabpage{13}\subsection*{例子（Example）}
+
+考虑两个完全相同的水箱，在 $t = 0$ 时盛有等体积的水。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t) = x_2(t) - x_1(t) = 0 \quad \text{对所有 } t.$}\end{center}
+
+任何形如 $x_0 = \begin{bmatrix} c \\ c \end{bmatrix}$ 的点都是不可观测点。
+
+不可观测点已被找出 $\Rightarrow$ 该系统是不可观的。
+
+\slabpage{14}\subsection*{可观性理论（Observability theory）}
+
+\textbf{定理}
+
+以下命题等价：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item （1）系统 $(A, C)$ 是可观的。
+  \item （2）系统 $(A^T, C^T)$ 是可控制的。
+\end{itemize}
+
+\slabpage{15}\subsection*{可观性理论（Observability theory）}
+
+\textbf{定理}
+
+以下命题等价：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item （1）系统 $(A, C)$ 是可观的。
+  \item （2）系统 $(A^T, C^T)$ 是可控制的。
+\end{itemize}
+
+\textbf{证明}　当
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Z = \begin{bmatrix} C^T & A^T C^T & \cdots & (A^T)^{n-1} C^T \end{bmatrix}$}\end{center}
+
+满秩时条件 2 成立，而这当且仅当 $Z^T$ 满秩。显然 $Z^T$ 就是可观性矩阵。$\square$
+
+\textbf{推论（Consequences）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们不需要发展任何新的理论。
+  \item 可控性的工具与判据可以直接改造使用。
+\end{itemize}
+
+\slabpage{16}\subsection*{可观性算子（Observability operator）}
+
+考虑自治系统
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t), \quad y(t) = C x(t), \quad x(0) = x_0 \in \mathbb{C}^n.$}\end{center}
+
+假设 $A$ 是 Hurwitz 的。定义可观性算子
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Psi_o : \mathbb{C}^n \longrightarrow L_2[0, \infty)$}\end{center}
+
+为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x_0 \longmapsto \Psi_o x_0 = \begin{cases} C e^{At} x_0, & t \ge 0, \\ 0, & \text{otherwise}. \end{cases}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 它定义了一个映射：$y = \Psi_o x_0$
+  \item 可观性 $\iff$ $\mathrm{null}(\Psi_o) = 0$（与稳定性无关）
+  \item $A$ 为 Hurwitz 保证 $y \in L_2[0, \infty)$；此时 $\Psi_o$ 是有界线性算子。
+  \item 其伴随（adjoint）算子 $\Psi_o^* : L_2[0, \infty) \to \mathbb{C}^n$ 对每个 $z \in L_2[0, \infty)$ 为：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Psi_o^* z = \int_0^\infty e^{A^T \tau} C^T z(\tau) \, d\tau.$}\end{center}
+
+\slabpage{17}\subsection*{可观测性判据（Tests for observability）}
+
+定义可观性矩阵
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle C_{CA} := \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatrix}.$}\end{center}
+
+与可控性类似，以下等价条件判定 $(C, A)$ 是否可观：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mathrm{rank}(C_{CA}) = n \iff \mathrm{range}(C_{CA}) = \mathbb{R}^n$
+  \item $\mathrm{null}(\Psi_o) = 0$
+  \item $\mathrm{range}(Y) = \mathbb{R}^n$，其中
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Y = \int_0^\infty \underbrace{e^{\tau A^T} C^T C e^{\tau A}}_{\Psi_o^* \Psi_o} \, d\tau.$}\end{center}
+
+\slabpage{18}\subsection*{一些直观（Some intuition）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 与可控性的情形不同，我们并不真正去推导这一事实：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{null}(\Psi_o) = \mathrm{null}(C) \cap \mathrm{null}(CA) \cap \cdots \cap \mathrm{null}(CA^{n-1}) = \mathrm{null} \begin{bmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{bmatrix}.$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 它证明起来并不困难，但并不真正提供任何直观。
+  \item 取而代之，我们考虑离散系统
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x_{k+1} = A x_k + B u_k, \quad y_k = C x_k + D u_k,$}\end{center}
+
+从 $k = 0$ 到 $k = t_f$。
+
+\slabpage{19}\subsection*{离散时间输出方程（Discrete-time output equations）}
+
+写出 $y$ 的递推解：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y_0 = C x_0 + D u_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y_1 = CA x_0 + CB u_0 + D u_1,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y_2 = CA^2 x_0 + CAB u_0 + CB u_1 + D u_2,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t_f) = CA^{t_f} x_0 + CA^{t_f-1} B u_0 + \cdots + CB u_{t_f-1} + D u_{t_f}.$}\end{center}
+
+唯一的未知量是 $x_0$，因此可以组成方程组
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{t_f} \end{bmatrix} x_0 = \begin{bmatrix} y_0 - D u_0 \\ y_1 - CB u_0 - D u_1 \\ y_2 - CAB u_0 - CB u_1 - D u_2 \\ \vdots \\ y_{t_f} - CA^{t_f-1} B u_0 - \cdots - CB u_{t_f-1} - D u_{t_f} \end{bmatrix}.$}\end{center}
+
+\slabpage{20}\subsection*{恢复初始状态（Recovering the initial state）}
+
+存在唯一的解 $x_0$，当且仅当系数矩阵
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{t_f} \end{bmatrix} =: O_{t_f}$}\end{center}
+
+满秩。
+
+Cayley–Hamilton 定理告诉我们：当 $t_f \ge n$ 时，$O_{t_f}$ 满秩当且仅当
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatrix} =: C_{CA}$}\end{center}
+
+满秩。
+
+为方便起见，把 $C_{CA}$ 重记为 $O$：若 $O x_0 = 0$，则 $x_0$ 是不可观测的。
+
+\slabpage{21}\subsection*{可观性椭球集（Observability ellipsoid set）}
+
+产生输出 $y$ 且满足 $\|y\|_{L_2[0, \infty)} \le 1$ 的初始状态集合，由下式刻画：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathcal{E}_o = \{ x \in \mathbb{C}^n \mid \|\Psi_o x\|_{L_2[0, \infty)}^2 \le 1 \}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Updownarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \{ x \in \mathbb{C}^n \mid x^* Y x \le 1 \}.$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\lambda_i$ 是 $Y$ 的特征值。
+  \item 若对某个 $i$ 有 $\lambda_i = 0$，则 $(A, C)$ 不可观。
+\end{itemize}
+
+（图：可观性椭球集示意；图片取自 Sanjay Lall, Stanford）
+
+\slabpage{22}\subsection*{可观性小结（Observability wrap up）}
+
+对任意系统，都存在可逆变换 $T$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T A T^{-1} = \begin{bmatrix} \tilde{A}_{11} & 0 \\ \tilde{A}_{21} & \tilde{A}_{22} \end{bmatrix}, \quad C T^{-1} = \begin{bmatrix} \tilde{C}_1 & 0 \end{bmatrix},$}\end{center}
+
+其中 $(\tilde{A}_{11}, \tilde{C}_1)$ 是可观的。
+
+\textbf{定理}
+
+以下命题等价：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item （1）$(A, C)$ 是可观的。
+  \item （2）通过适当选取 $L$，可以任意配置 $A + LC$ 的特征值。
+  \item （3）$(A^*, C^*)$ 是可控制的。
+  \item （4）矩阵 $\tilde{A}_{22}$ 是 Hurwitz 的，当且仅当
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathrm{rank} \begin{bmatrix} A - \lambda I \\ C \end{bmatrix} = n \quad \text{对所有 } \lambda \in \mathbb{C}^+.$}\end{center}
+
+\slabpage{23}\subsection*{观测器（Observers）}
+
+观测器（又称状态估计器，state estimators）。
+
+一种带有输出的动力系统，其输出被设计用来跟踪 $x(t)$。
+
+\subsection*{为什么需要观测器？}
+
+我们可以设计形如 $u(t) = K x(t)$ 的控制器，但我们只能测量 $y(t)$。
+
+\slabpage{24}\subsection*{问题描述（Problem formulation）}
+
+给定系统
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t) + B u(t), \quad x(0) = x_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t) = C x(t) + D u(t),$}\end{center}
+
+在完全不掌握 $x_0$ 的情况下，利用 $u$ 和 $y$ 构造 $x$ 的渐近逼近。
+
+观测器是一个动力系统，它具有：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 输入：$u(t), y(t)$
+  \item 输出：$\hat{x}(t)$
+\end{itemize}
+
+使得对所有 $x(0)$、$w(0)$ 和 $u$ 都有 $\hat{x}(t) - x(t) \to 0$（当 $t \to \infty$）。
+
+定义误差为 $e(t) = x(t) - \hat{x}(t)$，则误差动态为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{e}(t) = \dot{x}(t) - \dot{\hat{x}}(t).$}\end{center}
+
+\slabpage{26}\subsection*{存在性（Existence）}
+
+对任意系统，都存在坐标变换使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T A T^{-1} = \begin{bmatrix} \tilde{A}_{11} & 0 \\ \tilde{A}_{21} & \tilde{A}_{22} \end{bmatrix}, \quad C T^{-1} = \begin{bmatrix} \tilde{C}_1 & 0 \end{bmatrix}.$}\end{center}
+
+\textbf{定义}
+
+当 $\tilde{A}_{22}$ 是 Hurwitz 的，称 $(A, C)$ 是可检测的（detectable）。
+
+\textbf{定理}
+
+系统
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} A & B \\ C & D \end{bmatrix}$}\end{center}
+
+存在观测器，当且仅当 $(A, C)$ 是可检测的。
+
+\slabpage{27}\subsection*{观测器结构：一般形式（Observer structure: General form）}
+
+观测器是一个带有自身状态 $w$ 的动力系统：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{w}(t) = M w(t) + N y(t) + P u(t), \quad w(0) = w_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{x}(t) = Q w(t) + R y(t) + S u(t).$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们要求误差
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{x}(t) - x(t) \xrightarrow{t \to \infty} 0$}\end{center}
+
+对所有初始条件 $x(0)$、$w(0)$ 和输入 $u$ 都成立。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 观测器应当是内部稳定的。
+  \item 假设观测器的状态维数与系统相同。
+\end{itemize}
+
+\slabpage{28}\subsection*{观测器设计（Observer design）}
+
+选取 $(M, N, P, Q, R, S)$，使误差动态收敛到零：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) - \dot{\hat{x}}(t) = A x(t) + B u(t) - Q \left( \dot{w}(t) + R \dot{y}(t) + S \dot{u}(t) \right).$}\end{center}
+
+经过一番繁琐的代数运算后：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) - \dot{\hat{x}}(t) = \mathbf{A} e(t) + \mathbf{B} w(t) + \mathbf{C} R y(t) + \mathbf{D} u(t) + \mathbf{E} \dot{u}(t),$}\end{center}
+
+其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbf{A} = A + RCA - QNC,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbf{B} = AQ + RCAQ - QNCQ - QM,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbf{C} = A + RCA - QNC,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbf{D} = B + RCB - QP - QND, \qquad \mathbf{E} = -(S + RD).$}\end{center}
+
+\subsection*{思路（Idea）}
+
+选取 $(M, N, P, Q, R, S)$ 使 $\mathbf{B}$、$\mathbf{C}$、$\mathbf{D}$、$\mathbf{E}$ 为零，并使 $\dot{e}(t) = \mathbf{A} e(t)$ 为 Hurwitz。
+
+\slabpage{29}\subsection*{龙伯格观测器（The Luenberger observer）}
+
+回顾观测器的结构：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{w}(t) = M w(t) + N y(t) + P u(t), \quad w(0) = w_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{x}(t) = Q w(t) + R y(t) + S u(t).$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 取 $Q = I$、$R = 0$、$S = 0$。观测器简化为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = M w(t) + N y(t) + P u(t).$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 误差动态矩阵简化为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbf{A} = A - NC, \quad \mathbf{B} = A - NC - M,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mathbf{C} = A - NC, \quad \mathbf{D} = B - P - ND.$}\end{center}
+
+\slabpage{30}\subsection*{龙伯格观测器（The Luenberger observer）}
+
+取
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle N = -L, \quad M = A + LC, \quad P = B + LD,$}\end{center}
+
+误差动态简化为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{e}(t) = \mathbf{A} e(t) = (A + LC) e(t).$}\end{center}
+
+观测器变为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = (A + LC) \hat{x}(t) - L y(t) + (B + LD) u(t).$}\end{center}
+
+\slabpage{31}\subsection*{龙伯格观测器（The Luenberger observer）}
+
+取
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle N = -L, \quad M = A + LC, \quad P = B + LD,$}\end{center}
+
+误差动态简化为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{e}(t) = \mathbf{A} e(t) = (A + LC) e(t).$}\end{center}
+
+观测器变为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = (A + LC) \hat{x}(t) - L y(t) + (B + LD) u(t).$}\end{center}
+
+我们可以通过重新整理各项来理解它：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = \underbrace{A \hat{x}(t) + B u(t)}_{\text{propagate estimate}} + L \Big( \underbrace{C \hat{x}(t) + D u(t)}_{\text{output prediction}} - y(t) \Big).$}\end{center}
+
+""输出预测（output prediction）""修正（correction）"。）
+
+\textbf{挑战}：如何选取 $L$，使 $A + LC$ 是 Hurwitz 的？
+
+\slabpage{32}\subsection*{基于观测器的控制器（Observer based controllers）}
+
+状态反馈：设计 $K$ 使 $A + BK$ 稳定。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P \succ 0, \quad AP + PA^T + BZ + Z^T B \prec 0, \quad K = ZP^{-1}.$}\end{center}
+
+\slabpage{34}\subsection*{基于观测器的控制器（Observer based controllers）}
+
+状态反馈：设计 $K$ 使 $A + BK$ 稳定。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P \succ 0, \quad AP + PA^T + BZ + Z^T B \prec 0, \quad K = ZP^{-1}.$}\end{center}
+
+观测器设计：设计 $L$ 使 $A + LC$ 稳定。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle W \succ 0, \quad A^T W + WA + C^T V + V^T C \prec 0, \quad L = W^{-1} Z^T.$}\end{center}
+
+这两个问题本质上是同一个问题：注意 $(A + LC)^T$ 的特征值与 $A^T + C^T L^T$ 的特征值相同。
+
+\textbf{问题}：我们可以设计全状态控制器，以及一个收敛到状态的观测器。但组合起来的系统是否稳定？
+
+\slabpage{35}\subsection*{分离原理（Separation Principle）}
+
+\textbf{定理}
+
+给定开环系统
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t) + B u(t), \quad x(0) = x_0,$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y(t) = C x(t) + D u(t),$}\end{center}
+
+控制器
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = (A + LC + BF + LDF) \hat{x}(t) - L y(t), \quad u(t) = F \hat{x}(t),$}\end{center}
+
+使得闭环系统的特征值恰好就是 $A + BF$ 与 $A + LC$ 的特征值。
+
+注：对于 $u = F \hat{x}$ 这一取法，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = (A + LC) \hat{x}(t) - L y(t) + (B + LD) u(t),$}\end{center}
+
+这正是龙伯格观测器！
+
+\slabpage{36}\subsection*{分离原理：控制器结构（Separation Principle: Controller architecture）}
+
+（图：分离原理下基于观测器的控制器结构框图，由观测器与状态反馈增益组合成完整控制器。）
+
+\slabpage{37}\subsection*{分离原理：证明（Separation Principle: Proof）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 开环状态方程为 $\dot{x}(t) = A x(t) + B u(t)$，而控制器为 $u(t) = F \hat{x}$：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}(t) = A x(t) + B F \hat{x}.$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 龙伯格观测器的状态方程为
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = (A + LC) \hat{x}(t) - L y(t) + (B + LD) u(t).$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 代入 $y = Cx + Du$ 与 $u = F \hat{x}$，得到
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}}(t) = (A + LC) \hat{x}(t) - L \left( C x(t) + D u(t) \right) + (B + LD) u(t).$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 合并为一个系统：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} \dot{x}(t) \\ \dot{\hat{x}}(t) \end{bmatrix} = \begin{bmatrix} A & BF \\ -LC & A + LC + BF \end{bmatrix} \begin{bmatrix} x(t) \\ \hat{x}(t) \end{bmatrix}.$}\end{center}
+
+\slabpage{38}\subsection*{分离原理：证明（续）（Separation Principle: Proof (continued)）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 由上一页可得
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} A & BF \\ -LC & A + LC + BF \end{bmatrix}$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 定义变换
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T = \begin{bmatrix} I & -I \\ 0 & I \end{bmatrix}.$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle T \begin{bmatrix} A & BF \\ -LC & A + LC + BF \end{bmatrix} T^{-1} = \begin{bmatrix} A + LC & 0 \\ -LC & A + BF \end{bmatrix},$}\end{center}
+
+它具有所需的特征值结构。

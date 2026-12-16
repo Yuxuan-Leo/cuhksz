@@ -1,0 +1,71 @@
+\begin{hwproblem}{作业 1 · Q5\quad 奇异值分解、谱分解与应用（SVD, spectral decomposition, and applications）[40 分]}
+(1) 给定
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=\begin{bmatrix}2&0\\0&2\\1&1\end{bmatrix},$}\end{center}
+
+计算 $A^{\mathsf T}A$ 与 $AA^{\mathsf T}$ 的特征值与特征向量。[10 分]
+
+(2) 计算 $A$ 的奇异值。[2 分]
+
+(3) 用两种形式写出 $A$ 的 SVD：
+
+矩阵形式 $A=U\Sigma V^{\mathsf T}$；
+
+秩一矩阵之和 $A=\sum_i\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^{\mathsf T}$。[8 分]
+
+(4) 判断 $A^{\mathsf T}A$ 是否正定。给出其谱分解，并简要说明谱分解与 SVD 的相似之处与不同之处。[8 分]
+
+(5) 给出 SVD 在机器人或人工智能中的至少三个应用（每个简要描述）。[12 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 对 $A=\begin{bmatrix}2&0\\0&2\\1&1\end{bmatrix}$，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^{\mathsf T}A=\begin{bmatrix}5&1\\1&5\end{bmatrix},\qquad AA^{\mathsf T}=\begin{bmatrix}4&0&2\\0&4&2\\2&2&2\end{bmatrix}.$}\end{center}
+
+特征对：
+
+$A^{\mathsf T}A$：特征值 $\lambda_1=6$ 对应 $\boldsymbol{v}_1=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\1\end{bmatrix}$，特征值 $\lambda_2=4$ 对应 $\boldsymbol{v}_2=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\-1\end{bmatrix}$。
+
+$AA^{\mathsf T}$：特征值 $6,4,0$ 对应标准正交特征向量 $\boldsymbol{u}_1=\frac{1}{\sqrt{3}}\begin{bmatrix}1\\1\\1\end{bmatrix}$（对应 $6$），$\boldsymbol{u}_2=\frac{1}{\sqrt{2}}\begin{bmatrix}1\\-1\\0\end{bmatrix}$（对应 $4$），$\boldsymbol{u}_3=\frac{1}{\sqrt{6}}\begin{bmatrix}1\\1\\-2\end{bmatrix}$（对应 $0$）。
+
+(2) 奇异值为 $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$：$\sigma_1=\sqrt{6},\ \sigma_2=2$。
+
+(3) SVD 形式：
+
+矩阵形式，其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle U=\begin{bmatrix}\tfrac{1}{\sqrt{3}}&\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{6}}\\\tfrac{1}{\sqrt{3}}&-\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{6}}\\\tfrac{1}{\sqrt{3}}&0&-\tfrac{2}{\sqrt{6}}\end{bmatrix},\qquad \Sigma=\begin{bmatrix}\sqrt{6}&0\\0&2\\0&0\end{bmatrix},\qquad V=\begin{bmatrix}\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{2}}\\\tfrac{1}{\sqrt{2}}&-\tfrac{1}{\sqrt{2}}\end{bmatrix},$}\end{center}
+
+使得 $A=U\Sigma V^{\mathsf T}$。
+
+秩一和：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=\sigma_1\boldsymbol{u}_1\boldsymbol{v}_1^{\mathsf T}+\sigma_2\boldsymbol{u}_2\boldsymbol{v}_2^{\mathsf T}=\begin{bmatrix}1\\1\\1\end{bmatrix}\begin{bmatrix}1&1\end{bmatrix}+\begin{bmatrix}1\\-1\\0\end{bmatrix}\begin{bmatrix}1&-1\end{bmatrix}=\begin{bmatrix}2&0\\0&2\\1&1\end{bmatrix},$}\end{center}
+
+其中第二项为 $\begin{bmatrix}1&-1\\-1&1\\0&0\end{bmatrix}$。
+
+(4) $A^{\mathsf T}A=\begin{bmatrix}5&1\\1&5\end{bmatrix}$ 是对称矩阵，且特征值 $6,4$ 均为正，故 $A^{\mathsf T}A$ 正定。谱分解：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A^{\mathsf T}A=6\,\boldsymbol{v}_1\boldsymbol{v}_1^{\mathsf T}+4\,\boldsymbol{v}_2\boldsymbol{v}_2^{\mathsf T}=V\begin{bmatrix}6&0\\0&4\end{bmatrix}V^{\mathsf T},$}\end{center}
+
+其中 $V=[\boldsymbol{v}_1\ \boldsymbol{v}_2]$。简要比较：
+
+谱分解适用于对称矩阵：$S=Q\Lambda Q^{\mathsf T}$，只含一个正交因子 $Q$。
+
+SVD 适用于任意矩阵：$A=U\Sigma V^{\mathsf T}$，含有两个正交因子 $U,V$，奇异值 $\sigma_i\ge 0$。
+
+对于对称半正定矩阵 $S$，SVD 与谱分解在符号意义下一致：$\Sigma=\sqrt{\Lambda},\ U=V=Q$。
+
+(5) SVD 在机器人/AI 中的应用：
+
+主成分分析（PCA）：通过保留前若干个奇异向量，对高维传感器数据（LiDAR、图像）降维。
+
+最小二乘与伪逆：在标定、位姿估计和运动学中稳健地求解超定/欠定系统。
+
+低秩近似/去噪：压缩地图或图像，并滤除 SLAM 与感知流程中的噪声。
+
+本质矩阵/基础矩阵估计：在立体视觉与对极几何中，通过 SVD 施加秩 2 约束。
+
+可操作度分析与阻尼最小二乘逆运动学：用雅可比矩阵的 SVD 评估灵巧度，并在接近奇异时进行正则化。
+\end{hwsolution}

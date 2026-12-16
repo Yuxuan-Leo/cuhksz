@@ -1,0 +1,27 @@
+\begin{hwproblem}{作业 1 · Q2\quad 正交性与投影（Orthogonality and projections）[15 分]}
+(1) 设
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \boldsymbol{u}=\begin{bmatrix}a\\3\\-b\end{bmatrix},\qquad \boldsymbol{v}=\begin{bmatrix}a\\1\\b\end{bmatrix}.$}\end{center}
+
+求标量 $a,b$，使得 $\boldsymbol{u}$ 与 $\boldsymbol{v}$ 正交，且 $a=b+1$。[5 分]
+
+(2) 当 $a=3,\ b=1$ 时，计算 $\boldsymbol{u}$ 在 $\boldsymbol{v}$ 上的正交投影。[5 分]
+
+(3) 当 $a=2,\ b=1$ 时，求沿 $\boldsymbol{u}$ 与 $\boldsymbol{v}$ 方向的单位向量。[5 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) $\boldsymbol{u}=\begin{bmatrix}a\\3\\-b\end{bmatrix}$，$\boldsymbol{v}=\begin{bmatrix}a\\1\\b\end{bmatrix}$。正交条件：$\boldsymbol{u}\cdot\boldsymbol{v}=a^2+3-b^2=0$，且 $a=b+1$。代入得 $(b+1)^2+3-b^2=2b+4=0\Rightarrow b=-2$，于是 $a=b+1=-1$。
+
+(2) 当 $a=3,\ b=1$ 时：$\boldsymbol{u}=\begin{bmatrix}3\\3\\-1\end{bmatrix}$，$\boldsymbol{v}=\begin{bmatrix}3\\1\\1\end{bmatrix}$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{proj}_{\boldsymbol{v}}(\boldsymbol{u})=\frac{\boldsymbol{u}\cdot\boldsymbol{v}}{\boldsymbol{v}\cdot\boldsymbol{v}}\boldsymbol{v}=\frac{11}{11}\boldsymbol{v}=\begin{bmatrix}3\\1\\1\end{bmatrix}.$}\end{center}
+
+(3) 当 $a=2,\ b=1$ 时：$\boldsymbol{u}=\begin{bmatrix}2\\3\\-1\end{bmatrix}$，$\boldsymbol{v}=\begin{bmatrix}2\\1\\1\end{bmatrix}$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \|\boldsymbol{u}\|=\sqrt{4+9+1}=\sqrt{14},\qquad \|\boldsymbol{v}\|=\sqrt{4+1+1}=\sqrt{6}.$}\end{center}
+
+单位向量：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{\boldsymbol{u}}=\frac{1}{\sqrt{14}}\begin{bmatrix}2\\3\\-1\end{bmatrix},\qquad \hat{\boldsymbol{v}}=\frac{1}{\sqrt{6}}\begin{bmatrix}2\\1\\1\end{bmatrix}.$}\end{center}
+\end{hwsolution}

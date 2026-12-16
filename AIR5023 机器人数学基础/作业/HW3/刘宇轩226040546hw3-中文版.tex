@@ -1,0 +1,396 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{caption}
+\linespread{1.18}
+\setlength{\parskip}{2pt}
+\captionsetup{font=small}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries AIR5023 作业三}\\[8pt]
+{\normalsize 姓名：刘宇轩\qquad 学号：226040546}
+\end{center}
+
+\medskip
+
+\section*{Q1\quad 直流电机}
+
+取状态 $x=[\theta,\ \dot\theta,\ i]^\top$，输入取电枢电压 $u=V_a$。电枢回路和转轴各有一个平衡方程，二者通过转矩和反电动势耦合。表 \ref{tab:param} 列出计算中重复用到的参数。
+
+\begin{table}[h]
+\centering
+\caption{直流电机参数}
+\label{tab:param}
+\begin{tabular}{lccc}
+\toprule
+参数 & 符号 & 数值 & 单位 \\
+\midrule
+电枢电阻 & $R$ & 3 & $\Omega$ \\
+电枢电感 & $L$ & 0.4 & H \\
+转矩常数 & $K_m$ & 0.1 & N$\cdot$m/A \\
+粘性摩擦系数 & $K_f$ & 0.1 & N$\cdot$m$\cdot$s/rad \\
+反电动势常数 & $K_b$ & 0.2 & V$\cdot$s/rad \\
+转动惯量 & $J$ & 0.02 & kg$\cdot$m$^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{(1) 状态空间模型}
+
+电枢回路上，外加电压一部分降在电阻和电感上，另一部分用来抵消转子旋转产生的反电动势 $K_b\dot\theta$：
+\begin{equation}
+u=Ri+L\frac{\D i}{\D t}+K_b\dot\theta .
+\end{equation}
+转轴上，电磁转矩 $K_mi$ 减去粘性摩擦转矩 $K_f\dot\theta$ 使转子加速（忽略负载转矩）：
+\begin{equation}
+J\ddot\theta=K_mi-K_f\dot\theta .
+\end{equation}
+由以上两式解出 $\D i/\D t$ 和 $\ddot\theta$，再补上 $\dot\theta=\dot\theta$，得到
+\begin{equation}
+\begin{aligned}
+\dot\theta&=\dot\theta,\\
+\ddot\theta&=-\frac{K_f}{J}\dot\theta+\frac{K_m}{J}i,\\
+\frac{\D i}{\D t}&=-\frac{K_b}{L}\dot\theta-\frac{R}{L}i+\frac{1}{L}u .
+\end{aligned}
+\end{equation}
+写成矩阵形式即
+\begin{equation}
+\dot x=
+\begin{bmatrix}
+0&1&0\\[2pt]
+0&-\dfrac{K_f}{J}&\dfrac{K_m}{J}\\[6pt]
+0&-\dfrac{K_b}{L}&-\dfrac{R}{L}
+\end{bmatrix}x+
+\begin{bmatrix}0\\[2pt]0\\[2pt]\dfrac{1}{L}\end{bmatrix}u,
+\qquad y=Cx .
+\end{equation}
+
+代入表 \ref{tab:param} 的数值：
+\[
+\frac{K_f}{J}=\frac{0.1}{0.02}=5,\qquad
+\frac{K_m}{J}=5,\qquad
+\frac{K_b}{L}=\frac{0.2}{0.4}=0.5,\qquad
+\frac{R}{L}=\frac{3}{0.4}=7.5,\qquad
+\frac{1}{L}=2.5 .
+\]
+于是
+\begin{equation}
+A=\begin{bmatrix}0&1&0\\0&-5&5\\0&-0.5&-7.5\end{bmatrix},
+\qquad
+B=\begin{bmatrix}0\\0\\2.5\end{bmatrix}.
+\end{equation}
+
+输出矩阵 $C$ 取决于实际装了什么传感器：三个状态都可测时 $C=I_3$；直流电机最常见的是只装转角编码器，此时 $C=[1\ 0\ 0]$。这一区别在第 (3) 问里会起决定作用。
+
+顺便看一下能控性。能控性矩阵为
+\[
+\mathcal{C}=[\,B\ \ AB\ \ A^2B\,]=
+\begin{bmatrix}
+0&0&12.5\\
+0&12.5&-156.25\\
+2.5&-18.75&134.375
+\end{bmatrix},
+\]
+其秩为 3，与状态维数相同，故模型完全能控，下面两问的极点配置在能控性上不存在障碍。
+
+\subsection*{(2) 状态反馈}
+
+设 $u=Kx+w$，$K=[k_1\ k_2\ k_3]$。闭环矩阵为
+\begin{equation}
+A+BK=
+\begin{bmatrix}
+0&1&0\\
+0&-5&5\\
+2.5k_1&-0.5+2.5k_2&-7.5+2.5k_3
+\end{bmatrix}.
+\end{equation}
+其特征多项式为
+\begin{equation}
+\begin{aligned}
+\det(sI-A-BK)
+&=\begin{vmatrix}
+s&-1&0\\
+0&s+5&-5\\
+-2.5k_1&0.5-2.5k_2&s+7.5-2.5k_3
+\end{vmatrix}\\
+&=s\Big[(s+5)(s+7.5-2.5k_3)+5(0.5-2.5k_2)\Big]-12.5k_1\\
+&=s^3+(12.5-2.5k_3)s^2+(40-12.5k_2-12.5k_3)s-12.5k_1 .
+\end{aligned}
+\end{equation}
+
+期望极点为 $-5\pm i$ 和 $-5$，对应的特征多项式为
+\begin{equation}
+(s+5-i)(s+5+i)(s+5)=(s+5)\big[(s+5)^2+1\big]=s^3+15s^2+76s+130 .
+\end{equation}
+逐项比较系数：
+\begin{equation}
+\left\{
+\begin{aligned}
+12.5-2.5k_3&=15,\\
+40-12.5k_2-12.5k_3&=76,\\
+-12.5k_1&=130,
+\end{aligned}
+\right.
+\qquad\Longrightarrow\qquad
+k_3=-1,\quad k_2=-1.88,\quad k_1=-10.4 .
+\end{equation}
+因此
+\begin{equation}
+K=\begin{bmatrix}-10.4&-1.88&-1\end{bmatrix},
+\qquad
+u=-10.4\,\theta-1.88\,\dot\theta-i+w .
+\end{equation}
+
+代回检验：此时
+\[
+A+BK=\begin{bmatrix}0&1&0\\0&-5&5\\-26&-5.2&-10\end{bmatrix},
+\]
+其特征多项式确为 $s^3+15s^2+76s+130$，与期望一致。
+
+\subsection*{(3) 输出反馈}
+
+期望极点为 $-10\pm i$ 和 $-10$，期望特征多项式为
+\begin{equation}
+(s+10)\big[(s+10)^2+1\big]=s^3+30s^2+301s+1010 .
+\end{equation}
+
+设 $u=Ky+w$，$y=Cx$，则 $u=KCx+w$。记行向量
+\[
+f=KC=[f_1\ f_2\ f_3],
+\]
+闭环矩阵为 $A+Bf$，它和 $A+BK$ 形式相同，只需把 $k_i$ 换成 $f_i$。于是特征多项式为
+\begin{equation}
+s^3+(12.5-2.5f_3)s^2+(40-12.5f_2-12.5f_3)s-12.5f_1 .
+\end{equation}
+与期望特征多项式比较，必须有
+\begin{equation}
+12.5-2.5f_3=30,\qquad
+40-12.5f_2-12.5f_3=301,\qquad
+-12.5f_1=1010,
+\end{equation}
+解得
+\begin{equation}
+f_3=-7,\qquad f_2=-13.88,\qquad f_1=-80.8,
+\end{equation}
+即
+\begin{equation}
+KC=f^\star=\begin{bmatrix}-80.8&-13.88&-7\end{bmatrix}.
+\end{equation}
+
+题目没有指定 $C$，所以 $KC=f^\star$ 是这一问能给出的最一般的结论：$K$ 只通过乘积 $KC$ 影响闭环极点，凡是满足这个等式的增益都合格。下面按常见取法分别说明。
+
+\emph{情形一：全状态可测，$C=I_3$。} 此时 $y=x$，直接取
+\begin{equation}
+K=f^\star=\begin{bmatrix}-80.8&-13.88&-7\end{bmatrix},
+\qquad
+u=-80.8\,\theta-13.88\,\dot\theta-7i+w .
+\end{equation}
+闭环矩阵为
+\[
+A+BK=\begin{bmatrix}0&1&0\\0&-5&5\\-202&-35.2&-25\end{bmatrix},
+\]
+其特征多项式正是 $s^3+30s^2+301s+1010$。
+
+\noindent\emph{情形二：$C$ 为 $3\times3$ 可逆矩阵。} 由 $KC=f^\star$ 得
+\begin{equation}
+K=f^\star C^{-1}.
+\end{equation}
+
+\emph{情形三：只测转角，$C=[1\ 0\ 0]$。} 这时 $KC=[K\ 0\ 0]$（$K$ 退化为标量增益），特征多项式变成
+\begin{equation}
+s^3+12.5s^2+40s-12.5K .
+\end{equation}
+二次项和一次项的系数完全由对象本身决定，与增益无关：二次项恒为 $12.5$，而期望值是 $30$，已经对不上。所以\emph{单输出静态反馈无法实现这组极点}；要求 $f_2=f_3=0$ 与 $f_3=-7$ 的矛盾也是同一件事。
+
+更一般地，静态输出反馈有解当且仅当 $f^\star$ 落在 $C$ 的行空间内。只测转角时只差这一条，工程上的补救办法是加状态观测器，用 $\theta$ 重构 $\dot\theta$ 和 $i$，再按 $f^\star$ 做状态反馈，也就是动态输出反馈；此时闭环极点由观测器极点和 $f^\star$ 对应的三个极点共同组成。
+
+\section*{Q2\quad 多输入多输出系统}
+
+给定
+\[
+\dot x=\begin{bmatrix}-3&1\\1&-3\end{bmatrix}x+\begin{bmatrix}1&1\\1&1\end{bmatrix}u,
+\qquad
+y=\begin{bmatrix}1&1\\1&-1\end{bmatrix}x .
+\]
+
+\subsection*{(1) 维数}
+
+$A$ 是 $2\times2$ 矩阵，故 $x\in\R^2$；$B$ 是 $2\times2$ 矩阵，故 $u\in\R^2$；$C$ 是 $2\times2$ 矩阵，故 $y\in\R^2$。可见系统有 2 个状态、2 个输入、2 个输出，$x,u,y$ 都是 2 维列向量。
+
+\subsection*{(2) 能控性}
+
+能控性矩阵为 $\mathcal{C}=[B\ \ AB]$。先算
+\[
+AB=\begin{bmatrix}-3&1\\1&-3\end{bmatrix}\begin{bmatrix}1&1\\1&1\end{bmatrix}
+=\begin{bmatrix}-2&-2\\-2&-2\end{bmatrix}=-2B,
+\]
+于是
+\[
+\mathcal{C}=\begin{bmatrix}1&1&-2&-2\\1&1&-2&-2\end{bmatrix},
+\qquad \operatorname{rank}\mathcal{C}=1<2 .
+\]
+故系统不完全能控。
+
+这一点从状态方程也看得出来：记 $z=x_1-x_2$，则
+\[
+\dot z=(-3x_1+x_2+u_1+u_2)-(x_1-3x_2+u_1+u_2)=-4(x_1-x_2)=-4z,
+\]
+输入被抵消掉了。$z$ 按 $e^{-4t}$ 自行衰减，任何输入都改变不了它，对应特征值 $-4$ 的不可控模态；$B$ 的两列相同，只能沿 $[1\ 1]^\top$ 方向驱动状态，也是同一结论。
+
+\subsection*{(3) 能观性}
+
+能观性矩阵为
+\[
+\mathcal{O}=\begin{bmatrix}C\\CA\end{bmatrix}
+=\begin{bmatrix}
+1&1\\1&-1\\-2&-2\\-4&4
+\end{bmatrix},
+\qquad
+CA=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}-3&1\\1&-3\end{bmatrix}
+=\begin{bmatrix}-2&-2\\-4&4\end{bmatrix}.
+\]
+由于 $C$ 本身可逆（$\det C=-2\neq0$），$\mathcal{O}$ 的前两行已经线性无关，$\operatorname{rank}\mathcal{O}=2$。故系统完全能观。
+
+用 PBH 判据核对：特征值 $-2$ 对应特征向量 $[1\ 1]^\top$，$C[1\ 1]^\top=[2\ 0]^\top\neq0$；特征值 $-4$ 对应 $[1\ -1]^\top$，$C[1\ -1]^\top=[0\ 2]^\top\neq0$。两个模态都可观，与上面的结论一致。
+
+\section*{Q3\quad 二次型的定性}
+
+\subsection*{(1) $q_1$}
+
+把 $q_1(x)=-x_1^2-3x_2^2-11x_3^2+2x_1x_2-x_2x_3-2x_1x_3$ 写成 $x^\top Q_1x$，交叉项系数取一半放在对称位置：
+\[
+Q_1=\begin{bmatrix}
+-1&1&-1\\
+1&-3&-\tfrac12\\
+-1&-\tfrac12&-11
+\end{bmatrix}.
+\]
+顺序主子式：
+\[
+\Delta_1=-1<0,\qquad
+\Delta_2=\begin{vmatrix}-1&1\\1&-3\end{vmatrix}=2>0,
+\]
+\[
+\Delta_3=\det Q_1
+=-1\Big(33-\tfrac14\Big)-1\Big(-11-\tfrac12\Big)-1\Big(-\tfrac12-3\Big)
+=-32.75+11.5+3.5=-\frac{71}{4}<0 .
+\]
+三个主子式符号依次为负、正、负，即 $(-1)^k\Delta_k>0$，故 $Q_1$ 负定，$q_1(x)$ 是负定二次型：对任意 $x\neq0$ 有 $q_1(x)<0$，且 $q_1(0)=0$。
+
+\subsection*{(2) $q_2$}
+
+对称矩阵为
+\[
+Q_2=\begin{bmatrix}
+1&-1&-1\\
+-1&4&-3\\
+-1&-3&1
+\end{bmatrix}.
+\]
+顺序主子式：
+\[
+\Delta_1=1>0,\qquad
+\Delta_2=\begin{vmatrix}1&-1\\-1&4\end{vmatrix}=3>0,
+\]
+\[
+\Delta_3=\det Q_2=1(4-9)+1(-1-3)-1(3+4)=-5-4-7=-16<0 .
+\]
+二阶主子式为正而三阶为负，$Q_2$ 不是正定的（甚至不是半正定）。从函数值看更直接：
+\[
+q_2(1,0,0)=1>0,\qquad
+q_2(1,1,1)=1+4+1-2-6-2=-4<0,
+\]
+同一个二次型既能取正值又能取负值，因此 $q_2(x)$ 是不定的，不是正定二次型。
+
+\section*{Q4\quad Lyapunov 稳定性}
+
+系统为 $\dot x=Ax$，
+\[
+A=\begin{bmatrix}0&2\\-2&-1\end{bmatrix},
+\qquad
+\dot x_1=2x_2,\quad \dot x_2=-2x_1-x_2 .
+\]
+
+\subsection*{(1) 间接法}
+
+特征方程为
+\[
+\det(\lambda I-A)=\begin{vmatrix}\lambda&-2\\2&\lambda+1\end{vmatrix}
+=\lambda(\lambda+1)+4=\lambda^2+\lambda+4=0,
+\]
+解得
+\[
+\lambda_{1,2}=-\frac12\pm i\frac{\sqrt{15}}{2}.
+\]
+两个特征值的实部都是 $-1/2<0$，没有零实部或正实部的特征值，由 Lyapunov 间接法，平衡点 $x=0$ 渐近稳定。系统是线性定常的，故这一结论还是全局指数稳定。
+
+\subsection*{(2) 取 $V=x_1^2+x_2^2$}
+
+$V$ 显然正定且径向无界：$V(0)=0$，$x\neq0$ 时 $V>0$，$\|x\|\to\infty$ 时 $V\to\infty$。沿轨线求导：
+\begin{equation}
+\dot V=2x_1\dot x_1+2x_2\dot x_2
+=2x_1(2x_2)+2x_2(-2x_1-x_2)
+=4x_1x_2-4x_1x_2-2x_2^2=-2x_2^2\le0 .
+\end{equation}
+$\dot V$ 半负定，只能得到 Lyapunov 意义下的稳定，还不足以说明渐近性，需要再看不变集。
+
+令 $\dot V=0$，得集合 $S=\{x:x_2=0\}$。若某条轨线始终留在 $S$ 内，则 $x_2(t)\equiv0$，从而 $\dot x_2(t)\equiv0$。代入第二个方程
+\[
+0=\dot x_2=-2x_1-x_2=-2x_1
+\quad\Longrightarrow\quad x_1(t)\equiv0 .
+\]
+所以 $S$ 内最大的不变集只有原点。由 LaSalle 不变集原理（$V$ 径向无界），平衡点全局渐近稳定。这正是题目提示的“对 $x_1$ 再检查一次”：$\dot V$ 只含 $x_2$，单靠它看不出 $x_1$ 的行为，必须借助系统方程把 $x_1$ 也压到零。
+
+\subsection*{(3) 另一个 Lyapunov 函数}
+
+取 $Q=8I_2$，解 Lyapunov 方程 $A^\top P+PA=-Q$。设 $P=\begin{bmatrix}p_1&p_2\\p_2&p_3\end{bmatrix}$，则
+\[
+A^\top P+PA=
+\begin{bmatrix}
+-4p_2&2p_1-p_2-2p_3\\
+2p_1-p_2-2p_3&4p_2-2p_3
+\end{bmatrix}
+=\begin{bmatrix}-8&0\\0&-8\end{bmatrix},
+\]
+由此 $p_2=2$，$p_3=8$，$p_1=9$，即
+\[
+P=\begin{bmatrix}9&2\\2&8\end{bmatrix}.
+\]
+（取 $Q=8I$ 只是为了让 $P$ 的元素是整数；取 $Q=I$ 会得到 $P=\begin{bmatrix}9/8&1/4\\1/4&1\end{bmatrix}$，结论相同。）
+
+取 Lyapunov 函数 $W(x)=x^\top Px=9x_1^2+4x_1x_2+8x_2^2$。$p_1=9>0$，$\det P=72-4=68>0$，故 $P$ 正定，$W$ 正定且径向无界。沿轨线
+\begin{equation}
+\dot W=x^\top(A^\top P+PA)x=-8x^\top x=-8(x_1^2+x_2^2)<0,\qquad x\neq0 .
+\end{equation}
+$\dot W$ 负定，无需再用 LaSalle 原理，直接得到平衡点全局渐近稳定。
+
+\newpage
+\section*{Q5\quad 高斯随机向量的二阶矩}
+
+设 $x\sim\mathcal{N}(\mu,\Sigma)$，即
+\[
+\mathbb{E}[x]=\mu,\qquad
+\operatorname{Cov}(x)=\mathbb{E}\big[(x-\mu)(x-\mu)^\top\big]=\Sigma .
+\]
+令 $z=x-\mu$，则 $\mathbb{E}[z]=0$，$\mathbb{E}[zz^\top]=\Sigma$，且 $x=z+\mu$。展开 $xx^\top$：
+\[
+xx^\top=(z+\mu)(z+\mu)^\top=zz^\top+z\mu^\top+\mu z^\top+\mu\mu^\top .
+\]
+两边取期望。$\mu$ 是常向量，交叉项中的 $z$ 均值为零，故
+\[
+\mathbb{E}[xx^\top]=\mathbb{E}[zz^\top]+\mathbb{E}[z]\mu^\top+\mu\,\mathbb{E}[z^\top]+\mu\mu^\top
+=\Sigma+0+0+\mu\mu^\top .
+\]
+即
+\[
+\boxed{\ \mathbb{E}[xx^\top]=\Sigma+\mu\mu^\top\ }
+\]
+
+证明中只用到均值和协方差的定义，没有用到高斯性，因此该式对任何二阶矩存在的随机向量都成立；高斯分布在这里只是使它成为机器人中描述量测噪声和位姿不确定性的标准工具。
+
+\end{document}

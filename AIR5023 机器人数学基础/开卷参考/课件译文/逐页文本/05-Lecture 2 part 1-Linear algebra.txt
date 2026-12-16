@@ -1,0 +1,372 @@
+[[第 1 页]]
+
+What is a matrix?
+
+[[第 2 页]]
+
+What is a matrix?
+Matrices describe motion!!!
+
+[[第 3 页]]
+
+Warm-Up Example of 2D Coordinate Transformation
+Consider a conventional right-handed Cartesian coordinate system
+XYZ . Now we transform it to a new coordinate system X ′ Y ′ Z ′ by
+rotating the coordinate axes through an angle θ about the z-axis. Let
+P be a point (x, y, z) in the first coordinate system. What is P’s
+coordinate (x ′ , y ′ , z ′ ) in X ′ Y ′ Z ′ ?
+
+[[第 4 页]]
+
+More Challenging Cases in Real World
+
+[[第 5 页]]
+
+Overview of Linear Algebra and Matrix (Lectures 2, 3, 4)
+• Fields and Vector Spaces
+• Subspaces
+• Linear Combinations and Linear Independence
+• Basis Vectors and Dimension
+• Change of Basis Matrix
+• Eigenvalues, Eigenvectors, and Diagonalization
+• Inner Product Spaces
+• Gram Schmidt Process
+• Quadratic Forms, Positive Definite Matrics, and Schur
+Complements
+• QR, SVD, and LU
+• Case study: Coordinate Transformation in Robotics
+
+[[第 6 页]]
+
+1 Field
+2 Linear Independence
+3 Basis Vectors and Dimension
+
+[[第 7 页]]
+
+1 Field
+2 Linear Independence
+3 Basis Vectors and Dimension
+
+[[第 8 页]]
+
+2.1
+Field Fields and Vector Spaces
+Linear Independence Basis Vectors and Dimension
+Mostly in this course, we work with the real numbers or the complex numbers. However, in this Chapter, as part of our push to tear
+you away域
+Field from the familiar and confront you with more abstraction than you may have seen before, we define a general field, F.
+When you are first learning the abstract definition, it is good to keep a “ canonical example” in mind, and that would be F = R.
+Definition 2.1 (Chen, 2nd edition, page 8) : A field consists of a set, denoted by F, of elements called scalars and two operations
+called addition “+” and multiplication “·”; the two operations are defined over F such that they satisfy the following conditions:
+1. To every pair of elements ↵ and in F, there correspond an element ↵ + in F called the sum of ↵ and , and an element
+↵ · (or simply ↵ ) in F called the product of ↵ and .
+2. Addition and multiplication are respectively commutative: For any ↵ and in F,
+↵+ = +↵ ↵· = ·↵
+3. Addition and multiplication are respectively associative: For any ↵, , in F,
+(↵ + ) + =↵+( + ) (↵ · ) · =↵·( · )
+4. Multiplication is distributive with respect to addition: For any ↵, , in F,
+↵ · ( + ) = (↵ · ) + (↵ · )
+5. F contains an element, denoted by 0, and an element, denoted by 1, such that ↵ + 0 = ↵ and 1 · ↵ = ↵ for every ↵ in F.
+6. To every ↵ in F, there is an element in F such that ↵ + = 0. The element is called the additive inverse.
+7. To every ↵ in F which is not the element 0, there is an element in F such that ↵ · = 1. The element is called the
+multiplicative inverse.
+To show a given set is a field, you must check all seven axioms. To show something is not
+a. field, you only need to show that
+one. of. . .
+the axioms fails.
+forofRobotics
+Examples
+
+[[第 9 页]]
+
+Examples
+Are these Fields?
+• R
+• C
+• Q
+• Z
+• A = 2 × 2 real matrices
+
+[[第 10 页]]
+
+Examples
+Are these Fields?
+• R ✓
+• C ✓
+• Q ✓
+• Z ×, fails Axiom #7
+• A = 2 × 2 real matrices ×, fails Axiom #2
+
+[[第 11 页]]
+
+Examples of Fields Non-examples
+R Irrational (Fails axiom 1)
+Vector Space 向量空间 C 2 ⇥ 2 matrices, real coeff. (Fails axiom 2)
+Q 2 ⇥ 2 diagonal matrices real coeff. (Fails axiom 7)
+Definition 2.2 (Chen 2nd Edition, page 9) A vector space (or, linear space) over a field F, denoted by (X , F), consists of a set,
+denoted by X , of elements called vectors, a field F, and two operations called vector addition and scalar multiplication. The two
+operations are defined over X and F such that they satisfy all the following conditions:
+1. To every pair of vectors v 1 and v 2 in X , there corresponds a vector v 1 + v 2 in X , called the sum of v 1 and v 2 1 .
+2. Addition is commutative: For any v 1 , v 2 in X , v 1 + v 2 = v 2 + v 1 .
+3. Addition is associative: For any v 1 , v 2 , and v 3 in X , v 1 + v 2 + v 3 = v 1 + v 2 + v 3 .
+4. X contains a vector, denoted by 0, such that 0+v = v for every v in X . The vector 0 is called the zero vector or the origin.
+5. To every v in X , there is a vector v̄ in X , such that v + v̄ = 0.
+6. To every ↵ in F, and every v in X , there corresponds a vector ↵ · v in X called the scalar product of ↵ and v.
+7. Scalar multiplication is associative: For any ↵, in F and any v in X , ↵ · ( · x) = (↵ · ) · v.
+1 We use superscripts v 1 , v 2 , v 3 to denote different vectors. The superscripts do not denote powers.
+8. Scalar multiplication is distributive with respect to vector addition: For any ↵ in F and any v 1 , v 2 in X , ↵ · v 1 + v 2 =
+↵ · v1 + ↵ · v2 .
+22
+9. Scalar multiplication is distributive with respect to scalar addition: For any ↵, in F and any v in X , (↵ + )·v = ↵·v + ·v.
+10. For any v in X , 1 · v = v, where 1 is the element 1 in F.
+Example 2.3 F = field, X = set of vectors
+1. Every field forms a vector space over itself. (F, F). Examples: (R, R), (C, C), (Q,
+Q)..
+meaning
+2. (C, R),Math
+forisRobotics
+X = C, F = R,
+Fundamentals 10 / 27
+
+[[第 12 页]]
+
+Examples
+Example
+Every field forms a vector space over itself (F , F ), examples: (R, R),(C, C),
+(Q, Q)
+
+[[第 13 页]]
+
+Field Let t 2 D, then Linear Independence Basis Vectors and Dimension
+(a) LHS: [↵ · (f + g)](t) := ↵ · [f + g](t) = ↵ · [f (t) + g(t)] = ↵ · f (t) + ↵ · g(t).
+Examples
+(b) RHS: [↵ · f + ↵ · g](t) := [↵ · f ](t) + [↵ · g](t) = ↵ · f (t) + ↵ · g(t)
+(c) Hence, LHS = RHS and we are done.
+Example
+4. Let F be a field and define X := F n the set of n-tuples written as columns
+82 3 9
+< ↵1
+> >
+=
+6 7
+F n := 4 ... 5 ↵i 2 F, 1  i  n
+>
+: >
+;
+↵n
+Then (F n , F) is a vector space with the operations
+2 3 2 3 2 3
+↵1 1 ↵1 + 1
+6 7 6 7 6 7
+(a) Vector Addition: 4 ... 5 + 4 ... 5 = 4 ..
+. 5
+↵n n ↵n + n
+2 3
+↵x1
+6 .. 7
+(b) Scalar Multiplication: ↵ · x = 4 . 5
+↵xn
+5. In a similar manner, one can take X := F n⇥m = {n . .
+⇥. m matrices with coefficients
+in
+times vector multiplication defined
+in the obvious ways. Hence, matrices can be viewed
+a
+
+[[第 16 页]]
+
+Subspaces
+Definition
+Let (X , F) be a vector space, and let Y be a subset of X . Then Y is a
+subspace if using the rules of vector addition and scalar
+multiplication defined in (X , F), we have that (Y, F) is a vector space.
+
+[[第 17 页]]
+
+Subspaces
+Definition
+Let (X , F) be a vector space, and let Y be a subset of X . Then Y is a
+subspace if using the rules of vector addition and scalar
+multiplication defined in (X , F), we have that (Y, F) is a vector space.
+Tips:
+• Check all 10 axioms.
+• Check first that 0 ∈ Y.
+
+[[第 18 页]]
+
+(c) 8v 1 , v 2 2 Y, 8↵ 2 F, ↵ · Linear
+Field 2
+v 1 + vIndependence
+2 Y. Basis Vectors and Dimension
+(d) 8v 1 , v 2 2 Y, 8↵1 , ↵2 2 F, ↵1 · v 1 + ↵2 · v 2 2 Y.
+Subspaces
+Because (a) through (d) are equivalent, you can use any of (b) through (d) to show that (a) is true.
+Example 2.9
+Example
+⇢
+• (X , F) := (R2 , R) and Y := 2R ⇢ X . For v 1 , v 2 2 Y, we have
+2
+  
+1 2 1+ 2
++ = 2Y
+2 1 2 2 2( 1 + 2 )
+| {z } | {z }
+v1 v2
+and for v 2 Y and ↵ 2 R,  
+↵
+↵ = 2 Y.
+2 2(↵ )
+| {z }
+v
+Hence, by the Proposition, Y is a subspace.
+24
+
+[[第 19 页]]
+
+1 Field
+2 Linear Independence
+3 Basis Vectors and Dimension
+
+[[第 20 页]]
+
+Linear Combinations
+Definition
+Let (X , F) be a vector space. A linear combination is a
+finite sum of the form α1 v 1 + α2 v 2 + · · · + αn v n where n ≥ 1,
+αi ∈ F , v i ∈ X .
+
+[[第 21 页]]
+
+Linear Combinations
+Definition
+Let (X , F) be a vector space. A linear combination is a
+finite sum of the form α1 v 1 + α2 v 2 + · · · + αn v n where n ≥ 1,
+αi ∈ F , v i ∈ X .
+Definition
+A finite set of vectors v 1 ,
+∃α1 ,
+α1 v 1 + α2 v 2 + · · · + αn v n = 0. Otherwise, the set is linearly
+independent.
+
+[[第 22 页]]
+
+Linear Independence
+For a finite set of vectors, S := {v 1 ,
+equivalent:
+1 The set S is linearly independent.
+2 {v 1 ,
+written as a linear combination of {v 1 ,
+3 Every (finite) subset of S is linearly independent.
+
+[[第 23 页]]
+
+Span
+Definition
+Let S be a subset of a vector space (X , F). The span of S,
+denoted span{S}, is the set of all linear combinations of
+elements of S.
+That is,
+span{S} := {x ∈ X |∃n ≥ 1, α1 ,
+S, s.t.x = α1 v 1 + · · · + αn v n }
+
+[[第 24 页]]
+
+1 Field
+2 Linear Independence
+3 Basis Vectors and Dimension
+
+[[第 25 页]]
+
+Basis Vectors
+Definition
+A set of vectors B in (X , F) is a basis for X if
+(a) B is linearly independent.
+(b) span{B} = X .
+
+[[第 26 页]]
+
+Field Linear Independence ⌅
+Basis Vectors and Dimension
+Basis
+2.4 Vectors-and
+Vectors
+Basis Examples
+Dimension
+Definition 2.23 A set of vectors B in (X , F) is a basis for X if
+(a) B is linearly independent.
+(b) span{B} = X .
+Example 2.24 We provide several examples of bases.
+(a) Consider (F n , F) where F is C, R or Q. The set {e1 , e2 ,
+2 3 2 3 2 3
+1 0 0
+6 07 617 607
+6 7 6 7 6 7
+e1 := 6 . 7 , e2 := 6 . 7 ,
+4 .. 5 4 .. 5 4 .. 5
+0 0 1
+The expression 2 3
+↵1
+6 ↵2 7
+6 7
+↵ 1 e1 + ↵2 e2 + · · · + ↵n en = 6 . 7
+4 .. 5
+↵n
+immediately shows that {e1 , e2 ,
+27
+
+[[第 27 页]]
+
+Basis Vectors - Examples
+(b) {je1 , je2 ,
+(c) {v 1 , v 2 ,
+2 3 2 3 2 3
+1 1 1
+607 6 17 6 17
+6 7 6 7 6 7
+v1 = 6 . 7 , v2 = 6 . 7 ,
+4 .. 5 4 .. 5 4 .. 5
+0 0 1
+You can use the relationships e1 = v 1 , e2 = v 2 v 1 ,
+(d) {e1 , e2 ,
+(e) The infinite set {1, t,
+by the very definition of P(t).
+Example 2.25 We provide two non-examples of bases.
+(a) {e1 , e2 ,
+the field is the real numbers!
+. .is .therefore
+(b) The set {e1 , e2 ,
+.
+n
+. (C . , C).
+
+[[第 28 页]]
+
+Dimensions
+Definition
+The vector space (X , F) has finite dimension n > 0 if
+• there exists a set with n linearly independent vectors, and
+• any set with n + 1 or more vectors is linearly depedent.
+Definition
+(X , F) is infinite dimensional if for every n > 0, there is a
+linearly independent set with n or more elements in it.
+
+[[第 29 页]]
+
+Dimensions - Examples
+• dim(F n , F) = n
+• dim(Cn , R) = 2n
+• dim(P(t), R) = ∞
+• dim(R, Q) = ∞
+
+[[第 30 页]]
+
+Dimensions - Theorems
+Theorem
+Let (X , F) be an n-dimensional vector space. Then any set of n
+linearly independent vectors is a basis.
+Theorem
+Let (X , F) be a vector space with basis {v 1 ,
+x ∈ X . Then, there exist unique coefficients α1 , α2 ,
+that
+x = α1 v 1 + α2 v 2 +

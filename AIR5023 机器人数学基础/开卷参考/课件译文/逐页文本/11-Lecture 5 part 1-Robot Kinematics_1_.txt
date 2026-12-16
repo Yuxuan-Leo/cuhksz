@@ -1,0 +1,387 @@
+[[第 1 页]]
+
+Lecture 5: Robot Kinematics
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 Background
+2 Representation of Position and Orientation
+3 Homogeneous Transformation
+
+[[第 3 页]]
+
+Kinematics 运动学 and Dynamics 动力学
+Definition
+Kinematics: the branch of mechanics concerned with the motion of
+objects without reference to the forces which cause the motion.
+• ‘geometry of motion’, described using rigid transformations of
+the links
+• e.g., where is the end-effector (such as a gripper) relative to the
+base of the manipulator? what direction is the end-pointer
+pointing?
+Definition
+Dynamics: the branch of mechanics concerned with the motion of
+bodies under the action of forces.
+• dynamic equations of motion provide the relations between
+actuation and contact forces acting on robot mechanisms, and
+the acceleration and motion trajectories that result. . . .
+
+[[第 4 页]]
+
+Forward and Inverse Kinematics
+The forward kinematics problem:
+• given the positions of all of the joints and the values of all
+of the geometric link parameters,
+• to find the position and orientation of the end-effector
+relative to the base.
+• there is only one solution.
+The inverse kinematics problem:
+• given the position and orientation of the end-effector
+relative to the base and the values of all of the geometric
+link parameters,
+• to find the values of the joint positions.
+• there is often more than one solution.
+
+[[第 5 页]]
+
+Real-World Examples: Manipulators and End-Effectors
+Serial Manipulator Parallel Manipulator
+
+[[第 6 页]]
+
+Real-World Examples: Serial Manipulator
+
+[[第 7 页]]
+
+Real-World Examples: Parallel Manipulator
+
+[[第 8 页]]
+
+Real-World Examples: End-Effectors
+
+[[第 9 页]]
+
+Robot Manipulator
+• A robotic manipulator is a kinematic chain.
+i.e., an assembly of pairs of rigid bodies that can move respect to
+one another via a mechnical constraint.
+• The rigid bodies are called links.
+• The mechnical constraints are called joints.
+
+[[第 10 页]]
+
+Type of Joints
+Most manipulator joints are one or two types
+e.g., revolute + prismatic
+
+[[第 11 页]]
+
+Joint Variables
+Revolute and Prismatic joints are one degree of freedom (DOF) joints;
+hence, they can be described using a single numeric value called a
+joint variable (qi : joint variable for joint i)
+• Revolute: qi = θi : angle of rotation of link i relative to link i − 1
+• Prismatic: qi = di : displacement of link i relative to link i − 1
+
+[[第 12 页]]
+
+Example Manipulator Configuration: Cartesian Manipulator
+
+[[第 13 页]]
+
+Example Manipulator Configuration: Articulated Manipulator
+
+[[第 14 页]]
+
+Example Manipulator Configuration: Spherical Manipulator
+
+[[第 15 页]]
+
+Example Manipulator Configuration: SCARA Manipulator
+
+[[第 16 页]]
+
+1 Background
+2 Representation of Position and Orientation
+3 Homogeneous Transformation
+
+[[第 17 页]]
+
+Robot Pose
+Definition
+The position and orientation of a rigid body in space are
+collectively termed the pose.
+Remark
+• The minimum number of coordinates to describe a pose is
+six.
+• We establish a coordinate frame fixed within a rigid body,
+and pose is always expressd relative to another body;
+hence, pose of a body can be expressed as the pose of one
+coordinate frame relative to another.
+
+[[第 18 页]]
+
+Position and Displacement
+Definition
+A coordinate reference frame i consists of an origin, denoted Oi , and
+orthogonal basis vectors, denoted (x̂ i , ŷ i , ẑ i ), that are all fixed within a
+particular body.
+Definition
+The position of the origin of coordinate frame i relative to coordinate frame
+j can be denoted by the 3 × 1 vector
+ j x 
+pi
+j
+p i =  j piy 
+j z
+pi
+Remark
+Get used to this notation. There also exist different notations, but in any
+notation, pix does not mean the x power of pi .
+
+[[第 19 页]]
+
+Interpretation of Translation - 1
+• The translation vector j di can be interpreted as the
+location of frame {i} expressed in frame {j}
+The location of {1} expressed in {0}:
+[ ] [ ] [ ]
+3 0 3
+0
+d1 = o1 − o0 =
+0 0
+− =
+0 0 0
+
+[[第 20 页]]
+
+Interpretation of Translation - 2
+• The translation vector j di can be interpreted as a
+coordinate transformation of a point from frame {i} to
+frame {j}
+1 p expressed in {0}:
+[ ] [ ] [ ]
+0 0 1 3 1 4
+p1 = d1 + p1 = + =
+0 1 1
+
+[[第 21 页]]
+
+Interpretation of Translation - 3
+• The translation vector j di can be interpreted as an
+operator that takes a point and moves it to a new point in
+the same frame
+0 q expressed in {0}:
+[ ] [ ] [ ]
+0 0 3 −1 2
+q=d+ p= + =
+0 1 1
+
+[[第 22 页]]
+
+Orientation and Rotation
+Ways for representation of orientation and rotation:
+• Rotation matrices
+• Euler angles
+• Fixed angles
+• Angle-axis
+• Quaternions
+One representation can be converted into another.
+
+[[第 23 页]]
+
+Rotation Matrix
+Definition
+The orientation of coordinate frame i relative to coordinate
+frame j can be denoted by expressing
+[ ] the basis vectors
+[ [x̂ i ŷ i]ẑ i ]
+in terms of the basis vectors x̂ j ŷ j ẑ j . This yields j x̂ i j ŷ i j ẑ i ,
+which when written together as a 3 × 3 matrix is known as the
+rotation matrix.
+The components of j R i are the dot products of basis vectors of
+the two coordinate frames.
+ 
+x̂ i · x̂ j ŷ i · x̂ j ẑ i · x̂ j
+j
+R i =  x̂ i · ŷ j ŷ i · ŷ j ẑ i · ŷ j 
+x̂ i · ẑ j ŷ i · ẑ j ẑ i · ẑ j
+
+[[第 24 页]]
+
+Rotation Matrix
+• An elementary rotation of frame i about the ẑj axis by angle θ is
+ 
+cos θ − sin θ 0
+R Z (θ) =  sin θ cos θ 0 
+0 0 1
+• An elementary rotation of frame i about the ŷj axis by angle θ is
+ 
+cos θ 0 sin θ
+R Y (θ) =  0 1 0 
+− sin θ 0 cos θ
+• An elementary rotation of frame i about the x̂j axis by angle θ is
+ 
+1 0 0
+R X (θ) =  0 cos θ − sin θ 
+0 sin θ cos θ
+
+[[第 25 页]]
+
+Interpretation of Rotation Matrix - 1
+• The rotation matrix j Ri can be interpreted as the
+orientation of frame {i} expressed in frame {j}
+The orientation of frame {1} expressed in {0}:
+[ ]
+0 x1 · x0 y1 · x0
+R1 =
+x1 · y0 y1 · y0
+
+[[第 26 页]]
+
+Interpretation of Rotation Matrix - 2
+• The rotation matrix j Ri can be interpreted as a coordinate
+transformation of a point from frame {i} to frame {j}
+1 p expressed in {0}:
+1
+[ ][ ]
+0 0 1 cos θ − sin θ 1
+p1 = R1 p1 =
+sin θ cos θ 1
+
+[[第 27 页]]
+
+Interpretation of Rotation Matrix - 3
+• The rotation matrix j Ri can be interpreted as an operator
+that takes a point and rotates it to a new point in the same
+frame
+0 q expressed in {0}:
+[ ][ ]
+0 0 cos θ − sin θ 1
+q=R p=
+sin θ cos θ 1
+
+[[第 28 页]]
+
+Properties of Rotation Matrices
+• RT = R−1
+• the columns of R are orthogonal
+• each column of R is a unit vector
+• det R = 1
+
+[[第 29 页]]
+
+Combining Rotation Matrices
+Rotation matrices are combined through simple matrix
+multiplication such that the orientation of frame i relative to
+frame k can be expressed as
+k
+Ri = k Rj j Ri
+
+[[第 30 页]]
+
+Representation of Orientation by Euler Angles
+Definition
+For a minimal representation, the orientation of coordinate frame i
+relative to coordinate frame j can be denoted as a vector of three
+angles [α, β, γ]. When each represents a rotation about an axis of a
+moving coordinate frame, these three angles are called Euler angles.
+Remark
+The order matters!
+1 Using [α, β, γ] to represent the Z-Y-X Euler Angles, and taking
+the moving frame i and the fixed frame j to be initially
+coincident
+2 α is the rotation about the ẑ axis of frame i
+3 β is the rotation about the rotated ŷ axis of frame i,
+4 γ is the rotation about the twice rotated x̂ axis of frame i.
+
+[[第 31 页]]
+
+Rotation Matrix and Euler Angles
+Z-Y-X Euler Angles [α, β, γ]:
+   
+cos α − sin α 0 cos β 0 sin β 1 0 0
+j
+R i =  sin α cos α 0   0 1 0   0 cos γ − sin γ 
+0 0 1 − sin β 0 cos β 0 sin γ cos γ
+  
+cos α cos β − sin α cos α sin β 1 0 0
+=  sin α cos β cos α sin α sin β   0 cos γ − sin γ 
+− sin β 0 cos β 0 sin γ cos γ
+ 
+cα cβ cα sβ sγ − sα cγ cα sβ cγ + sα sγ
+=  s α cβ s α s β s γ + cα cγ s α s β cγ − cα s γ 
+−sβ cβ sγ cβ cγ
+abbreviations: cx = cos x sx = sin x
+
+[[第 32 页]]
+
+1 Background
+2 Representation of Position and Orientation
+3 Homogeneous Transformation
+
+[[第 33 页]]
+
+Dilemma for Translation and Rotation
+• Tranlsation representated by a vector
+o vector addition
+• Rotation representated by a matrix
+o matrix-matrix and matrix-vector multiplication
+• Convenient to have a uniform representation of translation
+and rotation
+o obviously vector addition will not work for rotation
+o can we use matrix multiplication to represent translation?
+
+[[第 34 页]]
+
+Homogeneous Transformation 齐次变换
+Purpose: Using homogeneous transformation to combine
+position vectors and rotation matrices into a compact notation.
+• Any vector i r expressed relative to the i coordinate frame
+can be expressed relative to the j coordinate frame if the
+position and orientation of the i frame are known relative
+to the j frame.
+• The position of the origin of coordinate frame i relative to
+coordinate frame j can be denoted by the vector
+[ ]
+j p = j p x , j p y , j p z T , and the orientation of frame i relative
+i i i i
+to frame j can be denoted by the rotation matrix j R i .
+• Thus,
+j
+r = j Ri i r + j pi
+
+[[第 35 页]]
+
+Homogeneous Transformation Matrix 齐次变换矩阵
+By rewriting the equation, we have:
+[ j ] [ j ][ i ]
+r Ri j pi r
+=
+1 0T 1 1
+where
+[ j jp
+]
+j Ri i
+Ti =
+0T 1
+[ jthe]4 × 4 [homogeneous
+is
+ir
+] transform matrix;
+r
+and are called the homogeneous representations
+1 1
+of the position vectors j r and i r.
+
+[[第 36 页]]
+
+Solving Forward Kinematics via Homogeneous Transformation
+Finally, we can transform frames by simple matrix
+multiplication, just as in the case of 3 × 3 rotation matrices!
+k
+Ti = kTjjTi
+Forward Kinematics is solved by:
+0
+T 6 = 0T 11T 22T 33T 44T 55T 6

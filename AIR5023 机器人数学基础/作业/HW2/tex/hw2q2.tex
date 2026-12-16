@@ -1,0 +1,71 @@
+\begin{hwproblem}{作业 2 · Q2\quad 两连杆平面机械臂雅可比分析 [50 分]}
+考虑一个简化的平面机械臂，它由两个长度分别为 $L_1$ 与 $L_2$ 的连杆组成，关节角为 $\theta_1$ 与 $\theta_2$（如图 1 所示）。末端执行器在笛卡尔坐标系中的位置可由下列方程描述：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x=L_1\cos(\theta_1)+L_2\cos(\theta_1+\theta_2)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y=L_1\sin(\theta_1)+L_2\sin(\theta_1+\theta_2)\qquad(2)$}\end{center}
+
+假设 $L_1=1$ m，$L_2=1$ m，且在当前时刻 $\theta_1=45^\circ$，$\theta_2=30^\circ$。
+
+(1) 在机器人操作臂的语境下定义雅可比矩阵，即 $J(\theta_1,\theta_2)$。指出该机械臂雅可比矩阵的行数与列数，并解释其各行与各列的意义（即它们分别关联到什么）。[10 分]
+
+(2) 推导并计算该两连杆平面机械臂的雅可比矩阵。[10 分]
+
+(3) 计算 (2) 中所得雅可比矩阵的伪逆，记为 $J^\dagger$。检验该伪逆是否满足下列条件：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle JJ^\dagger J=J,\quad J^\dagger JJ^\dagger=J^\dagger,\quad (JJ^\dagger)^{\mathsf T}=JJ^\dagger,\quad (J^\dagger J)^{\mathsf T}=J^\dagger J\qquad(3)$}\end{center}
+
+[10 分]
+
+(4) 说明该机械臂的雅可比矩阵在什么条件下会奇异（即不可逆）。[20 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+末端执行器位置表示为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x=L_1\cos\theta_1+L_2\cos(\theta_1+\theta_2),\qquad y=L_1\sin\theta_1+L_2\sin(\theta_1+\theta_2).$}\end{center}
+
+(1) 雅可比矩阵是偏导数构成的矩阵：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J=\begin{bmatrix}\frac{\partial x}{\partial\theta_1}&\frac{\partial x}{\partial\theta_2}\\\frac{\partial y}{\partial\theta_1}&\frac{\partial y}{\partial\theta_2}\end{bmatrix}.$}\end{center}
+
+共有 2 行 2 列。第一行对应各驱动器对坐标 $x$ 的影响，第二行对应坐标 $y$；第一列对应 $\theta_1$ 对坐标的影响，第二列对应 $\theta_2$ 的影响。
+
+(2) 偏导数为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial x}{\partial\theta_1}=-L_1\sin\theta_1-L_2\sin(\theta_1+\theta_2),\qquad \frac{\partial x}{\partial\theta_2}=-L_2\sin(\theta_1+\theta_2),$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial y}{\partial\theta_1}=L_1\cos\theta_1+L_2\cos(\theta_1+\theta_2),\qquad \frac{\partial y}{\partial\theta_2}=L_2\cos(\theta_1+\theta_2).$}\end{center}
+
+代入 $L_1=L_2=1$，$\theta_1=\pi/4$，$\theta_2=\pi/6$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J=\begin{bmatrix}-\sin45^\circ-\sin75^\circ&-\sin75^\circ\\\cos45^\circ+\cos75^\circ&\cos75^\circ\end{bmatrix}.$}\end{center}
+
+(3) (2) 中的雅可比矩阵非奇异，因此 Moore-Penrose 伪逆 $J^\dagger=J^{-1}$。先计算行列式 $\det(J)$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \det(J)=(-\sin45^\circ-\sin75^\circ)\cos75^\circ+\sin75^\circ(\cos45^\circ+\cos75^\circ)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =-\sin45^\circ\cos75^\circ+\sin75^\circ\cos45^\circ$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =\sin30^\circ,$}\end{center}
+
+故逆矩阵为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J^\dagger=\frac{1}{\sin30^\circ}\begin{bmatrix}\cos75^\circ&\sin75^\circ\\-\cos45^\circ-\cos75^\circ&-\sin45^\circ-\sin75^\circ\end{bmatrix}.$}\end{center}
+
+伪逆条件均平凡地成立：
+
+$JJ^\dagger J=J(J^{-1}J)=JI=J$；
+
+$J^\dagger JJ^\dagger=J^{-1}(JJ^{-1})=J^{-1}I=J^\dagger$；
+
+$(JJ^\dagger)^{\mathsf T}=I^{\mathsf T}=I=JJ^\dagger$；
+
+$(J^\dagger J)^{\mathsf T}=I^{\mathsf T}=I=J^\dagger J$。
+
+(4) 雅可比矩阵奇异当且仅当 $\det(J)=0$。由 (3) 知 $\det(J)=L_1L_2\sin\theta_2$。因此 $\det(J)=0$ 当且仅当 $\sin\theta_2=0$，即 $\theta_2=k\pi$（$k\in\mathbb Z$），这意味着：
+
+$\theta_2=0$：两连杆完全伸展（共线），末端执行器丧失沿垂直于臂轴线方向运动的一个自由度；
+
+$\theta_2=\pi$：两连杆完全折叠（反向共线），末端执行器同样丧失垂直方向的运动自由度。
+\end{hwsolution}

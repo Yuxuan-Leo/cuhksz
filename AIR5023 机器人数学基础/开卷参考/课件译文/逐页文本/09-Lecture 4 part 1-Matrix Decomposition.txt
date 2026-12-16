@@ -1,0 +1,557 @@
+[[第 1 页]]
+
+Lecture 4: Matrix Decomposition
+Prof. Xiaoqiang JI
+
+[[第 2 页]]
+
+Outline of Lecture 4
+
+[[第 3 页]]
+
+Why Matrix Decomposition?
+Recasting into a form that:
+• makes computing with faster;
+• makes working with easier;
+• exposes important properties of;
+• makes understanding easier.
+
+[[第 4 页]]
+
+1 LU Decomposition
+2 QR Decomposition
+3 Prerequisites of Special Matrices
+
+[[第 5 页]]
+
+LU Decomposition
+Theorem
+Let A be a m × m with nonsingular square matrix. Then there
+exist two matrices L and U such that
+A = LU
+where L is a lower triangular matrix and U is an upper
+triangular matrix.
+   
+l11 0 ··· 0 u11 u12 · · · u1m
+ l21 l22 · · · 0   0 u22 · · · u2m 
+   
+L= . . . .  and U =  . .. . .. 
+
+. . . . 
+.  .. .
+lm1 lm2 · · · lmm 0 0 · · · umm
+
+[[第 6 页]]
+
+Solving Systems of Linear Equations using LU Decomposition
+To solve Ax = b:
+Since A = LU , then solve LUx = b ⇒ L(Ux) = b
+Let y = Ux, then
+Ly = b
+Ux = y
+1 Solve Ly = b to get y using forward substitution
+2 Solve Ux = y to get x using backward substitution
+Remark
+LU decomposition is another representation of Gaussian
+elimination. .
+
+[[第 7 页]]
+
+Example
+Example
+Consider the given system Ax = b, where
+   
+6 −2 2 8
+A =  12 −8 6  and b =  14 
+3 −13 2 −17
+
+[[第 8 页]]
+
+Solution
+A = LU
+where    
+1 0 0 6 −2 2
+L= 2 1 0  U =  0 −4 2 
+1/2 3 1 0 0 −5
+Thus, to solve Ax = b, we first solve Ly = b by forward substitution
+    
+1 0 0 y1 8
+ 2 1 0   y2  =  14 
+1/2 3 1 y3 −17
+Then    
+y1 8
+y =  y2  =  −2 
+y3 −15
+
+[[第 9 页]]
+
+Solution Cont’d
+Then, we solve Ux = y by backward substitution
+        
+6 −2 2 x1 8 x1 1
+ 0 −4 2   x2  =  −2  then  x2  =  2 
+0 0 −5 x3 −15 x3 3
+Remark
+Now the question becomes: how to find L and U ?
+
+[[第 10 页]]
+
+Solving for L and U
+A ≈
+⇒ U = Ek · · · E1 A
+−1 −1
+⇒ A = (E1 ) · · · (Ek ) U
+If each such elementary matrix Ei (初等变换矩阵) is a lower
+−1 −1
+triangular matrix, it can be proved that (E1 ) , · · · , (Ek ) are lower
+−1 −1
+triangular, and (E1 ) · · · (Ek ) is a lower triangular matrix.
+−1 −1
+Let L = (E1 )
+
+[[第 11 页]]
+
+Solving for L and U Cont’d
+
+[[第 12 页]]
+
+Solving for L and U Cont’d
+
+[[第 13 页]]
+
+Memos
+Remark
+• For each L, the corresponding U is unique.
+• There can be more than one such LU decomposition for a given
+matrix A.
+• If we change L, then U will be changed.
+• We mainly introduced square matrix A, but LU can also be
+generalized to non-square matrices.
+Example:
+    
+6 −2 2 1 0 0 6 −2 2
+A =  12 −8 6 = 2 1 0   0 −4 2  = LU
+3 −13 2 1/2 3 1 0 0 −5
+    
+6 −2 2 6 0 0 1 −2/6 2/6
+A =  12 −8 6  =  12 1 0   0 −4 2  = LU
+3 −13 2 3 3 1 0 0 . . .−5
+
+[[第 14 页]]
+
+1 LU Decomposition
+2 QR Decomposition
+3 Prerequisites of Special Matrices
+
+[[第 15 页]]
+
+QR Decomposition
+Theorem
+(QR Decomposition or Factorization) Let A be a real n × m matrix with
+linearly independent columns. Then there exists an n × m matrix Q
+with orthonormal columns and an m × m upper triangular matrix R
+such that
+A = QR
+Remark
+• Q T Q = Im×m
+ 
+r11 r12 · · · r1(m−1) r1m
+ 0 r22 · · · r2(m−1) r2m 
+ 
+• R=  0 0 r33 ··· r3m  
+ . .. .. .. .. 
+ .. . . . . 
+0 ··· ··· 0 rmm
+• Columns of A linearly independent ⇐⇒ R is invertible
+
+[[第 16 页]]
+
+QR is an Extension of Gram-Schmidt Process
+Proof of the theorem:
+Suppose A = [u1 |u2 |
+Gram-Schmidt process to {u1 , u2 ,
+vectors v1 , v2 ,
+⟨ui , v1 ⟩ ⟨ui , v2 ⟩ ⟨ui , vi−1 ⟩
+vi = ui − 2 v1 − 2 v2 − · · · − vi−1
+∥v1 ∥ ∥v2 ∥ ∥vi−1 ∥2
+Let qi = ∥vvii ∥ for i = 1, 2,
+Thus q1 , q2 ,
+space of A.
+
+[[第 17 页]]
+
+Proof Cont’d
+Then
+⟨ui , v1 ⟩ ⟨ui , v2 ⟩ ⟨ui , vi−1 ⟩
+ui = vi + 2 v1 + 2 v2 + · · · + vi−1
+∥v1 ∥ ∥v2 ∥ ∥vi−1 ∥2
+⇒ ui = ∥vi ∥ qi + ⟨ui , q1 ⟩ q1 + ⟨ui , q2 ⟩ q2 + · · · + ⟨ui , qi−1 ⟩ qi−1
+i.e.,
+ui ∈ span {v1 , v2 , · · · , vi } = span {qi , q2 , · · · qi }
+Thus ui is orthogonal to qj for j > i;
+u1 = ∥v1 ∥ q1
+u2 = ∥v2 ∥ q2 + ⟨u2 , q1 ⟩ q1
+u3 = ∥v3 ∥ q3 + ⟨u3 , q1 ⟩ q1 + ⟨u3 , q2 ⟩ q2
+um = ∥vn ∥ qm + ⟨um , q1 ⟩ q1 + ⟨um , q2 ⟩ q2 + · · · + ⟨um , qm−1 ⟩ qm−1
+
+[[第 18 页]]
+
+Proof Cont’d
+[ ]
+Let Q = q1 q2
+columns form an orthonormal basis for the column space of A.
+[ ]
+A = u1 u2 · · · um
+ 
+∥v1 ∥ ⟨u2 , q1 ⟩ ⟨u3 , q1 ⟩ · · · ⟨um , q1 ⟩
+ 0 ∥v2 ∥ ⟨u3 , q2 ⟩ · · · ⟨um , q2 ⟩ 
+[ ]
+ 0
+
+
+= q1 q2 · · · qm  0 ∥v 3 ∥ · · · ⟨um , q3 ⟩ 
+ .. .. .. .. .. 
+ . . . . . 
+0 0 0 0 ∥vm ∥
+i.e., A = QR.
+
+[[第 19 页]]
+
+Example
+Example
+Find the QR decomposition of
+ 
+1 −1 −1
+ 1 0 0 
+A=  1 −1 0 
+
+0 0 −1
+
+[[第 20 页]]
+
+Solution
+Applying Gram-Schmidt process of computing QR decomposition:
+1st Step:  √ 
+1/√3
+√ 1  1/ 3 
+r11 = ∥a1 ∥ = 3 q1 = a1 =  √ 
+ 1/ 3 
+∥a1 ∥
+0
+√
+2nd Step: r12 = q1 a2 = −2/ 3
+T
+3rd Step:
+   √   
+−1 1/√3 −1/3
+ 0  √  1/ 3   2/3 
+q̂2 = a2 − q1 q1T a2 = a2 − q1 r12 =    √  
+ −1  − (−2/ 3)  1/ 3  =  −1/3 
+
+0 0 0
+p
+r22 = ∥q̂2 ∥ = 2/3
+ √ 
+−1/
+p 6
+1  2/3 
+q2 = q̂2 = 
+
+√ 
+∥q̂2 ∥ −1/ 6 
+0 .
+
+[[第 21 页]]
+
+Solution Cont’d
+4th Step: √
+r13 = q1T a3 = −1/ 3
+5th Step: √
+r23 = q2T a3 = 1/ 6
+6th Step:
+
+
+−1/2
+ 0 
+q̂3 = a3 − q1 q1T a3 − q2 q2T a3 = a3 − r13 q1 − r23 q2 = 
+ 1/2 
+
+−1
+√
+r33 = ∥q̂3 ∥ = 6/2
+ √ 
+−1/ 6
+1  0√ 
+q3 = q̂3 = 
+ 1/ 6 
+
+∥q̂3 ∥ √
+−2/ 6
+
+[[第 22 页]]
+
+Solution Cont’d
+Therefore, A = QR
+   √ √ √ 
+1 −1 −1 1/√3 −1/√ 6 −1/ 6  √ √ √ 
+ 1 0    3 −2/√ 3 −1/√ 3
+ 0   1/√3 2/ √6 0√   
+ 1 −1 0  =  1/ 3 −1/ 6 1/ 6  0 2/ 6 √ 6
+1/
+√ 0 0 6/2
+0 0 −1 0 0 −2/ 6
+Remark
+Applications: to find eigenvalues of a matrix, to solve linear systems,
+and to find least squares approximations.
+
+[[第 23 页]]
+
+Solving Least Squares with QR Decomposition
+Suppose that Ax = b is overdetmined with columns of A linearly
+independent. Write A = QR and consider
+Hence, we can solve for b
+x by back substitution using the triangular nature
+of R. For example, when n = 3
+ 
+r11 r12 r13
+ 0 r22 r23  b x = Q ⊤ b,
+0 0 r33
+x3 to b
+so b x1 can be obtained easily without performing
+a. matrix inverse.
+
+[[第 24 页]]
+
+1 LU Decomposition
+2 QR Decomposition
+3 Prerequisites of Special Matrices
+
+[[第 25 页]]
+
+Symmetric Matrix 对称矩阵
+Definition
+A matrix A is symmetric if AT = A.
+Remark
+
+[[第 26 页]]
+
+Properties of Symmetric Matrices
+Proposition
+E-values of a real symmetric matrix A are real.
+Proof:
+To show λ = λ̄, we apply ⟨Ax, y⟩ = ⟨x, Ay⟩ with x = y = v, where v ̸= 0
+satisfies Av = λv.
+⟨Av, v⟩ = ⟨v, Av⟩
+⇓
+⟨λv, v⟩ = ⟨v, λv⟩
+⇓
+λ⟨v, v⟩ = λ̄⟨v, v⟩
+⇓
+λ∥v∥ = λ̄∥v∥2
+2
+⇓
+λ = λ̄ ⇒ real
+
+[[第 27 页]]
+
+Properties of Symmetric Matrices
+Proposition
+Let A be an n × n real symmetric matrix and let λ1 and λ2 be distinct
+(real) e-values. Then the corresponding (real) e-vectors are orthogonal.
+Proof:
+To show v 1 , v 2 = 0, we apply ⟨Ax, y⟩ = ⟨x, Ay⟩ with x = v 1 and y = v 2 .
+Av 1 , v 2 = v 1 , Av 2
+⇑
+1 2
+λ1 v , v = v 1 , λ2 v 2
+⇑
+1 2
+λ1 v , v = λ2 v 1 , v 2
+⇑
+0 = (λ1 − λ2 ) v 1 , v 2 .
+But because λ1 and λ2 are distinct, (λ1 − λ2 ) ̸= 0 and
+.
+1
+.
+2
+. . 0. .
+.
+
+[[第 28 页]]
+
+Orthogonal Matrix 正交矩阵
+Proposition
+The e-vectors of an n × n real symmetric matrix can always be chosen to
+form an orthonormal basis of Rn .
+Definition
+An n × n real matrix Q is orthogonal
+ if Q ⊤ Q = I . If we decompose
+Q =: Q 1 Q 2 · · · Q n into its columns, then by the rules of matrix
+multiplication,
+(
+h i 1 i=j
+⊤ ⊤
+⟨Qi , Qj ⟩ = Qi Qj =: Q Q = [I ]ij =
+ij 0 i ̸= j
+Hence, Q is orthogonal when its columns form an orthonormal basis of
+Rn .
+Remark
+Q square and Q ⊤ Q = I =⇒ Q −1 = Q ⊤ . . . .
+
+[[第 29 页]]
+
+Decomposition with Orthogonal Matrix
+Proposition
+Suppose A is an n × n real symmetric matrix. Then there exists an
+orthogonal matrix Q such that
+Q ⊤ AQ = Λ = diag (λ1 ,
+Proof:
+There exists an orthonormal basis of Rn such that
+Av i = λi v i , 1 ≤ i ≤ n. We define
+[ ] [ ]
+Q := Q1 Q2 · · · Qn =: v 1 v 2 · · · vn ,
+so that Q ⊤ Q = I and AQ = QΛ
+Hence Λ = Q −1 AQ = Q ⊤ AQ.
+
+[[第 30 页]]
+
+Remark
+• Let A be m × n real matrix. Then both A⊤ A and AA⊤ are
+symmetric, and hence their eigenvalues are real.
+• The eigenvalues of A⊤ A and AA⊤ are non-negative (real numbers).
+Proof:
+We do the proof for A⊤ A. Let A⊤ Av = λv where
+v ∈ Rn , v ̸= 0, λ ∈ R, v ∈ Rn . To show: λ ≥ 0. Multiplying both sides of
+A⊤ Av = λv by v ⊤ on the left yields
+v ⊤ A⊤ Av = v ⊤ λv
+⇕
+⟨Av, Av⟩ = λ⟨v, v⟩
+⇕
+∥Av∥ = λ∥v∥2 .
+2
+Because ∥v∥2 > 0 and ∥Av∥2 ≥ 0, it follows that λ ≥ 0.
+
+[[第 31 页]]
+
+Quadratic Forms 二次型
+Definition
+Let M be an n × n real matrix and x ∈ Rn . Then x ⊤ Mx is
+called a quadratic form.
+Remark
+The simplest example of a nonzero quadratic form is
+Q(x) = x T Ix = ∥x∥2
+
+[[第 32 页]]
+
+Examples
+Example
+[ ]
+x1
+Let x = . Compute x T Ax for the following matrices:
+x2
+[ ] [ ]
+4 0 3 −2
+1) A = 2) A =
+0 3 −2 7
+
+[[第 33 页]]
+
+Examples
+Example
+[ ]
+x1
+Let x = . Compute x T Ax for the following matrices:
+x2
+[ ] [ ]
+4 0 3 −2
+1) A = 2) A =
+0 3 −2 7
+Solution:
+1)
+[ ][ ] [ ]
+T
+[ ] 4 0 x1 [ ] 4x1
+x Ax = x1 x2 = x1 x2 = 4x12 +3x22
+0 3 x2 3x2
+
+[[第 34 页]]
+
+Solution Cont’d
+2) There are two -2 entries in A. Watch how they enter the
+calculations.
+[ ][ ] [ ]
+[ ] 3 −2 x1 [ ] 3x1 − 2x2
+x T Ax = x1 x2 = x1 x2
+−2 7 x2 −2x1 + 7x2
+= x1 (3x1 − 2x2 ) + x2 (−2x1 + 7x2 )
+= 3x12 − 2x1 x2 − 2x2 x1 + 7x22
+= 3x12 − 4x1 x2 + 7x22
+The presence of −4x1 x2 in the quadratic form is due to the -2
+entries off the diagonal in the matrix A.
+
+[[第 35 页]]
+
+Example Cont’d
+Example
+For x in R3 , let Q(x) = 5x12 + 3x22 + 2x32 − x1 x2 + 8x2 x3 . Write
+this quadratic form as x T Ax.
+
+[[第 36 页]]
+
+Example Cont’d
+Example
+For x in R3 , let Q(x) = 5x12 + 3x22 + 2x32 − x1 x2 + 8x2 x3 . Write
+this quadratic form as x T Ax.
+Solution:
+The coefficients of x12 , x22 , x32 go on the diagonal of A.
+To make A symmetric, the coefficient of xi xj for i ̸= j must be
+split evenly between the (i, j) - and (j, i)-entries in A. It is
+readily checked that
+  
+[ ] 5 −1/2 0 x 1
+Q(x) = x T Ax = x1 x2 x3  −1/2 3 4   x2 
+0 4 2 x3
+
+[[第 37 页]]
+
+Positive Definite 正定矩阵
+Definition
+( ⊤ P is positive
+A real symmetric matrix ) definite if
+(∀x ∈ R , x ̸= 0) =⇒ x Px > 0 .
+n
+Remark
+It writes P > 0, but does not mean that all entries of P are
+positive.
+Theorem
+A symmetric real matrix P is positive definite if, and only if,
+all of its eigenvalues are strictly greater than zero.
+
+[[第 38 页]]
+
+Positive Semidefinite 半正定矩阵
+Definition
+P = P ⊤ is positive semidefinite if x ⊤ Px ≥ 0 for all x ∈ Rn .
+Theorem
+P is positive semidefinite if, and only if, all of its eigenvalues are
+non-negative.
+
+[[第 39 页]]
+
+Square Roots
+Definition
+N is a square root of a real symmetric matrix P if N ⊤ N = P.
+( )⊤
+We note that N ⊤ N = N ⊤ N
+=⇒ N ⊤ N is always symmetric.
+Theorem
+P ≥ 0 if, and only if, ∃N such that N ⊤ N = P.
+Proof: x ⊤ Px = x ⊤ N ⊤ Nx = (Nx)⊤ (Nx) = ∥Nx∥2 ≥ 0.
+
+[[第 40 页]]
+
+Getting Prepared for Next Lecture - SVD
+https://www.bilibili.com/video/BV1sX4y1t7b8
+https://www.bilibili.com/video/BV1Vh4y1R7qe
+https://www.bilibili.com/video/BV1mm4y1i7ex
+https://www.bilibili.com/video/BV15k4y1p72z

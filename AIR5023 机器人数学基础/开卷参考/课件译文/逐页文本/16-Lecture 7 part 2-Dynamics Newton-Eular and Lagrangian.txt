@@ -1,0 +1,670 @@
+[[第 1 页]]
+
+Lecture 7: Dynamics Newton-Euler and Lagrangian
+Xiaoqiang JI
+
+[[第 2 页]]
+
+Mathematical Tools
+Mathematical Tools for Dynamics Formulation:
+• Newton-Euler equations
+o Newton equations (translation)
+o Euler equations (rotation)
+• Lagrangian euqations
+o Model dynamics from the perspective of energy
+Both tools will give you the same results (dynamics equations).
+
+[[第 3 页]]
+
+One-Page Summary
+Newton-Euler Method, based on principles of rigid body
+dynamics
+1 Newton’s equation
+F = m v̇c
+2 Euler’s equation
+τ = C I ω̇ + ω × C I ω
+Lagrangian Method, based on energy
+d ∂L ∂L
+− =τ
+dt ∂ q̇ ∂q
+where L is the Lagrangian function (kinetic energy − potential
+energy):
+L(q, q̇) = Ek (q, q̇) − Ep (q)
+
+[[第 4 页]]
+
+1 Mass Distribution
+2 Newton-Euler
+3 Lagrangian
+
+[[第 5 页]]
+
+From Linear to Angular
+Linear Angular
+Inertia 惯性 mass 质量 m inertia tensor 惯性张量 I
+Velocity 速度 linear velocity 线速度 v angular velocity 角速度 ω
+Acceleration linear acceleration angular acceleration
+加速度 线加速度 a 角加速度 α
+Momentum 动量 mv Iω
+Driving 外力 force 力 F torque 力矩 τ
+Equation 方程 F = ma τ = Iα + ω × I ω
+
+[[第 6 页]]
+
+Mass and Moment of Inertia
+From Mass 质量 m to Moment of inertia (转动惯量) J :
+For a single particle:
+J = mr 2
+where r is distance to the axis of rotation.
+Remark
+• Mass: scalar.
+• Moment of inertia: scalar.
+
+[[第 7 页]]
+
+Moment of Inertia - Cont’d
+For an object that consists of multiple particles:
+∑
+J = mi ri2
+i
+Ja = mR2 +mR2 = 2mR2 Jb = m(0)2 +m(2R)2 = 4mR2
+
+[[第 8 页]]
+
+Moment of Inertia - Cont’d
+Using an infinitesimally small piece of mass to calculate the
+contribution to the total moment of inertia:
+∫
+J = r 2 dm
+
+[[第 9 页]]
+
+Inertia Tensor
+• Moment of inertia: rotating around an axis;
+• Inertia tensor: rotating around a point.
+• The inertia tensor of an object describes the object’s mass
+distribution in 3D space.
+• The frame {A} is attached to the rigid body.
+• The vector A P locates the differential volume element, dv.
+
+[[第 10 页]]
+
+Inertia Tensor - Cont’d
+The inertia tensor relative to frame {A} is expressed in the
+matrix form as the 3 × 3 matrix:
+ 
+Ixx −Ixy −Ixz
+A
+I =  −Ixy Iyy −Iyz 
+−Ixz −Iyz Izz
+where the scalar elements are given by:
+∫∫∫ ∫∫∫
+( 2 )
+Ixx = y + z 2 ρdv Ixy = xyρdv
+∫∫∫ V
+∫∫∫ V
+( 2 )
+Iyy = x + z 2 ρdv Ixz = xzρdv
+∫∫∫ V
+∫∫∫ V
+( 2 2
+)
+Izz = x + y ρdv Iyz = yzρdv
+V V
+Moments of inertia 转动惯量 Products of inertia 惯性积
+
+[[第 11 页]]
+
+Inertia Tensor: Example
+Find the inertia tensor for the rectangular body of uniform
+density ρ with respect to the coordinate system {A}.
+
+[[第 12 页]]
+
+Inertia Tensor: Example Cont’d
+∫ h∫ l∫ w
+( 2 )
+Ixx = y + z 2 ρdxdydz
+0 0 0
+∫ h∫ l
+( 2 )
+= y + z 2 wρdydz
+0 0
+∫ h( 3 )
+l 2
+= + z l wρdz
+0 3
+( 3 )
+hl w h 3 lw
+= + ρ
+3 3
+m(2 )
+= l + h2
+3
+where m = ρlwh is the total mass. Similarly,
+m( 2 )
+Iyy = w + h2
+3
+m(2 )
+Izz = l + w2
+3 . . .
+
+[[第 13 页]]
+
+Inertia Tensor: Example Cont’d
+For the products of inertia:
+∫ h∫ l∫ w
+Ixy = xyρdxdydz
+0 0 0
+∫ h∫ l 2
+w
+= yρdydz
+0 0 2
+∫ h
+w2l 2
+= ρdz
+0 4
+m
+= wl
+4
+m m
+Similarly, we get Ixz = hw and Iyz = hl. Hence,
+4 4
+ m(2 ) 
+3 l +h
+2
+( −4l )
+m
+−m 4 hw
+A
+I = −m
+4 wl
+m 2
+3 w +h
+2
+(−2 4 hl 2 )
+m 
+− 4 hw
+m
+− 4 hl
+m m
+3 l +w
+
+[[第 14 页]]
+
+Inertia Tensor: Example Cont’d
+The inertia tensor is a function of the location and orientation
+of the reference frame.
+If A I is described in a different coordinate system, e.g., with
+origin at the body’s center of mass, then it is easy to find
+C m( 2 )
+Izz = w + l2
+12
+C
+Ixy = 0
+The other elements are found by symmetry. The resulting
+inertia tensor written in the frame at the center of mass is
+ m( 2 2
+) 
+12 h + l ( 0 ) 0
+C
+I = 0 m 2
+12 w + h
+2
+( 20 2 )
+
+m
+0 0 12 l + w
+
+[[第 15 页]]
+
+Inertia Tensor: Additional Memos
+Remark
+• If two axes of the reference frame form a plane of
+symmetry for the mass distribution of the body, the
+products of inertia having as an index the coordinate that
+is normal to the plane of symmetry will be zero.
+• Moments of inertia must always be positive. Products of
+inertia may have either sign.
+• The sum of the three moments of inertia is invariant under
+orientation changes in the reference frame.
+• The eigenvalues of an inertia tensor are the principal
+moments for the body. The associated eigenvectors are the
+principal axes. . . .
+
+[[第 16 页]]
+
+1 Mass Distribution
+2 Newton-Euler
+3 Lagrangian
+
+[[第 17 页]]
+
+Part 1: Newton’s Equations
+Newton’s Equation
+If a rigid body whose center of mass is accelerating with
+acceleration v̇C , then the force F , acting at the center of mass
+and causing this acceleration is given by Newton’s equation
+F = m v̇C
+where m is the total mass of the body.
+
+[[第 18 页]]
+
+Part 2: Euler’s Equations
+Euler’s Equation
+If a rigid body rotating with angular velocity ω and with
+angular acceleration ω̇, then the torque τ , which must be acting
+on the body to cause this motion, is given by Euler’s equation
+τ = C I ω̇ + ω × C I ω
+where C I is the inertia tensor of the body written in a frame,
+{C }, whose origin is located at the center of mass.
+
+[[第 19 页]]
+
+Understanding of Both Equations
+• Force is the time derivative of momentum 动量: F = m v̇
+• Torque is the time derivative of angular momentum 角动量:
+d
+τ= Iω
+dt
+dω dI
+=I + ω
+dt dt
+dω
+=I + (ω × I )ω
+dt
+= I ω̇ + ω × I ω
+dI
+For = ω × I , refer to slide 16 in Lecture 7.1
+dt
+
+[[第 20 页]]
+
+Example 1, by Newton-Euler’s Equations
+k
+F
+F − kx = ma
+⇒ F = ma + kx
+
+[[第 21 页]]
+
+Example 2, by Newton-Euler’s Equations
+Known values: l1 , l2 , m1 , m2 , θ1 , θ2 , θ̇1 , θ̈1 , θ̇2 , θ̈2 . Find the dynamics
+equations, i.e., τ1 , τ2 as a function of joint position, velocity, and
+acceleration.
+For simplicity, we assume all mass exists as a point mass at the distal
+end of each link. . . .
+
+[[第 22 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+The vectors that locate the center of mass for each link are
+1
+PC1 = l1 X̂1
+2
+PC2 = l2 X̂2
+Because of the point-mass assumption, the inertia tensor is also
+a zero matrix:
+C1
+I1 = 0
+C2
+I2 = 0
+There are no forces acting on the end-effector, so
+f3 = 0
+n3 = 0
+The base of the robot is not rotating, so
+ω0 = 0
+ω˙0 = 0 .
+
+[[第 23 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+To include gravity forces:
+0
+v̇0 = g Ŷ0
+The rotation between successive link frames:
+ 
+ci+1 −si+1 0
+i
+Ri+1 =  si+1 ci+1 0 
+0 0 1
+ 
+ci+1 si+1 0
+i+1
+Ri =  −si+1 ci+1 0 
+0 0 1
+
+[[第 24 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+With these values, we now calculate iteratively for each joint:
+1 forward propagation: to obtain velocities and accelerations
+2 backward propagation: to obtain forces and torques
+For link 1:
+ 
+0
+1
+ω1 = θ̇1 1 Ẑ1 =  0 
+θ̇1
+ 
+0
+1
+ω̇1 = θ̈1 1 Ẑ1 =  0 
+θ̈1
+    
+c1 s1 0 0 gs1
+1
+v̇1 =  −s1 c1 0   g  =  gc1 
+0 0 1 0 0
+
+[[第 25 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+       
+0 −l1 θ̇12 gs1 −l1 θ̇12 + gs1
+1
+v̇C1 =  l1 θ̈1  +  0  +  gc1  =  l1 θ̈1 + gc1 
+0 0 0 0
+ 
+−m1 l1 θ̇1 + m1 gs1
+2
+1
+F1 =  m1 l1 θ̈1 + m1 gc1  ,
+0
+For link 2:  
+0
+2
+ω2 =  0 
+θ̇1 + θ̇2
+ 
+0
+2
+ω̇2 =  0 
+θ̈1 + θ̈2
+
+[[第 26 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+    
+c2 s 2 0 −l1 θ̇12 + gs1 l1 θ̈1 s2 − l1 θ̇12 c2 + gs12
+2
+v̇2 = −s2 c2 0   l1 θ̈1 + gc1  =  l1 θ̈1 c2 + l1 θ̇12 s2 + gc12 
+0 0 1 0 0
+   ( )2 
+( 0 ) −l2 θ̇1 + θ̇2
+2    
+v̇C2 = l2 θ̈1 + θ̈2  +  0 
+0 0
+ 
+l1 θ̈1 s2 − l1 θ̇1 c2 + gs12
+2
++  l1 θ̈1 c2 + l1 θ̇12 s2 + gc12 
+0
+ ( )2 
+m l θ̈ s − m2 l1 θ̇1 c2 + m2 gs12 − m2 l2 θ̇1 + θ̇2
+2
+ 21 1 2 ( ) 
+2
+F2 =  m l θ̈ c + m l θ̇2 s + m gc + m l θ̈ + θ̈
+
+
+2 1 1 2 2 1 1 2 2 12 2 2 1 2
+0
+
+[[第 27 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+Then we propagate backward to find the torques:
+Starting from link 2:
+2
+f2 = 2 F2 ,
+ 
+0
+2  0 
+n2 =  ( ) 
+m2 l1 l2 c2 θ̈1 + m2 l1 l2 s2 θ̇12 + m2 l2 gc12 + m2 l22 θ̈1 + θ̈2
+Then for link 1:
+ ( )2 
+ 
+c2 −s2 0  m l s θ̈ − m l c θ̇ 2
++ m gs − m l θ̇ + θ̇
+) 
+2 1 2 1 2 1 2 2 12 2 2 1 2
+1
+(
+1
+f1 = s2 c2 0  m2 l1 c2 θ̈1 + m2 l1 s2 θ̇1 + m2 gc12 + m2 l2 θ̈1 + θ̈2 
+2 
+0 0 1
+0
+ 
+−m1 l1 θ̇12 + m1 gs1
++  m1 l1 θ̈1 + m1 gc1 
+0 . . .
+
+[[第 28 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+[ ]
+1
+0 ( )
+n1 =
+m2 l1 l2 c2 θ̈1 + m2 l1 l2 s2 θ̇12 + m2 l2 gc12 + m2 l22 θ̈1 + θ̈2
+ 
+0
++ 0 
+2
+m1 l1 θ̈1 + m1 l1 gc1
+ 
+0
+ ( ) 2 
++
+
+m2 l12 θ̈1 − m2 l1 l2 s2 θ̇1 + θ̇2 + m2 l1 gs2 s12 
+( ) 
++m2 l1 l2 c2 θ̈1 + θ̈2 + m2 l1 gc2 c12
+
+[[第 29 页]]
+
+Example 2, by Newton-Euler’s Equations - Cont’d
+Finally, joint torques are obtained by extracting the Ẑ
+components of i ni :
+( ) ( )
+τ1 =m2 l22 θ̈1 + θ̈2 + m2 l1 l2 c2 2θ̈1 + θ̈2 + (m1 + m2 ) l12 θ̈1
+− m2 l1 l2 s2 θ̇22 − 2m2 l1 l2 s2 θ̇1 θ̇2 + m2 l2 gc12 + (m1 + m2 ) l1 gc1
+( )
+τ2 =m2 l1 l2 c2 θ̈1 + m2 l1 l2 s2 θ̇12 + m2 l2 gc12 + m2 l22 θ̈1 + θ̈2
+
+[[第 30 页]]
+
+1 Mass Distribution
+2 Newton-Euler
+3 Lagrangian
+
+[[第 31 页]]
+
+Lagrangian and Lagrangian Equation
+Definition
+A scalar function, Lagrangian, is defined as the difference
+between the kinetic and potential energy of a mechanical
+system.
+L(q, q̇) = Ek (q, q̇) − Ep (q)
+where Ek is the kinetic energy, and Ep is the potential energy.
+Theorem
+Using Lagrangian, the dynamics of a mechnical system is then
+modelled using Lagrangian Equation:
+d ∂L ∂L
+− =τ
+dt ∂ q̇ ∂q
+
+[[第 32 页]]
+
+Lagrangian and Lagrangian Equation - Cont’d
+Kinetic energy 动能:
+• For a point mass:
+1 2
+k= mv
+2
+• For a rigid body:
+1 T 1
+k= mv v + ω T I ω
+2 2
+• For the entire robot:
+∑
+n
+Ek = ki
+i=1
+Potential energy 势能:
+• Usually gravitational potential energy u
+• For the entire robot:
+∑
+n
+Ep = ui
+i=1 . . .
+
+[[第 33 页]]
+
+Overall Flow for Modelling with Lagrangian Equation
+1 According to the joints, attaching coordinate frames, and
+choose joint variables;
+2 Calculate the kinetic energy and potential energy for each
+robot part;
+3 Construct the Lagrangian for the entire robot;
+4 Use Lagrangian Equation to obtain the dynamics
+equations.
+
+[[第 34 页]]
+
+Example 1, by Lagrangian Equation
+k
+F
+1 1
+Ek = mv 2 = m ẋ 2
+2 2
+1 2
+Ep = kx
+2
+
+[[第 35 页]]
+
+Example 1, by Lagrangian Equation - Cont’d
+Construct Lagrangian for the entire system:
+1 1
+L = Ek − Ep = m ẋ 2 − kx 2
+2 2
+Derivatives:
+∂L
+= m ẋ
+∂ ẋ
+( )
+d ∂L
+= mẍ
+dt ∂ ẋ
+∂L
+= −kx
+∂x
+Plug into the Lagrangian Euqation:
+F = mẍ + kx
+
+[[第 36 页]]
+
+Example 2, by Lagrangian Equation
+Known values: l1 , l2 , m1 , m2 , θ1 , θ2 , θ̇1 , θ̈1 , θ̇2 , θ̈2 . Find the dynamics
+equations, i.e., τ1 , τ2 as a function of joint position, velocity, and
+acceleration.
+For simplicity, we assume all mass exists as a point mass at the distal
+end of each link. . . .
+
+[[第 37 页]]
+
+Example 2, by Lagrangian Equation - Cont’d
+Because of the point-mass assumption, the inertia tensor is also
+a zero matrix:
+C1
+I1 = 0
+C2
+I2 = 0
+Kinetic energy:
+1 1 1
+k1 = m1 v12 + I1 ω12 = m1 l12 θ̇12
+2 2 2
+1 1 1
+k2 = m2 v22 + I2 ω22 = m2 v22
+2 2 2
+From geometry we have: v22 = ẋ22 + ẏ22 and
+x2 = l1 c1 + l2 c12
+y2 = l1 s1 + l2 s12 . . .
+
+[[第 38 页]]
+
+Example 2, by Lagrangian Equation - Cont’d
+Taking derivatives:
+( )
+ẋ2 = −l1 s1 θ̇1 − l2 s12 θ̇1 + θ̇2
+( )
+ẏ2 = l1 c1 θ̇1 + l2 c12 θ̇1 + θ̇2
+Then v22 is:
+( ) ( )
+v22 = ẋ22 + ẏ22 = l12 + 2l1 l2 c2 + l22 θ̇12 + 2l1 l2 c2 + 2l22 θ̇1 θ̇2 + l22 θ̇22
+Kinetic energy:
+Ek = k1 + k2
+1 1 [( ) ( ) ]
+m1 l12 θ̇12 + m2 l12 + 2l1 l2 c2 + l22 θ̇12 + 2l1 l2 c2 + 2l22 θ̇1 θ̇2 + l22 θ̇22
+2 2
+
+[[第 39 页]]
+
+Example 2, by Lagrangian Equation - Cont’d
+Potential energy:
+Taking the balancing position θ1 = θ2 = 0 as zero gravitational
+potential reference:
+u1 = m1 gl1 s1
+u2 = m2 g (l1 s1 + l2 s12 )
+Ep = (m1 + m2 ) gl1 s1 + m2 gl2 s12
+Note that potential energy terms do not contain θ̇ or θ̈.
+Taking derivatives to construct Lagrangian Equation:
+∂Ep
+= (m1 + m2 ) gl1 c1 + m2 gl2 c12
+∂θ1
+∂Ep
+= m2 gl2 c12
+∂θ2 . . .
+
+[[第 40 页]]
+
+Example 2, by Lagrangian Equation - Cont’d
+∂Ek
+=0
+∂θ1
+∂Ek
+= −m2 l1 l2 s2 θ̇12 − m2 l1 l2 s2 θ̇1 θ̇2
+∂θ2
+d ∂L
+To calculate term :
+dt ∂ q̇
+d ∂L ( )
+= m1 l12 θ̈1 + m2 [−2l1 l2 s2 θ̇2 θ̇1 + l12 + 2l1 l2 c2 + l22 θ̈1
+dt ∂ θ̇1
+( )
+− l1 l2 s2 θ̇22 + l1 l2 c2 + l22 θ̈2 ]
+d ∂L [ ( ) ]
+= m2 −l1 l2 s2 θ̇2 θ̇1 + l1 l2 c2 + l22 θ̈1 + l22 θ̈2
+dt ∂ θ̇2
+
+[[第 41 页]]
+
+Example 2, by Lagrangian Equation - Cont’d
+Lagrangian Equations:
+d ∂L ∂L
+τ1 = −
+dt ∂ θ˙1 ∂θ1
+d ∂L ∂L
+τ2 = −
+dt ∂ θ˙2 ∂θ2
+Finally,
+( ) ( )
+τ1 =m2 l22 θ̈1 + θ̈2 + m2 l1 l2 c2 2θ̈1 + θ̈2 + (m1 + m2 ) l12 θ̈1
+− m2 l1 l2 s2 θ̇22 − 2m2 l1 l2 s2 θ̇1 θ̇2 + m2 l2 gc12 + (m1 + m2 ) l1 gc1
+( )
+τ2 =m2 l1 l2 c2 θ̈1 + m2 l1 l2 s2 θ̇12 + m2 l2 gc12 + m2 l22 θ̈1 + θ̈2
+The same result as Newton-Euler Equations!. . .

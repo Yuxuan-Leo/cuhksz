@@ -1,0 +1,298 @@
+[[第 1 页]]
+
+Lecture 8: Case Study of PID and Manipulator
+Xiaoqiang JI
+
+[[第 2 页]]
+
+Differential Equations
+Differential Equations Cheatsheet 2nd-order Homogeneous
+F (y 00 , y 0 , y, x) = 0 y 00 + a(x)y 0 + b(x)y = 0 Sol: yh = c1 y1 (x) + c2 y2 (x)
+Jargon
+General Solution: a family of functions, has parameters. Constant Coefficients
+Reduction of Order - Method
+Particular Solution: has no arbitrary parameters.
+A.E. 2
++a +b=0
+Singular Solution: cannot be obtained from the general solution. If we already know y1 , put y2 = vy1 ,
+expand in terms of v 00 , v 0 , v, and put z = v 0 A. Real roots
+and solve the reduced equation. Sol: y(x) = C1 e 1 x + C2 e 2 x
+Linear Equations
+Wronskian (Linear Independence) B. Single root
+y (n) (x) + an 1 (x)y (n 1) (x) + · · · + a1 (x)y 0 (x) + a0 (x)y(x) = f (x) Sol: y(x) = C1 e x + C2 xe x
+y1 (x) and y2 (x) are linearly independent iff
+C. Complex roots
+1st-order y1 y2
+R R W (y1 , y2 )(x) = 6= 0 Sol: y(x) = e↵x (C1 cosp x + C2 sin x)
+F (y 0 , y, x) = 0 y 0 + a(x)y = f (x) I.F. = e a(x)dx Sol: y = Ce a(x)dx y10 y20 2
+with ↵ = a2 and = 4b2 a
+Euler-Cauchy Equation A. Real roots
+Variable Separable Homogeneous of degree 0
+x2 y 00 + axy 0 + by = 0 where x 6= 0 Sol: y(x) = C1 x 1 + C2 x 2 x 6= 0
+dy f (tx, ty) = t0 f (x, y) = f (x, y)
+= f (x, y) A(x)dx + B(y)dy = 0 B. Single root
+dx A.E. : ( 1) + a + b = 0
+Test: Sol: Reduce to var.sep. using: Sol: y(x) = x (C1 + C2 ln |x|)
+Sol: y(x) of the form x
+f (x, y)fxy (x, y) = fx (x, y)fy (x, y) dy dv Reduction to Constant Coefficients: Use x = et , t = ln x, C. Complex roots ( 1,2 = ↵ ± i )
+y = xv =v+x
+Sol: Separate and integrate on both sides. dx dx and rewrite in terms of t using the chain rule. Sol: y(x) = x↵ [C1 cos( ln |x|) + C2 sin( ln |x|)]
+Exact Bernoulli
+2nd-order Non-Homogeneous
+M (x, y)dx + N (x, y)dy = 0 = dg(x, y) y 0 + p(x)y = q(x)y n
+1 1 F (y 00 , y 0 , y, x) = 0 y 00 + a(x)y 0 + b(x)y = f (x) Sol: y = yh + yp = C1 y1 (x) + C2 y2 (x) + yp (x)
+@M @N Sol: Change var z = and divide by n .
+Iff = yn 1 y
+@y @x
+Sol: Find g(x, y) by integrating and comparing: Reduction by Translation Simple case: y 0 , y missing Simple case: y missing
+Z Z
+Ax + By + C y 00 = f (x) y 00 = f (y 0 , x)
+M dx and N dy y0 =
+Dx + Ey + F
+Sol: Integrate twice. Sol: Change of var: p = y 0 and then solve twice.
+Case I: Lines intersect
+Reduction to Exact via Integrating Factor
+Sol: Put x = X + h and y = Y + k, Simple case: y 0 , x missing Simple case: x missing
+I(x, y)[M (x, y)dx + N (x, y)dy] = 0 find h and k, solve var.sep. and translate back.
+y 00 = f (y) y 00 = f (y 0 , y)
+Case I Case II: Parallel Lines (A = B, D = E) Sol: Change of var: p = y 0 + chain rule, then
+Sol: Change of var: p = y 0 + chain rule, then
+My Nx R u0 A dp dp
+If ⌘ h(y) then I(x, y) = e h(y)dx
+Sol: Put u = Ax + By, y 0 = and solve. p = f (y) is var.sep. p = f (p, y) is 1st-order ODE.
+M B dy dy
+Case II Solve it, back-replace p and solve again. Solve it, back-replace p and solve again.
+Nx My R
+If ⌘ g(x) then I(x, y) = e g(x)dx
+Method of Undetermined Coefficients / “Guesswork”
+N Variation of Parameters (Lagrange Method)
+Case III Sol: Assume y(x) has same form as f (x) with
+(More general, but you need to know yh )
+undetermined constant coefficients.
+If M = yf (xy) and N = xg(xy) then I(x, y) = Sol: yp = v1 y1 + v2 y2 + · · · + vn yn
+1 Valid forms: v10 y1 + ··· + vn0 yn = 0
+xM yN
+1. Pn (x) v20 y20 + ··· + vn0 yn0 = 0
+··· + ··· + ··· = 0
+2. Pn (x)eax (n 1) (n 1)
+vn0 yb + ··· + vn0 yn = (x)
+3. eax (Pn (x) cos bx + Qn (x)sinbx
+Principle of Superposition
+Failure case: If any term of f (x) is a solution of yh , Solve for all vi0 and integrate.
+y 00 +ay 0 +by = f1 (x) has solution y1 (x) y 00 + ay 0 + by = f (x) = f1 (x) + f2 (x)
+If then multiply yp by x and repeat until it works.
+y 00 +ay 0 +by = f2 (x) has solution y2 (x) has solution: y(x) = y1 (x) + y2 (x)
+
+[[第 3 页]]
+
+1 Case Study: PID Control
+2 Case Study: Manipulator Control
+3 System Stability
+
+[[第 4 页]]
+
+PID Controller
+Controller Design
+The famous PID (Proportional-Integral-Derivative) controller:
+∫
+u = kp e + ki edt + kd ė
+where
+• kp : proportional gain (current)
+• ki : integral gain (past)
+• kd : derivative gain (future)
+
+[[第 5 页]]
+
+Typical Example of a Second-Order System
+Known values:
+• m: mass of the block
+• k: stiffness of the spring
+• b: coefficient of friction
+Thus, System Dynamics Model:
+mẍ + bẋ + kx = 0 . . .
+
+[[第 6 页]]
+
+Further Understanding of the Control Law
+Controller Design
+Propose a control law, which computes the output force based
+on position sensor feedback:
+f = −kp x − kd ẋ
+Then dynamics of the closed-loop system:
+mẍ + bẋ + kx = −kp x − kd ẋ
+Or
+mẍ + (b + kd ) ẋ + (k + kp ) x = 0
+For the closed-loop system:
+• kp ↑: increasing stiffness of the spring
+• kd ↑: increasing coefficient of friction
+• ki : further introduced to reduce steady-state error .
+
+[[第 7 页]]
+
+More Tutorials on PID Control - Engineering Application
+An example of a balancing robot:
+https://www.youtube.com/watch?v=Gpm-TI21x9s .
+
+[[第 8 页]]
+
+More Tutorials on PID Control - Parameter Tuning
+Effect of tuning each parameter:
+https://www.bilibili.com/video/BV15G4y157MC . . .
+
+[[第 9 页]]
+
+More Tutorials on PID Control - Understanding Each Parameter
+A more detailed tutorial:
+https://www.bilibili.com/video/BV1zM4y157pk .
+
+[[第 10 页]]
+
+1 Case Study: PID Control
+2 Case Study: Manipulator Control
+3 System Stability
+
+[[第 11 页]]
+
+The Two-Link Manipulator Example
+Known values: l1 , l2 , m1 , m2 , θ1 , θ2 , θ̇1 , θ̈1 , θ̇2 , θ̈2 . Find the dynamics
+equations, i.e., τ1 , τ2 as a function of joint position, velocity, and
+acceleration.
+For simplicity, we assume all mass exists as a point mass at the distal
+end of each link. . . .
+
+[[第 12 页]]
+
+Dynamics Formulation by Lagrangian Equation
+Lagrangian Equations:
+d ∂L ∂L
+τ1 = −
+˙
+dt ∂ θ1 ∂θ1
+d ∂L ∂L
+τ2 = −
+dt ∂ θ˙2 ∂θ2
+Dynamics:
+( ) ( )
+τ1 =m2 l22 θ̈1 + θ̈2 + m2 l1 l2 c2 2θ̈1 + θ̈2 + (m1 + m2 ) l12 θ̈1
+− m2 l1 l2 s2 θ̇22 − 2m2 l1 l2 s2 θ̇1 θ̇2 + m2 l2 gc12 + (m1 + m2 ) l1 gc1
+( )
+τ2 =m2 l1 l2 c2 θ̈1 + m2 l1 l2 s2 θ̇12 + m2 l2 gc12 + m2 l22 θ̈1 + θ̈2
+
+[[第 13 页]]
+
+Dynamics Equations
+Organize the dynamics equations in the matrix form:
+τ = M (q)q̈ + V (q, q̇) + G(q)
+where
+• M (q): an n × n mass matrix of the manipulator;
+• V (q, q̇): an n × 1 vector of centrifugal and Coriolis terms;
+• G(q): an n × n vector of gravity terms
+• n = 2 in this example.
+A single equation - convenient for analysis.
+Shows the structure of the dynamics but hidding details.
+
+[[第 14 页]]
+
+Dynamics Equations - Cont’d
+The hidden details:
+[ 2 ]
+l2 m2 + 2l1 l2 m2 c2 + l12 (m1 + m2 ) l22 m2 + l1 l2 m2 c2
+M (q) =
+l22 m2 + l1 l2 m2 c2 l22 m2
+[ ]
+−m2 l1 l2 s2 θ̇22 − 2m2 l1 l2 s2 θ̇1 θ̇2
+V (q, q̇) =
+m2 l1 l2 s2 θ̇12
+[ ]
+m2 l2 gc12 + (m1 + m2 ) l1 gc1
+G(q) =
+m2 l2 gc12
+Note: any manipulator mass matrix is symmetric and positive
+definite, thus always invertible.
+
+[[第 15 页]]
+
+Dynamics Equations - Cont’d
+Consider a more general form, where friction is also involved
+(more realistic cases).
+τfriction = F (θ, θ̇)
+Hence, the dynamics equation becomes:
+τ = M (θ)θ̈ + V (θ, θ̇) + G(θ) + F (θ, θ̇)
+Still consider the partitioned controller scheme:
+τ = ατ ′ + β
+The following choice will yield a unit mass model:
+α = M (θ)
+β = V (θ, θ̇) + G(θ) + F (θ, θ̇) . . .
+
+[[第 16 页]]
+
+Control Diagram
+A model-based manipulator-control system.
+
+[[第 17 页]]
+
+Control of a Manipulator
+Controller Design
+τ ′ = q̈d + Kv Ė + Kp E
+where E = qd − q is the error matrix.
+Then the closed-loop system is characterized by the error
+equation:
+Ë + Kv Ė + Kp E = 0
+Note that Kv , Kp are both diagonal matrices (2 × 2 in this
+example). For each joint:
+ë1 + kv1 ė + kk1 e = 0
+ë2 + kv2 ė + kk2 e = 0
+
+[[第 18 页]]
+
+1 Case Study: PID Control
+2 Case Study: Manipulator Control
+3 System Stability
+
+[[第 19 页]]
+
+An Initial Look at System Stability
+Open-loop dynamics:
+mẍ + bẋ + kx = 0
+The total energy of the system:
+1 1
+E = m ẋ 2 + kx 2
+2 2 .
+
+[[第 20 页]]
+
+An Initial Look at System Stability - Cont’d
+The total energy of the system E ≥ 0 (of course)
+1 1
+E = m ẋ 2 + kx 2
+2 2
+Rate of change of the total energy:
+Ė = m ẋ ẍ + kx ẋ
+Substituting mẍ = −bẋ − kx yields:
+Ė = −bẋ 2
+b is always > 0, hence:
+Ė ≤ 0
+
+[[第 21 页]]
+
+An Initial Look at System Stability - Cont’d
+• The total energy E ≥ 0
+• Time derivative of total energy Ė ≤ 0
+Energy is always leaving the system, unless ẋ = 0.
+However initially positioned, with any inital position or energy,
+the system will lose energy until it comes to rest.
+Resting position: (steady-state: ẍ = 0, ẋ = 0)
+Thus, kx = 0 ⇒ x = 0
+
+[[第 22 页]]
+
+An Initial Look at System Stability - Cont’d
+• The total energy E ≥ 0
+• Time derivative of total energy Ė ≤ 0
+Energy is always leaving the system, unless ẋ = 0.
+However initially positioned, with any inital position or energy,
+the system will lose energy until it comes to rest.
+Resting position: (steady-state: ẍ = 0, ẋ = 0)
+Thus, kx = 0 ⇒ x = 0
+The famous Lyapunov stability criterion!
+(Lyapunov’s second method)

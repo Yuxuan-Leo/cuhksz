@@ -1,0 +1,165 @@
+% !TEX program = xelatex
+\documentclass[UTF8,zihao=5,a4paper,openany,oneside]{ctexbook}
+
+\usepackage{geometry}
+\geometry{a4paper,left=2.15cm,right=2.15cm,top=2.35cm,bottom=2.15cm,headsep=0.5cm,footskip=0.9cm}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{adjustbox}
+\usepackage{marginnote}
+\usepackage{xurl}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1F1C19}
+\definecolor{accent}{HTML}{7A4A2B}
+\definecolor{mark}{HTML}{A9A29A}
+\definecolor{hairline}{HTML}{D8D0C4}
+
+\linespread{1.28}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{4.5pt plus 1.5pt minus 1.5pt}
+\setlength{\belowdisplayskip}{4.5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\sloppy
+\binoppenalty=80
+\relpenalty=80
+\setlist{nosep}
+\setlist[itemize]{leftmargin=1.85em,itemsep=0.12em,topsep=0.2em,parsep=0pt}
+
+\ctexset{
+  chapter = {
+    name = {第,讲},
+    number = \arabic{chapter},
+    format = {\heiti\fontsize{20}{24}\selectfont},
+    beforeskip = 1.3em,
+    afterskip = 1.1em,
+  },
+  section = {
+    format = {\heiti\fontsize{12.5}{15}\selectfont\color{accent}},
+    beforeskip = 1.15em,
+    afterskip = 0.55em,
+  },
+  subsection = {
+    format = {\heiti\fontsize{11.5}{14}\selectfont\color{ink}},
+    beforeskip = 0.8em,
+    afterskip = 0.35em,
+  },
+}
+
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+% 原文页码标记
+\newcommand{\slabpage}[1]{\marginnote{\hfill\color{mark}\fontsize{7}{8.4}\selectfont #1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\kaishu\footnotesize\color{mark}\leftmark}
+\fancyhead[R]{\kaishu\footnotesize\color{mark}机器人学数学基础}
+\fancyfoot[C]{\kaishu\footnotesize\color{mark}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hairline}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\kaishu\footnotesize\color{mark}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\seal}[1]{%
+  \begingroup\setlength{\fboxsep}{4pt}%
+  \colorbox{accent}{\color{white}\heiti\fontsize{16}{16}\selectfont #1}%
+  \endgroup}
+
+% ================= 作业盒 =================
+\definecolor{hwb}{HTML}{FBF4E6}
+\definecolor{hwline}{HTML}{D9C6A4}
+\definecolor{hwbg}{HTML}{FDFBF6}
+
+\newenvironment{hwslot}{}{}
+
+\newtcolorbox{hwproblem}[1]{enhanced, breakable, colback=hwb, colframe=hwb,
+  boxrule=0pt, arc=0pt, outer arc=0pt, left=9pt, right=8pt, top=6pt, bottom=6pt,
+  title={#1}, coltitle=accent, colbacktitle=hwb,
+  fonttitle=\heiti\fontsize{9}{11.5}\selectfont,
+  attach title to upper={\par\vspace{1pt}},
+  borderline west={2.6pt}{0pt}{accent},
+  before skip=11pt, after skip=2pt}
+
+\newtcolorbox{hwsolution}{enhanced, breakable, colback=hwbg, colframe=hwline,
+  boxrule=0.4pt, arc=0pt, outer arc=0pt, left=9pt, right=8pt, top=5pt, bottom=6pt,
+  title={解答}, coltitle=mark, colbacktitle=white,
+  fonttitle=\heiti\footnotesize,
+  attach title to upper={\par\vspace{1pt}},
+  fontupper=\small,
+  before skip=2pt, after skip=13pt}
+
+\begin{document}
+
+% ================= 封面 =================
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2.0cm}
+
+{\color{hairline}\rule{\textwidth}{0.6pt}}\\[6pt]
+{\color{hairline}\rule{\textwidth}{0.3pt}}
+
+\vspace{1.1cm}
+
+{\heiti\fontsize{30}{40}\selectfont 机器人学数学基础}\hspace{0.6em}\seal{译}
+
+\vspace{0.7cm}
+
+{\kaishu\fontsize{15}{22}\selectfont\color{accent} AIR6023 / AIR5023 课程课件中文译稿}
+
+\vspace{0.5cm}
+
+{\kaishu\fontsize{11}{18}\selectfont\color{ink}
+线性代数 · 矩阵分解 · 运动学 · 动力学 · 控制 · 观测器}
+
+\vspace{2.6cm}
+
+\begin{minipage}{0.86\textwidth}
+\kaishu\fontsize{10.5}{18}\selectfont\color{ink}
+本册由课程原始幻灯片逐页译出，共十讲、十九份课件。译文按原页顺序编排，
+每段左侧的浅灰色小字为该页在原始课件中的页码，便于与幻灯片对照。
+公式保留原有记号；少数在幻灯片中排版破碎、无法完整还原的算式，按可辨识的形式保留，不做推测性补写。三次作业的题目与参考答案已嵌入相应讲次末尾，以浅色方框标出。
+\end{minipage}
+
+\vfill
+
+{\color{hairline}\rule{\textwidth}{0.3pt}}\\[8pt]
+{\kaishu\fontsize{10}{14}\selectfont\color{mark}
+香港中文大学（深圳）\enspace 理工学院\enspace AIR6023 / AIR5023\quad|\quad 2026 年 12 月}
+\end{titlepage}
+
+% ================= 目录 =================
+\frontmatter
+\pagestyle{plain}
+\renewcommand{\contentsname}{目\hspace{1em}录}
+{\linespread{1.02}\small\tableofcontents}
+
+\cleardoublepage
+
+% ================= 正文 =================
+\mainmatter
+\pagestyle{fancy}
+
+\input{latex/ch01}
+\input{latex/ch02}
+\input{latex/ch03}
+\input{latex/ch04}
+\input{latex/ch05}
+\input{latex/ch06}
+\input{latex/ch07}
+\input{latex/ch08}
+\input{latex/ch09}
+\input{latex/ch10}
+
+\end{document}

@@ -1,0 +1,31 @@
+\begin{hwproblem}{作业 3 · Q3\quad 二次型的定性判定 [10 分]}
+判断下列二次型函数的定性（符号）。
+
+(1) $q_1(x) = -x_1^2 - 3x_2^2 - 11x_3^2 + 2x_1x_2 - x_2x_3 - 2x_1x_3$。（5 分）
+
+(2) $q_2(x) = x_1^2 + 4x_2^2 + x_3^2 - 2x_1x_2 - 6x_2x_3 - 2x_1x_3$。$q_2(x)$ 是否正定？（5 分）
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 把二次型写成 $q_1(x) = x^\top Q x$，其中 $Q$ 取对称矩阵（交叉项系数各取一半）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle q_1(x) = \begin{bmatrix}-x_1+x_2-x_3 & x_1-3x_2-\tfrac{1}{2}x_3 & -x_1-\tfrac{1}{2}x_2-11x_3\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q = \begin{bmatrix}-1&1&-1\\1&-3&-\tfrac{1}{2}\\-1&-\tfrac{1}{2}&-11\end{bmatrix}$}\end{center}
+
+计算顺序主子式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Delta_1 = -1 < 0,\qquad \Delta_2 = \begin{vmatrix}-1&1\\1&-3\end{vmatrix} = 2 > 0,\qquad \Delta_3 = \begin{vmatrix}-1&1&-1\\1&-3&-\tfrac{1}{2}\\-1&-\tfrac{1}{2}&-11\end{vmatrix} = -\frac{71}{4} < 0$}\end{center}
+
+奇数阶主子式为负、偶数阶主子式为正，故 $q_1(x)$ 是负定的。
+
+(2) 同样地（交叉项系数各取一半）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle q_2(x) = \begin{bmatrix}x_1-x_2-x_3 & -x_1+4x_2-3x_3 & -x_1-3x_2+x_3\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q = \begin{bmatrix}1&-1&-1\\-1&4&-3\\-1&-3&1\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Delta_1 = 1 > 0,\qquad \Delta_2 = \begin{vmatrix}1&-1\\-1&4\end{vmatrix} = 3 > 0,\qquad \Delta_3 = \begin{vmatrix}1&-1&-1\\-1&4&-3\\-1&-3&1\end{vmatrix} = -16 < 0$}\end{center}
+
+因此 $q_2(x)$ 不是正定的：$\Delta_3 < 0$ 说明 $Q$ 的特征值异号（迹为 $6 > 0$、行列式为 $-16 < 0$，即两个正特征值与一个负特征值），该二次型是不定的。
+\end{hwsolution}

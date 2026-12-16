@@ -1,0 +1,435 @@
+[[第 1 页]]
+
+Lecture 6: Numerical IK using Inverse Jacobian
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 IK - Numerical Solution
+2 Jacobian Matrix
+3 Inverse Jacobian
+
+[[第 3 页]]
+
+Analytical versus Numerical
+Analytical Solutions: mathematically solving IK into a
+closed-form expression through symbolic manipulations.
+Pros:
+• Computes all IK solutions, and determines whether no
+solution exists.
+• Once the solutions are derived, solutions are very fast to
+compute.
+• No need to define solution parameters or initial guesses.
+
+[[第 4 页]]
+
+Analytical versus Numerical
+Analytical Solutions: mathematically solving IK into a
+closed-form expression through symbolic manipulations.
+Pros:
+• Computes all IK solutions, and determines whether no
+solution exists.
+• Once the solutions are derived, solutions are very fast to
+compute.
+• No need to define solution parameters or initial guesses.
+Cons:
+• Often tedious or difficult to derive.
+• Must be derived independently for robots with different
+kinematic structures.
+
+[[第 5 页]]
+
+Numerical Solution
+Numerical Solutions: general techniques that can accommodate
+arbitrary robot structures with an optimization nature.
+
+[[第 6 页]]
+
+Numerical Solution
+Numerical Solutions: general techniques that can accommodate
+arbitrary robot structures with an optimization nature.
+Numerical solutions share an iterative structure.
+1 Let f (q) denote the task space error instead of coordiantes;
+2 Given a seed configuration q0 ;
+3 Iteratively improve it to obtain a sequence q1 , q2 ,
+with decresing error values ||f (qi )||.
+4 Terminate the iteration when:
+• the error decreases below a set threshold;
+• or when iterations exceeds a set iteration limit
+
+[[第 7 页]]
+
+General Numerical Methods for Solving IK
+• PseudoInverse Method
+• Transpose Jacobian
+• Cyclic Coordinate Descent
+• Damped Least Squares Method
+• Conjugate Gradient Method
+• Neural Network-based Method
+• ...
+
+[[第 8 页]]
+
+Example of A Numerical Solution to IK
+www.youtube.com/watch?v=BHzn52bcKIo . . .
+
+[[第 9 页]]
+
+1 IK - Numerical Solution
+2 Jacobian Matrix
+3 Inverse Jacobian
+
+[[第 10 页]]
+
+Jacobian
+The famous Jacobian Matrix, or ‘Jacobian’ for short in robotics!
+What is it?
+• A matrix derivative of the kinematics.
+• The matrix that takes the partial derivative of each
+component of the end effector position vector with respect
+to each joint.
+Why is it important?
+• Relates joint velocities to world-frame velocities
+• Also relates joint torques to world-frame forces/moment
+• Useful in inverse kinematics optimization
+
+[[第 11 页]]
+
+Jacobian Matrix in Math
+Suppose we have six functions, each of which is a function of six
+independent variables:
+y1 = f1 (x1 , x2 , x3 , x4 , x5 , x6 )
+y2 = f2 (x1 , x2 , x3 , x4 , x5 , x6 )
+y6 = f6 (x1 , x2 , x3 , x4 , x5 , x6 )
+Gather into vector notation:
+Y = F (X )
+
+[[第 12 页]]
+
+Jacobian Matrix in Math - Cont’d
+If we wish to calculate the differentials of yi as a function of
+differentials of xj , using the chain rule gives:
+∂f1 ∂f1 ∂f1
+δy1 = δx1 + δx2 + · · · + δx6
+∂x1 ∂x2 ∂x6
+∂f2 ∂f2 ∂f2
+δy2 = δx1 + δx2 + · · · + δx6
+∂x1 ∂x2 ∂x6
+∂f6 ∂f6 ∂f6
+δy6 = δx1 + δx2 + · · · + δx6
+∂x1 ∂x2 ∂x6
+Again gathering into vector notation:
+∂F
+δY = δX
+∂X
+
+[[第 13 页]]
+
+Jacobian Matrix in Math - Cont’d
+Definition
+The matrix of partial derivatives is also called Jacobian Matrix.
+∂F
+δY = δX
+∂X
+=⇒ δY = J (X )δX
+Remark
+• By dividing both sides by the differential time element,
+Jacobian maps velocities in X to those in Y :
+Ẏ = J (X )Ẋ
+• Jacobians are time-varying linear transformations. . . .
+
+[[第 14 页]]
+
+Jacobian in Robotics
+In robotics, Jacobians are generally used to relate joint
+velocities (q̇) to Cartesian velociteis of the end-effector (v):
+v = J (q)q̇
+Remark
+• J is only an instantaneous mapping - at the next time
+instance, the Jacobian changes slightly.
+• J may be either a square or non-square matrix.
+
+[[第 15 页]]
+
+Example in Robotics: Planar 2-Link Arm
+Forward Kinematics:
+x = L1 cos θ1 + L2 cos (θ1 + θ2 )
+y = L1 sin θ1 + L2 sin (θ1 + θ2 )
+Differential equations:
+dx = (−L1 sin θ1 − L2 sin(θ1 + θ2 ))dθ1 − L2 sin(θ1 + θ2 )dθ2
+dy = (L1 cos θ1 + L2 cos(θ1 + θ2 ))dθ1 + L2 cos(θ1 + θ2 )dθ2
+Rewritting into matrix form:
+    
+dx −L1 sin θ1 − L2 sin (θ1 + θ2 ) −L2 sin (θ1 + θ2 ) dθ1
+=
+dy L1 cos θ1 + L2 cos (θ1 + θ2 ) L2 cos (θ1 + θ2 ) dθ2
+
+[[第 16 页]]
+
+Example in Robotics: Planar 2-Link Arm Cond’d
+Finally, we have:
+∆r = J ∆q
+where  
+dx
+• ∆r: change in end-effector position, ∆r =
+dy
+ 
+∂x ∂x
+• J : Jacobian, J =   ∂θ ∂θ2 
+∂y  =
+1
+∂y
+ ∂θ1 ∂θ2 
+−L1 sin θ1 − L2 sin (θ1 + θ2 ) −L2 sin (θ1 + θ2 )
+L1 cos θ1 + L2 cos (θ1 + θ2 ) L2 cos (θ1 + θ2 )
+ 
+dθ1
+• ∆q: change in joint variable, ∆q =
+dθ2
+
+[[第 17 页]]
+
+Example in Robotics: Planar 3-Link Arm
+Forward Kinematics:
+x = L1 cos θ1 + L2 cos (θ1 + θ2 ) + L3 cos (θ1 + θ2 + θ3 )
+y = L1 sin θ1 + L2 sin (θ1 + θ2 ) + L3 sin (θ1 + θ2 + θ3 )
+
+[[第 18 页]]
+
+Example in Robotics: Planar 3-Link Arm Cont’d
+Forward Kinematics:
+x = L1 cos θ1 + L2 cos (θ1 + θ2 ) + L3 cos (θ1 + θ2 + θ3 )
+y = L1 sin θ1 + L2 sin (θ1 + θ2 ) + L3 sin (θ1 + θ2 + θ3 )
+Jacobian:
+ 
+∂x ∂x ∂x
+ ∂θ2 ∂θ3 
+J =  ∂θ
+∂y
+1
+∂y ∂y 
+∂θ1 ∂θ2 ∂θ3
+ 
+−L1 s1 − L2 s12 − L3 s123 −L2 s12 − L3 s123 −L3 s123
+=
+L1 c1 + L2 c12 + L3 c123 L2 c12 + L3 c123 L3 c123
+PS: check the dimensions of Jacobian.
+
+[[第 19 页]]
+
+Jacobian in Robotics - Cont’d
+In robotics, Jacobians are generally used to relate joint
+velocities (q̇) to Cartesian velociteis of the end-effector (v):
+Dividing dt on boths sides of ∆r = J ∆q gives:
+v = J (q)q̇
+Example
+For the general case of a 6-joint robot:
+
+[[第 20 页]]
+
+Jacobian in Robotics - Cont’d
+In robotics, Jacobians are generally used to relate joint
+velocities (q̇) to Cartesian velociteis of the end-effector (v):
+Dividing dt on boths sides of ∆r = J ∆q gives:
+v = J (q)q̇
+Example
+For the general case of a 6-joint robot:
+• q is 6 × 1 (no doubtly);
+• v is 6 × 1, including a 3 × 1 linear velocity vector and a
+3 × 1 rotational velocity vector;
+• The Jacobian J is 6 × 6.
+
+[[第 21 页]]
+
+Dimensions of Jacobian
+Taking the three-dimension case (x-y-z) as an example:
+Remark
+• Jacobian: 3 × n
+• Row: each coordinate, 3 coordinates here
+• Column: each joint, n: number of joints . . .
+
+[[第 22 页]]
+
+Dimensions of Jacobian - Cont’d
+Taking the three-dimension case (x-y-z) as an example:
+Remark
+What about six-dimension (x − y − z − α − β − γ) case?
+• Jacobian: 6 × n
+• Row: each coordinate, 6 coordinates here
+• Column: each joint, n: number of joints
+
+[[第 23 页]]
+
+Dimensions of Jacobian - Cont’d
+Jacobian is also often represented in columns:
+ 
+J = J1 J2 · · · Jn
+where
+ 
+∂Px /∂qi
+ ∂Py /∂qi 
+ 
+ ∂Pz /∂qi 
+Ji =  
+ ∂Ox /∂qi 
+ 
+ ∂Oy /∂qi 
+∂Oz /∂qi
+P: position
+O: orientation
+
+[[第 24 页]]
+
+Geometrical Intuition of Jacobian
+The nature of Jacobian is linear approximation!
+
+[[第 25 页]]
+
+Computation of Jacobian
+Computing each joint Ji (column of Jcaobian)
+For Revolute Joint For Prismatic Joint
+" #  
+[ωi × ri ]T [axisi ]T
+Ji =  
+[ωi ]T Ji = 
+0 
+ 0 
+0
+ωi : unit vector of the rotation axis .
+
+[[第 26 页]]
+
+Recall Cross Product
+Remark
+The result of cross product of two vectors is a vector:
+• length: |a × b| = |a||b| sin θ
+• direction: right hand rule, rotating four fingers from a to b,
+resulting in thumb direction . . .
+
+[[第 27 页]]
+
+Recall Cross Product - Cont’d
+In numerical compution:
+      
+a1 b1 0 −a3 a2 b1
+a × b =  a2  ×  b2  = [a]× b =  a3 0 −a1   b2 
+a3 b3 −a2 a1 0 b3
+ 
+a2 b3 − a3 b2
+=  a3 b1 − a1 b3 
+a1 b2 − a2 b1
+a × b = (a1 b2 − a2 b1 ) ⃗k + (a2 b3 − a3 b2 ) ⃗i + (a3 b1 − a1 b3 ) ⃗j
+a2 a3 ⃗ a1 a3 ⃗ a1 a2 ⃗
+= i− j+ k
+b2 b3 b1 b3 b1 b2
+⃗i ⃗j ⃗k
+= a1 a2 a3
+b1 b2 b3 . . .
+
+[[第 28 页]]
+
+Recall Cross Product - Cont’d
+Properties
+• a × (b + c) = a × b + a × c
+• a × kc = k(a × c)
+• a × b = −b × a
+• a × b = 0 ⇐⇒ a and b are parallel
+For orthonormal bases ⃗i, ⃗j, ⃗k:
+⃗i × ⃗i = ⃗j × ⃗j = ⃗k × ⃗k = 0
+⃗i × ⃗j = ⃗k ⃗j × ⃗i = −⃗k
+⃗j × ⃗k = ⃗i ⃗k × ⃗j = −⃗i
+⃗k × ⃗i = ⃗j ⃗i × ⃗k = −⃗j
+
+[[第 29 页]]
+
+Example of Jacobian Computaion
+
+[[第 30 页]]
+
+1 IK - Numerical Solution
+2 Jacobian Matrix
+3 Inverse Jacobian
+
+[[第 31 页]]
+
+Inverse Jacobian
+From Jacobian we have
+∆r = J ∆q
+Then inverse kinematics can be solved by
+∆q = J −1 ∆r
+
+[[第 32 页]]
+
+Inverse Jacobian
+From Jacobian we have
+∆r = J ∆q
+Then inverse kinematics can be solved by
+∆q = J −1 ∆r
+However, is J invertible?
+
+[[第 33 页]]
+
+The Moore-Penrose Pseudoinverse 伪逆
+Theorem
+Let A ∈ Rm×n . Then G = A+ is a pseudoinverse of A if and
+only if
+1 AGA = A
+2 GAG = G
+3 (AG)T = AG
+4 (GA)T = GA
+Furthermore, A+ always exists and is unique.
+
+[[第 34 页]]
+
+Examples of Pseudoinverse
+• For any scalar α,
+(
+α−1 if α ̸= 0
+α+ =
+0 if α = 0
+• If A has linearly independent columns (A is left invertible):
+ −1
+A + = AT A AT
+• If A has linearly independent rows (A is right invertible):
+ −1
+A+ = AT AAT
+
+[[第 35 页]]
+
+Pseudoinverse of Jacobian
+Suppose our J is an m × n matrix and of full rank, then J + can
+be computed as:
+  T −1
+ T
+J JJ m<n
++
+J = J −1 m=n
+
+ T −1 T
+J J J m>n
+Remark
+• Pseudoinverse is defined for every matrix, meaning every
+Jacobian has its pseudoinverse.
+• The above formula can only be used when J has full ranks.
+
+[[第 36 页]]
+
+Pseudoinverse From SVD
+The SVD decom of Jacobian is
+J = UDV T
+or in the form
+X
+m X
+r
+J = σ i u i vT
+i = σi ui vT
+i
+i=1 i=1
+The pseudoinverse of J is then:
+J + = VD + U T
+or in the form of rank-one approximation:
+X
+r
+J+ = σi−1 vi uT
+i
+i=1

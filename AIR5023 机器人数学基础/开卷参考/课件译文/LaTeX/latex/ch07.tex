@@ -1,0 +1,812 @@
+\chapter{机器人动力学}
+
+
+\section{动力学基础（上）}
+
+\slabpage{1}\subsection*{第 7 讲：动力学（Lecture 7: Dynamics）}
+
+Xiaoqiang JI
+
+\slabpage{2}1 机器人动力学（Robot Dynamics）
+
+2 刚体动力学（Dynamics of Rigid Bodies）
+
+\slabpage{3}\subsection*{运动学与动力学（Kinematics and Dynamics）}
+
+\textbf{定义}
+
+运动学（Kinematics）：力学中研究物体运动的分支，不涉及引起该运动的力。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 即"运动的几何"，用各连杆（link）的刚体变换来描述
+  \item 例如：末端执行器（end-effector，例如夹爪）相对机械臂（manipulator）的基座位于何处？末端指针指向哪个方向？
+\end{itemize}
+
+\textbf{定义}
+
+动力学（Dynamics）：力学中研究物体在力的作用下的运动的分支。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 动力学运动方程（equation of motion）给出作用在机器人机构上的驱动力与接触力，同由此产生的加速度与运动轨迹之间的关系。
+\end{itemize}
+
+\slabpage{4}\subsection*{在力域中重新审视雅可比矩阵（Revisiting Jacobian in the Force Domain）}
+
+虚功原理（principle of virtual work）：
+
+笛卡尔空间中做的功 = 关节空间中做的功
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F \cdot \delta\chi = \tau \cdot \delta q$}\end{center}
+
+其中，
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $F$ 是作用在末端执行器上的 $6 \times 1$ 力—力矩向量
+  \item $\delta\chi$ 是末端执行器的 $6 \times 1$ 无穷小笛卡尔位移
+  \item $\tau$ 是关节处力矩构成的 $6 \times 1$ 向量
+  \item $\delta q$ 是无穷小关节位移构成的 $6 \times 1$ 向量
+\end{itemize}
+
+\slabpage{5}\subsection*{重新审视雅可比矩阵（续）（Revisiting Jacobian - Cont'd）}
+
+把点积改写为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F^T \delta\chi = \tau^T \delta q$}\end{center}
+
+回顾雅可比矩阵（Jacobian）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \delta\chi = J\,\delta q$}\end{center}
+
+于是，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F^T J\,\delta\theta = \tau^T \delta q$}\end{center}
+
+该式必须对任意的 $\delta q$ 都成立，因此：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F^T J = \tau^T$}\end{center}
+
+对两边取转置，得到：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = J^T F$}\end{center}
+
+\slabpage{6}\subsection*{重新审视雅可比矩阵（续）（Revisiting Jacobian - Cont'd）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = J^T F$}\end{center}
+
+\textbf{Remark（注记）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 雅可比矩阵的转置把作用在手部的笛卡尔力映射为等价的关节力矩。
+  \item 使我们能够在不计算任何逆运动学函数的情况下，把一个笛卡尔量转换为关节空间量。
+  \item 延伸阅读：可查阅"转置雅可比矩阵作为逆运动学问题之解"的相关内容。
+\end{itemize}
+
+\slabpage{7}\subsection*{动力学中要解决的问题（Problems to Solve in Dynamics）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 计算在一组关节力矩或外力的作用下机器人将如何运动。
+  \item 给定力矩向量或力向量，计算机械臂由此产生的运动；
+  \item 与正运动学（forward kinematics）类似；
+  \item 对机器人仿真（simulation）有用。
+  \item 计算为使机器人到达期望的/给定的轨迹（trajectory）点所需的关节力矩或外力。
+  \item 与逆运动学（inverse kinematics）类似；
+  \item 对机器人控制（control）有用。
+\end{itemize}
+
+\slabpage{8}\subsection*{动力学不只涉及机械臂（Dynamics Involves more than Manipulators）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 空间机器人（玉兔）
+  \item 移动机器人（ASCENTO）
+  \item 飞行机器人（canfly）
+  \item 微型机器人（helical）
+\end{itemize}
+
+（图：本页为四幅机器人照片，分别展示空间机器人"玉兔"、移动机器人"ASCENTO"、飞行机器人"canfly"与螺旋式微型机器人"helical"，用来说明动力学建模的对象并不限于机械臂。）
+
+\slabpage{9}\subsection*{数学工具（Mathematical Tools）}
+
+建立动力学模型的数学工具（Mathematical Tools for Dynamics Formulation）：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 牛顿—欧拉方程（Newton-Euler equations）
+  \item 牛顿方程（平动）
+  \item 欧拉方程（转动）
+  \item 拉格朗日方程（Lagrangian equations）
+  \item 从能量的角度建立动力学模型
+\end{itemize}
+
+两种工具都会给出相同的结果（即动力学方程）。
+
+\slabpage{10}1 机器人动力学（Robot Dynamics）
+
+2 刚体动力学（Dynamics of Rigid Bodies）
+
+\slabpage{11}\subsection*{描述运动——位置向量的微分（Describing Motion - Differentiation of Position Vectors）}
+
+向量 $Q$ 相对坐标系（frame）$\{B\}$ 的导数：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^B V_Q = {}^B\dot{Q} = \lim_{\Delta t \to 0} \frac{{}^B Q(t + \Delta t) - {}^B Q(t)}{\Delta t}$}\end{center}
+
+必须明确指出是在哪个坐标系中对向量求导。
+
+当用坐标系 $\{A\}$ 来表述时：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = \frac{{}^A d}{dt}\left({}^B Q\right)$}\end{center}
+
+为简便起见，我们通常直接写成并使用右侧的记号：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A R_B\,{}^B V_Q$}\end{center}
+
+\slabpage{12}\subsection*{仅有线速度的情形（Linear Velocity Alone）}
+
+坐标系 $\{B\}$ 相对坐标系 $\{A\}$ 以速度 ${}^A V_{BORG}$ 平动。
+
+假设姿态 ${}^A R_B$ 不随时间变化，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A V_{BORG} + {}^A R_B\,{}^B V_Q$}\end{center}
+
+\slabpage{13}\subsection*{描述运动——仅有角速度向量的情形（Describing Motion - Angular Velocity Vector Alone）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 角速度向量（angular velocity vector）$\Omega$ 是一个向量。
+  \item ${}^A\Omega_B$ 的方向表示 $\{B\}$ 相对 $\{A\}$ 的瞬时转轴；
+  \item ${}^A\Omega_B$ 的大小表示转动的速率。
+\end{itemize}
+
+坐标系 $\{B\}$ 相对坐标系 $\{A\}$ 以角速度 ${}^A\Omega_B$ 转动。
+
+\slabpage{14}\subsection*{转动速度（Rotation Velocity）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 只考虑转动：固定在坐标系 $\{B\}$ 中的向量 ${}^B Q$，相对坐标系 $\{A\}$ 以角速度 ${}^A\Omega_B$ 转动。
+  \item 在坐标系 $\{B\}$ 内观察，${}^B V_Q = 0$。
+  \item 从 $\{A\}$ 观察时，向量随时间如何变化？换句话说，${}^A V_Q$ 是什么？
+\end{itemize}
+
+\slabpage{15}\subsection*{从坐标系 \{A\} 观察的转动速度（Rotation Velocity Viewed from Frame \{A\}）}
+
+（图：本页为示意图，画出固定于坐标系 \{B\} 的向量随 \{B\} 相对 \{A\} 转动的情形，说明从 \{A\} 观察时该向量的时间变化率与角速度、位置向量之间的叉积关系。）
+
+\slabpage{16}\subsection*{转动速度（续）（Rotation Velocity - Cont'd）}
+
+从坐标系 $\{A\}$ 观察：
+
+1. ${}^A Q$ 的微分变化必须同时垂直于 ${}^A\Omega_B$ 和 ${}^A Q$。
+
+2. 该微分变化的量值为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle |\Delta Q| = \left(|{}^A Q|\sin\theta\right)\left(|{}^A\Omega_B|\Delta t\right)$}\end{center}
+
+因此，我们得到叉积形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A\Omega_B \times {}^A Q$}\end{center}
+
+\slabpage{17}\subsection*{转动速度（续）——一般情形（Rotation Velocity - Cont'd General Case）}
+
+现在考虑更一般的情形：向量 $Q$ 相对坐标系 $\{B\}$ 也在变化，不再是固定的，于是还要再加一项：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A{}_B V_Q + {}^A\Omega_B \times {}^A Q$}\end{center}
+
+把它改写为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A R_B\,{}^B V_Q + {}^A\Omega_B \times {}^A R_B\,{}^B Q$}\end{center}
+
+再进一步考虑更一般的情形：原点之间也在平动（不重合）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A V_{BORG} + {}^A R_B\,{}^B V_Q + {}^A\Omega_B \times {}^A R_B\,{}^B Q$}\end{center}
+
+↑ 这是从静止坐标系观察运动坐标系中向量之导数的最终结果……
+
+\slabpage{18}\subsection*{对角速度的另一种理解（Another Understanding of Angular Velocity）}
+
+我们的旋转矩阵（rotation matrix）$R$ 是正交矩阵（orthogonal matrix），因此：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R R^T = I_{3 \times 3}$}\end{center}
+
+求导得到：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{R}R^T + R\dot{R}^T = 0_{3 \times 3}$}\end{center}
+
+它也可以写成：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{R}R^T + \left(\dot{R}R^T\right)^T = 0_{3 \times 3}$}\end{center}
+
+定义
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S = \dot{R}R^T$}\end{center}
+
+则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S + S^T = 0_{3 \times 3}$}\end{center}
+
+$S$ 是一个反对称矩阵（skew-symmetric matrix），并且 $S = \dot{R}R^{-1}$。
+
+\slabpage{19}\subsection*{对角速度的另一种理解（续）（Another Understanding of Angular Velocity - Cont'd）}
+
+现在考虑一个固定在坐标系 $\{B\}$ 中的向量 ${}^B P$，它在坐标系 $\{A\}$ 中的描述是：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A P = {}^A R_B\,{}^B P$}\end{center}
+
+如果坐标系 $\{B\}$ 在转动（即导数 ${}^A\dot{R}_B$ 非零），那么即使 ${}^B P$ 是常量，${}^A P$ 也会变化；也就是说
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{P} = {}^A\dot{R}_B\,{}^B P$}\end{center}
+
+或者用速度的记号写成：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_P = {}^A\dot{R}_B\,{}^B P$}\end{center}
+
+\slabpage{20}\subsection*{对角速度的另一种理解（续）（Another Understanding of Angular Velocity - Cont'd）}
+
+把 ${}^B P$ 代入，改写 ${}^A V_P = {}^A\dot{R}_B\,{}^B P$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_P = {}^A\dot{R}_B\,{}^A R_B^{-1}\,{}^A P$}\end{center}
+
+最终得到：${}^A V_P = {}^A S_B\,{}^A P$
+
+这个反对称矩阵 $S$ 称为角速度矩阵（angular velocity matrix）。
+
+\slabpage{21}\subsection*{对角速度的另一种理解（续）（Another Understanding of Angular Velocity - Cont'd）}
+
+如果我们把反对称矩阵 $S$ 中的元素取作
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S = \begin{bmatrix} 0 & -\Omega_x & \Omega_y \\ \Omega_x & 0 & -\Omega_x \\ -\Omega_y & \Omega_x & 0 \end{bmatrix}$}\end{center}
+
+并定义 $3 \times 1$ 列向量
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Omega = \begin{bmatrix} \Omega_x \\ \Omega_y \\ \Omega_z \end{bmatrix}$}\end{center}
+
+那么显然，对任意向量 $P$，都有：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S P = \Omega \times P$}\end{center}
+
+最后，就回到了第 16 页上的叉积形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_P = {}^A\Omega_B \times {}^A P \ldots$}\end{center}
+
+\slabpage{22}\subsection*{从速度到加速度（From Velocity to Acceleration）}
+
+在任意瞬时，线速度向量与角速度向量都有导数，它们分别称为线加速度（linear acceleration）${}^B\dot{V}_Q$ 与角加速度（angular acceleration）${}^A\dot{\Omega}_B$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^B\dot{V}_Q = \frac{{}^B d}{dt}\left({}^B V_Q\right) = \lim_{\Delta t \to 0} \frac{{}^B V_Q(t + \Delta t) - {}^B V_Q(t)}{\Delta t}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{\Omega}_B = \frac{{}^A d}{dt}\left({}^A\Omega_B\right) = \lim_{\Delta t \to 0} \frac{{}^A\Omega_B(t + \Delta t) - {}^A\Omega_B(t)}{\Delta t}$}\end{center}
+
+\slabpage{23}\subsection*{线加速度（Linear Acceleration）}
+
+先考虑原点重合的情形：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = {}^A R_B\,{}^B V_Q + {}^A\Omega_B \times {}^A R_B\,{}^B Q$}\end{center}
+
+求导得到，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{V}_Q = \frac{d}{dt}\left({}^A R_B\,{}^B V_Q\right) + {}^A\dot{\Omega}_B \times {}^A R_B\,{}^B Q + {}^A\Omega_B \times \frac{d}{dt}\left({}^A R_B\,{}^B Q\right)$}\end{center}
+
+因为原点重合，我们可以把第一个式子改写为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A V_Q = \frac{d}{dt}\left({}^A Q\right) = \frac{d}{dt}\left({}^A R_B\,{}^B Q\right) = {}^A R_B\,{}^B V_Q + {}^A\Omega_B \times {}^A R_B\,{}^B Q$}\end{center}
+
+\slabpage{24}\subsection*{线加速度（续）（Linear Acceleration - Cont'd）}
+
+把它代入上面的求导式中，得到：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{V}_Q = {}^A R_B\,{}^B\dot{V}_Q + 2\,{}^A\Omega_B \times {}^A R_B\,{}^B V_Q + {}^A\dot{\Omega}_B \times {}^A R_B\,{}^B Q + {}^A\Omega_B \times \left({}^A\Omega_B \times {}^A R_B\,{}^B Q\right)$}\end{center}
+
+一般形式：推广到原点不重合的情形，我们再增加一项，最终得到坐标系 $\{B\}$ 原点的线加速度：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{V}_Q = {}^A\dot{V}_{BORG} + {}^A R_B\,{}^B\dot{V}_Q + 2\,{}^A\Omega_B \times {}^A R_B\,{}^B V_Q + {}^A\dot{\Omega}_B \times {}^A R_B\,{}^B Q + {}^A\Omega_B \times \left({}^A\Omega_B \times {}^A R_B\,{}^B Q\right)$}\end{center}
+
+\slabpage{25}\subsection*{线加速度（续）（Linear Acceleration - Cont'd）}
+
+一个特殊情况是 ${}^B Q$ 保持不变，即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^B V_Q = {}^B\dot{V}_Q = 0$}\end{center}
+
+最终形式简化为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{V}_Q = {}^A\dot{V}_{BORG} + {}^A\Omega_B \times \left({}^A\Omega_B \times {}^A R_B\,{}^B Q\right) + {}^A\dot{\Omega}_B \times {}^A R_B\,{}^B Q$}\end{center}
+
+\textbf{Remark（注记）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 简化形式用于计算具有转动关节（revolute joint）的机械臂的线加速度。
+  \item 当还存在移动关节（prismatic joint）时，则要使用一般形式。
+\end{itemize}
+
+\slabpage{26}\subsection*{角加速度（Angular Acceleration）}
+
+考虑这样的情形：$\{B\}$ 相对 $\{A\}$ 以 ${}^A\Omega_B$ 转动，同时 $\{C\}$ 相对 $\{B\}$ 以 ${}^B\Omega_C$ 转动。
+
+为计算 ${}^A\Omega_C$，我们在坐标系 $\{A\}$ 中把向量相加：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\Omega_C = {}^A\Omega_B + {}^A R_B\,{}^B\Omega_C$}\end{center}
+
+求导得到：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{\Omega}_C = {}^A\dot{\Omega}_B + \frac{d}{dt}\left({}^A R_B\,{}^B\Omega_C\right)$}\end{center}
+
+最终形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A\dot{\Omega}_C = {}^A\dot{\Omega}_B + {}^A R_B\,{}^B\dot{\Omega}_C + {}^A\Omega_B \times {}^A R_B\,{}^B\Omega_C$}\end{center}
+
+\section{牛顿-欧拉法与拉格朗日法（下）}
+
+\slabpage{1}\subsection*{第 7 讲：动力学——牛顿-欧拉法与拉格朗日法（Lecture 7: Dynamics Newton-Euler and Lagrangian）}
+
+Xiaoqiang JI
+
+\slabpage{2}\subsection*{数学工具（Mathematical Tools）}
+
+建立动力学模型的数学工具（Mathematical Tools for Dynamics Formulation）：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 牛顿-欧拉方程（Newton-Euler equations）
+  \item 牛顿方程（Newton equations，平动）
+  \item 欧拉方程（Euler equations，转动）
+  \item 拉格朗日方程（Lagrangian equations）
+  \item 从能量的角度建立动力学模型
+\end{itemize}
+
+两种工具都会给出相同的结果（即动力学方程）。
+
+\slabpage{3}\subsection*{一页总结（One-Page Summary）}
+
+\textbf{牛顿-欧拉方法}，基于刚体动力学（rigid body dynamics）的原理
+
+1 牛顿方程
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F = m\dot{v}_c$}\end{center}
+
+2 欧拉方程
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = {}^C I\dot{\omega} + \omega \times {}^C I\omega$}\end{center}
+
+\textbf{拉格朗日方法}，基于能量
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}}\right) - \frac{\partial L}{\partial q} = \tau$}\end{center}
+
+其中 $L$ 是拉格朗日函数（动能 − 势能）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(q,\dot{q}) = E_k(q,\dot{q}) - E_p(q)$}\end{center}
+
+\slabpage{4}1 质量分布（Mass Distribution）
+
+2 牛顿-欧拉（Newton-Euler）
+
+3 拉格朗日（Lagrangian）
+
+\slabpage{5}\subsection*{从线量到角量（From Linear to Angular）}
+
+线量（Linear）与角量（Angular）的对应关系：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 惯量（Inertia）：线量——质量（mass）$m$；角量——惯性张量（inertia tensor）$I$
+  \item 速度（Velocity）：线量——线速度（linear velocity）$v$；角量——角速度（angular velocity）$\omega$
+  \item 加速度（Acceleration）：线量——线加速度 $a$；角量——角加速度 $\alpha$
+  \item 动量（Momentum）：线量——$mv$；角量——$I\omega$
+  \item 驱动（Driving）：线量——外力，即力（force）$F$；角量——力矩（torque）$\tau$
+  \item 方程（Equation）：线量——$F = ma$；角量——$\tau = I\alpha + \omega \times I\omega$
+\end{itemize}
+
+\slabpage{6}\subsection*{质量与转动惯量（Mass and Moment of Inertia）}
+
+从质量（mass）$m$ 到转动惯量（moment of inertia）$J$：
+
+对单个质点（particle）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J = mr^2$}\end{center}
+
+其中 $r$ 是到转轴（axis of rotation）的距离。
+
+\textbf{Remark（注记）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 质量：标量（scalar）。
+  \item 转动惯量：标量。
+\end{itemize}
+
+\slabpage{7}\subsection*{转动惯量（续）（Moment of Inertia - Cont'd）}
+
+对于由多个质点组成的物体：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J = \sum_i m_i r_i^2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J_a = mR^2 + mR^2 = 2mR^2 \qquad J_b = m(0)^2 + m(2R)^2 = 4mR^2$}\end{center}
+
+\slabpage{8}\subsection*{转动惯量（续）（Moment of Inertia - Cont'd）}
+
+用一小块无穷小质量（infinitesimally small piece of mass）来计算它对总转动惯量的贡献：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J = \int r^2\, dm$}\end{center}
+
+\slabpage{9}\subsection*{惯性张量（Inertia Tensor）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 转动惯量：绕一根轴转动；
+  \item 惯性张量：绕一个点转动。
+  \item 物体的惯性张量描述该物体在三维空间中的质量分布（mass distribution）。
+  \item 坐标系 $\{A\}$ 固连（attached）在该刚体上。
+  \item 向量 ${}^A P$ 定位微分体积元（differential volume element）$dv$。
+\end{itemize}
+
+\slabpage{10}\subsection*{惯性张量（续）（Inertia Tensor - Cont'd）}
+
+相对于坐标系 $\{A\}$ 的惯性张量，写成 $3 \times 3$ 矩阵形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A I = \begin{bmatrix} I_{xx} & -I_{xy} & -I_{xz} \\ -I_{xy} & I_{yy} & -I_{yz} \\ -I_{xz} & -I_{yz} & I_{zz} \end{bmatrix}$}\end{center}
+
+其中各标量元素由下式给出：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle I_{xx} = \iiint_V \left(y^2 + z^2\right)\rho\, dv \qquad I_{xy} = \iiint_V xy\rho\, dv$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle I_{yy} = \iiint_V \left(x^2 + z^2\right)\rho\, dv \qquad I_{xz} = \iiint_V xz\rho\, dv$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle I_{zz} = \iiint_V \left(x^2 + y^2\right)\rho\, dv \qquad I_{yz} = \iiint_V yz\rho\, dv$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 转动惯量（moments of inertia）
+  \item 惯性积（products of inertia）
+\end{itemize}
+
+\slabpage{11}\subsection*{惯性张量：示例（Inertia Tensor: Example）}
+
+求密度（density）均匀为 $\rho$ 的长方体（rectangular body）相对于坐标系 $\{A\}$ 的惯性张量。
+
+（图：一个长方体与坐标系 $\{A\}$ 的示意图，图中标出三个方向的尺寸。）
+
+\slabpage{12}\subsection*{惯性张量：示例（续）（Inertia Tensor: Example Cont'd）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{aligned} I_{xx} &= \int_0^h\int_0^l\int_0^w \left(y^2 + z^2\right)\rho\, dx\, dy\, dz \\ &= \int_0^h\int_0^l \left(y^2 + z^2\right) w\rho\, dy\, dz \\ &= \int_0^h \left(\frac{l^3}{3} + z^2 l\right) w\rho\, dz \\ &= \left(\frac{h l^3 w}{3} + \frac{h^3 l w}{3}\right)\rho \\ &= \frac{m}{3}\left(l^2 + h^2\right) \end{aligned}$}\end{center}
+
+其中 $m = \rho l w h$ 是总质量。类似地，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle I_{yy} = \frac{m}{3}\left(w^2 + h^2\right)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle I_{zz} = \frac{m}{3}\left(l^2 + w^2\right)$}\end{center}
+
+\slabpage{13}\subsection*{惯性张量：示例（续）（Inertia Tensor: Example Cont'd）}
+
+对惯性积：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{aligned} I_{xy} &= \int_0^h\int_0^l\int_0^w xy\rho\, dx\, dy\, dz \\ &= \int_0^h\int_0^l \frac{w^2}{2} y\rho\, dy\, dz \\ &= \int_0^h \frac{w^2 l^2}{4}\rho\, dz \\ &= \frac{m}{4} wl \end{aligned}$}\end{center}
+
+类似地，我们得到 $I_{xz} = \frac{m}{4}hw$ 与 $I_{yz} = \frac{m}{4}hl$。因此，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^A I = \begin{bmatrix} \frac{m}{3}\left(l^2 + h^2\right) & -\frac{m}{4}wl & -\frac{m}{4}hw \\ -\frac{m}{4}wl & \frac{m}{3}\left(w^2 + h^2\right) & -\frac{m}{4}hl \\ -\frac{m}{4}hw & -\frac{m}{4}hl & \frac{m}{3}\left(l^2 + w^2\right) \end{bmatrix}$}\end{center}
+
+\slabpage{14}\subsection*{惯性张量：示例（续）（Inertia Tensor: Example Cont'd）}
+
+惯性张量是参考坐标系（reference frame）的位置与姿态的函数。
+
+如果把 ${}^A I$ 改在另一个坐标系中描述，例如原点位于物体质心（center of mass）的坐标系，那么就很容易求出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^C I_{zz} = \frac{m}{12}\left(w^2 + l^2\right)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^C I_{xy} = 0$}\end{center}
+
+其他元素由对称性（symmetry）得到。写在质心处坐标系中的惯性张量为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^C I = \begin{bmatrix} \frac{m}{12}\left(h^2 + l^2\right) & 0 & 0 \\ 0 & \frac{m}{12}\left(w^2 + h^2\right) & 0 \\ 0 & 0 & \frac{m}{12}\left(l^2 + w^2\right) \end{bmatrix}$}\end{center}
+
+\slabpage{15}\subsection*{惯性张量：补充要点（Inertia Tensor: Additional Memos）}
+
+\textbf{Remark（注记）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 如果参考坐标系的两根轴构成该物体质量分布的对称面（plane of symmetry），那么以垂直于该对称面的那个坐标作为下标的惯性积将为零。
+  \item 转动惯量必须始终为正；惯性积可正可负。
+  \item 三个转动惯量之和在参考坐标系姿态改变时保持不变。
+  \item 惯性张量的特征值（eigenvalue）就是物体的主转动惯量（principal moments），相应的特征向量（eigenvector）就是主轴（principal axes）。
+\end{itemize}
+
+\slabpage{16}1 质量分布（Mass Distribution）
+
+2 牛顿-欧拉（Newton-Euler）
+
+3 拉格朗日（Lagrangian）
+
+\slabpage{17}\subsection*{第 1 部分：牛顿方程（Part 1: Newton's Equations）}
+
+\subsection*{牛顿方程（Newton's Equation）}
+
+若某刚体的质心（center of mass）以加速度 $\dot{v}_C$ 加速，则作用在质心上、并引起该加速度的力 $F$ 由牛顿方程给出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F = m\dot{v}_C$}\end{center}
+
+其中 $m$ 是该物体的总质量。
+
+\slabpage{18}\subsection*{第 2 部分：欧拉方程（Part 2: Euler's Equations）}
+
+\subsection*{欧拉方程（Euler's Equation）}
+
+若刚体以角速度 $\omega$ 转动、且角加速度为 $\dot{\omega}$，则为引起该运动必须作用在该刚体上的力矩 $\tau$ 由欧拉方程给出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau = {}^C I\dot{\omega} + \omega \times {}^C I\omega$}\end{center}
+
+其中 ${}^C I$ 是该刚体的惯性张量，写在一个原点位于其质心的坐标系 $\{C\}$ 中。
+
+\slabpage{19}\subsection*{对这两个方程的理解（Understanding of Both Equations）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 力是动量（momentum）对时间的导数：$F = m\dot{v}$
+  \item 力矩是角动量（angular momentum）对时间的导数：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{aligned} \tau &= \frac{d}{dt}\left(I\omega\right) \\ &= I\frac{d\omega}{dt} + \frac{dI}{dt}\omega \\ &= I\frac{d\omega}{dt} + \left(\omega \times I\right)\omega \\ &= I\dot{\omega} + \omega \times I\omega \end{aligned}$}\end{center}
+
+关于 $\frac{dI}{dt} = \omega \times I$，请参考第 7.1 讲（Lecture 7.1）的第 16 页幻灯片。
+
+\slabpage{20}\subsection*{例 1：用牛顿-欧拉方程求解（Example 1, by Newton-Euler's Equations）}
+
+（图：一个质量为 $m$ 的物体连在刚度为 $k$ 的弹簧上，外力 $F$ 作用在该物体上。）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F - kx = ma \qquad \Rightarrow \qquad F = ma + kx$}\end{center}
+
+\slabpage{21}\subsection*{例 2：用牛顿-欧拉方程求解（Example 2, by Newton-Euler's Equations）}
+
+已知量：$l_1, l_2, m_1, m_2, \theta_1, \theta_2, \dot{\theta}_1, \ddot{\theta}_1, \dot{\theta}_2, \ddot{\theta}_2$。求动力学方程，即 $\tau_1, \tau_2$ 作为关节位置、速度与加速度的函数。
+
+为简单起见，我们假设全部质量都以质点（point mass）的形式存在，位于各连杆的远端（distal end）。
+
+（图：两连杆平面机械臂的示意图，图中标出连杆长度 $l_1$、$l_2$ 与关节角 $\theta_1$、$\theta_2$。）
+
+\slabpage{22}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+定位各连杆质心的向量为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P_{C1} = \frac{1}{2} l_1 \hat{X}_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P_{C2} = l_2 \hat{X}_2$}\end{center}
+
+由于质点假设，惯性张量也是零矩阵：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{C_1}I_1 = 0 \qquad {}^{C_2}I_2 = 0$}\end{center}
+
+末端执行器（end-effector）上没有力作用，所以
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle f_3 = 0 \qquad n_3 = 0$}\end{center}
+
+机器人的基座（base）不转动，所以
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \omega_0 = 0 \qquad \dot{\omega}_0 = 0$}\end{center}
+
+\slabpage{23}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+为了把重力（gravity）力包含进来：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^0\dot{v}_0 = g\hat{Y}_0$}\end{center}
+
+相邻连杆坐标系之间的旋转：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^i R_{i+1} = \begin{bmatrix} c_{i+1} & -s_{i+1} & 0 \\ s_{i+1} & c_{i+1} & 0 \\ 0 & 0 & 1 \end{bmatrix} \qquad {}^{i+1}R_i = \begin{bmatrix} c_{i+1} & s_{i+1} & 0 \\ -s_{i+1} & c_{i+1} & 0 \\ 0 & 0 & 1 \end{bmatrix}$}\end{center}
+
+\slabpage{24}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+有了这些值，我们现在对每个关节迭代计算：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 前向传播（forward propagation）：求速度与加速度
+  \item 后向传播（backward propagation）：求力与力矩
+\end{itemize}
+
+对连杆 1：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\omega_1 = \dot{\theta}_1\,{}^1\hat{Z}_1 = \begin{bmatrix} 0 \\ 0 \\ \dot{\theta}_1 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot{\omega}_1 = \ddot{\theta}_1\,{}^1\hat{Z}_1 = \begin{bmatrix} 0 \\ 0 \\ \ddot{\theta}_1 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot{v}_1 = \begin{bmatrix} c_1 & s_1 & 0 \\ -s_1 & c_1 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 0 \\ g \\ 0 \end{bmatrix} = \begin{bmatrix} g s_1 \\ g c_1 \\ 0 \end{bmatrix}$}\end{center}
+
+\slabpage{25}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1\dot{v}_{C1} = \begin{bmatrix} 0 \\ l_1\ddot{\theta}_1 \\ 0 \end{bmatrix} + \begin{bmatrix} -l_1\dot{\theta}_1^2 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} g s_1 \\ g c_1 \\ 0 \end{bmatrix} = \begin{bmatrix} -l_1\dot{\theta}_1^2 + g s_1 \\ l_1\ddot{\theta}_1 + g c_1 \\ 0 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1 F_1 = \begin{bmatrix} -m_1 l_1\dot{\theta}_1^2 + m_1 g s_1 \\ m_1 l_1\ddot{\theta}_1 + m_1 g c_1 \\ 0 \end{bmatrix}$}\end{center}
+
+对连杆 2：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2\omega_2 = \begin{bmatrix} 0 \\ 0 \\ \dot{\theta}_1 + \dot{\theta}_2 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2\dot{\omega}_2 = \begin{bmatrix} 0 \\ 0 \\ \ddot{\theta}_1 + \ddot{\theta}_2 \end{bmatrix}$}\end{center}
+
+\slabpage{26}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2\dot{v}_2 = \begin{bmatrix} c_2 & s_2 & 0 \\ -s_2 & c_2 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} -l_1\dot{\theta}_1^2 + g s_1 \\ l_1\ddot{\theta}_1 + g c_1 \\ 0 \end{bmatrix} = \begin{bmatrix} l_1\ddot{\theta}_1 s_2 - l_1\dot{\theta}_1^2 c_2 + g s_{12} \\ l_1\ddot{\theta}_1 c_2 + l_1\dot{\theta}_1^2 s_2 + g c_{12} \\ 0 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2\dot{v}_{C2} = \begin{bmatrix} 0 \\ l_2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) \\ 0 \end{bmatrix} + \begin{bmatrix} -l_2\left(\dot{\theta}_1 + \dot{\theta}_2\right)^2 \\ 0 \\ 0 \end{bmatrix} + \begin{bmatrix} l_1\ddot{\theta}_1 s_2 - l_1\dot{\theta}_1^2 c_2 + g s_{12} \\ l_1\ddot{\theta}_1 c_2 + l_1\dot{\theta}_1^2 s_2 + g c_{12} \\ 0 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2 F_2 = \begin{bmatrix} m_2 l_1\ddot{\theta}_1 s_2 - m_2 l_1\dot{\theta}_1^2 c_2 + m_2 g s_{12} - m_2 l_2\left(\dot{\theta}_1 + \dot{\theta}_2\right)^2 \\ m_2 l_1\ddot{\theta}_1 c_2 + m_2 l_1\dot{\theta}_1^2 s_2 + m_2 g c_{12} + m_2 l_2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) \\ 0 \end{bmatrix}$}\end{center}
+
+\slabpage{27}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+然后我们向后传播以求出力矩。
+
+从连杆 2 开始：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2 f_2 = {}^2 F_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^2 n_2 = \begin{bmatrix} 0 \\ 0 \\ m_2 l_1 l_2 c_2\ddot{\theta}_1 + m_2 l_1 l_2 s_2\dot{\theta}_1^2 + m_2 l_2 g c_{12} + m_2 l_2^2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) \end{bmatrix}$}\end{center}
+
+然后对连杆 1：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1 f_1 = \begin{bmatrix} c_2 & -s_2 & 0 \\ s_2 & c_2 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} m_2 l_1\ddot{\theta}_1 s_2 - m_2 l_1\dot{\theta}_1^2 c_2 + m_2 g s_{12} - m_2 l_2\left(\dot{\theta}_1 + \dot{\theta}_2\right)^2 \\ m_2 l_1\ddot{\theta}_1 c_2 + m_2 l_1\dot{\theta}_1^2 s_2 + m_2 g c_{12} + m_2 l_2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) \\ 0 \end{bmatrix} + \begin{bmatrix} -m_1 l_1\dot{\theta}_1^2 + m_1 g s_1 \\ m_1 l_1\ddot{\theta}_1 + m_1 g c_1 \\ 0 \end{bmatrix}$}\end{center}
+
+\slabpage{28}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^1 n_1 = \begin{bmatrix} 0 \\ m_2 l_1 l_2 c_2\ddot{\theta}_1 + m_2 l_1 l_2 s_2\dot{\theta}_1^2 + m_2 l_2 g c_{12} + m_2 l_2^2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ m_1 l_1\ddot{\theta}_1 + m_1 l_1 g c_1 \end{bmatrix} + \begin{bmatrix} 0 \\ m_2 l_1^2\ddot{\theta}_1 - m_2 l_1 l_2 s_2\left(\dot{\theta}_1 + \dot{\theta}_2\right)^2 + m_2 l_1 g s_2 s_{12} \\ m_2 l_1 l_2 c_2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) + m_2 l_1 g c_2 c_{12} \end{bmatrix}$}\end{center}
+
+\slabpage{29}\subsection*{例 2：用牛顿-欧拉方程求解（续）（Example 2, by Newton-Euler's Equations - Cont'd）}
+
+最后，关节力矩由取出 ${}^i n_i$ 的 $\hat{Z}$ 分量得到：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_1 = m_2 l_2^2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) + m_2 l_1 l_2 c_2\left(2\ddot{\theta}_1 + \ddot{\theta}_2\right) + (m_1 + m_2)l_1^2\ddot{\theta}_1 - m_2 l_1 l_2 s_2\dot{\theta}_2^2 - 2m_2 l_1 l_2 s_2\dot{\theta}_1\dot{\theta}_2 + m_2 l_2 g c_{12} + (m_1 + m_2)l_1 g c_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_2 = m_2 l_1 l_2 c_2\ddot{\theta}_1 + m_2 l_1 l_2 s_2\dot{\theta}_1^2 + m_2 l_2 g c_{12} + m_2 l_2^2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right)$}\end{center}
+
+\slabpage{30}1 质量分布（Mass Distribution）
+
+2 牛顿-欧拉（Newton-Euler）
+
+3 拉格朗日（Lagrangian）
+
+\slabpage{31}\subsection*{拉格朗日函数与拉格朗日方程（Lagrangian and Lagrangian Equation）}
+
+\textbf{定义}
+
+拉格朗日函数（Lagrangian）是一个标量函数，定义为机械系统（mechanical system）的动能与势能之差。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L(q,\dot{q}) = E_k(q,\dot{q}) - E_p(q)$}\end{center}
+
+其中 $E_k$ 是动能（kinetic energy），$E_p$ 是势能（potential energy）。
+
+\textbf{定理}
+
+利用拉格朗日函数，机械系统的动力学即可用拉格朗日方程建模：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}}\right) - \frac{\partial L}{\partial q} = \tau$}\end{center}
+
+\slabpage{32}\subsection*{拉格朗日函数与拉格朗日方程（续）（Lagrangian and Lagrangian Equation - Cont'd）}
+
+动能（kinetic energy）：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 对质点：$k = \frac{1}{2}mv^2$
+  \item 对刚体：$k = \frac{1}{2}mv^T v + \frac{1}{2}\omega^T I\omega$
+  \item 对整个机器人：$E_k = \sum_{i=1}^n k_i$
+\end{itemize}
+
+势能（potential energy）：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 通常是重力势能（gravitational potential energy）$u$
+  \item 对整个机器人：$E_p = \sum_{i=1}^n u_i$
+\end{itemize}
+
+\slabpage{33}\subsection*{用拉格朗日方程建模的整体流程（Overall Flow for Modelling with Lagrangian Equation）}
+
+1 根据各关节安装坐标系，并选择关节变量（joint variable）；
+
+2 计算机器人每个部件的动能与势能；
+
+3 构造整个机器人的拉格朗日函数；
+
+4 使用拉格朗日方程得到动力学方程。
+
+\slabpage{34}\subsection*{例 1：用拉格朗日方程求解（Example 1, by Lagrangian Equation）}
+
+（图：与前面相同的质量-弹簧系统，弹簧刚度为 $k$，外力 $F$ 作用在该物体上。）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle E_k = \frac{1}{2}mv^2 = \frac{1}{2}m\dot{x}^2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle E_p = \frac{1}{2}kx^2$}\end{center}
+
+\slabpage{35}\subsection*{例 1：用拉格朗日方程求解（续）（Example 1, by Lagrangian Equation - Cont'd）}
+
+构造整个系统的拉格朗日函数：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L = E_k - E_p = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$}\end{center}
+
+求导：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial L}{\partial \dot{x}} = m\dot{x}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}}\right) = m\ddot{x}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial L}{\partial x} = -kx$}\end{center}
+
+代入拉格朗日方程：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle F = m\ddot{x} + kx$}\end{center}
+
+\slabpage{36}\subsection*{例 2：用拉格朗日方程求解（Example 2, by Lagrangian Equation）}
+
+已知量与机械臂示意图同上一小节的例 2（两连杆平面机械臂，全部质量以质点形式作用于连杆末端），下面改用拉格朗日方程推导。
+
+\slabpage{37}\subsection*{例 2：用拉格朗日方程求解（续）（Example 2, by Lagrangian Equation - Cont'd）}
+
+由于质点假设，惯性张量也是零矩阵：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle {}^{C_1}I_1 = 0 \qquad {}^{C_2}I_2 = 0$}\end{center}
+
+动能：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle k_1 = \frac{1}{2}m_1 v_1^2 + \frac{1}{2}I_1\omega_1^2 = \frac{1}{2}m_1 l_1^2\dot{\theta}_1^2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle k_2 = \frac{1}{2}m_2 v_2^2 + \frac{1}{2}I_2\omega_2^2 = \frac{1}{2}m_2 v_2^2$}\end{center}
+
+由几何关系（geometry）我们有：$v_2^2 = \dot{x}_2^2 + \dot{y}_2^2$，并且
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x_2 = l_1 c_1 + l_2 c_{12}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y_2 = l_1 s_1 + l_2 s_{12}$}\end{center}
+
+\slabpage{38}\subsection*{例 2：用拉格朗日方程求解（续）（Example 2, by Lagrangian Equation - Cont'd）}
+
+求导：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x}_2 = -l_1 s_1\dot{\theta}_1 - l_2 s_{12}\left(\dot{\theta}_1 + \dot{\theta}_2\right)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{y}_2 = l_1 c_1\dot{\theta}_1 + l_2 c_{12}\left(\dot{\theta}_1 + \dot{\theta}_2\right)$}\end{center}
+
+于是 $v_2^2$ 为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_2^2 = \dot{x}_2^2 + \dot{y}_2^2 = \left(l_1^2 + 2l_1 l_2 c_2 + l_2^2\right)\dot{\theta}_1^2 + \left(2l_1 l_2 c_2 + 2l_2^2\right)\dot{\theta}_1\dot{\theta}_2 + l_2^2\dot{\theta}_2^2$}\end{center}
+
+动能：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle E_k = k_1 + k_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \frac{1}{2}m_1 l_1^2\dot{\theta}_1^2 + \frac{1}{2}m_2\left[\left(l_1^2 + 2l_1 l_2 c_2 + l_2^2\right)\dot{\theta}_1^2 + \left(2l_1 l_2 c_2 + 2l_2^2\right)\dot{\theta}_1\dot{\theta}_2 + l_2^2\dot{\theta}_2^2\right]$}\end{center}
+
+\slabpage{39}\subsection*{例 2：用拉格朗日方程求解（续）（Example 2, by Lagrangian Equation - Cont'd）}
+
+势能：
+
+取平衡位置（balancing position）$\theta_1 = \theta_2 = 0$ 作为重力势能的零参考点：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_1 = m_1 g l_1 s_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_2 = m_2 g\left(l_1 s_1 + l_2 s_{12}\right)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle E_p = (m_1 + m_2)gl_1 s_1 + m_2 g l_2 s_{12}$}\end{center}
+
+注意，势能各项不含 $\dot{\theta}$ 或 $\ddot{\theta}$。
+
+求导以构造拉格朗日方程：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial E_p}{\partial \theta_1} = (m_1 + m_2)gl_1 c_1 + m_2 g l_2 c_{12}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial E_p}{\partial \theta_2} = m_2 g l_2 c_{12}$}\end{center}
+
+\slabpage{40}\subsection*{例 2：用拉格朗日方程求解（续）（Example 2, by Lagrangian Equation - Cont'd）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial E_k}{\partial \theta_1} = 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{\partial E_k}{\partial \theta_2} = -m_2 l_1 l_2 s_2\dot{\theta}_1^2 - m_2 l_1 l_2 s_2\dot{\theta}_1\dot{\theta}_2$}\end{center}
+
+为计算 $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}}$ 这一项：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\frac{\partial L}{\partial \dot{\theta}_1} = m_1 l_1^2\ddot{\theta}_1 + m_2\left[-2l_1 l_2 s_2\dot{\theta}_2\dot{\theta}_1 + \left(l_1^2 + 2l_1 l_2 c_2 + l_2^2\right)\ddot{\theta}_1 - l_1 l_2 s_2\dot{\theta}_2^2 + \left(l_1 l_2 c_2 + l_2^2\right)\ddot{\theta}_2\right]$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\frac{\partial L}{\partial \dot{\theta}_2} = m_2\left[-l_1 l_2 s_2\dot{\theta}_2\dot{\theta}_1 + \left(l_1 l_2 c_2 + l_2^2\right)\ddot{\theta}_1 + l_2^2\ddot{\theta}_2\right]$}\end{center}
+
+\slabpage{41}\subsection*{例 2：用拉格朗日方程求解（续）（Example 2, by Lagrangian Equation - Cont'd）}
+
+拉格朗日方程：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_1 = \frac{d}{dt}\frac{\partial L}{\partial \dot{\theta}_1} - \frac{\partial L}{\partial \theta_1}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_2 = \frac{d}{dt}\frac{\partial L}{\partial \dot{\theta}_2} - \frac{\partial L}{\partial \theta_2}$}\end{center}
+
+最终，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_1 = m_2 l_2^2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right) + m_2 l_1 l_2 c_2\left(2\ddot{\theta}_1 + \ddot{\theta}_2\right) + (m_1 + m_2)l_1^2\ddot{\theta}_1 - m_2 l_1 l_2 s_2\dot{\theta}_2^2 - 2m_2 l_1 l_2 s_2\dot{\theta}_1\dot{\theta}_2 + m_2 l_2 g c_{12} + (m_1 + m_2)l_1 g c_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \tau_2 = m_2 l_1 l_2 c_2\ddot{\theta}_1 + m_2 l_1 l_2 s_2\dot{\theta}_1^2 + m_2 l_2 g c_{12} + m_2 l_2^2\left(\ddot{\theta}_1 + \ddot{\theta}_2\right)$}\end{center}
+
+与牛顿-欧拉方程得到的结果相同！
+
+\begin{hwslot}
+\input{hw/tex/hw2q3}
+\end{hwslot}
+

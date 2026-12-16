@@ -1,0 +1,45 @@
+\begin{hwproblem}{作业 1 · Q4\quad 坐标变换与最小二乘（Coordinate transforms and least squares）[20 分]}
+背景（原题图 1）：安装在移动机器人上的传感器（如 LiDAR、相机）可以扫描环境，并依据采集到的数据构建环境地图。这些数据包含环境信息，例如障碍物的位置。数据记录在机器人自身的参考系 $(X_R,Y_R)$ 中。然而对用户而言，在世界参考系 $(X_W,Y_W)$ 中理解环境信息更有用。此时需要知道 $(X_W,Y_W)$ 与 $(X_R,Y_R)$ 之间的关系。
+
+(1) 移动机器人相对世界系旋转了角度 $\theta$。设 $(X_W,Y_W)$ 表示世界系，$(X_R,Y_R)$ 表示机器人系。求基变换矩阵 $P$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [\boldsymbol{x}]_W=P[\boldsymbol{x}]_R,\qquad \boldsymbol{x}\in\mathbb{R}^2.$}\end{center}
+
+用 $\theta$ 显式写出 $P$。[10 分]
+
+(2) 假设 $\theta$ 不精确；改为从数据中估计一个最佳拟合的线性映射。给定三组对应关系 $(X_W,Y_W)\mapsto(X_R,Y_R)$：第一组为 $(2,3)\mapsto(2,2)$，第二组为 $(4,5)\mapsto(3,5)$，第三组为 $(3,2)\mapsto(3,1)$。
+
+假设一个二维线性变换
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix}X_R\\Y_R\end{bmatrix}=\underbrace{\begin{bmatrix}a&b\\c&d\end{bmatrix}}_{P}\begin{bmatrix}X_W\\Y_W\end{bmatrix}.$}\end{center}
+
+构造并求解最小二乘问题，得到使三组数据上残差平方和最小的 $P$。[10 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 若机器人系 $(X_R,Y_R)$ 由世界系 $(X_W,Y_W)$ 逆时针旋转角度 $\theta$ 得到，那么要用机器人坐标表示同一几何向量的世界坐标，需再旋转 $\theta$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle [\boldsymbol{x}]_W=P[\boldsymbol{x}]_R,\qquad P=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}.$}\end{center}
+
+这就是标准的二维旋转矩阵。
+
+(2) 给定对应关系 $(X_W,Y_W)\mapsto(X_R,Y_R)$ 与线性模型 $\begin{bmatrix}X_R\\Y_R\end{bmatrix}=\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}X_W\\Y_W\end{bmatrix}$，用最小二乘估计 $P=\begin{bmatrix}a&b\\c&d\end{bmatrix}$。
+
+令
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle W=\begin{bmatrix}2&3\\4&5\\3&2\end{bmatrix},\qquad \boldsymbol{r}_x=\begin{bmatrix}2\\3\\3\end{bmatrix},\qquad \boldsymbol{r}_y=\begin{bmatrix}2\\5\\1\end{bmatrix}.$}\end{center}
+
+则 $[a\ b]^{\mathsf T}=\arg\min_{\boldsymbol{z}}\|W\boldsymbol{z}-\boldsymbol{r}_x\|^2$，$[c\ d]^{\mathsf T}=\arg\min_{\boldsymbol{z}}\|W\boldsymbol{z}-\boldsymbol{r}_y\|^2$。正规方程：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle W^{\mathsf T}W=\begin{bmatrix}29&32\\32&38\end{bmatrix},\qquad (W^{\mathsf T}W)^{-1}=\frac{1}{78}\begin{bmatrix}38&-32\\-32&29\end{bmatrix}.$}\end{center}
+
+右端项：$W^{\mathsf T}\boldsymbol{r}_x=\begin{bmatrix}25\\27\end{bmatrix}$，$W^{\mathsf T}\boldsymbol{r}_y=\begin{bmatrix}27\\33\end{bmatrix}$。解为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix}a\\b\end{bmatrix}=(W^{\mathsf T}W)^{-1}W^{\mathsf T}\boldsymbol{r}_x=\frac{1}{78}\begin{bmatrix}38&-32\\-32&29\end{bmatrix}\begin{bmatrix}25\\27\end{bmatrix}=\begin{bmatrix}\tfrac{86}{78}\\-\tfrac{17}{78}\end{bmatrix}=\begin{bmatrix}\tfrac{43}{39}\\-\tfrac{17}{78}\end{bmatrix},$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix}c\\d\end{bmatrix}=(W^{\mathsf T}W)^{-1}W^{\mathsf T}\boldsymbol{r}_y=\frac{1}{78}\begin{bmatrix}38&-32\\-32&29\end{bmatrix}\begin{bmatrix}27\\33\end{bmatrix}=\begin{bmatrix}-\tfrac{30}{78}\\\tfrac{93}{78}\end{bmatrix}=\begin{bmatrix}-\tfrac{5}{13}\\\tfrac{31}{26}\end{bmatrix}.$}\end{center}
+
+因此最小二乘估计为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{P}=\begin{bmatrix}\tfrac{43}{39}&-\tfrac{17}{78}\\-\tfrac{5}{13}&\tfrac{31}{26}\end{bmatrix}.$}\end{center}
+\end{hwsolution}

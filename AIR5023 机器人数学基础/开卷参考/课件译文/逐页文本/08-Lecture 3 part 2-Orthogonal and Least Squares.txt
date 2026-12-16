@@ -1,0 +1,589 @@
+[[第 1 页]]
+
+Lecture 3: Orthogonal and Least Squares
+Xiaoqiang JI
+
+[[第 2 页]]
+
+Outline of The Week
+• Length and Norm
+• Inner Product Space
+• Orthonormal Bases
+• Least Squares Problems
+
+[[第 3 页]]
+
+1 Orthonormal Bases and Projections
+2 Gram-Schmidt Process
+3 Least Squares Problems
+
+[[第 4 页]]
+
+Orthogonal Projection 正交投影
+Orthogonal projections: For the dot product function in Rn , we define
+the orthogonal projection of u onto v to be:
+projv u = av
+(a scalar multiple of v), and the coefficient a can be derived as
+For inner product spaces:
+Let u and v be two vectors in an inner product space V . If v ̸= 0, then the
+orthogonal projection of u onto v is given by
+⟨u, v⟩
+projv u = v
+⟨v, v⟩ . . .
+
+[[第 5 页]]
+
+Orthogonal Projection 正交投影
+Example
+Use the Euclidean inner product in R3 to find the orthogonal
+projection of u = (6, 2, 4) onto v = (1, 2, 0)
+Solution:
+⟨u, v⟩ = (6)(1) + (2)(2) + (4)(0) = 10
+⟨v, v⟩ = 12 + 22 + 02 = 5
+⟨u, v⟩ u·v 10
+∴ projv u = v= v = (1, 2, 0) = (2, 4, 0)
+⟨v, v⟩ v·v 5
+
+[[第 6 页]]
+
+Orthogonal Projection and Distance
+Let u and v be two vectors in an inner product space V , and if
+v ̸= 0, then
+⟨u, v⟩
+d (u, projv u) < d(u, cv), c ̸=
+⟨v, v⟩
+
+[[第 7 页]]
+
+Orthogonal and Orthonormal Vectors
+Definition
+(a) Two vectors x and y are orthogonal if ⟨x, y⟩ = 0. Notation: x ⊥ y
+(b) A set of vectors S is orthogonal (正交集合) if
+∀x, y ∈ S, x ̸= y =⇒ ⟨x, y⟩ = 0 (i.e. x ⊥ y )
+(c) If in addition, ∥x∥ = 1 for all x ∈ S, then S is an orthonormal set (单
+位正交集合).
+
+[[第 8 页]]
+
+Orthogonal and Orthonormal Vectors
+Definition
+(a) Two vectors x and y are orthogonal if ⟨x, y⟩ = 0. Notation: x ⊥ y
+(b) A set of vectors S is orthogonal (正交集合) if
+∀x, y ∈ S, x ̸= y =⇒ ⟨x, y⟩ = 0 (i.e. x ⊥ y )
+(c) If in addition, ∥x∥ = 1 for all x ∈ S, then S is an orthonormal set (单
+位正交集合).
+Remark
+• (b): S is an orthogonal set if every pair of vectors in the set is
+orthogonal.
+• For x ̸= 0, ∥x∥
+x
+has norm 1, because
+x 1 1
+= · ∥x∥ = · ∥x∥ = 1
+∥x∥ ∥x∥ ∥x∥
+
+[[第 9 页]]
+
+Orthogonal and Orthonormal Vectors
+Remark
+Orthogonal Set:
+S = {v1 , v2 , · · · , vn } ⊆ V
+⟨vi , vj ⟩ = 0, for i ̸= j
+Orthonormal Set:
+S = {v1 , v2 , · · · , vn } ⊆ V
+⟨vi , vj ⟩ = 0, for i ̸= j
+⟨vi , vj ⟩ = ⟨vi , vi ⟩ = ∥vi ∥2 = 1, for i = j
+
+[[第 10 页]]
+
+Example
+
+[[第 11 页]]
+
+Vector Representation Relative to an Orthonormal Basis
+Theorem
+If B = {v1 , v2 , · · · , vn } is an orthonormal basis for an inner product
+space V , then the unique coordinate representation of a vector w with
+respect to B is
+w = ⟨w, v1 ⟩ v1 + ⟨w, v2 ⟩ v2 + · · · + ⟨w, vn ⟩ vn
+
+[[第 12 页]]
+
+Vector Representation Relative to an Orthonormal Basis
+Theorem
+If B = {v1 , v2 , · · · , vn } is an orthonormal basis for an inner product
+space V , then the unique coordinate representation of a vector w with
+respect to B is
+w = ⟨w, v1 ⟩ v1 + ⟨w, v2 ⟩ v2 + · · · + ⟨w, vn ⟩ vn
+Remark
+In other words, the correspoding coordinate matrix of w relative to B
+is  
+⟨w, v1 ⟩
+ ⟨w, v2 ⟩ 
+ 
+[w]B =  .. 
+ . 
+⟨w, vn ⟩
+
+[[第 13 页]]
+
+Proof
+B = {v1 , v2 , · · · , vn } is an orthonormal basis for V
+w = k1 v1 + k2 v2 + · · · + kn vn ∈ V
+{
+1 i=j
+Since ⟨vi , vj ⟩ = , then
+0 i ̸= j
+⟨w, vi ⟩ = ⟨(k1 v1 + k2 v2 + · · · + kn vn ) , vi ⟩
+= k1 ⟨v1 , vi ⟩ + · · · + ki ⟨vi , vi ⟩ + · · · + kn ⟨vn , vi ⟩
+= ki for i = 1 to n
+⇒ w = ⟨w, v1 ⟩ v1 + ⟨w, v2 ⟩ v2 + · · · + ⟨w, vn ⟩ vn
+
+[[第 14 页]]
+
+Example
+Example
+Find the coordinates of w = (5, −5, 2) relative to the following orthonormal
+basis for R3     
+3 4 4 3
+B= , , 0 , − , , 0 , (0, 0, 1)
+5 5 5 5
+
+[[第 15 页]]
+
+Example
+Example
+Find the coordinates of w = (5, −5, 2) relative to the following orthonormal
+basis for R3     
+3 4 4 3
+B= , , 0 , − , , 0 , (0, 0, 1)
+5 5 5 5
+Solution:
+ 
+3 4
+⟨w, v1 ⟩ = w · v1 = (5, −5, 2) · = −1
+, ,0
+5 5
+ 
+4 3
+⟨w, v2 ⟩ = w · v2 = (5, −5, 2) · − , , 0 = −7
+5 5
+⟨w, v3 ⟩ = w · v3 = (5, −5, 2) · (0, 0, 1) = 2
+ 
+−1
+⇒ [w]B =  −7 
+2
+
+[[第 16 页]]
+
+Orthogonal Complement 正交补集
+Definition
+Let S be a subspace of an inner product space V
+(a) A vector v in V is said to be orthogonal to S, if v is
+orthogonal to every vector in S, i.e., ⟨v, w⟩ = 0, ∀w ∈ S
+(b) The set of all vectors in V that are orthogonal to S is called
+the orthogonal complement of S
+S ⊥ = {v ∈ V | ⟨v, w⟩ = 0, ∀w ∈ S}
+
+[[第 17 页]]
+
+Remark
+• ({0})⊥ = V
+• V ⊥ = {0}
+• Given S to be a subspace of V :
+1 S ⊥ is a subspace of V
+2 S ∩ S ⊥ = {0}
+( )⊥
+3 S⊥ =S
+Example
+If V = R2 , S = x-axis, then
+(1) S ⊥ = y-axis is a subspace of R2
+(2) S ∩ S ⊥ = {(0, 0)}
+( )⊥
+(3) S ⊥ = S
+Any vector in R2 can be uniquely written as a sum of a vector
+from S and a vector from S ⊥ .
+
+[[第 18 页]]
+
+Direct Sum 直和
+Definition
+Let S1 and S2 be two subspaces of V . If each vector x ∈ V can
+be uniquely written as a sum of a vector v1 from S1 and a
+vector v2 from S2 , i.e., x = v1 + v2 , then V is the direct sum of
+S1 and S2 , and we can write
+V = S1 ⊕ S2
+
+[[第 19 页]]
+
+Properties of Orghogonal Subspaces
+Theorem
+Let S be a subspace of V (with dimension n ). Then the
+following properties are true
+( )
+1 dim(S) + dim S ⊥ = n
+2 V = S ⊕ S⊥
+( )⊥
+3 S⊥ =S
+Remark
+• The example of xyz-space, with S as the xy-plane, and S ⊥
+as the z-axis.
+• The theorem states that every inner product space V can
+be represented as the direct sum of a subspace S and its
+corresponding orthogonal complement S ⊥ . . .
+
+[[第 20 页]]
+
+Orthogonal Projection of a Vector onto a Subspace S
+Generalizing orthogonal projection of a vector onto another
+vector to a vector onto a subspace S:
+1 The vector v1 is the projection of v onto the subspace S
+and denoted as v1 = projS v
+2 v2 = v − v1 = v − projS v, which implies that the vector
+v2 = v − projS v is orthogonal to the subspace S, i.e.,
+v2 ∈ S ⊥
+
+[[第 21 页]]
+
+Orthogonal Projection of a Vector onto a Subspace S
+Generalizing orthogonal projection of a vector onto another
+vector to a vector onto a subspace S:
+1 The vector v1 is the projection of v onto the subspace S
+and denoted as v1 = projS v
+2 v2 = v − v1 = v − projS v, which implies that the vector
+v2 = v − projS v is orthogonal to the subspace S, i.e.,
+v2 ∈ S ⊥
+Example
+• v = (1, 2, 3), S is the xy-plane, and S ⊥ is the z-axis
+• Geometrically speaking, v1 = (1, 2, 0) = projs v, so
+v2 = v − v1 = v − projs v = (0, 0, 3). In addition, v2 ⊥ proj
+S v since (0, 0, 3) · (1, 2, 0) = 0
+• Since any vector v ∈ V can expressed as v1 + v2 and
+v1 ∈ S, v2 ∈ S ⊥ , so we can obtain V = S ⊕ S ⊥ .
+
+[[第 22 页]]
+
+Theorem
+If {u1 , u2 , · · · , ut } is an orthonormal basis for the subspace S of
+V , and v ∈ V , then
+projS v = ⟨v, u1 ⟩ u1 + ⟨v, u2 ⟩ u2 + · · · + ⟨v, ut ⟩ ut
+Proof:
+Let v ∈ V , v = v1 + v2 , v1 ∈ S, v2 ∈ S ⊥ ∵ {u1 ,
+orthonormal basis for S ∴ we can have v1 = c1 u1 + · · · + ct ut
+and thus v = v1 + v2 = c1 u1 + · · · + ct ut + v2
+⟨v, ui ⟩ = ⟨(c1 u1 + · · · + ct ut + v2 ) , ui ⟩
+= ci ⟨ui , ui ⟩ = ci , for i = 1 to t
+⇒ projS v = v1 = c1 u1 + · · · + ct ut = ⟨v, u1 ⟩ u1 + ⟨v, u2 ⟩ u2 + · · · + ⟨v,
+
+[[第 23 页]]
+
+Corollary
+If {w1 , w2 , · · · , wt } is an orthogonal basis for the subspace S of
+V , and v ∈ V , then
+⟨v, w1 ⟩ ⟨v, w2 ⟩ ⟨v, wt ⟩
+projS v = w1 + w2 + · · · + wt
+⟨w1 , w1 ⟩ ⟨w2 , w2 ⟩ ⟨wt , wt ⟩
+Proof:
+w1 w2 wt
+If u1 = ∥w 1∥
+, u2 = ∥w 2∥
+,
+,
+we can derive projS v = ⟨v, u1 ⟩ u1 + ⟨v, u2 ⟩ u2 + · · · + ⟨v, ut ⟩ ut .
+Replacing ui with ⟨ ⟩
+wi wi wi ⟨v,wi ⟩ ⟨v,wi ⟩
+∥wi ∥ , ⟨v, ui ⟩ u i = v, ∥wi ∥ ∥wi ∥ = ∥w ∥2 wi = ⟨wi ,wi ⟩ wi
+i
+⟨v, w1 ⟩ ⟨v, w2 ⟩ ⟨v, wt ⟩
+⇒ projS v = w1 + w2 + · · · + wt
+⟨w1 , w1 ⟩ ⟨w2 , w2 ⟩ ⟨wt , wt ⟩
+
+[[第 24 页]]
+
+Projection onto a Subspace
+Example
+w1 = (0, 3, 1), w2 = (2, 0, 0), v = (1, 1, 3)
+Find the projection of v onto the subspace W = span ({w1 , w2 })
+Solution:
+{w1 , w2 } : an orthogonal basis for W
+    
+w1 w2 3 1 an orthonormal
+{u1 , u2 } = , = 0, √ , √ , (1, 0, 0) :
+∥w1 ∥ ∥w2 ∥ 10 10 basis for W
+projW v = ⟨v, u1 ⟩ u1 + ⟨v, u2 ⟩ u2
+   
+6 3 1 9 3
+= √ 0, √ , √ + (1, 0, 0) = 1, ,
+10 10 10 5 3
+
+[[第 25 页]]
+
+Orthogonal Projection and Distance
+Remark
+• Left: Among all the scalar multiples of a vector u, i.e., cu,
+the orthogonal projection of v onto u is the one closest to v
+• Right: Among all the vectors in the subspace S, the vector
+projs v is the vector closest to v . . .
+
+[[第 26 页]]
+
+Orthogonal Projection and Distance
+Theorem
+Let S be a subspace of an inner product space V , and v ∈ V .
+Then for all u ∈ S, u ̸= projS v
+∥v − projS v∥ < ∥v − u∥
+or
+∥v − projS v∥ = min ∥v − u∥
+
+[[第 27 页]]
+
+1 Orthonormal Bases and Projections
+2 Gram-Schmidt Process
+3 Least Squares Problems
+
+[[第 28 页]]
+
+Geometric Intuition to Find an Orthonormal Basis
+{ }
+w1 w2
+⇒ , is an orthonormal basis for R2
+∥w1 ∥ ∥w2 ∥
+
+[[第 29 页]]
+
+Gram-Schmidt Orthonormalization Process
+B = {v1 , v2 , · · · , vn } is a basis for an inner product space V
+Let w1 = v1
+⟨v2 , w1 ⟩
+w2 = v2 − projS1 v2 = v2 − w1
+⟨w1 , w1 ⟩
+⟨v3 , w1 ⟩ ⟨v3 , w2 ⟩
+w3 = v3 − projS2 v3 = v3 − w1 − w2
+⟨w1 , w1 ⟩ ⟨w2 , w2 ⟩
+∑
+n−1
+⟨vn , wi ⟩
+wn = vn − projSn−1 vn = vn − wi
+⟨wi , wi ⟩
+i=1
+S1 = span({w1 }), S2 = span({w1 , w2 }), . . .
+⇒ B ′ = {w
+{ 1 , w2 , · · · , wn } is an orthogonal
+} basis
+w w w
+⇒ B ′′ =
+1 2 n
+, ,··· , is an orthonormal basis
+∥w1 ∥ ∥w2 ∥ ∥wn ∥ .
+
+[[第 30 页]]
+
+Remark
+The orthogonal projection onto a subspace is actually
+the sum of orthogonal projections onto the vectors in
+an orthogonal basis for that subspace.
+
+[[第 31 页]]
+
+Example
+Example
+Apply the Gram-Schmidt process to the following basis for R3
+v1 v2 v3
+B = {(1, 1, 0), (1, 2, 0), (0, 1, 2)}
+
+[[第 32 页]]
+
+Solution
+w1 = v1 = (1, 1, 0)
+( )
+v2 · w1 3 1 1
+w 2 = v2 − w1 = (1, 2, 0) − (1, 1, 0) = − , , 0
+w1 · w1 2 2 2
+v3 · w1 v3 · w2
+w 3 = v3 − w1 − w2
+w1 · w1 w2 · w2
+( )
+1 1/2 1 1
+= (0, 1, 2) − (1, 1, 0) − − , , 0 = (0, 0, 2)
+2 1/2 2 2
+Orthogonal basis
+{ ( ) }
+⇒ B ′ = {w1 , w2 , w3 } = (1, 1, 0), −1 1
+2 , 2 , 0 , (0, 0, 2)
+Orthonormal basis
+{ }
+⇒ B ′′ = ∥w w1
+, w2
+, w3
+=
+{( )1 ∥ (∥w2 ∥ ∥w3 ∥) }
+√1 , √1 , 0 , √ −1 √1
+2 2 2
+, 2
+, 0 , (0, 0, 1)
+
+[[第 33 页]]
+
+An Alternative Form of Gram-Schmidt Process
+B = {v1 , v2 , · · · , vn } is a basis for an inner product space V
+w1
+u1 = ∥w 1∥
+= ∥vv11 ∥
+w2
+u2 = ∥w 2∥
+, where w2 = v2 − ⟨v2 , u1 ⟩ u1
+w3
+u3 = ∥w 3∥
+, where w3 = v3 − ⟨v3 , u1 ⟩ u1 − ⟨v3 , u2 ⟩ u2
+wn ∑n−1
+un = ∥w n∥
+, where wn = vn − i=1 ⟨vn , ui ⟩ ui
+⇒ {u1 , u2 , · · · , un } is an orthonormal basis for V
+
+[[第 34 页]]
+
+1 Orthonormal Bases and Projections
+2 Gram-Schmidt Process
+3 Least Squares Problems
+
+[[第 35 页]]
+
+Least Squares Problems
+A x = b (A system of linear equations)
+m×n n×1 m×1
+• When the system is consistent, we can solve for x;
+• When the system is inconsistent, only the "best possible"
+solution of the system can be found, i.e., to find a solution
+of x for which the difference (or said the error) between Ax
+and b is smallest
+Remark
+The system of linear equations Ax = b is consistent if and only
+if b is in the column space of A
+
+[[第 36 页]]
+
+Fundamental Subspaces
+• Column Space, CS(A)
+• Row Space, CS(AT )
+• Null Space, NS(A)
+• Left Null Space, NS(AT )
+Theorem
+If A is an m × n matrix, then
+ 
+1 CS(A) ⊥ NS AT (or expressed as CS(A)⊥ = NS AT )
+
+2 CS(A) ⊕ NS AT = Rm (because CS(A) ⊕ CS(A)⊥ = Rm )
+ ⊥
+3 CS AT ⊥ NS(A) (or expressed as CS AT = NS(A) )
+  ⊥
+4 CS AT ⊕ NS(A) = Rn (because CS AT ⊕ CS AT = Rn )
+Check this! Must read! Very helpful!
+https://github.com/kenjihiranabe/The-Art-of-Linear-Algebra
+
+[[第 37 页]]
+
+Least Squares Solution
+Given a system Ax = b of m linear equations in n unknowns,
+the least squares problem is to find a vector x in Rn that
+minimizes the distance between Ax and b, i.e., ∥Ax − b∥ with
+respect to the Euclidean inner product in Rn . Such vector is
+called a least squares solution of Ax = b
+Remark
+The term least squares comes from the fact that minimizing
+∥Ax − b∥ is equivalent to minimizing
+∥Ax − b∥2 = (Ax − b)T (Ax − b), which is a sum of squared
+errors
+
+[[第 39 页]]
+
+Remark
+The problem of finding the least squares solution of Ax = b is
+equal to the problem of finding an exact solution of the
+associated normal system AT Ax̂ = AT b
+Theorem associated with the least squares solution:
+Theorem
+For any linear system Ax = b, the associated normal system
+AT Ax̂ = AT b
+is consistent, and all solutions of the normal system are least
+squares solution of Ax = b. In other words, if W is the column
+space of A, and x̂ is the least squares solution of Ax = b, then
+the orthogonal projection of b on W is Ax̂, i.e.,
+projW b = Ax̂
+
+[[第 40 页]]
+
+Theorem for the normal equation:
+Theorem
+If A is an m × n matrix with linearly independent column
+vectors, then for every m × 1 vector b, the linear system Ax = b
+has a unique least squares solution. This solution is given by
+( )−1
+x̂ = AT A AT b
+Meanwhile, if W denotes the column space of A, then the
+orthogonal projection of b onto W is
+( )−1
+projW b = Ax̂ = A AT A AT b
+
+[[第 41 页]]
+
+Solving the Normal Equations
+Example
+Find the least squares solution of the following system
+Ax = b
+   
+1 1 [ ] 0
+ 1 2  c0 =  1 
+c1
+1 3 3
+and find the orthogonal projection of b onto the column space
+of A
+
+[[第 42 页]]
+
+Solution
+ 
+[ ] 1 1 [ ]
+1 1 1  1 2 = 3 6
+AT A =
+1 2 3 6 14
+1 3
+ 
+[ ] 0 [ ]
+T 1 1 1   4
+A b= 1 =
+1 2 3 11
+3
+the corresponding normal system
+T T
+[ ] [ A ]Ax̂ =[ A b ]
+3 6 ĉ0 4
+=
+6 14 ĉ1 11
+The least squares solution of Ax = b
+[ ] [ 5 ]
+ĉ0 −3
+x̂ = = 3
+ĉ1 2 . . .
+
+[[第 43 页]]
+
+Solution - Cont’d
+The orthogonal projection of b onto the column space of A
+   −1 
+1 1 [ −5 ] 6
+projCS(A) b = Ax̂ =  1 2  3
+3 =  86 
+2 17
+1 3 6
+Remark
+Find an orthogonal basis for CS(A) by performing the
+Gram-Schmidt process, and then calculate projCS(A) b directly,
+you will derive the same result.
+
+[[第 44 页]]
+
+Important Remarks
+
+[[第 45 页]]
+
+Important Remarks - Cont’d

@@ -1,0 +1,97 @@
+\begin{hwproblem}{作业 3 · Q1\quad 直流电机状态空间与极点配置 [45 分]}
+直流电机（DC motor）是利用直流电产生机械力的电动机。最常见的类型依靠线圈中电流产生的磁力工作。直流电机具有较高的持续转矩，因此非常适合需要恒定力的机器人应用；此外，直流电机的转速范围很宽，因此也适合需要精确速度控制的机器人应用。一个典型的直流电机电路如图 1 所示：电源电压 $V_a$ 经电阻 $R$、电感 $L$ 与电枢串联，电枢上产生反电动势 $V_{emf}$ 与转矩 $\tau$，转子带动负载，并受到粘性摩擦 $K_f\dot\theta$ 的作用，转子的角速度为 $\dot\theta$。
+
+现考虑一个直流电机，其转角为 $\theta$、角速度为 $\dot\theta$、电机电流为 $i$，状态可以表示为 $x = [\theta,\ \dot\theta,\ i]^\top$。表 1 给出了若干有用的参数：电阻（欧姆）$R = 3$；电感（亨利）$L = 0.4$；转矩常数 $K_m = 0.1$；粘性摩擦系数 $K_f = 0.1$；反电动势常数 $K_b = 0.2$；惯性矩（$\mathrm{kg\cdot m^2}$）$J = 0.02$。
+
+(1) 推导该直流电机的状态空间模型，并展示建模过程。（15 分）
+
+(2) 设计线性状态反馈，使闭环系统的极点为 $(-5-i)$、$(-5+i)$、$(-5,\ 0)$。（提示：$u = Kx + w$）（15 分）
+
+(3) 设计输出反馈，使闭环系统的极点为 $(-10-i)$、$(-10+i)$、$(-10,\ 0)$。（提示：$u = Ky + w$，$y = Cx$，$C$ 为输出矩阵。）（15 分）
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 状态空间建模
+
+电枢回路由基尔霍夫电压定律给出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle V_a = R i + L\frac{di}{dt} + V_{emf},\qquad V_{emf} = K_b\dot\theta$}\end{center}
+
+转子的机械方程（牛顿第二定律，含负载）为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle J\ddot\theta = \tau - K_f\dot\theta,\qquad \tau = K_m i$}\end{center}
+
+整理成一阶形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{di}{dt} = -\frac{R}{L}i - \frac{K_b}{L}\dot\theta + \frac{1}{L}V_a,\qquad \ddot\theta = -\frac{K_f}{J}\dot\theta + \frac{K_m}{J}i$}\end{center}
+
+取状态 $x = [\theta,\ \dot\theta,\ i]^\top$、输入 $u = V_a$，得状态空间模型
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \frac{d}{dt}\begin{bmatrix}\theta\\ \dot\theta\\ i\end{bmatrix} = \begin{bmatrix} 0 & 1 & 0\\ 0 & -\dfrac{K_f}{J} & \dfrac{K_m}{J}\\ 0 & -\dfrac{K_b}{L} & -\dfrac{R}{L}\end{bmatrix}\begin{bmatrix}\theta\\ \dot\theta\\ i\end{bmatrix} + \begin{bmatrix}0\\ 0\\ \dfrac{1}{L}\end{bmatrix}V_a$}\end{center}
+
+代入表 1 的数值：$K_f/J = 5$、$K_m/J = 5$、$K_b/L = 0.5$、$R/L = 7.5$、$1/L = 2.5$，即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \begin{bmatrix}0 & 1 & 0\\ 0 & -5 & 5\\ 0 & -0.5 & -7.5\end{bmatrix},\qquad B = \begin{bmatrix}0\\ 0\\ 2.5\end{bmatrix},\qquad u = V_a$}\end{center}
+
+(2) 线性状态反馈（极点配置）
+
+按题目提示 $u = Kx + w$ 的写法，闭环为 $\dot x = (A + BK)x + Bw$；下面的计算按闭环矩阵 $A - BK$ 展开，记 $K = [k_1,\ k_2,\ k_3]$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle BK = \begin{bmatrix}0\\0\\2.5\end{bmatrix}\begin{bmatrix}k_1 & k_2 & k_3\end{bmatrix} = \begin{bmatrix}0&0&0\\0&0&0\\2.5k_1&2.5k_2&2.5k_3\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A - BK = \begin{bmatrix}0&1&0\\0&-5&5\\-2.5k_1&-0.5-2.5k_2&-7.5-2.5k_3\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle sI - (A-BK) = \begin{bmatrix}s&-1&0\\0&s+5&-5\\2.5k_1&0.5+2.5k_2&s+7.5+2.5k_3\end{bmatrix}$}\end{center}
+
+(1) 取实极点 $s = -5$，代入特征方程 $|sI - (A-BK)| = 0$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{vmatrix}-5&-1&0\\0&0&-5\\2.5k_1&0.5+2.5k_2&2.5(1+k_3)\end{vmatrix} = 0\ \Longrightarrow\ -25(0.5+2.5k_2) + 12.5k_1 = 0\ \Longrightarrow\ k_1 - 1 - 5k_2 = 0$}\end{center}
+
+(2) 取复极点 $s = -5+i$，代入得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{vmatrix}-5+i&-1&0\\0&i&-5\\2.5k_1&0.5+2.5k_2&2.5(1+k_3)+i\end{vmatrix} = 0$}\end{center}
+
+按第一行展开：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle i(i-5)\big(2.5(1+k_3)+i\big) + 12.5k_1 + 5(0.5+2.5k_2)(i-5) = 0$}\end{center}
+
+分离实部与虚部：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle 5i(k_2-k_3-1) - 1 - k_3 + 5k_1 - 25k_2 = 0$}\end{center}
+
+令虚部为零、实部为零，分别得到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{cases} k_2 - k_3 - 1 = 0\\ 5k_1 - 25k_2 - k_3 - 1 = 0\end{cases}$}\end{center}
+
+由 (1) 得 $k_1 = 5k_2 + 1$，代入实部方程：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle 25k_2 + 5 - 25k_2 - k_3 - 1 = 0\ \Longrightarrow\ k_3 = 4$}\end{center}
+
+进而
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle k_2 = k_3 + 1 = 5,\qquad k_1 = 5k_2 + 1 = 26$}\end{center}
+
+由此得 $K = [26,\ 5,\ 4]$（$u = -Kx + w$ 的符号约定下；若改用 $u = Kx + w$，增益整体取负）。
+
+〔核对〕直接展开 $|sI-(A-BK)|$ 得 $c(s)=s^3+(2.5k_3+12.5)s^2+(12.5k_2+12.5k_3+40)s+12.5k_1$，与目标 $s^3+15s^2+76s+130$ 逐项比对应为 $k=[10.4,\ 1.88,\ 1]$；原卷的 $[26,\ 5,\ 4]$ 代回得 $s^3+22.5s^2+152.5s+325$，不满足所要求的极点。。
+
+(3) 输出反馈
+
+输出反馈与状态反馈的唯一区别是 $u = -Ky = -KCx$，需令 $|sI - (A - BKC)| = 0$。设标量增益为 $k$，输出矩阵取行向量 $C = [c_1,\ c_2,\ c_3]$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle BKC = \begin{bmatrix}0\\0\\2.5\end{bmatrix}k\begin{bmatrix}c_1&c_2&c_3\end{bmatrix} = \begin{bmatrix}0&0&0\\0&0&0\\2.5kc_1&2.5kc_2&2.5kc_3\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A - BKC = \begin{bmatrix}0&1&0\\0&-5&5\\-2.5kc_1&-0.5-2.5kc_2&-7.5-2.5kc_3\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle |sI - (A-BKC)| = s^3 + (12.5 + 2.5kc_3)s^2 + (40 + 12.5kc_2 + 12.5kc_3)s + 12.5kc_1$}\end{center}
+
+目标特征多项式为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle (s+10)\big((s+10)^2+1\big) = s^3 + 30s^2 + 301s + 1010$}\end{center}
+
+逐项比对得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle kc_3 = 7,\qquad kc_2 = \frac{347}{25} = 13.88,\qquad kc_1 = \frac{404}{5} = 80.8$}\end{center}
+
+即有效增益 $kC = \left[\dfrac{404}{5},\ \dfrac{347}{25},\ 7\right] = [80.8,\ 13.88,\ 7]$。若三个状态都可测（$C = I$，此时输出反馈等价于状态反馈），取 $k = 1$ 即可，$K = [80.8,\ 13.88,\ 7]$；若只测转角 $y = \theta$（$C = [1,\ 0,\ 0]$），二次项系数恒为 $12.5$ 而与 $k$ 无关，但目标为 $30$，因此这种静态输出反馈无法实现所要求的极点配置。
+\end{hwsolution}

@@ -1,0 +1,487 @@
+\chapter{状态观测器与随机估计}
+
+
+\section{状态观测器（上）}
+
+\slabpage{1}\subsection*{第 10 讲：状态观测器（State Observer）}
+
+Xiaoqiang JI
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 机器人状态（Robot States）
+  \item 2 状态观测器（State Observer）
+\end{itemize}
+
+\slabpage{3}\subsection*{状态估计（State Estimation）}
+
+状态是机器人学的核心！
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 位姿（pose）
+  \item 操作（manipulation）
+  \item 控制（control）
+  \item 规划（planning）
+  \item 导航（navigation）
+  \item ……
+\end{itemize}
+
+\slabpage{4}\subsection*{状态估计（State Estimation）}
+
+状态是机器人学的核心！
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 位姿
+  \item 操作
+  \item 控制
+  \item 规划
+  \item 导航
+  \item ……
+\end{itemize}
+
+如何获得状态：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 由传感器直接测量（有噪声、涉及多传感器融合……）。
+  \item 若状态不可直接测量 $\Rightarrow$ 采用状态观测器（state observer）。
+\end{itemize}
+
+\slabpage{5}\subsection*{示例（Example）}
+
+（图：本页为一幅示例示意图，原文该页仅有图题 "Example"，无其他文字说明。）
+
+\slabpage{6}\subsection*{不同系统的状态估计（State Estimation for Different Systems）}
+
+动力学系统（dynamical system）：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 确定性系统（deterministic system）：系统未来状态的演化过程不涉及随机性（本次课重点）。相同的初始状态总会产生相同的结果。
+  \item 随机系统（stochastic system）：系统未来状态的演化过程涉及随机性（后续课程介绍）。
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 机器人状态（Robot States）
+  \item 2 状态观测器（State Observer）
+\end{itemize}
+
+\slabpage{8}\subsection*{线性系统状态反馈示例（Example of State Feedback for Linear Systems）}
+
+图中标注：控制输入 $u$、控制输出 $y$、被控对象（plant）、状态 $x$、状态反馈（state feedback）、控制律（control law）。
+
+（图：线性系统的状态反馈框图，状态 $x$ 经状态反馈与控制律构成闭环。）
+
+当状态可测量时。（原文注：物理上可测量）
+
+\slabpage{9}\subsection*{线性系统状态反馈示例（续，Cont’d）}
+
+图中标注：控制输入 $u$、控制输出 $y$、被控对象（plant）、状态 $x$、状态观测器（state observer）、估计状态 $\hat{x}$、控制律（control law）、带估计状态的反馈（feedback with estimated state）。
+
+（图：用状态观测器重构状态后再做状态反馈的框图，观测器由输入 $u$ 与输出 $y$ 产生估计状态 $\hat{x}$。）
+
+当状态不可测量、但状态可观时。（原文注：物理上不可测量，但状态可观……）
+
+\slabpage{10}\subsection*{状态观测器（State Observer）}
+
+\textbf{定义}
+
+状态观测器是一个动态系统，它利用另一个系统的输入与测量输出，来估计该系统的状态。
+
+符号说明：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x$：原系统的状态
+  \item $\hat{x}$：估计状态（estimated state），也称为重构状态（reconstructed state）
+  \item $e(t) = x(t) - \hat{x}(t)$：观测误差（observation error）
+  \item 观测误差应当满足：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lim_{t\to\infty} e(t) = \lim_{t\to\infty}\left[x(t) - \hat{x}(t)\right] = 0$}\end{center}
+
+\slabpage{11}\subsection*{全维状态观测器（Full-Order State Observer）}
+
+考虑一个 $n$ 阶线性时不变系统：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x} = Ax + Bu,\qquad x(0) = x_0,\qquad t \ge 0$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y = Cx$}\end{center}
+
+并作如下假设：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 系统状态完全可观（fully observable）；
+  \item $u$、$y$ 可直接测量。
+\end{itemize}
+
+若状态观测器与原系统同阶（$n$ 阶），则称之为全维状态观测器。
+
+\slabpage{12}\subsection*{全维状态观测器（结论）}
+
+\textbf{结论：}
+
+线性系统（过程）的全维观测器为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}} = A\hat{x} + Bu + K(y - C\hat{x}) = (A - KC)\hat{x} + Bu + Ky$}\end{center}
+
+观测器设计中的根本问题是确定观测器增益矩阵（observer gain matrix）$K$，使得：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 闭环观测器矩阵 $A - KC$ 的特征值具有负实部；
+  \item 从而进一步保证：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lim_{t\to\infty} e(t) = \lim_{t\to\infty}\left[x(t) - \hat{x}(t)\right] = 0$}\end{center}
+
+\slabpage{13}\subsection*{全维状态观测器的推导}
+
+全维状态观测器的一般形式为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}} = \hat{A}\hat{x} + Ky + Hu$}\end{center}
+
+必须选择矩阵 $\hat{A}$、$K$、$H$，使观测器状态 $\hat{x}$ 收敛到过程状态 $x$。
+
+观测误差：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle e = x - \hat{x}$}\end{center}
+
+于是误差的导数为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{e} = Ax + Bu - \hat{A}(x - e) - KCx - Hu = \hat{A}e + (-\hat{A} + A - KC)x + (B - H)u$}\end{center}
+
+\slabpage{14}\subsection*{全维状态观测器的推导（续）}
+
+为使误差与 $x$、$u$ 无关地收敛到零，必须有：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{A} = A - KC$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle H = B$}\end{center}
+
+此时估计误差由下式支配：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{e} = \hat{A}e = (A - KC)e$}\end{center}
+
+而全维状态观测器为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}} = A\hat{x} + Bu + K(y - C\hat{x}) = (A - KC)\hat{x} + Bu + Ky$}\end{center}
+
+\slabpage{15}\subsection*{数值示例 1（Numerical Example - 1）}
+
+\textbf{例}
+
+给定线性时不变系统（过程）：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x} = [\,1,\ 3;\ 2,\ -2\,]\,x + [\,1;\ 2\,]\,u,\qquad y = [\,1,\ -1\,]\,x$}\end{center}
+
+该式给出的是一个二维系统：$A$ 的第一行为 $[1,\ 3]$、第二行为 $[2,\ -2]$，$B = [1;\ 2]$ 为列向量，$C = [1,\ -1]$ 为行向量。
+
+设计一个全维状态观测器，使其极点为 $-10$、$-12$。
+
+\slabpage{16}\subsection*{解（Solution）}
+
+首先验证系统（过程）的可观性：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle C = [\,1,\ -1\,],\qquad A = [\,1,\ 3;\ 2,\ -2\,]$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q_o = [\,C;\ CA\,] = [\,1,\ -1;\ -1,\ 5\,]$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{rank} Q_o = 2 \Rightarrow \text{完全可观}$}\end{center}
+
+\slabpage{17}\subsection*{解（续）}
+
+设计观测器增益矩阵：$K = [\,k_1;\ k_2\,]$，则观测器矩阵为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A - KC = [\,1,\ 3;\ 2,\ -2\,] - [\,k_1;\ k_2\,][\,1,\ -1\,] = [\,1 - k_1,\ 3 + k_1;\ 2 - k_2,\ -2 + k_2\,]$}\end{center}
+
+其特征多项式为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \det\left[\lambda I - (A - KC)\right] = \det[\,\lambda + k_1 - 1,\ -k_1 - 3;\ k_2 - 2,\ \lambda - k_2 + 2\,]$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = \lambda^2 + (k_1 - k_2 + 1)\lambda + 4k_2 - 8$}\end{center}
+
+\slabpage{18}\subsection*{解（续）}
+
+观测器的期望特征多项式为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle (\lambda + 10)(\lambda + 12) = \lambda^2 + 22\lambda + 120$}\end{center}
+
+由此得 $k_1 = 53$，$k_2 = 32$。
+
+全维状态观测器为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}} = (A - KC)\hat{x} + Bu + Ky$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{\hat{x}} = [\,-52,\ 56;\ -30,\ 30\,]\,\hat{x} + [\,1;\ 2\,]\,u + [\,53;\ 32\,]\,y$}\end{center}
+
+\slabpage{19}\subsection*{观测器设计——示例 2（Observer Design - Example 2）}
+
+考虑汽轮机高压汽缸金属壁温调节系统。
+
+图中标注：$x_1$（高压汽缸）、横断面图、$u$、$T_i$、法兰螺栓（两处）、$x_2$、实际测温点 $x_3 = y$。
+
+（图：汽轮机高压汽缸横断面示意图，标出法兰螺栓、实际测温点以及状态变量与输入的位置。）
+
+\slabpage{20}\subsection*{观测器设计——示例 2（续）}
+
+可观性矩阵：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q_o = [\,C;\ CA;\ CA^2\,]$}\end{center}
+
+其中可辨识的各行为：$C = [\,0,\ 0,\ 1\,]$，$CA = [\,0,\ -K_3/\tau_3,\ 1/\tau_3\,]$，$CA^2$ 一行的可辨识片段为 $0,\ -K_3/\tau_2,\ -K_3/(\tau\,\tau_3),\ \ldots,\ 1/(\tau_3\tau_3^2)$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{rank} Q_o = 2$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 秩不满，因此系统不是完全可观的。
+  \item 实测温度 $y$ 并不反映第一个状态变量，即内部顶部温度 $x_1$。
+  \item 因此无法设计状态观测器。
+\end{itemize}
+
+\section{随机估计的概率基础（下）}
+
+\slabpage{1}\subsection*{第 11 讲：用于随机估计的概率（Lecture 11: Probability for Stochastic Estimation）}
+
+Xiaoqiang JI
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 随机估计（Stochastic Estimation）
+  \item 2 概率与随机变量（Probability and Random Variables）
+\end{itemize}
+
+\slabpage{3}\subsection*{不同系统的状态估计（State Estimation for Different Systems）}
+
+动力学系统（dynamical systems）：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item \textbf{确定性系统（deterministic system）}：系统未来状态的演化过程中不涉及随机性（已在第 10 讲中讲授）；相同的初始状态总是产生相同的结果。
+  \item \textbf{随机系统（stochastic system）}：系统或过程的未来状态演化过程中涉及随机性（本节的重点）；噪声、不确定性等。
+\end{itemize}
+
+\slabpage{4}\subsection*{机器人学中的随机过程（Stochastic Process in Robotics）}
+
+（图：机器人学中随机过程的图示说明页，本页仅保留图题。）
+
+\slabpage{5}\subsection*{机器人定位中的随机过程示例（Example Stochastic Process in Robot Localization）}
+
+https://clearpathrobotics.com/blog/2016/06/working-robot-localization-package/
+
+（图：机器人定位的随机过程演示，本页仅保留来源网址。）
+
+\slabpage{6}\subsection*{示例：估计鼠标指针的位置（Example: Estimating Location of Mouse Pointer）}
+
+https://github.com/yanfeit/Kalman-Filter
+
+（图：用卡尔曼滤波估计鼠标指针位置的演示，本页仅保留来源网址。）
+
+\slabpage{7}\subsection*{含噪声的状态空间模型（State-Space Model with Noise）}
+
+确定性系统／过程的状态空间模型：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x} = Ax + Bu$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y = Cx$}\end{center}
+
+现在考虑噪声：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \dot{x} = Ax + Bu + w$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y = Cx + v$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $w$ 为过程噪声（process noise）；
+  \item $v$ 为测量噪声（measurement noise）。
+\end{itemize}
+
+\slabpage{8}\subsection*{含噪声的状态空间模型（续）}
+
+离散时间形式：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x_k = A_k x_{k-1} + B_k u_k + w_k$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle y_k = C_k x_k + v_k$}\end{center}
+
+文献中常使用不同的符号，例如把输出模型（观测模型）改写为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x_k = F_k x_{k-1} + B_k u_k + w_k$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle z_k = H_k x_k + v_k$}\end{center}
+
+其中这些符号常可互换使用：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $A_k \Leftrightarrow F_k$
+  \item $z_k \Leftrightarrow y_k$
+  \item $C_k \Leftrightarrow H_k$ ……
+\end{itemize}
+
+\slabpage{9}\subsection*{卡尔曼滤波示例（The Example of Kalman Filter）}
+
+卡尔曼滤波（Kalman filter）是一种最优滤波器，对于具有高斯（Gaussian）噪声的线性系统，它使后验估计误差最小。
+
+\slabpage{11}\subsection*{概率密度函数（Probability Density Function）}
+
+随机变量 $x$ 按照某个特定的概率密度函数（probability density function, PDF）分布。
+
+\textbf{公理（Axiom）}
+
+全概率公理（axiom of total probability）：设 $p(x)$ 是随机变量 $x$ 在区间 $[a, b]$ 上的概率密度函数，则 $p(x)$ 满足
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \int_a^b p(x)\,dx = 1$}\end{center}
+
+\slabpage{12}\subsection*{2.1 概率密度函数（Probability Density Functions）}
+
+\textbf{概率（Probability）}
+
+\textbf{2.1.1 定义（Definitions）}
+
+我们说随机变量 $x$ 按照某个特定的 PDF 分布。
+
+\textbf{定义}：设 $p(x)$ 是随机变量 $x$ 在区间 $[a, b]$ 上的 PDF。这是一个非负函数，且满足
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \int_a^b p(x)\,dx = 1 \quad (2.1)$}\end{center}
+
+即它满足全概率公理。注意这是概率密度，而不是概率。
+
+概率被定义为密度函数下方的面积。例如，$x$ 落在 $c$ 与 $d$ 之间的概率 $\Pr(c \le x \le d)$ 由下式给出
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Pr(c \le x \le d) = \int_c^d p(x)\,dx$}\end{center}
+
+图中可辨认的符号串为 $p(x)$、$a$、$b$、$c$、$d$、$x$ 以及若干轴标签，所讲的是密度曲线在区间上的面积即概率。
+
+\slabpage{13}\subsection*{条件概率密度函数（Conditioned PDF）}
+
+\textbf{定义}
+
+设 $p(x|y)$ 是 $x \in [a, b]$ 上以 $y \in [r, s]$ 为条件的 PDF，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle (\forall y)\ \int_a^b p(x|y)\,dx = 1$}\end{center}
+
+\slabpage{14}\subsection*{联合概率密度（Joint Probability Density）}
+
+\textbf{定义}
+
+对于 $N$ 维连续变量 $x = (x_1, x_2, \dots, x_N)$，其中 $x_i \in [a_i, b_i]$，联合概率记为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x_1, x_2, \dots, x_N)$}\end{center}
+
+于是全概率公理变为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \int_a^b p(x)\,dx = \int_{a_1}^{b_1}\int_{a_2}^{b_2}\cdots\int_{a_N}^{b_N} p(x_1, x_2, \dots, x_N)\,dx_1 dx_2 \cdots dx_N$}\end{center}
+
+\slabpage{15}\subsection*{贝叶斯法则（Bayes' Rule）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 我们可以把 $x$ 与 $y$ 的联合概率密度分解为一个条件因子和一个非条件因子：
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x, y) = p(x|y)p(y) = p(y|x)p(x)$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 若 $x$ 与 $y$ 统计独立（statistically independent），则
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x, y) = p(x)p(y)$}\end{center}
+
+\textbf{定理（Theorem）}
+
+贝叶斯法则：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x|y) = \frac{p(y|x)p(x)}{p(y)}$}\end{center}
+
+\slabpage{16}\subsection*{贝叶斯推断（Bayesian Inference）}
+
+贝叶斯推断是贝叶斯法则的一个重要应用。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x|y) = \frac{p(y|x)p(x)}{p(y)}$}\end{center}
+
+在机器人状态估计中，它有一个典型的物理含义：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $p(x|y)$：在特定测量或观测 $y$ 之下状态 $x$ 的 PDF，包含后验信息
+  \item $p(x)$：机器人状态的先验 PDF，封装了先验信息
+  \item $p(y|x)$：传感器模型，即在不同状态 $x$ 下观测 $y$ 的 PDF
+  \item $p(y)$：传感器测量或观测 $y$ 的 PDF
+\end{itemize}
+
+\slabpage{17}\subsection*{先验与后验（A Priori and A Posteriori）}
+
+取自 Merriam-Webster 词典：
+
+\textbf{a priori：先验的}，形容词
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 与由自明的命题推理而得的内容有关，或由此推导而出的
+\end{itemize}
+
+\textbf{a posteriori：后验的}，形容词
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 与由观察到的事实推理而得的内容有关，或由此推导而出的
+\end{itemize}
+
+\slabpage{18}\subsection*{概率矩（Probability Moments）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 零阶概率矩：1，由全概率公理得到
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \int_a^b p(x)\,dx = 1$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 一阶概率矩：均值（mean）$\mu$
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mu = E[x] = \int x p(x)\,dx$}\end{center}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 二阶概率矩：协方差矩阵（covariance matrix）$\Sigma$
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Sigma = E\left[(x - \mu)(x - \mu)^T\right]$}\end{center}
+
+\slabpage{19}\subsection*{一维高斯 PDF（Gaussian PDF）}
+
+一维高斯 PDF：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x \sim N(\mu, \sigma)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mu$：均值（mean）
+  \item $\sigma^2$：方差（variance）
+  \item $\sigma$：标准差（standard deviation）
+\end{itemize}
+
+我们也可以采用如下记号来表示 $x$ 服从正态（又称高斯）分布：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x \sim N(\mu, \Sigma)$}\end{center}
+
+\slabpage{20}\subsection*{多元高斯 PDF（Multivariate Gaussian PDF）}
+
+随机变量 $x \in \mathbb{R}^N$ 上的多元高斯 PDF $p(x|\mu, \Sigma)$ 可表示为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle p(x|\mu, \Sigma) = \frac{1}{\sqrt{(2\pi)^N \det \Sigma}}\exp\left(-\frac{1}{2}(x - \mu)^T \Sigma^{-1}(x - \mu)\right)$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\mu \in \mathbb{R}^N$ 为均值
+  \item $\Sigma \in \mathbb{R}^{N \times N}$ 为协方差矩阵（对称、正定）
+\end{itemize}
+
+\slabpage{21}\subsection*{多元高斯 PDF（续）}
+
+对于多元高斯 PDF，有
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \mu = E[x] = \int_{-\infty}^{\infty} x\,\frac{1}{\sqrt{(2\pi)^N \det \Sigma}}\exp\left(-\frac{1}{2}(x - \mu)^T \Sigma^{-1}(x - \mu)\right) dx$}\end{center}
+
+以及
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Sigma = E\left[(x - \mu)(x - \mu)^T\right] = \int_{-\infty}^{\infty} (x - \mu)(x - \mu)^T \frac{1}{\sqrt{(2\pi)^N \det \Sigma}} \exp\left(-\frac{1}{2}(x - \mu)^T \Sigma^{-1}(x - \mu)\right) dx$}\end{center}
+
+\begin{hwslot}
+\input{hw/tex/hw3q5}
+\end{hwslot}
+

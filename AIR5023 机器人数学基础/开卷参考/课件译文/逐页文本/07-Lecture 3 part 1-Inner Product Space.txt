@@ -1,0 +1,373 @@
+[[第 1 页]]
+
+Lecture 3: Inner Product Space
+Xiaoqiang JI
+
+[[第 2 页]]
+
+Outline
+• Length and Norm
+• Inner Product Space
+• Orthonormal Bases
+• Least Squares Problems
+
+[[第 3 页]]
+
+1 Norm and Normed Spaces
+2 Back to Euclidean Space
+3 Inner Product Spaces
+
+[[第 4 页]]
+
+Norm 范数 and Normed Spaces 赋范空间
+Definition
+Let (X , F ) be a vector space where the field F is either R or C. A function
+∥ · ∥ : X → R is a norm if it satisfies
+(a) ∥x∥ ≥ 0, ∀x ∈ X and ∥x∥ = 0 ⇐⇒ x = 0.
+(b) Triangle inequality: ∥x + y∥ ≤ ∥x∥ + ∥y∥, ∀x, y ∈ X
+(c) {
+If α ∈ R, |α| means the absolute value
+∥αx∥ = |α| · ∥x∥, ∀x ∈ X , α ∈ F ,
+If α ∈ C, |α| means the magnitude
+Definition
+(X , F , ∥ · ∥) is called a normed space.
+
+[[第 5 页]]
+
+Examples
+Example
+(a) F := R or C, X := F n .
+(∑ n 2) 2
+1
+• ∥x∥2 := i=1 |xi | , Euclidean norm or 2-norm
+(∑ n p) p
+1
+• ∥x∥p := i=1 |xi | , 1 ≤ p < ∞, p-norm
+• ∥x∥∞ := max1≤i≤n |xi |, max-norm, sup-norm, ∞-norm
+Example
+(b) F := R, D ⊂ R, D := [a, b], a < b < ∞, and X := {f : D → R | f is
+continuous }.
+(∫ )1
+• ∥f ∥2 := ab |f (t)|2 dt 2
+(∫ )1
+• ∥f ∥p := b
+|f (t)|p dt
+p
+,1 ≤ p < ∞
+a
+• ∥f ∥∞ := maxa≤t≤b |f (t)|, which is also written. ∥f. ∥. ∞. .:=
+. . sup
+.
+
+[[第 6 页]]
+
+Example: Measuring Distance in 2D Space
+√
+• Euclidean distance: d1 ((x1 , y1 ) , (x2 , y2 )) = (x2 − x1 )2 + (y2 − y1 )2
+• Manhattan distance: d2 ((x1 , y1 ) , (x2 , y2 )) = |x2 − x1 | + |y2 − y1 |
+
+[[第 7 页]]
+
+1 Norm and Normed Spaces
+2 Back to Euclidean Space
+3 Inner Product Spaces
+
+[[第 8 页]]
+
+Starting from Dot Product in Euclidean Space
+Definition
+An Euclidean space is a finite-dimensional inner product space
+over the real numbers.
+Remark
+When Rn is combined with the standard operations of vector
+addition, scalar multiplication, vector length, and dot product,
+the resulting vector space is an Euclidean n-space.
+
+[[第 9 页]]
+
+Length in Rn
+Length:
+√ of a vector v = (v1 , v2 , · · · , vn ) in R is given by
+The length n
+∥v∥ = v1 + v2 + · · · + vn (∥v∥ is a real number )
+2 2 2
+Note: The length of a vector is also called its norm.
+Properties of length:
+• ∥v∥ ≥ 0
+• ∥v∥ = 1 ⇒ v is called a unit vector
+• ∥v∥ = 0 if and only if v = 0
+• ∥cv∥ = |c|∥v∥
+
+[[第 10 页]]
+
+Example
+(a) In R5 , the length of v = (0, −2, 1, 4, −2) is given by
+√ √
+∥v∥ = 02 + (−2)2 + 12 + 42 + (−2)2 = 25 = 5
+Example
+( )
+−2 √3
+(b) In R3 , the length of v = √2 , √
+17 17
+, 17 is given by
+√( )2 ( )2 ( )2 √
+2 −2 3 17
+∥v∥ = √ + √ + √ = =1
+17 17 17 17
+(If the length of v is 1 , then v is a unit vector)
+
+[[第 11 页]]
+
+Unit Vector
+A standard unit vector in Rn : only one component of the vector is 1
+and the others are 0 (thus the length of this vector must be 1)
+• R2 : {e1 , e2 } = {(1, 0), (0, 1)}
+• R3 : {e1 , e2 , e3 } = {(1, 0, 0), (0, 1, 0), (0, 0, 1)}
+• Rn : {e1 , e2 , · · · , en } =
+{(1, 0, · · · , 0), (0, 1, · · · , 0), · · · , (0, 0, · · · , 1)}
+Theorem
+v
+If v is a nonzero vector in Rn , then the vector u = has length 1
+∥v∥
+and has the same direction as v. This vector u is called the unit
+vector in the direction of v.
+normalization . . .
+
+[[第 12 页]]
+
+Example
+
+[[第 13 页]]
+
+Distance between Two Vectors
+Definition
+The distance between two vectors u and v in Rn is
+d(u, v) = ∥u − v∥
+Properties of distance:
+• d(u, v) ≥ 0
+• d(u, v) = 0 if and only if u = v
+• d(u, v) = d(v, u) . . .
+
+[[第 14 页]]
+
+Dot Product in Rn
+The dot product of u = (u1 , u2 , · · · , un ) and v = (v1 , v2 , · · · , vn )
+returns a scalar quantity u · v = u1 v1 + u2 v2 + · · · + un vn
+Remark
+u · v is a real number
+Properties:
+• u·v=v·u
+• u · (v + w) = u · v + u · w
+• c(u · v) = (cu) · v = u · (cv)
+• v · v = ∥v∥2
+• v · v ≥ 0, and v · v = 0 if and only if v = 0
+
+[[第 15 页]]
+
+Example
+Example
+Given u · u = 10, u · v = −5, v · v = 23.
+Find (u + 2v) · (3u + v)
+Solution:
+(u + 2v) · (3u + v) = u · (3u + v) + 2v · (3u + v)
+= u · (3u) + u · v + (2v) · (3u) + (2v) · v
+= 3(u · u) + u · v + 6(v · u) + 2(v · v)
+= 3(u · u) + 7(u · v) + 2(v · v)
+= 3(10) + 7(−5) + 2(23) = 41
+
+[[第 16 页]]
+
+Cauchy-Schwarz Inequality
+Theorem
+If u and v are vectors in Rn , then
+|u · v| ≤ ∥u∥∥v∥
+|u · v|: the absolute value of u · v
+
+[[第 17 页]]
+
+Dot Product and the Angle Between two Vectors
+Remark
+Range for θ : 0 ≤ θ ≤ π
+
+[[第 18 页]]
+
+The Angle between two Nonzero Vectors in Rn
+Remark
+The angle between the zero vector and another vector is not
+defined.
+
+[[第 19 页]]
+
+Orthogonal Vector 正交向量
+Definition
+Two vectors u and v in Rn are orthogonal (perpendicular) if
+u·v=0
+Remark
+The vector 0 is said to be orthogonal to every vector.
+
+[[第 20 页]]
+
+The Triangle Inequality
+Theorem
+If u and v are vectors in Rn , then ∥u + v∥ ≤ ∥u∥ + ∥v∥
+
+[[第 21 页]]
+
+The Triangle Inequality
+Theorem
+If u and v are vectors in Rn , then ∥u + v∥ ≤ ∥u∥ + ∥v∥
+Proof:
+∥u + v∥2 = (u + v) · (u + v)
+= u · (u + v) + v · (u + v) = u · u + 2(u · v) + v · v
+= ∥u∥2 + 2(u · v) + ∥v∥2 ≤ ∥u∥2 + 2|u · v| + ∥v∥2
+≤ ∥u∥2 + 2∥u∥∥v∥ + ∥v∥2 (Cauchy-Schwarz inequality)
+= (∥u∥ + ∥v∥)2
+∴ ∥u + v∥ ≤ ∥u∥ + ∥v∥
+
+[[第 22 页]]
+
+The Pythagorean Theorem 勾股定理
+Theorem
+If u and v are vectors in Rn , then u and v are orthogonal if and
+only if
+∥u + v∥2 = ∥u∥2 + ∥v∥2
+
+[[第 23 页]]
+
+It is time to go back to the definition of NORM!!!
+
+[[第 24 页]]
+
+1 Norm and Normed Spaces
+2 Back to Euclidean Space
+3 Inner Product Spaces
+
+[[第 25 页]]
+
+Inner Product
+Definition
+Let (X , C) be a vector space. A function ⟨·, ·⟩ : X × X → C is
+an inner product if:
+(a) ⟨a, b⟩ = ⟨b, a⟩.
+(b) ⟨α1 x1 + α2 x2 , y⟩ = α1 ⟨x1 , y⟩ + α2 ⟨x2 , y⟩,
+(c) ⟨x, x⟩ ≥ 0 for any x ∈ X , and ⟨x, x⟩ = 0 ⇐⇒ x = 0.
+
+[[第 26 页]]
+
+Dot Product and Inner Product
+• u · v = dot product (Euclidean inner product for Rn )
+• ⟨u, v⟩ = general inner product for a vector space X
+• Similar to dot product, ⟨x, x⟩ is a real number.
+
+[[第 27 页]]
+
+Dot Product and Inner Product
+• u · v = dot product (Euclidean inner product for Rn )
+• ⟨u, v⟩ = general inner product for a vector space X
+• Similar to dot product, ⟨x, x⟩ is a real number.
+Definition
+A vector space with an inner product is called an inner product
+space.
+Remark
+Vector space: (V , +, ·)
+Inner product space: (V , +, ·, ⟨·, ·⟩)
+
+[[第 28 页]]
+
+Examples
+Example
+Show that the following function defines an inner product on R2 . Given
+u = (u1 , u2 ) and v = (v1 , v2 ),
+⟨u, v⟩ = u1 v1 + 2u2 v2
+
+[[第 29 页]]
+
+Examples
+Proof: (1) ⟨u, v⟩ = u1 v1 + 2u2 v2 = v1 u1 + 2v2 u2 = ⟨v, u⟩
+(2)
+w = (w1 , w2 )
+⇒ ⟨u, v + w⟩ = u1 (v1 + w1 ) + 2u2 (v2 + w2 )
+= u1 v1 + u1 w1 + 2u2 v2 + 2u2 w2
+= (u1 v1 + 2u2 v2 ) + (u1 w1 + 2u2 w2 )
+= ⟨u, v⟩ + ⟨u, w⟩
+(3) c⟨u, v⟩ = c (u1 v1 + 2u2 v2 ) = (cu1 ) v1 + 2 (cu2 ) v2 = ⟨cu, v⟩
+(4)
+⟨v, v⟩ = v12 + 2v22 ≥ 0
+⟨v, v⟩ = 0 ⇒ v12 + 2v22 = 0 ⇒ v1 = v2 = 0 (v = 0)
+
+[[第 30 页]]
+
+Examples
+This can be generalized such that
+⟨u, v⟩ = c1 u1 v1 + c2 u2 v2 + · · · + cn un vn , ci > 0
+can be an inner product on Rn
+
+[[第 31 页]]
+
+Examples
+This can be generalized such that
+⟨u, v⟩ = c1 u1 v1 + c2 u2 v2 + · · · + cn un vn , ci > 0
+can be an inner product on Rn
+Example
+Show that the following function is not an inner product on R3
+⟨u, v⟩ = u1 v1 − 2u2 v2 + u3 v3
+
+[[第 32 页]]
+
+Examples
+This can be generalized such that
+⟨u, v⟩ = c1 u1 v1 + c2 u2 v2 + · · · + cn un vn , ci > 0
+can be an inner product on Rn
+Example
+Show that the following function is not an inner product on R3
+⟨u, v⟩ = u1 v1 − 2u2 v2 + u3 v3
+Let v = (1, 2, 1)
+Then ⟨v, v⟩ = (1)(1) − 2(2)(2) + (1)(1) = −6 < 0
+
+[[第 33 页]]
+
+Cauchy-Schwarz Inequality - a Revisit
+Theorem
+Let (X , F, ⟨·, ·⟩) be an inner product space, with F either R or
+C. Then, for all x, y ∈ X
+|⟨x, y⟩| ≤ ⟨x, x⟩1/2 ⟨y, y⟩1/2
+
+[[第 34 页]]
+
+Cauchy-Schwarz Inequality - a Revisit
+Theorem
+Let (X , F, ⟨·, ·⟩) be an inner product space, with F either R or
+C. Then, for all x, y ∈ X
+|⟨x, y⟩| ≤ ⟨x, x⟩1/2 ⟨y, y⟩1/2
+Corollary 推论
+Let (X , F, ⟨·, ·⟩) be an inner product space, with F either R or
+C. Then, √
+∥x∥ := ⟨x, x⟩1/2 = ⟨x, x⟩
+is a norm.
+
+[[第 35 页]]
+
+Orthogonal and Orthonormal Vectors - A Revisit
+Definition
+(a) Two vectors x and y are orthogonal if ⟨x, y⟩ = 0.
+Notation: x ⊥ y
+(b) A set of vectors S is orthogonal if
+∀x, y ∈ S, x ̸= y =⇒ ⟨x, y⟩ = 0 (i.e. x ⊥ y )
+(c) If in addition, ∥x∥ = 1 for all x ∈ S, then S is an
+orthonormal set.
+
+[[第 36 页]]
+
+Connections between Euclidean Space and Inner Product Space
+
+[[第 37 页]]
+
+Connections between Euclidean Space and Inner Product Space
+
+[[第 38 页]]
+
+Connections between Euclidean Space and Inner Product Space
+
+[[第 39 页]]
+
+Connections between Euclidean Space and Inner Product Space

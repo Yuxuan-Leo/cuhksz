@@ -1,0 +1,355 @@
+[[第 1 页]]
+
+Lecture 4: Spectral and SVD
+Prof. Xiaoqiang JI
+
+[[第 2 页]]
+
+Outline of Lecture 4
+
+[[第 3 页]]
+
+1 LU and Cholesky Decomposition
+2 Spectral Decomposition
+3 Singular Value Decomposition
+
+[[第 4 页]]
+
+Recall LU Decomposition
+Theorem
+Let A be a m × m with nonsingular square matrix. Then there
+exist two matrices L and U such that
+A = LU
+where L is a lower triangular matrix and U is an upper
+triangular matrix.
+   
+l11 0 ··· 0 u11 u12 · · · u1m
+ l21 l22 · · · 0   0 u22 · · · u2m 
+   
+L= . . . .  and U =  . .. . .. 
+
+. . . . 
+.  .. .
+lm1 lm2 · · · lmm 0 0 · · · umm
+
+[[第 5 页]]
+
+Cholesky as a Special LU Decomposition
+Theorem
+A real positive definite (symmetric) matrix A always has a
+unique decomposition that
+A = LLT
+where L is a lower triangular matrix with positive diagnoal
+entries.
+Remark
+The definition for positive definite matrix A already defines
+that A is symmetric.
+
+[[第 6 页]]
+
+Symmetric and Skew Symmetric
+Definition
+An n × n real matrix W is skew symmetric if W ⊤ = −W .
+That is:
+Wij = −Wji
+
+[[第 7 页]]
+
+Remarks on Skew Symmetric
+Remark
+• If W is skew symmetric, then x ⊤ Wx = 0 for all x ∈ Rn
+(Proof using x ⊤ Wx = x ⊤ W ⊤ x = −x ⊤ Wx)
+• Any real matrix M can be written as
+M + M⊤ M − M⊤
+M = + .
+2 }
+| {z 2 }
+| {z
+symmetric skew symmetric
+⊤
+• M +M is called the symmetric part of M .
+2
+ 
+• For any real square matrix M , x ⊤ Mx = x ⊤ M +M ⊤
+2 x.
+• Consequently, when working with a quadratic form, one
+always assumes M is symmetric.
+
+[[第 8 页]]
+
+Cholesky Decomposition: Example
+Suppose  
+a11 a12 ··· a1n
+ a21 a22 ··· a2n 
+ 
+A= . .. .. .. 
+ .. . . . 
+an1 an2 ··· ann
+We need to solve the equation:
+    
+a11 a12 ··· a1n l11 0 ··· 0 l11 l21 ··· ln1
+ a21 a22 ··· a2n   ···  0 ··· ln2 
+   l21 l22 0
+ l22 
+A= . .. .. ..  =  .. .. ..  .
+.. .. .. .. 
+ .. . . .   . . .   ..
+. . . . 
+an1 an2 ··· ann ln1 ln2 ··· lnn 0 0 ··· lnn
+| {z }| {z }
+L LT
+
+[[第 9 页]]
+
+Cholesky Decomposition Example Cont’d
+
+[[第 10 页]]
+
+Proof of Cholesky Decomposition
+Proof:
+1 Since A is a n × n real and positive definite matrix, so it has a
+LU decomposition, A = LU .
+2 Also let the lower triangular matrix L to be a unit one (i.e. set
+all the entries of its main diagonal to ones).
+3 So in that case LU decomposition is unique.
+4 Let us suppose D = diag (u11 , u22 , · · · · · · , unn ). Observe that
+M T = D −1 U is a unit upper triangular matrix.
+5 Thus, A = LDM T . Since A is symmetric, so A = AT . i.e.,
+LDM T = MDLT .
+6 From the uniqueness we have L = M . So A = LDLT .
+7 Since A is positive definite so all diagonal elements of D are
+positive.
+√ √ √ 
+8 Let G = L diag d11 , d22 , · · · · · · ·, dnn then we can write
+A = GG T . .
+
+[[第 11 页]]
+
+Cholesky Decomposition and LDLT are Equivalent
+Theorem
+A real positive definite (symmetric) matrix A always has
+unique decompositions that
+A = LLT and A = L1 DL1T
+where:
+L is a lower triangular matrix with positive diagnoal entries;
+L1 is uni-lower triangular;
+D is diagonal with positive diagonal entries.
+     
+l11 0 ··· 0 1 0 ··· 0 d1 0 ··· 0
+ l21 l22 ··· 0   l21 1 ··· 0   0 d2 ··· 0 
+     
+L= . .. .. ..  L1 =  . .. .. ..  D =  . .. .. .. 
+ .. . . .   .. . . .   .. . . . 
+ln1 ln2 ··· lnn ln1 ln2 ··· 1 0 0 ··· dn
+
+[[第 12 页]]
+
+Cholesky and LDLT Cont’d
+Remark
+√
+Let L = L1 D, then
+√ √
+LLT = L1 ( D)( D)T L1T = L1 DL1T = A
+so LLT is the Cholesky decomposition of A.
+Remark
+• Conversely, given a Cholesky decomposition A = LLT , we can write
+L = L1 D ′ where D ′ is the diagnoal matrix with the same diagonal
+entries as L;
+• Then L1 = LD ′−1 is the uni-lower triangular matrix obtained from L
+by dividing each column by its diagonal entry.
+• Setting D = D ′2 , we have
+A = (L1 D ′ )(L1 D ′ )T = L1 D ′2 L1T = L1 DL1T
+which is the L1 DL1T decomposition of A. . . .
+
+[[第 13 页]]
+
+Example Cont’d
+
+[[第 14 页]]
+
+1 LU and Cholesky Decomposition
+2 Spectral Decomposition
+3 Singular Value Decomposition
+
+[[第 15 页]]
+
+Spectral Decomposition (for Symmetric Matrix)
+Theorem
+If S ∈ Rm×m is a symmetric matrix, then there exists a
+unique decomposition
+S = QΛQ T
+where Q is an orghogonal matrix.
+Remark
+• Q −1 = Q T
+• Columns of Q are normalized eigenvectors
+• Columns are orthogonal
+
+[[第 16 页]]
+
+Spectral Decomposition Cont’d
+
+[[第 17 页]]
+
+Similar Diagnonalization (for Asymmetric Matrix)
+Theorem
+Let S ∈ Rn×n be a square matrix with n linearly independent
+eigenvectors, then there exists an eigen decomposition
+S = U ΛU −1
+where
+• Columns of U are eigenvectors of S
+• diagnoal entries of Λ are eigenvalues of S
+
+[[第 18 页]]
+
+Similar Diagnonalization
+Let U have the eigenvectors as columns:
+ 
+U =  v1
+Then, SU can be written
+   
+SU = S  v1
+  
+λ1
+=  v1
+λn
+Thus SU = U Λ, or U −1 SU = Λ =⇒ S = U ΛU −1 .
+
+[[第 19 页]]
+
+Conditions for Similar Diagnonalization
+Theorem
+An n × n matrix A is similar to a diagnoal matrix
+⇐⇒ it has n linearly independent eigenvectors.
+(Recall slides 26-30 in Lecture 2 Part 2)
+Remark
+In practice, we usually check in the following order:
+1 Real symmetric matrices are similar diagnolizable.
+2 The matrix A has n distinct eigenvalues
+(i.e., slide 27 in Lecture 2 Part 2, this is a sufficient
+condition, not a necessary condition).
+3 If A has k multiple roots, check whether the k multiple
+roots have k linearly independent eigenvectors. . . .
+
+[[第 20 页]]
+
+Example
+ 
+1 2 −3
+A =  −1 4 −3 
+1 −2 5
+Is A diagnolizable? If so, solve for an invertible matrix P such that P −1 AP = D is
+a diagnoal matrix.
+Solution:
+λ−1 −2 3
+det(λI − A) = 1 λ−4 3 = (λ − 2)2 (λ − 6)
+−1 2 λ−5
+=⇒ λ1 = λ2 = 2, λ3 = 6
+From |2I − A|x = 0 =⇒ x1 − 2x2 + 3x3 = 0, let x2 = 0, x = (−3, 0, 1)T ; let
+x3 = 0, x = (2, 1, 0)T
+From |6I − A|x = 0 =⇒ x = (1, 1, −1)T
+   
+−3 2 1 2 0 0
+P= 0 1 1  D= 0 2 0 
+1 0 −1 0 0 6
+
+[[第 21 页]]
+
+Geometrical Intuition
+https://www.bilibili.com/video/BV1mm4y1i7ex
+(Starting from 6:23)
+
+[[第 22 页]]
+
+1 LU and Cholesky Decomposition
+2 Spectral Decomposition
+3 Singular Value Decomposition
+
+[[第 23 页]]
+
+Rectangular Diagnoal Matrix
+Definition
+An n × m matrix Σ is a Rectangular Diagonal Matrix if
+Σij = 0 for i ̸= j.
+Remark
+• The diagonal of Σ is the set of all Σii , 1 ≤ i ≤ min(n, m).
+• An alternative and equivalent way to define a Rectangular
+Diagonal Matrix is  
+Σd
+(a) (tall matrix n > m) Σ = , where Σd is an m × m
+0
+diagonal matrix.  
+(b) (wide matrix n < m) Σ = Σd 0 , where Σd is an n × n
+diagonal matrix.
+The diagonal of Σ is equal to the diagonal of Σd . . . .
+
+[[第 24 页]]
+
+SVD
+Theorem
+Any m × n matrix A may be decomposed such that
+A = U ΣV T
+where:
+• U : m × m, orthogonal, columns are the eigenvectors of AAT
+• V : n × n, orthogonal, columns are the eigenvectors of AT A
+• Σ : m × n, diagonal, r singular values are the square roots of the
+eigenvalues of both AAT and AT A
+Remark
+• UU T = VV T = I
+• The diagonal entry of Σ: positive constants (also called singular
+values), in descending order.
+
+[[第 25 页]]
+
+Dimensions of SVD
+
+[[第 26 页]]
+
+SVD Cont’d
+Remark
+• If A is a symmetric and positive definite, then SVD =
+Spectral decomposition
+
+Spectral (λi ) = SVD σi 2
+• Any matrix has a SVD decomposition, but only symmetric
+positive definite matrices have a spectral decomposition.
+
+[[第 27 页]]
+
+SVD Cont’d
+Remark
+If A has rank r, then there exists:
+• r positive constants σ1 , σ2 , · · · σr
+• r orthogonal m × 1 unit vectors u1 , u2 , · · · , ur
+• r orthogonal n × 1 unit vectors v1 , v2 , · · · , vr such that
+X
+r
+A= σi ui viT
+i=1
+Remark
+LOW RANK APPROXIMATION! CHECK IT IN ASSIGNMENT 1.
+
+[[第 28 页]]
+
+SVD: Numerical Example
+ 
+2 0
+Let A =  0 −3 , then its SVD is:
+0 0
+    
+2 0 1 0 0 2 0  
+ 0 −3  =  0 −1 0   0 3  1 0
+0 1
+0 0 0 0 1 0 0
+PS: Needs reorder into descending order.
+
+[[第 29 页]]
+
+SVD: Example of Image Compression
+rank = 2 rank = 7 rank = 14
+rank = 72 rank = 288 rank=720 (full rank)
+
+[[第 30 页]]
+
+Geometrical Intuition
+https://www.bilibili.com/video/BV15k4y1p72z
+(Starting from 6:00)

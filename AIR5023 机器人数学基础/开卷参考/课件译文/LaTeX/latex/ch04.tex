@@ -1,0 +1,847 @@
+\chapter{矩阵分解与奇异值分解}
+
+
+\section{矩阵分解（上）}
+
+\slabpage{1}主讲：纪晓强（Prof. Xiaoqiang JI）
+
+\slabpage{2}\subsection*{第 4 讲大纲（Outline of Lecture 4）}
+
+（图：本页给出第 4 讲的内容大纲；原页以图形方式呈现，具体条目未在文本中保留。）
+
+\slabpage{3}\subsection*{为什么要做矩阵分解？（Why Matrix Decomposition?）}
+
+把一个矩阵重写成某种形式，使得：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 用它做计算更快；
+  \item 用它做处理更方便；
+  \item 能暴露出它的重要性质；
+  \item 更容易理解。
+\end{itemize}
+
+\slabpage{4}1 矩阵分解（LU Decomposition）
+
+2 QR 分解（QR Decomposition）
+
+3 特殊矩阵的先备知识（Prerequisites of Special Matrices）
+
+\slabpage{5}\subsection*{LU 分解（LU Decomposition）}
+
+\textbf{定理}
+
+设 $A$ 为 $m \times m$ 的非奇异方阵。则存在两个矩阵 $L$ 与 $U$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = LU$}\end{center}
+
+其中 $L$ 是下三角矩阵，$U$ 是上三角矩阵。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L=\begin{bmatrix} l_{11} & 0 & \cdots & 0 \\ l_{21} & l_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ l_{m1} & l_{m2} & \cdots & l_{mm} \end{bmatrix}, \qquad U=\begin{bmatrix} u_{11} & u_{12} & \cdots & u_{1m} \\ 0 & u_{22} & \cdots & u_{2m} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & u_{mm} \end{bmatrix}$}\end{center}
+
+\slabpage{6}\subsection*{用 LU 分解求解线性方程组}
+
+为求解 $Ax = b$：
+
+由于 $A = LU$，于是求解 $LUx = b \Rightarrow L(Ux) = b$。
+
+令 $y = Ux$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Ly = b$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Ux = y$}\end{center}
+
+1 用前向替换（forward substitution）求解 $Ly = b$ 得到 $y$；
+
+2 用回代（backward substitution）求解 $Ux = y$ 得到 $x$。
+
+\textbf{注（Remark）}
+
+LU 分解是高斯消元法的另一种表示。
+
+\slabpage{7}\subsection*{例}
+
+\textbf{例}
+
+考虑给定的方程组 $Ax = b$，其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=\begin{bmatrix} 6 & -2 & 2 \\ 12 & -8 & 6 \\ 3 & -13 & 2 \end{bmatrix}, \qquad b=\begin{bmatrix} 8 \\ 14 \\ -17 \end{bmatrix}$}\end{center}
+
+\slabpage{8}\subsection*{解}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = LU$}\end{center}
+
+其中
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L=\begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 1/2 & 3 & 1 \end{bmatrix}, \qquad U=\begin{bmatrix} 6 & -2 & 2 \\ 0 & -4 & 2 \\ 0 & 0 & -5 \end{bmatrix}$}\end{center}
+
+于是，为求解 $Ax = b$，我们先用前向替换求解 $Ly = b$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 1/2 & 3 & 1 \end{bmatrix}\begin{bmatrix} y_1 \\ y_2 \\ y_3 \end{bmatrix}=\begin{bmatrix} 8 \\ 14 \\ -17 \end{bmatrix}$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} y_1 \\ y_2 \\ y_3 \end{bmatrix}=\begin{bmatrix} 8 \\ -2 \\ -15 \end{bmatrix}$}\end{center}
+
+\slabpage{9}\subsection*{解（续）}
+
+接着，我们用回代求解 $Ux = y$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} 6 & -2 & 2 \\ 0 & -4 & 2 \\ 0 & 0 & -5 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}=\begin{bmatrix} 8 \\ -2 \\ -15 \end{bmatrix}$}\end{center}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}=\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$}\end{center}
+
+\textbf{注（Remark）}
+
+现在问题变成：如何求出 $L$ 与 $U$？
+
+\slabpage{10}\subsection*{求 $L$ 与 $U$}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle U = E_k \cdots E_1 A$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow A = (E_1)^{-1} \cdots (E_k)^{-1} U$}\end{center}
+
+如果每一个这样的初等变换矩阵（elementary matrix）$E_i$ 都是下三角矩阵，则可以证明 $(E_1)^{-1}, \cdots, (E_k)^{-1}$ 都是下三角矩阵，并且 $(E_1)^{-1} \cdots (E_k)^{-1}$ 也是下三角矩阵。
+
+令 $L = (E_1)^{-1} \cdots (E_k)^{-1}$。
+
+\slabpage{11}\subsection*{求 $L$ 与 $U$（续）}
+
+\slabpage{12}\subsection*{求 $L$ 与 $U$（续）}
+
+\slabpage{13}\subsection*{备忘（Memos）}
+
+\textbf{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 对每一个 $L$，与它对应的 $U$ 是唯一的。
+  \item 对给定的矩阵 $A$，这样的 LU 分解可以不止一个。
+  \item 如果我们改变 $L$，那么 $U$ 也会随之改变。
+  \item 我们主要介绍的是方阵 $A$，但 LU 分解也可以推广到非方阵。
+\end{itemize}
+
+\textbf{例：}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=\begin{bmatrix} 6 & -2 & 2 \\ 12 & -8 & 6 \\ 3 & -13 & 2 \end{bmatrix}=\begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 1/2 & 3 & 1 \end{bmatrix}\begin{bmatrix} 6 & -2 & 2 \\ 0 & -4 & 2 \\ 0 & 0 & -5 \end{bmatrix}=LU$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=\begin{bmatrix} 6 & -2 & 2 \\ 12 & -8 & 6 \\ 3 & -13 & 2 \end{bmatrix}=\begin{bmatrix} 6 & 0 & 0 \\ 12 & 1 & 0 \\ 3 & 3 & 1 \end{bmatrix}\begin{bmatrix} 1 & -2/6 & 2/6 \\ 0 & -4 & 2 \\ 0 & 0 & -5 \end{bmatrix}=LU$}\end{center}
+
+\slabpage{15}\subsection*{QR 分解（QR Decomposition）}
+
+\textbf{定理}
+
+（QR 分解或 QR 因式分解）设 $A$ 为列线性无关的实 $n \times m$ 矩阵。则存在列标准正交（orthonormal）的 $n \times m$ 矩阵 $Q$ 与 $m \times m$ 上三角矩阵 $R$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = QR$}\end{center}
+
+\textbf{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $Q^{\top}Q = I_{m\times m}$
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $R=\begin{bmatrix} r_{11} & r_{12} & \cdots & r_{1(m-1)} & r_{1m} \\ 0 & r_{22} & \cdots & r_{2(m-1)} & r_{2m} \\ 0 & 0 & r_{33} & \cdots & r_{3m} \\ \vdots & & \ddots & \ddots & \vdots \\ 0 & \cdots & \cdots & 0 & r_{mm} \end{bmatrix}$
+\end{itemize}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $A$ 的列线性无关 $\iff$ $R$ 可逆。
+\end{itemize}
+
+\slabpage{16}\subsection*{QR 分解是 Gram-Schmidt 正交化过程的推广}
+
+\textbf{定理的证明：}
+
+设 $A = [\,u_1 \,|\, u_2 \,|\, \cdots \,|\, u_m\,]$。
+
+对 $\{u_1, u_2, \cdots\}$ 施行 Gram-Schmidt 过程，得到向量 $v_1, v_2, \cdots$：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v_i = u_i - \frac{\langle u_i, v_1 \rangle}{\lVert v_1 \rVert^{2}}v_1 - \frac{\langle u_i, v_2 \rangle}{\lVert v_2 \rVert^{2}}v_2 - \cdots - \frac{\langle u_i, v_{i-1} \rangle}{\lVert v_{i-1} \rVert^{2}}v_{i-1}$}\end{center}
+
+令 $q_i = \dfrac{v_i}{\lVert v_i \rVert}$，$i = 1, 2, \cdots$。
+
+于是 $q_1, q_2, \cdots$ 构成 $A$ 的列空间的标准正交基。
+
+\slabpage{17}\subsection*{证明（续）}
+
+于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_i = v_i + \frac{\langle u_i, v_1 \rangle}{\lVert v_1 \rVert^{2}}v_1 + \frac{\langle u_i, v_2 \rangle}{\lVert v_2 \rVert^{2}}v_2 + \cdots + \frac{\langle u_i, v_{i-1} \rangle}{\lVert v_{i-1} \rVert^{2}}v_{i-1}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow u_i = \lVert v_i \rVert q_i + \langle u_i, q_1 \rangle q_1 + \langle u_i, q_2 \rangle q_2 + \cdots + \langle u_i, q_{i-1} \rangle q_{i-1}$}\end{center}
+
+即
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_i \in \operatorname{span}\{v_1, v_2, \cdots, v_i\} = \operatorname{span}\{q_1, q_2, \cdots, q_i\}$}\end{center}
+
+因此 $u_i$ 与 $q_j$ 正交（对 $j > i$）；
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_1 = \lVert v_1 \rVert q_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_2 = \lVert v_2 \rVert q_2 + \langle u_2, q_1 \rangle q_1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_3 = \lVert v_3 \rVert q_3 + \langle u_3, q_1 \rangle q_1 + \langle u_3, q_2 \rangle q_2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle u_m = \lVert v_m \rVert q_m + \langle u_m, q_1 \rangle q_1 + \langle u_m, q_2 \rangle q_2 + \cdots + \langle u_m, q_{m-1} \rangle q_{m-1}$}\end{center}
+
+\slabpage{18}\subsection*{证明（续）}
+
+令 $Q = [\,q_1 \;\; q_2 \;\; \cdots \;\; q_m\,]$，其各列构成 $A$ 的列空间的标准正交基。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = [\,u_1 \;\; u_2 \;\; \cdots \;\; u_m\,]$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =\begin{bmatrix} q_1 & q_2 & \cdots & q_m \end{bmatrix}\begin{bmatrix} \lVert v_1 \rVert & \langle u_2, q_1 \rangle & \langle u_3, q_1 \rangle & \cdots & \langle u_m, q_1 \rangle \\ 0 & \lVert v_2 \rVert & \langle u_3, q_2 \rangle & \cdots & \langle u_m, q_2 \rangle \\ 0 & 0 & \lVert v_3 \rVert & \cdots & \langle u_m, q_3 \rangle \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & 0 & \lVert v_m \rVert \end{bmatrix}$}\end{center}
+
+即 $A = QR$。
+
+\slabpage{19}\subsection*{例}
+
+\textbf{例}
+
+求
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=\begin{bmatrix} 1 & -1 & -1 \\ 1 & 0 & 0 \\ 1 & -1 & 0 \\ 0 & 0 & -1 \end{bmatrix}$}\end{center}
+
+的 QR 分解。
+
+\slabpage{20}\subsection*{解}
+
+应用计算 QR 分解的 Gram-Schmidt 过程：
+
+第 1 步：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle r_{11} = \lVert a_1 \rVert = \sqrt{3}, \qquad q_1 = \frac{1}{\lVert a_1 \rVert}a_1 = \begin{bmatrix} 1/\sqrt{3} \\ 1/\sqrt{3} \\ 1/\sqrt{3} \\ 0 \end{bmatrix}$}\end{center}
+
+第 2 步：$r_{12} = q_1^{\top}a_2 = -2/\sqrt{3}$
+
+第 3 步：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{q}_2 = a_2 - q_1 q_1^{\top}a_2 = a_2 - q_1 r_{12} = \begin{bmatrix} -1 \\ 0 \\ -1 \\ 0 \end{bmatrix} - \left(-2/\sqrt{3}\right)\begin{bmatrix} 1/\sqrt{3} \\ 1/\sqrt{3} \\ 1/\sqrt{3} \\ 0 \end{bmatrix} = \begin{bmatrix} -1/3 \\ 2/3 \\ -1/3 \\ 0 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle r_{22} = \lVert \hat{q}_2 \rVert = \sqrt{2/3}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle q_2 = \frac{1}{\lVert \hat{q}_2 \rVert}\hat{q}_2 = \begin{bmatrix} -1/\sqrt{6} \\ 2/\sqrt{6} \\ -1/\sqrt{6} \\ 0 \end{bmatrix}$}\end{center}
+
+\slabpage{21}\subsection*{解（续）}
+
+第 4 步：$r_{13} = q_1^{\top}a_3 = -1/\sqrt{3}$
+
+第 5 步：$r_{23} = q_2^{\top}a_3 = 1/\sqrt{6}$
+
+第 6 步：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \hat{q}_3 = a_3 - q_1 q_1^{\top}a_3 - q_2 q_2^{\top}a_3 = a_3 - r_{13}q_1 - r_{23}q_2 = \begin{bmatrix} -1/2 \\ 0 \\ 1/2 \\ -1 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle r_{33} = \lVert \hat{q}_3 \rVert = \sqrt{6}/2$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle q_3 = \frac{1}{\lVert \hat{q}_3 \rVert}\hat{q}_3 = \begin{bmatrix} -1/\sqrt{6} \\ 0 \\ 1/\sqrt{6} \\ -2/\sqrt{6} \end{bmatrix}$}\end{center}
+
+\slabpage{22}\subsection*{解（续）}
+
+因此 $A = QR$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} 1 & -1 & -1 \\ 1 & 0 & 0 \\ 1 & -1 & 0 \\ 0 & 0 & -1 \end{bmatrix} = \begin{bmatrix} 1/\sqrt{3} & -1/\sqrt{6} & -1/\sqrt{6} \\ 1/\sqrt{3} & 2/\sqrt{6} & 0 \\ 1/\sqrt{3} & -1/\sqrt{6} & 1/\sqrt{6} \\ 0 & 0 & -2/\sqrt{6} \end{bmatrix}\begin{bmatrix} \sqrt{3} & -2/\sqrt{3} & -1/\sqrt{3} \\ 0 & 2/\sqrt{6} & 1/\sqrt{6} \\ 0 & 0 & \sqrt{6}/2 \end{bmatrix}$}\end{center}
+
+\textbf{注（Remark）}
+
+应用：求矩阵的特征值（eigenvalue）、求解线性方程组，以及求最小二乘（least squares）近似。
+
+\slabpage{23}\subsection*{用 QR 分解求解最小二乘}
+
+设 $Ax = b$ 是超定方程组，且 $A$ 的列线性无关。把 $A$ 写成 $A = QR$ 并考虑
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \begin{bmatrix} r_{11} & r_{12} & r_{13} \\ 0 & r_{22} & r_{23} \\ 0 & 0 & r_{33} \end{bmatrix}\hat{x} = Q^{\top}b$}\end{center}
+
+因此，利用 $R$ 的三角性质，我们可以用回代求出 $\hat{x}$。例如，当 $n = 3$ 时，上式中右端项 $Q^{\top}b$ 位于最下方一行的分量为 $r_{33}$ 与 $\hat{x}_3$，于是 $\hat{x}$ 的各分量可以很容易地得到，而不必计算矩阵的逆。
+
+\slabpage{25}\subsection*{对称矩阵（Symmetric Matrix）}
+
+\textbf{定义}
+
+若 $A^{\top} = A$，则称矩阵 $A$ 为对称矩阵（symmetric matrix）。
+
+\textbf{注（Remark）}
+
+\slabpage{26}\subsection*{对称矩阵的性质}
+
+\textbf{命题}
+
+实对称矩阵 $A$ 的特征值全是实数。
+
+\textbf{证明：}
+
+要证 $\lambda = \bar{\lambda}$，我们取 $x = y = v$ 代入 $\langle Ax, y \rangle = \langle x, Ay \rangle$，其中 $v \neq 0$ 满足 $Av = \lambda v$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle Av, v \rangle = \langle v, Av \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Downarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle \lambda v, v \rangle = \langle v, \lambda v \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Downarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lambda\langle v, v \rangle = \bar{\lambda}\langle v, v \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Downarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lambda \lVert v \rVert^{2} = \bar{\lambda}\lVert v \rVert^{2}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Downarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lambda = \bar{\lambda} \Rightarrow \lambda \text{ 为实数}$}\end{center}
+
+\slabpage{27}\subsection*{对称矩阵的性质}
+
+\textbf{命题}
+
+设 $A$ 为 $n \times n$ 实对称矩阵，$\lambda_1$ 与 $\lambda_2$ 是两个互不相同的（实）特征值。则它们对应的（实）特征向量相互正交。
+
+\textbf{证明：}
+
+要证 $\langle v_1, v_2 \rangle = 0$，我们取 $x = v_1$、$y = v_2$ 代入 $\langle Ax, y \rangle = \langle x, Ay \rangle$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle Av_1, v_2 \rangle = \langle v_1, Av_2 \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Uparrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle \lambda_1 v_1, v_2 \rangle = \langle v_1, \lambda_2 v_2 \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Uparrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lambda_1 \langle v_1, v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Uparrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle 0 = (\lambda_1 - \lambda_2)\langle v_1, v_2 \rangle$}\end{center}
+
+但 $\lambda_1$ 与 $\lambda_2$ 互不相同，故 $(\lambda_1 - \lambda_2) \neq 0$，于是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle v_1, v_2 \rangle = 0$}\end{center}
+
+\slabpage{28}\subsection*{正交矩阵（Orthogonal Matrix）}
+
+\textbf{命题}
+
+$n \times n$ 实对称矩阵的特征向量总可以选成 $\mathbb{R}^n$ 的一组标准正交基（orthonormal basis）。
+
+\textbf{定义}
+
+若 $Q^{\top}Q = I$，则称 $n \times n$ 实矩阵 $Q$ 为正交矩阵（orthogonal matrix）。若把 $Q$ 按列分解为 $Q = [\,Q_1 \;\; Q_2 \;\; \cdots \;\; Q_n\,]$，则由矩阵乘法规则，
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle Q_i, Q_j \rangle = Q_i^{\top}Q_j = \left[Q^{\top}Q\right]_{ij} = \left[I\right]_{ij} = \begin{cases} 1, & i = j \\ 0, & i \neq j \end{cases}$}\end{center}
+
+因此，当 $Q$ 的各列构成 $\mathbb{R}^n$ 的标准正交基时，$Q$ 是正交矩阵。
+
+\textbf{注（Remark）}
+
+$Q$ 为方阵且 $Q^{\top}Q = I \implies Q^{-1} = Q^{\top}$。
+
+\slabpage{29}\subsection*{借助正交矩阵的分解}
+
+\textbf{命题}
+
+设 $A$ 为 $n \times n$ 实对称矩阵。则存在正交矩阵 $Q$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q^{\top}AQ = \Lambda = \operatorname{diag}(\lambda_1, \cdots, \lambda_n)$}\end{center}
+
+\textbf{证明：}
+
+存在 $\mathbb{R}^n$ 的一组标准正交基，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Av_i = \lambda_i v_i, \qquad 1 \leq i \leq n$}\end{center}
+
+我们定义
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q := [\,Q_1 \;\; Q_2 \;\; \cdots \;\; Q_n\,] = [\,v_1 \;\; v_2 \;\; \cdots \;\; v_n\,]$}\end{center}
+
+于是 $Q^{\top}Q = I$ 且 $AQ = Q\Lambda$。
+
+因此 $\Lambda = Q^{-1}AQ = Q^{\top}AQ$。
+
+\slabpage{30}\subsection*{注（Remark）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 设 $A$ 为 $m \times n$ 实矩阵。则 $A^{\top}A$ 与 $AA^{\top}$ 都是对称矩阵，因而它们的特征值都是实数。
+  \item $A^{\top}A$ 与 $AA^{\top}$ 的特征值都是非负的（实数）。
+\end{itemize}
+
+\textbf{证明：}
+
+我们只对 $A^{\top}A$ 证明。设 $A^{\top}Av = \lambda v$，其中 $v \in \mathbb{R}^n$，$v \neq 0$，$\lambda \in \mathbb{R}$。要证：$\lambda \geq 0$。在 $A^{\top}Av = \lambda v$ 两边左乘 $v^{\top}$，得到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle v^{\top}A^{\top}Av = v^{\top}\lambda v$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Updownarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \langle Av, Av \rangle = \lambda \langle v, v \rangle$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Updownarrow$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \lVert Av \rVert^{2} = \lambda \lVert v \rVert^{2}$}\end{center}
+
+由于 $\lVert v \rVert^{2} > 0$ 且 $\lVert Av \rVert^{2} \geq 0$，可得 $\lambda \geq 0$。
+
+\slabpage{31}\subsection*{二次型（Quadratic Forms）}
+
+\textbf{定义}
+
+设 $M$ 为 $n \times n$ 实矩阵，$x \in \mathbb{R}^n$。则称 $x^{\top}Mx$ 为一个二次型（quadratic form）。
+
+\textbf{注（Remark）}
+
+非零二次型最简单的例子是
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q(x) = x^{\top}Ix = \lVert x \rVert^{2}$}\end{center}
+
+\slabpage{32}\subsection*{例}
+
+\textbf{例}
+
+设 $x = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$。对下列矩阵计算 $x^{\top}Ax$：
+
+1) $A = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}$　　2) $A = \begin{bmatrix} 3 & -2 \\ -2 & 7 \end{bmatrix}$
+
+\slabpage{33}\subsection*{例}
+
+\textbf{例}
+
+设 $x = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$。对下列矩阵计算 $x^{\top}Ax$：
+
+1) $A = \begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}$　　2) $A = \begin{bmatrix} 3 & -2 \\ -2 & 7 \end{bmatrix}$
+
+\textbf{解：}
+
+1)
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x^{\top}Ax = \begin{bmatrix} x_1 & x_2 \end{bmatrix}\begin{bmatrix} 4 & 0 \\ 0 & 3 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} x_1 & x_2 \end{bmatrix}\begin{bmatrix} 4x_1 \\ 3x_2 \end{bmatrix} = 4x_1^{2} + 3x_2^{2}$}\end{center}
+
+\slabpage{34}\subsection*{解（续）}
+
+2) $A$ 中有两个 $-2$ 元素。请注意它们是如何进入计算的。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle x^{\top}Ax = \begin{bmatrix} x_1 & x_2 \end{bmatrix}\begin{bmatrix} 3 & -2 \\ -2 & 7 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} x_1 & x_2 \end{bmatrix}\begin{bmatrix} 3x_1 - 2x_2 \\ -2x_1 + 7x_2 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = x_1(3x_1 - 2x_2) + x_2(-2x_1 + 7x_2)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = 3x_1^{2} - 2x_1x_2 - 2x_2x_1 + 7x_2^{2}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle = 3x_1^{2} - 4x_1x_2 + 7x_2^{2}$}\end{center}
+
+二次型中出现 $-4x_1x_2$ 这一项，正是由于矩阵 $A$ 对角线之外的两个 $-2$ 元素。
+
+\slabpage{35}\subsection*{例（续）}
+
+\textbf{例}
+
+对 $\mathbb{R}^3$ 中的 $x$，设 $Q(x) = 5x_1^{2} + 3x_2^{2} + 2x_3^{2} - x_1x_2 + 8x_2x_3$。把这个二次型写成 $x^{\top}Ax$ 的形式。
+
+\slabpage{36}\subsection*{例（续）}
+
+\textbf{例}
+
+对 $\mathbb{R}^3$ 中的 $x$，设 $Q(x) = 5x_1^{2} + 3x_2^{2} + 2x_3^{2} - x_1x_2 + 8x_2x_3$。把这个二次型写成 $x^{\top}Ax$ 的形式。
+
+\textbf{解：}
+
+$x_1^{2}$、$x_2^{2}$、$x_3^{2}$ 的系数放在 $A$ 的对角线上。
+
+为使 $A$ 对称，$i \neq j$ 时 $x_ix_j$ 的系数必须在 $A$ 的 $(i,j)$ 位置与 $(j,i)$ 位置上平均分配。容易验证
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle Q(x) = x^{\top}Ax = \begin{bmatrix} x_1 & x_2 & x_3 \end{bmatrix}\begin{bmatrix} 5 & -1/2 & 0 \\ -1/2 & 3 & 4 \\ 0 & 4 & 2 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$}\end{center}
+
+\slabpage{37}\subsection*{正定矩阵（Positive Definite）}
+
+\textbf{定义}
+
+实对称矩阵 $P$ 称为正定矩阵（positive definite），如果
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle (\forall x \in \mathbb{R}^n,\; x \neq 0) \Longrightarrow x^{\top}Px > 0$}\end{center}
+
+\textbf{注（Remark）}
+
+它记作 $P > 0$，但并不意味着 $P$ 的所有元素都是正的。
+
+\textbf{定理}
+
+对称实矩阵 $P$ 是正定的，当且仅当它的所有特征值都严格大于零。
+
+\slabpage{38}\subsection*{半正定矩阵（Positive Semidefinite）}
+
+\textbf{定义}
+
+若对一切 $x \in \mathbb{R}^n$ 都有 $x^{\top}Px \geq 0$，则称 $P = P^{\top}$ 为半正定矩阵（positive semidefinite）。
+
+\textbf{定理}
+
+$P$ 是半正定的，当且仅当它的所有特征值都非负。
+
+\slabpage{39}\subsection*{平方根（Square Roots）}
+
+\textbf{定义}
+
+若 $N^{\top}N = P$，则称 $N$ 是实对称矩阵 $P$ 的一个平方根（square root）。
+
+我们注意到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \left(N^{\top}N\right)^{\top} = N^{\top}N$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Longrightarrow N^{\top}N \text{ 总是对称的}$}\end{center}
+
+\textbf{定理}
+
+$P \geq 0$ 当且仅当存在 $N$ 使得 $N^{\top}N = P$。
+
+\textbf{证明：} $x^{\top}Px = x^{\top}N^{\top}Nx = (Nx)^{\top}(Nx) = \lVert Nx \rVert^{2} \geq 0$。
+
+\slabpage{40}\subsection*{为下一讲做准备 —— 奇异值分解（SVD）}
+
+https://www.bilibili.com/video/BV1sX4y1t7b8
+
+https://www.bilibili.com/video/BV1Vh4y1R7qe
+
+https://www.bilibili.com/video/BV1mm4y1i7ex
+
+https://www.bilibili.com/video/BV15k4y1p72z
+
+\section{谱分解与奇异值分解（下）}
+
+\slabpage{1}\subsection*{第 4 讲：谱分解与 SVD（Lecture 4: Spectral and SVD）}
+
+Xiaoqiang JI 教授
+
+\slabpage{2}\subsection*{第 4 讲大纲（Outline of Lecture 4）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 LU 分解（LU Decomposition）与 Cholesky 分解（Cholesky Decomposition）
+  \item 2 谱分解（Spectral Decomposition）
+  \item 3 奇异值分解（Singular Value Decomposition）
+\end{itemize}
+
+\slabpage{4}\subsection*{回顾 LU 分解（Recall LU Decomposition）}
+
+\textbf{定理（Theorem）}
+
+设 $A$ 为 $m \times m$ 的非奇异方阵（nonsingular square matrix）。则存在两个矩阵 $L$ 与 $U$，使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = LU$}\end{center}
+
+其中 $L$ 是下三角矩阵（lower triangular matrix），$U$ 是上三角矩阵（upper triangular matrix）。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L = \begin{bmatrix} l_{11} & 0 & \cdots & 0 \\ l_{21} & l_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ l_{m1} & l_{m2} & \cdots & l_{mm} \end{bmatrix}$}\end{center}
+
+以及
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle U = \begin{bmatrix} u_{11} & u_{12} & \cdots & u_{1m} \\ 0 & u_{22} & \cdots & u_{2m} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & u_{mm} \end{bmatrix}$}\end{center}
+
+\slabpage{5}\subsection*{Cholesky 分解作为特殊的 LU 分解（Cholesky as a Special LU Decomposition）}
+
+\textbf{定理}
+
+实正定（positive definite）（对称）矩阵 $A$ 总存在唯一的分解
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = LL^\top$}\end{center}
+
+其中 $L$ 是对角元均为正的下三角矩阵。
+
+\textbf{注（Remark）}
+
+正定矩阵 $A$ 的定义本身已经规定 $A$ 是对称的。
+
+\slabpage{6}\subsection*{对称与反对称（Symmetric and Skew Symmetric）}
+
+\textbf{定义（Definition）}
+
+若 $n \times n$ 实矩阵 $W$ 满足 $W^\top = -W$，则称 $W$ 是反对称的（skew symmetric）。即：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle W_{ij} = -W_{ji}$}\end{center}
+
+\slabpage{7}\subsection*{关于反对称的注（Remarks on Skew Symmetric）}
+
+\textbf{注}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 若 $W$ 反对称，则对一切 $x \in \mathbb{R}^n$ 有 $x^\top W x = 0$（证明用到 $x^\top W x = x^\top W^\top x = -x^\top W x$）。
+  \item 任何实矩阵 $M$ 都可以写成
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle M = \underbrace{\frac{M + M^\top}{2}}_{\text{symmetric}} + \underbrace{\frac{M - M^\top}{2}}_{\text{skew symmetric}}$}\end{center}
+
+即拆分为对称部分与反对称部分之和。
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $(M + M^\top)/2$ 称为 $M$ 的对称部分（symmetric part）。
+  \item 对任意实方阵 $M$，有 $x^\top M x = x^\top \left(\frac{M + M^\top}{2}\right) x$。
+  \item 因此，在处理二次型（quadratic form）时，总假设 $M$ 是对称的。
+\end{itemize}
+
+\slabpage{8}\subsection*{Cholesky 分解：例子（Cholesky Decomposition: Example）}
+
+设
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \begin{bmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{n1} & a_{n2} & \cdots & a_{nn} \end{bmatrix}$}\end{center}
+
+我们需要求解方程：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \underbrace{\begin{bmatrix} l_{11} & 0 & \cdots & 0 \\ l_{21} & l_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ l_{n1} & l_{n2} & \cdots & l_{nn} \end{bmatrix}}_{L} \underbrace{\begin{bmatrix} l_{11} & l_{21} & \cdots & l_{n1} \\ 0 & l_{22} & \cdots & l_{n2} \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & l_{nn} \end{bmatrix}}_{L^\top}$}\end{center}
+
+\slabpage{9}\subsection*{Cholesky 分解示例（续）（Cholesky Decomposition Example Cont'd）}
+
+\slabpage{10}\subsection*{Cholesky 分解的证明（Proof of Cholesky Decomposition）}
+
+\textbf{证明：}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 由于 $A$ 是 $n \times n$ 实正定矩阵，所以它有 LU 分解，$A = LU$。
+  \item 2 再令下三角矩阵 $L$ 是单位下三角矩阵（unit lower triangular matrix）（即把其主对角线上的元素全部取为 1）。
+  \item 3 于是此时 LU 分解是唯一的。
+  \item 4 设 $D = \mathrm{diag}(u_{11}, u_{22}, \cdots\cdots, u_{nn})$。注意 $M^\top = D^{-1}U$ 是单位上三角矩阵（unit upper triangular matrix）。
+  \item 5 于是 $A = LDM^\top$。由于 $A$ 对称，故 $A = A^\top$，即 $LDM^\top = MDL^\top$。
+  \item 6 由唯一性得 $L = M$。所以 $A = LDL^\top$。
+  \item 7 由于 $A$ 正定，所以 $D$ 的所有对角元素都是正的。
+  \item 8 令 $G = L\,\mathrm{diag}\left(\sqrt{d_{11}}, \sqrt{d_{22}}, \cdots\cdots, \sqrt{d_{nn}}\right)$，则可写成 $A = GG^\top$。
+\end{itemize}
+
+\slabpage{11}\subsection*{Cholesky 分解与 LDLT 分解等价（Cholesky Decomposition and LDLT are Equivalent）}
+
+\textbf{定理}
+
+实正定（对称）矩阵 $A$ 总存在唯一的分解
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = LL^\top$}\end{center}
+
+以及
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = L_1 D L_1^\top$}\end{center}
+
+其中：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $L$ 是对角元均为正的下三角矩阵；
+  \item $L_1$ 是单位下三角矩阵（uni-lower triangular）；
+  \item $D$ 是对角元为正的对角矩阵（diagonal matrix）。
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L = \begin{bmatrix} l_{11} & 0 & \cdots & 0 \\ l_{21} & l_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ l_{n1} & l_{n2} & \cdots & l_{nn} \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle L_1 = \begin{bmatrix} 1 & 0 & \cdots & 0 \\ l_{21} & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ l_{n1} & l_{n2} & \cdots & 1 \end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle D = \begin{bmatrix} d_1 & 0 & \cdots & 0 \\ 0 & d_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & d_n \end{bmatrix}$}\end{center}
+
+\slabpage{12}\subsection*{Cholesky 与 LDLT（续）（Cholesky and LDLT Cont'd）}
+
+\textbf{注}
+
+令 $L = L_1 \sqrt{D}$，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle LL^\top = L_1 \left(\sqrt{D}\right)\left(\sqrt{D}\right)^\top L_1^\top = L_1 D L_1^\top = A$}\end{center}
+
+所以 $LL^\top$ 就是 $A$ 的 Cholesky 分解。
+
+\textbf{注}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 反过来，给定 Cholesky 分解 $A = LL^\top$，我们可以写成 $L = L_1 D'$，其中 $D'$ 是取 $L$ 的对角元作为对角元素的对角矩阵；
+  \item 于是 $L_1 = L D'^{-1}$ 就是把 $L$ 的每一列除以其对角元后得到的单位下三角矩阵；
+  \item 再令 $D = D'^2$，就有
+\end{itemize}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = (L_1 D')(L_1 D')^\top = L_1 D'^2 L_1^\top = L_1 D L_1^\top$}\end{center}
+
+这正是 $A$ 的 $L_1 D L_1^\top$ 分解。
+
+\slabpage{13}\subsection*{例子（续）（Example Cont'd）}
+
+\slabpage{15}\subsection*{谱分解（针对对称矩阵）（Spectral Decomposition (for Symmetric Matrix)）}
+
+\textbf{定理}
+
+若 $S \in \mathbb{R}^{m \times m}$ 是对称矩阵，则存在唯一的分解
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S = Q\Lambda Q^\top$}\end{center}
+
+其中 $Q$ 是正交矩阵（orthogonal matrix）。
+
+\textbf{注}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $Q^{-1} = Q^\top$
+  \item $Q$ 的各列是归一化特征向量（normalized eigenvector）
+  \item 各列之间相互正交（orthogonal）
+\end{itemize}
+
+\slabpage{16}\subsection*{谱分解（续）（Spectral Decomposition Cont'd）}
+
+\slabpage{17}\subsection*{相似对角化（针对非对称矩阵）（Similar Diagnonalization (for Asymmetric Matrix)）}
+
+\textbf{定理}
+
+设 $S \in \mathbb{R}^{n \times n}$ 是含有 $n$ 个线性无关（linearly independent）特征向量（eigenvector）的方阵，则存在特征分解（eigen decomposition）
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle S = U \Lambda U^{-1}$}\end{center}
+
+其中
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $U$ 的各列是 $S$ 的特征向量
+  \item $\Lambda$ 的对角元是 $S$ 的特征值（eigenvalue）
+\end{itemize}
+
+\slabpage{18}\subsection*{相似对角化（Similar Diagnonalization）}
+
+设 $U$ 以特征向量为各列：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle U = \begin{bmatrix} v_1 & \cdots & v_n \end{bmatrix}$}\end{center}
+
+于是 $SU$ 可以写成
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle SU = S\begin{bmatrix} v_1 & \cdots & v_n \end{bmatrix} = \begin{bmatrix} \lambda_1 v_1 & \cdots & \lambda_n v_n \end{bmatrix} = \begin{bmatrix} v_1 & \cdots & v_n \end{bmatrix}\begin{bmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{bmatrix}$}\end{center}
+
+因此 $SU = U\Lambda$，或 $U^{-1}SU = \Lambda \Rightarrow S = U\Lambda U^{-1}$。
+
+\slabpage{19}\subsection*{相似对角化的条件（Conditions for Similar Diagnonalization）}
+
+\textbf{定理}
+
+$n \times n$ 矩阵 $A$ 相似于（similar to）对角矩阵 $\iff$ 它有 $n$ 个线性无关的特征向量。（回忆第 2 讲第 2 部分第 26–30 页）
+
+\textbf{注}
+
+实际中我们通常按如下顺序检查：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 1 实对称矩阵一定可以相似对角化。
+  \item 2 矩阵 $A$ 有 $n$ 个互不相同的特征值（即第 2 讲第 2 部分第 27 页，这是充分条件，不是必要条件）。
+  \item 3 若 $A$ 有 $k$ 重根，则检查这 $k$ 重根是否对应 $k$ 个线性无关的特征向量。
+\end{itemize}
+
+\slabpage{20}\subsection*{例（Example）}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \begin{bmatrix} 1 & 2 & -3 \\ -1 & 4 & -3 \\ 1 & -2 & 5 \end{bmatrix}$}\end{center}
+
+$A$ 是否可对角化（diagonalizable）？若是，求一个可逆矩阵 $P$，使得 $P^{-1}AP = D$ 为对角矩阵。
+
+\textbf{解：}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \det(\lambda I - A) = \begin{vmatrix} \lambda - 1 & -2 & 3 \\ 1 & \lambda - 4 & 3 \\ -1 & 2 & \lambda - 5 \end{vmatrix} = (\lambda - 2)^2(\lambda - 6)$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \Rightarrow \lambda_1 = \lambda_2 = 2,\ \lambda_3 = 6$}\end{center}
+
+由 $|2I - A|x = 0 \Rightarrow x_1 - 2x_2 + 3x_3 = 0$，令 $x_2 = 0$，得 $x = (-3, 0, 1)^\top$；令 $x_3 = 0$，得 $x = (2, 1, 0)^\top$。
+
+由 $|6I - A|x = 0 \Rightarrow x = (1, 1, -1)^\top$。
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle P = \begin{bmatrix} -3 & 2 & 1 \\ 0 & 1 & 1 \\ 1 & 0 & -1 \end{bmatrix} \quad D = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 6 \end{bmatrix}$}\end{center}
+
+\slabpage{21}\subsection*{几何直观（Geometrical Intuition）}
+
+https://www.bilibili.com/video/BV1mm4y1i7ex
+
+（从 6:23 开始）
+
+\slabpage{23}\subsection*{矩形对角矩阵（Rectangular Diagnoal Matrix）}
+
+\textbf{定义}
+
+若 $n \times m$ 矩阵 $\Sigma$ 满足对 $i \ne j$ 有 $\Sigma_{ij} = 0$，则称 $\Sigma$ 为矩形对角矩阵。
+
+\textbf{注}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\Sigma$ 的对角线是全体 $\Sigma_{ii}$ 的集合，$1 \le i \le \min(n, m)$。
+  \item 矩形对角矩阵还有一种等价的定义方式：
+\end{itemize}
+
+(a)（高矩阵 $n > m$）$\Sigma = \begin{bmatrix} \Sigma_d \\ 0 \end{bmatrix}$，其中 $\Sigma_d$ 是 $m \times m$ 对角矩阵。
+
+(b)（宽矩阵 $n < m$）$\Sigma = \begin{bmatrix} \Sigma_d & 0 \end{bmatrix}$，其中 $\Sigma_d$ 是 $n \times n$ 对角矩阵。
+
+$\Sigma$ 的对角线等于 $\Sigma_d$ 的对角线。
+
+\slabpage{24}\subsection*{奇异值分解（SVD）}
+
+\textbf{定理}
+
+任何 $m \times n$ 矩阵 $A$ 都可以分解为
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = U \Sigma V^\top$}\end{center}
+
+其中：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $U$：$m \times m$，正交，各列是 $AA^\top$ 的特征向量
+  \item $V$：$n \times n$，正交，各列是 $A^\top A$ 的特征向量
+  \item $\Sigma$：$m \times n$，对角，$r$ 个奇异值（singular value）是 $AA^\top$ 与 $A^\top A$ 的特征值的平方根
+\end{itemize}
+
+\textbf{注}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $UU^\top = VV^\top = I$
+  \item $\Sigma$ 的对角元：正常数（也称为奇异值），按降序排列。
+\end{itemize}
+
+\slabpage{25}\subsection*{SVD 的维数（Dimensions of SVD）}
+
+（图：奇异值分解中 $A$、$U$、$\Sigma$、$V^\top$ 各矩阵的维数关系。）
+
+\slabpage{26}\subsection*{SVD（续）（SVD Cont'd）}
+
+\textbf{注}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 若 $A$ 是对称且正定的，则 SVD = 谱分解，并且谱分解中的 $\lambda_i$ 与 SVD 中的 $\sigma_i$ 满足 $\lambda_i = \sigma_i^2$。
+  \item 任何矩阵都有 SVD 分解，但只有对称正定矩阵才有谱分解。
+\end{itemize}
+
+\slabpage{27}\subsection*{SVD（续）（SVD Cont'd）}
+
+\textbf{注}
+
+若 $A$ 的秩（rank）为 $r$，则存在：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $r$ 个正常数 $\sigma_1, \sigma_2, \cdots, \sigma_r$
+  \item $r$ 个正交的 $m \times 1$ 单位向量 $u_1, u_2, \cdots, u_r$
+  \item $r$ 个正交的 $n \times 1$ 单位向量 $v_1, v_2, \cdots, v_r$
+\end{itemize}
+
+使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \sum_{i=1}^{r} \sigma_i u_i v_i^\top$}\end{center}
+
+\textbf{注}
+
+低秩近似（low rank approximation）！请在作业 1 中检验。
+
+\slabpage{28}\subsection*{SVD：数值例子（SVD: Numerical Example）}
+
+设 $A = \begin{bmatrix} 2 & 0 \\ 0 & -3 \\ 0 & 0 \end{bmatrix}$，则它的 SVD 为：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A = \begin{bmatrix} 2 & 0 \\ 0 & -3 \\ 0 & 0 \end{bmatrix} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 2 & 0 \\ 0 & 3 \\ 0 & 0 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$}\end{center}
+
+附注：需要重新排序为降序。
+
+\slabpage{29}\subsection*{SVD：图像压缩的例子（SVD: Example of Image Compression）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 秩 = 2
+  \item 秩 = 7
+  \item 秩 = 14
+  \item 秩 = 72
+  \item 秩 = 288
+  \item 秩 = 720（满秩，full rank）
+\end{itemize}
+
+（图：用不同秩的截断 SVD 重建同一幅图像，展示图像压缩的效果。）
+
+\slabpage{30}\subsection*{几何直观（Geometrical Intuition）}
+
+https://www.bilibili.com/video/BV15k4y1p72z
+
+（从 6:00 开始）
+
+\begin{hwslot}
+\input{hw/tex/hw1q5}
+\end{hwslot}
+

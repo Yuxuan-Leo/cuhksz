@@ -1,0 +1,620 @@
+\chapter{课程导论}
+
+
+\section{关于本课程（上）}
+
+\slabpage{1}1 关于本课程
+
+2 为什么需要数学？需要哪些数学？！
+
+\slabpage{2}1 关于本课程
+
+2 为什么需要数学？需要哪些数学？！
+
+\slabpage{3}\subsection*{课程目标（Course Objectives）}
+
+目标：本课程旨在让学生掌握基础数学知识，并理解这些知识在机器人学中的应用。课程包含三个主题：（1）矩阵与线性代数，（2）数值方法与最优化，（3）概率与统计。这是一门数学课，但我们强调理解它为什么在机器人学中被需要。通过课堂讲授，学生将能够把数学与现实世界中的机器人应用连接起来。
+
+附注（PS）：这是一门研究生层次的课程。鼓励大家去探索课堂之外的内容。
+
+再附注（PS again）：这是一门数学课。无论我怎么努力让它变得有趣、有吸引力，它归根到底本质上仍然是一门数学课！
+
+\slabpage{4}\subsection*{相关课程（Related Courses）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 卡内基梅隆大学（Carnegie Mellon University）：机器人学数学基础（Math Fundamentals for Robotics），https://www.cs.cmu.edu/\textasciitilde{}me/811/
+  \item 密歇根大学（University of Michigan）：（ROB501）机器人学数学（Mathematics for Robotics），https://robotics.umich.edu/academics/courses/ ，https://github.com/michiganrobotics/rob501
+  \item 其他工程数学课程。
+\end{itemize}
+
+\slabpage{5}\subsection*{考核方案（暂定）（Assessment Scheme (tentative)）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 作业（Assignments，30\%）
+  \item 整个学期共 3 次作业，每次 10\%（10\% $\times$ 3）
+  \item 期末项目（Term project，30\%）
+  \item 立项书（Proposal，5\%）
+  \item 你可以选择：1）报告你自己的研究课题，或 2）报告一篇已发表的机器人学主题论文。每位学生都需要提交一页的立项书（或所选论文）。必须是个人独立完成——不得组队。
+  \item 期末报告（Final report，10\%）
+  \item 提交一份期末报告，介绍你所选课题的背景（例如某台机器人机械臂的运动学）、其中的数学建模或求解方法，并着重说明课堂所学的数学知识与现实机器人应用之间的关系。
+  \item 报告展示（Presentation，15\%）
+  \item 每位学生都将在期末考试之前做一次展示。
+  \item 期末考试（Final exam，40\%）
+  \item 典型的手写、闭卷数学考试……
+\end{itemize}
+
+\slabpage{6}\subsection*{课程大纲（暂定）（Course Outline (tentative)）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 第 1 周 绪论与数学证明方法
+  \item 第 2 周 线性代数基础
+  \item 第 3 周 内积空间与最小二乘
+  \item 第 4 周 矩阵分解
+  \item 第 5 周 机器人运动学建模
+  \item 第 6 周 逆运动学问题的求解
+  \item 第 7 周 微分方程与机器人动力学
+  \item 第 8 周 机器人控制
+  \item 第 9 周 用于机器人控制的现代控制理论
+  \item 第 10 周 机器人状态估计
+  \item 第 11 周 概率与随机过程
+  \item 第 12 周 卡尔曼滤波
+  \item 第 13 周 期末展示
+  \item 第 14 周 期末复习与答疑……
+\end{itemize}
+
+\slabpage{7}\subsection*{参考书（Reference Books）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item ROB 501《机器人学数学》（Mathematics for Robotics），作者 Jessy Grizzle，密歇根机器人研究所所长（Director, Michigan Robotics），密歇根大学（University of Michigan），https://github.com/michiganrobotics/rob501/tree/main/Textbook
+  \item 《ROB501 机器人学数学》（ROB501 Math for Robotics），作者 Jessy Grizzle 的中文版教材，清华大学出版社（Tsinghua University Press），（ISBN9787302559696）
+\end{itemize}
+
+\slabpage{8}\subsection*{参考书（Reference Books）}
+
+作者 Timothy Barfoot（多伦多大学，University of Toronto），剑桥大学出版社（Cambridge University Press），http://asrl.utias.utoronto.ca/\textasciitilde{}tdb/bib/barfoot\_ser17.pdf
+
+\slabpage{9}\subsection*{参考书（Reference Books）}
+
+作者 Gilbert Strang（MIT），剑桥大学出版社（Cambridge University Press），https://math.mit.edu/\textasciitilde{}gs/everyone/ ，https://github.com/kenjihiranabe/The-Art-of-Linear-Algebra
+
+\slabpage{10}\subsection*{参考读物——我的个人推荐（Reference Reading - My Personal Recommendations）}
+
+（ISBN: 9787115509345）
+
+《深度学习的数学》（Math for Deep Learning）。用的是通俗语言！容易理解！
+
+\slabpage{11}\subsection*{参考读物——我的个人推荐（Reference Reading - My Personal Recommendations）}
+
+《理解矩阵》（Understanding Matrics）。myan 撰写的中文博客，https://blog.csdn.net/myan/article/details/647511
+
+强烈强烈强烈推荐。
+
+\slabpage{12}\subsection*{参考读物——我的个人推荐（Reference Reading - My Personal Recommendations）}
+
+《理解矩阵》（Understanding Matrics）。myan 撰写的中文博客。
+
+强烈强烈强烈推荐。
+
+\slabpage{13}1 关于本课程
+
+2 为什么需要数学？需要哪些数学？！
+
+\slabpage{14}\subsection*{我为什么要选这门课？（Why am I taking this course?）}
+
+因为……
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 学校让我选的。这是 MAIR 项目的必修课。
+\end{itemize}
+
+\slabpage{15}\subsection*{我为什么要选这门课？（Why am I taking this course?）}
+
+因为……
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 学校让我选的。这是 MAIR 项目的必修课。
+  \item 数学对机器人很重要。
+\end{itemize}
+
+\slabpage{16}\subsection*{我为什么要选这门课？（Why am I taking this course?）}
+
+因为……
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 学校让我选的。这是 MAIR 项目的必修课。
+  \item 数学对机器人很重要。
+  \item 我热爱机器人，也热爱数学！
+\end{itemize}
+
+\slabpage{17}\subsection*{我为什么要选这门课？（Why am I taking this course?）}
+
+因为……
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 学校让我选的。这是 MAIR 项目的必修课。
+  \item 数学对机器人很重要。
+  \item 我热爱机器人，也热爱数学！
+  \item 我擅长数学。
+\end{itemize}
+
+\slabpage{18}\subsection*{先来看看机器人（Let us look at robots first）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 工业机械臂（Industrial robot manipulators）
+  \item 人形机器人（Humanoid robots，例如 Atlas）
+  \item 无人机（Drones）
+  \item 更小尺度上的机器人（Robots at smaller scales）
+\end{itemize}
+
+（图：本页为几类机器人的图像示例——工业机械臂、人形机器人（如 Atlas）、无人机，以及尺度更小的机器人。）
+
+\slabpage{19}\subsection*{从机器人的构成要素来看（From the perspective of elements for robots）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 感知（Sensing and perception）
+  \item 传感器信号处理
+  \item 视觉？激光雷达（Lidar）？陀螺仪（Gyroscope）？力觉？
+  \item 多模态数据融合
+  \item SLAM（同步定位与建图，Simultaneous localization and mapping）？
+  \item ……
+  \item 规划与控制（Planning and control）
+  \item 任务分配
+  \item 避障、轨迹规划
+  \item 不确定性下的规划
+  \item 控制器设计：状态空间矩阵？稳定性证明？
+  \item ……
+  \item 驱动（Actuation）
+  \item 系统的运动学和/或动力学建模
+  \item 力与力矩分析
+  \item 驱动机构？液压？流体动力学？
+  \item ……。
+\end{itemize}
+
+\slabpage{20}\subsection*{一个典型的“机器人”：MIT Cheetah}
+
+https://github.com/mit-biomimetics/Cheetah-Software
+
+G. Bledt, M. J. Powell, B. Katz, J. Di Carlo, P. M. Wensing and S. Kim, "MIT Cheetah 3: Design and Control of a Robust, Dynamic Quadruped Robot," 2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Madrid, Spain, 2018, pp. 2245-2252, doi: 10.1109/IROS.2018.8593885.
+
+\slabpage{21}\subsection*{简要总结（A Brief Summary）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 课程的一般信息、大纲与考核方式。
+  \item 数学到处都有用，但我们强调它在机器人学中的应用。
+  \item 鼓励大家多问“为什么”。
+  \item 希望今天的例子能够回答你的问题：我为什么要选这门课。
+\end{itemize}
+
+\section{发音、词汇与数学证明技巧（下）}
+
+\slabpage{1}1 发音（Pronunciation）
+
+2 词汇（Vocabulary）
+
+3 数学中的证明技巧（Proof Techniques in Math）
+
+\slabpage{2}\subsection*{文献中的示例（Examples from Literature）}
+
+\textbf{文章一}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 期刊：《国际机器人学研究期刊》（The International Journal of Robotics Research），2023 年，第 42 卷第 9 期，第 655–688 页。
+  \item 版权：© 作者，2023 年。文章重用指南：sagepub.com/journals-permissions。
+  \item DOI：10.1177/02783649231186165；网址：journals.sagepub.com/home/ijr。
+  \item 标题：《基于收缩理论的鲁棒反馈运动规划》（Robust feedback motion planning via contraction theory）。
+  \item 作者：Sumeet Singh、Benoit Landry、Anirudha Majumdar、Jean-Jacques Slotine、Marco Pavone。
+  \item 摘要：我们提出了一个框架，用于为具有非线性动力学的机器人在线生成鲁棒运动规划，其中存在有界扰动、控制约束以及障碍物等在线状态约束。在离线阶段，先计算出反馈控制器的结构，该控制器可以在线高效实现，以跟踪任意可行的名义轨迹。该离线阶段利用收缩理论（contraction theory），具体地说是控制收缩度量（Control Contraction Metrics），以及凸优化，来刻画一个固定尺寸的"管道"（tube），保证状态在跟踪名义轨迹（表示管道的中心）时始终留在该管道内。在在线阶段，当机器人遇到障碍物时，运动规划器把这样的管道用作碰撞检测的鲁棒性裕度，从而给出可以安全执行的名义轨迹，即在扰动下被跟踪而不发生碰撞。与近期使用漏斗库（funnel libraries）进行鲁棒在线规划的工作相比，我们的方法不局限于离线计算出的固定动作库，因而特别适合于诸如在密集杂乱环境中飞行的无人机（UAV）这类可能需要复杂动作才能到达目标的应用。我们通过平面与三维四旋翼的数值仿真，以及四旋翼平台在受气动扰动情况下穿越复杂障碍环境的硬件结果，验证了该方法。结果表明，该方法能够为敏捷机器人系统同时兼顾运动的安全性与效率。
+\end{itemize}
+
+\textbf{文章二}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 期刊：《IEEE 机器人学汇刊》（IEEE TRANSACTIONS ON ROBOTICS），第 39 卷，第 4 期，2023 年 8 月。
+  \item 标题：《面向带滚动接触的协作操作的分布式、事件触发、自适应控制器》（A Distributed, Event-Triggered, Adaptive Controller for Cooperative Manipulation With Rolling Contacts）。
+  \item 作者：Wenceslao Shaw Cortez、Christos K. Verginis（Member, IEEE）、Dimos V. Dimarogonas（Fellow, IEEE）。
+  \item 摘要：我们提出了一个分布式、事件触发且自适应的控制算法，用于在动力学参数未知的情况下进行带滚动接触的协作物体操作。传统的协作操作方法要求刚性接触机构，而我们的方法利用滚动效应与被动控制，并且不需要力/力矩传感。去除刚性使得抓取更加模块化、可以应用到更多类型的物体，并且可以在线调整抓取。所提出的控制算法具有以下性质：1）它是分布式的，即每个智能体自行计算控制信号，并且采用事件触发通信方案，从而相对于连续通信方案降低了智能体之间的通信需求；2）它使用在线自适应机制来容纳物体与智能体中未知的动力学参数；3）它可以与现有的无法保证始终保持（即无滑移）内力的控制力控制器结合。
+\end{itemize}
+
+\textbf{文章三}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 标题：《离线时间无关的多智能体路径规划》（Offline Time-Independent Multiagent Path Planning）。
+  \item 作者：Keisuke Okumura（Graduate Student Member, IEEE）、François Bonnet、Yasumasa Tamura（Member, IEEE）、Xavier Défago。
+  \item 单位：School of Science and Engineering（科学与工程学院）。
+  \item 摘要：尽管在运动规划领域取得了显著进展，对于具有非线性与欠驱动动力学、且受到不确定性的机器人进行安全的实时规划，仍然是一个突出的难题。一个关键困难在于，多智能体路径规划（Multi-Agent Path Finding，MAPF）问题研究的是在离散化的工作空间中为多个不能共享资源的智能体寻找无碰撞路径，即寻找一个规划……
+\end{itemize}
+
+\textbf{关键词}
+
+航空机器人（aerial robotics）、认知控制架构（cognitive control architectures）、接触机器人（contact robotics）、野外与服务机器人（field and service robotics）、机构（mechanisms）、设计（design）、机器人末端执行器（robot end-effectors）、被动控制的效果（effects of passive control）、运动控制（motion control）、欠驱动（underactuated）。
+
+\slabpage{3}1 发音（Pronunciation）
+
+2 词汇（Vocabulary）
+
+3 数学中的证明技巧（Proof Techniques in Math）
+
+\slabpage{4}\subsection*{数学符号的读音（Pronunciation of Math Symbols）}
+
+一些参考文献：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item http://www.uefap.com/speaking/symbols/symbols.htm
+  \item https://www.rpi.edu/dept/math/ms\_graduate/resources/SayingMath.pdf
+  \item https://par.cse.nsysu.edu.tw/link/math-pronunciation.pdf
+\end{itemize}
+
+\slabpage{5}\subsection*{集合与实数的读法（Pronunciation of Sets / Real Numbers）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $A\setminus B$：A 减去 B／A 与 B 的差（A minus B / the difference between A and B）
+  \item $A\times B$：A 叉乘 B／A 与 B 的笛卡尔积（A cross B / the cartesian product of A and B）
+\end{itemize}
+
+\textbf{3. 实数（Real numbers）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x+1$：x 加一（x plus one）
+  \item $x-1$：x 减一（x minus one）
+  \item $x\pm 1$：x 加一或减一（x plus or minus one）
+  \item $xy$：xy／x 乘以 y（xy / x multiplied by y）
+  \item $(x-y)(x+y)$：x 减 y，x 加 y（x minus y, x plus y）
+  \item $\frac{x}{y}$：x 除以 y（x over y）
+  \item $=$：等号（the equals sign）
+  \item $x=5$：x 等于 5（x equals 5 / x is equal to 5）
+  \item $x\neq 5$：x 不等于 5（x is not equal to 5）
+\end{itemize}
+
+\slabpage{6}\subsection*{实数的读法（续）（Pronunciation of Real Number - cont'd）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x\equiv y$：x 等价于（或恒等于）y（x is equivalent to (or identical with) y）
+  \item $x\not\equiv y$：x 不等价于（或恒不等于）y（x is not equivalent to (or identical with) y）
+  \item $x>y$：x 大于 y（x is greater than y）
+  \item $x\geq y$：x 大于或等于 y（x is greater than or equal to y）
+  \item $x<y$：x 小于 y（x is less than y）
+  \item $x\leq y$：x 小于或等于 y（x is less than or equal to y）
+  \item $0<x<1$：零小于 x 小于 1（zero is less than x is less than 1）
+  \item $0\leq x\leq 1$：零小于或等于 x 小于或等于 1（zero is less than or equal to x is less than or equal to 1）
+  \item $|x|$：x 的模（mod x / modulus x）
+  \item $x^2$：x 的平方／x 的 2 次方（x squared / x raised to the power 2）
+  \item $x^3$：x 的立方（x cubed）
+  \item $x^4$：x 的四次方／x 的 4 次幂（x to the fourth / x to the power four）
+  \item $x^n$：x 的 n 次方（x to the nth / x to the power n）
+  \item $x^{-n}$：x 的负 n 次方（x to the power minus n）
+  \item $\sqrt{x}$：x 的（平方）根／x 的平方根（square root x / the square root of x）
+\end{itemize}
+
+，第 7/28 页）
+
+\slabpage{7}\subsection*{实数的读法（续）（Pronunciation of Real Number - cont'd）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x^3$：x 的立方（x cubed）
+  \item $x^4$：x 的四次方／x 的 4 次幂（x to the fourth / x to the power four）
+  \item $x^n$：x 的 n 次方（x to the nth / x to the power n）
+  \item $x^{-n}$：x 的负 n 次方（x to the power minus n）
+  \item $\sqrt{x}$：（平方）根 x／x 的平方根（(square) root x / the square root of x）
+  \item $\sqrt[3]{x}$：x 的立方根（cube root of x）
+  \item $\sqrt[4]{x}$：x 的四次方根（fourth root of x）
+  \item $\sqrt[n]{x}$：x 的 n 次方根（nth root of x）
+  \item $(x+y)^2$：x 加 y 的平方（x plus y all squared）
+  \item $\left(\frac{x}{y}\right)^2$：x 除以 y 的平方（x over y all squared）
+  \item $n!$：n 的阶乘（n factorial）
+  \item $\hat{x}$：x 帽子（x hat）
+  \item $\bar{x}$：x 横杠（x bar）
+  \item $\tilde{x}$：x 波浪号（x tilde）
+  \item $x_i$：x i／x 的下标 i（xi / x subscript i / x sub i）
+  \item $\sum_{i=1}^{n} a_i$：从 i 等于 1 到 n 对 $a_i$ 求和（the sum from i equals one to n of $a_i$ / the sum as i runs from 1 to n）
+\end{itemize}
+
+\slabpage{8}\subsection*{集合的读法（Pronunciation of Sets）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\forall$：对所有（for all）
+  \item $p\Rightarrow q$：p 蕴含 q／若 p，则 q（p implies q / if p, then q）
+  \item $p\Leftrightarrow q$：p 当且仅当 q／p 与 q 等价（p if and only if q / p and q are equivalent）
+\end{itemize}
+
+\textbf{2. 集合（Sets）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x\in A$：x 属于 A／x 是 A 的元素（或成员）（x belongs to A / x is an element (or a member) of A）
+  \item $x\notin A$：x 不属于 A／x 不是 A 的元素（或成员）（x does not belong to A / x is not an element (or a member) of A）
+  \item $A\subset B$：A 包含于 B／A 是 B 的子集（A is contained in B / A is a subset of B）
+  \item $A\supset B$：A 包含 B／B 是 A 的子集（A contains B / B is a subset of A）
+  \item $A\cap B$：A 交 B／A 与 B 的交集（A cap B / A meet B / A intersection B）
+  \item $A\cup B$：A 并 B／A 与 B 的并集（A cup B / A join B / A union B）
+  \item $A\setminus B$：A 减去 B／A 与 B 的差（A minus B / the difference between A and B）
+  \item $A\times B$：A 叉乘 B／A 与 B 的笛卡尔积（A cross B / the cartesian product of A and B）
+\end{itemize}
+
+\textbf{3. 实数（Real numbers）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x+1$：x 加一（x plus one）
+  \item $x-1$：x 减一（x minus one）
+  \item $x\pm 1$：x 加一或减一（x plus or minus one）
+  \item $xy$：xy／x 乘以 y（xy / x multiplied by y）
+\end{itemize}
+
+\slabpage{9}\subsection*{线性代数的读法（Pronunciation of Linear Algebra）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $x_i$：x i／x 的下标 i（xi / x subscript i / x sub i）
+  \item $\sum_{i=1}^{n} a_i$：从 i 等于 1 到 n 对 $a_i$ 求和（the sum from i equals one to n of $a_i$ / the sum as i runs from 1 to n）
+\end{itemize}
+
+\textbf{4. 线性代数（Linear algebra）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\|x\|$：x 的范数（或模）（the norm (or modulus) of x）
+  \item $\overrightarrow{OA}$：向量 OA（OA / vector OA）
+  \item $\overline{OA}$：线段 OA 的长度（OA / the length of the segment OA）
+  \item $A^\top$：A 转置／A 的转置（A transpose / the transpose of A）
+  \item $A^{-1}$：A 的逆／A 的逆矩阵（A inverse / the inverse of A）
+\end{itemize}
+
+\slabpage{10}\subsection*{逻辑的读法（Pronunciation of Logic）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\exists$：存在（there exists）
+  \item $\forall$：对所有（for all）
+  \item $\sim$：逻辑非（logically not）
+  \item $p\Rightarrow q$：p 蕴含 q／若 p，则 q（p implies q / if p, then q）
+  \item $p\Leftrightarrow q$：p 当且仅当 q／p 与 q 等价（p if and only if q / p and q are equivalent）
+  \item $q\Rightarrow p$：$p\Rightarrow q$ 的逆命题（converse of $p\Rightarrow q$）
+\end{itemize}
+
+\slabpage{11}\subsection*{函数的读法（Pronunciation of Functions）}
+
+\textbf{5. 函数（Functions）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $f(x)$：f x／f 在 x 处／x 的函数 f（f x / f of x / the function f of x）
+  \item $f:S\to T$：从 S 到 T 的函数 f（a function f from S to T）
+  \item $x\mapsto y$：x 映射到 y（x maps to y / x is sent (or mapped) to y）
+  \item $f'(x)$：f 撇 x／f 对 x 的（一阶）导数（f prime x / f dash x / the (first) derivative of f with respect to x）
+  \item $f''(x)$：f 双撇 x／f 对 x 的二阶导数（f double-prime x / f double-dash x / the second derivative of f with respect to x）
+  \item $f'''(x)$：f 三撇 x／f 对 x 的三阶导数（f triple-prime x / f triple-dash x / the third derivative of f with respect to x）
+  \item $f^{(4)}(x)$：f 四 x／f 对 x 的四阶导数（f four x / the fourth derivative of f with respect to x）
+  \item $\frac{\partial f}{\partial x_1}$：f 对 $x_1$ 的偏导数（the partial (derivative) of f with respect to $x_1$）
+  \item $\frac{\partial^2 f}{\partial x_1^2}$：f 对 $x_1$ 的二阶偏导数（the second partial (derivative) of f with respect to $x_1$）
+  \item $\int_{0}^{1}$：从零到一的积分（the integral from zero to one）
+  \item $\lim_{x\to 0}$：x 趋于零时的极限（the limit as x approaches zero）
+  \item $\lim_{x\to +0}$：x 从右侧趋于零时的极限（the limit as x approaches zero from above）
+  \item $\lim_{x\to -0}$：x 从左侧趋于零时的极限（the limit as x approaches zero from below）
+\end{itemize}
+
+\slabpage{12}\subsection*{函数的读法（续）（Pronunciation of Functions - cont'd）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item $\frac{\partial^2 f}{\partial x_1^2}$：f 对 $x_1$ 的二阶偏导数（the second partial (derivative) of f with respect to $x_1$）
+  \item $f^{-1}(x)$：f 逆 x（f inverse x）
+  \item $f(z)=(7+z)^{1/z}$：f 在 z 处的值等于量 7 加 z 的 z 分之一次幂（f of z equals the quantity seven plus z raised to the one over z power）
+  \item $f'(x)$：f 撇，或 f 的导数，或 f 的一阶导数（f prime, or the derivative of f, or the first derivative of f）
+  \item $\int_{0}^{\infty}$：从零到无穷的积分（the integral from zero to infinity）
+  \item $f'(x)$：f 撇 x，或 f 对 x 的导数，或 f 对 x 的一阶导数（f prime of x, or the derivative of f with respect to x, or the first derivative of f with respect to x）
+  \item $\sum_{i=1}^{\infty} x_i$：从 i 等于 1 到无穷对 $x_i$ 求和（the sum from i equals one to infinity of the quantity x to the i）
+  \item $\lim_{x\to 0}$：x 趋于零时的极限（the limit as x approaches zero）
+  \item $f''(x)$：f 对 x 的二阶导数（the second derivative of f with respect to x）
+  \item $\lim_{x\to +0}$：x 从右侧趋于零时的极限（the limit as x approaches zero from above）
+  \item $\frac{df}{dx}$：F D X，或 f 对 x 的导数，或 f 对 x 的一阶导数（F D X / the derivative of f with respect to x, or the first derivative of f with respect to x）
+  \item $\lim_{x\to -0}$：x 从左侧趋于零时的极限（the limit as x approaches zero from below）
+  \item $\frac{d^2 f}{dx^2}$："D" 的平方 "F D X" 的平方，或 f 对 x 的二阶导数（"D" squared "F D X" squared, or the second derivative of f with respect to x）
+  \item $\sum_{i=1}^{\infty} x_i$：量 x 的 i 次方对 i 从 1 到无穷的和（the sum of the quantity x to the i, for i equals one to infinity）
+  \item $\log_e y$：以 e 为底 y 的对数／y 的自然对数（log y to the base e / natural log (of) y）
+  \item $\ln y$：以 e 为底 y 的对数／y 的自然对数（log y to the base e / natural log (of) y）
+  \item $y=(x-2)^{x+1}$：y 等于量 x 减二（停顿）整体取量 x 加一次幂（y equals the quantity x minus two (pause) all raised to the quantity x plus one）
+  \item $\lim_{x\to\infty}\frac{x}{\sin x}$：x 趋于无穷时 x 除以 sin x 的极限（the limit as x goes to infinity of x over sine x）
+  \item $\lim_{x\to\infty}\frac{f(x)}{\sin x}$：x 趋于无穷时 f(x) 除以 sin x 的极限（the limit as x tends to infinity of f of x divided by sine x）
+  \item $\frac{1}{X}\sum_{i=1}^{n} x_i$：量 x 的 i 次方之和除以 X（页面原排版为分数与求和的组合，读法与所指对象对应"以 X 分之一乘求和"）
+  \item $\sum_{i=1}^{\infty} 2^i$：2 的 i 次方对 i 从 1 到无穷求和（the sum from i equals one to infinity of two to the i）
+  \item $\lim_{n\to\infty}\sum_{i=1}^{n}\frac{2i}{n}\cdot\frac{p}{n}$：n 趋于无穷时，从 i 等于 1 到 n 的求和，即量 n 分之二 i 乘 n 分之 p 的和的极限（the limit as n goes to infinity of the sum from i equals 1 to n of two i over n times p over n）
+  \item $(x+y)+z$ 与 $x+(y+z)$：量 x 加 y 整体再加 z，与量 x 加量 y 加 z（the sum of (x + y) + z, and the sum of x + (y + z)）
+  \item $a^{x+b}$ 与 $a^x+b$：a 的 x 加 b 次幂，与 a 的 x 次幂加 b（ax + b and ax + b）
+\end{itemize}
+
+\textbf{Individual mathematicians}：数学家个体常常有自己读数学表达式的方式，许多情况下并不存在普遍公认的"正确"读法。
+
+\textbf{写作中的区分在口语中常常并不明确}；因此声音 f x 可以被理解为 $f\cdot x$、$f(x)$、$f_x$、$F X$、$F$ 除以 $X$、$F$ 乘 $X$ 中的任何一种。这一差别通常由上下文弄清；只有在可能出现混淆，或说话者希望强调某一点时，数学家才会使用较长的读法：f 乘以 x、函数 f 在 x 处、f 下标 x、直线 F X、线段 F X 的长度、向量 F X。
+
+\textbf{类似地}，数学家不太会在口语中做出区分（除了有时通过语调或停顿长短的差别），例如下面成对的表达：
+
+\slabpage{13}1 发音（Pronunciation）
+
+2 词汇（Vocabulary）
+
+3 数学中的证明技巧（Proof Techniques in Math）
+
+\slabpage{14}\subsection*{词汇（Vocabulary）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 定义（Definition 定义）：一个词在数学含义上的解释。
+  \item 定理（Theorem 定理）：一个已被证明为真的陈述。
+  \item 证明（Proof 证明）：解释一个陈述为什么为真。
+  \item 命题（Proposition 命题）：一个不那么重要但仍然有趣的为真的陈述。
+  \item 引理（Lemma 引理）：在证明其他为真的陈述时使用的为真的陈述（即，一个不那么重要的定理，有助于证明其他结果）。
+  \item 推论（Corollary 推论）：由定理或命题简单推导出的为真的陈述。
+  \item 猜想（Conjecture 猜想）：一个被认为为真、但我们还没有证明的陈述。
+  \item 公理（Axiom 公理）：关于某个数学情境的基本假设（一个我们假定为真的陈述）。
+\end{itemize}
+
+\slabpage{15}\subsection*{示例（Examples）}
+
+\textbf{定义（Definition 定义）}
+
+一个陈述（statement）是一个句子，它要么为真、要么为假，但不会同时为真又为假。
+
+\slabpage{17}\subsection*{示例（Examples）}
+
+\textbf{定义（Definition 定义）}
+
+一个陈述（statement）是一个句子，它要么为真、要么为假，但不会同时为真又为假。
+
+\textbf{定理（Theorem 定理）}
+
+$\mathbb{N}$ 作为 $\mathbb{R}$ 的子集，不是有上界的。
+
+\textbf{推论（Corollary 推论）}
+
+$\mathbb{Z}$ 不是有上界的。
+
+\slabpage{18}\subsection*{示例（续）（Examples - cont'd）}
+
+\textbf{命题（Proposition 命题）}
+
+对每个 $\varepsilon>0$，存在 $n\in\mathbb{N}$ 使得 $\frac{1}{n}<\varepsilon$。
+
+\slabpage{19}\subsection*{示例（续）（Examples - cont'd）}
+
+\textbf{命题（Proposition 命题）}
+
+对每个 $\varepsilon>0$，存在 $n\in\mathbb{N}$ 使得 $\frac{1}{n}<\varepsilon$。
+
+\textbf{引理（Lemma 引理）}
+
+引理被认为不如命题重要。但各类别之间的区分相当模糊。引理、命题与定理之间没有形式上的区别。
+
+\slabpage{20}\subsection*{示例（续）（Examples - cont'd）}
+
+\textbf{公理（Axiom 公理）}
+
+在平面内，给定一条直线和直线外一点，经过该点至多可以作一条与已知直线平行的直线。
+
+\slabpage{22}\subsection*{示例（续）（Examples - cont'd）}
+
+\textbf{公理（Axiom 公理）}
+
+在平面内，给定一条直线和直线外一点，经过该点至多可以作一条与已知直线平行的直线。
+
+\textbf{公理（Axiom 公理）}
+
+对于符号 $+$，它具有 $a+b=b+a$ 的性质。
+
+\textbf{猜想（Conjecture 猜想）}
+
+哥德巴赫猜想（Goldbach Conjecture）：至少看起来，每个大于 2 的数都是三个素数之和。
+
+\slabpage{23}1 发音（Pronunciation）
+
+2 词汇（Vocabulary）
+
+3 数学中的证明技巧（Proof Techniques in Math）
+
+\slabpage{24}\subsection*{概览（Overview）}
+
+1 直接证明（Direct Proof）
+
+2 穷举法证明（Proof by Exhaustion）
+
+3 通过逆否命题证明（Proof by Contrapositive）
+
+4 数学归纳法（Proof by Induction）
+
+5 反证法（Proof by Contradiction）
+
+\slabpage{25}\subsection*{直接证明（Direct Proof 直接证明）}
+
+原理：运用逻辑，以及给定的假设、定义、公理和已知定理来进行证明。
+
+\textbf{例子（Example）}
+
+证明两个奇数之和是偶数。
+
+\slabpage{26}\subsection*{直接证明（Direct Proof 直接证明）}
+
+原理：运用逻辑，以及给定的假设、定义、公理和已知定理来进行证明。
+
+\textbf{例子（Example）}
+
+证明两个奇数之和是偶数。
+
+\textbf{证明（Proof）}
+
+设 $n_1$ 与 $n_2$ 为奇数。则由奇数的定义，存在整数 $k_1$ 与 $k_2$ 使得
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle n_1=2k_1+1$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle n_2=2k_2+1$}\end{center}
+
+于是 $n_1+n_2=2(k_1+k_2+1)$ 是偶数。
+
+\slabpage{28}\subsection*{穷举法证明，或称分情形证明（Proof by Exhaustion, or Proof by Cases 穷举法）}
+
+原理：先证明情形集合是穷尽的（包含有限个情形），然后分别证明每一个情形。
+
+\textbf{例子（Example）}
+
+证明：如果一个整数是完全立方数，那么它必定要么是 9 的倍数，要么比 9 的某个倍数多 1，要么比 9 的某个倍数少 1。
+
+\textbf{证明（Proof）}
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item 情形 1：$n=3p$，则 $n^3=27p^3$，是 9 的倍数。
+  \item 情形 2：$n=3p+1$，则 $n^3=27p^3+27p^2+9p+1$，比 9 的某个倍数多 1。
+  \item 情形 3：$n=3p-1$，则 $n^3=27p^3-27p^2+9p-1$，比 9 的某个倍数少 1。
+\end{itemize}
+
+\slabpage{29}\subsection*{穷举法证明，或称分情形证明（Proof by Exhaustion, or Proof by Cases 穷举法）}
+
+一个攀登玩具的例子：一共有多少种颜色？
+
+（图：一个攀登玩具的示意，用来演示按情形逐一枚举的思维方法）
+
+\slabpage{30}\subsection*{穷举法证明，或称分情形证明（Proof by Exhaustion, or Proof by Cases 穷举法）}
+
+\textbf{例子（Example）}
+
+著名的四色定理（four color theorem）：给定把平面分割成若干相邻区域的任意一种方式（称为"地图"），这些区域可以用至多四种颜色着色，使得任意两个相邻区域都不同色。
+
+参见：https://en.wikipedia.org/wiki/Four\_color\_theorem
+
+由计算机完成的证明：把问题归约为 1482 种地图构型，然后对每一种构型逐一检验并证明。
+
+\slabpage{32}\subsection*{通过逆否命题证明（Proof by Contrapositive 通过逆否命题证明）}
+
+原理：要证明 $p\Rightarrow q$，我们证明它的逆否命题 $\sim q\Rightarrow \sim p$ 为真。
+
+\textbf{例子（Example）}
+
+设 $n$ 为整数。证明：若 $n^2$ 是偶数，则 $n$ 是偶数。
+
+\textbf{证明（Proof）}
+
+设 $n$ 是奇数，则
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1\quad (k\in\mathbb{Z})$}\end{center}
+
+是奇数。因此，若 $n$ 是奇数，则 $n^2$ 是奇数。故若 $n^2$ 是偶数，则 $n$ 是偶数。
+
+\slabpage{33}\subsection*{数学归纳法（Proof by Induction 数学归纳法）}
+
+\textbf{原理：}
+
+设 $P(n)$ 表示关于自然数的一个陈述，并具有以下性质：
+
+\begin{itemize}[leftmargin=2.1em,itemsep=0.18em,topsep=0.3em]
+  \item (a) 基础情形（Base case）：$P(1)$ 为真
+  \item (b) 归纳假设（Induction hypothesis）：若 $P(k)$ 为真，则 $P(k+1)$ 为真。
+\end{itemize}
+
+那么 $P(n)$ 对所有 $n\geq 1$ 都为真。
+
+\textbf{例子（Example）}
+
+证明：对所有 $n\geq 1$，都有 $1+3+5+\cdots+(2n-1)=n^2$。
+
+\slabpage{34}\subsection*{反证法（Proof by Contradiction 反证法）}
+
+\textbf{原理：}要证明 $p$ 是一个真的陈述：
+
+1 假设 $p$ 为假，
+
+2 然后推导出一个陈述 $R$，使得 $R$ 与 $\sim R$ 同时为真（矛盾），
+
+3 这个矛盾说明我们的假设是错的，于是 $p$ 必定为真。
+
+\textbf{例子（Example）}
+
+证明 $\sqrt{2}$ 是无理数。

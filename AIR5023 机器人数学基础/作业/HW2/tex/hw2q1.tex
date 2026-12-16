@@ -1,0 +1,79 @@
+\begin{hwproblem}{作业 2 · Q1\quad D-H 参数存在唯一性证明 [30 分]}
+说明（Instructions）：
+
+所有题目都需清晰展示推理过程与中间步骤。
+
+可以使用教材、讲义与参考文献，但须独立完成工作。
+
+提交单个 PDF 文件作为解答。
+
+记号：齐次变换矩阵记为 $A$（下标表示与连杆/关节的对应关系），关节角记为 $\theta$，连杆长度记为 $a$ 或 $L$，连杆扭转角记为 $\alpha$，连杆偏距记为 $d$。
+
+在机器人应用中，选取参考坐标系时一种常用的约定是 Denavit-Hartenberg 约定，简称 D-H 约定。在该约定下，每个齐次变换 $A_i$ 都表示为四个基本变换的乘积：
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A_i=R_{z,\theta_i}\operatorname{Trans}_{z,d_i}\operatorname{Trans}_{x,a_i}R_{x,\alpha_i}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =\begin{bmatrix}\cos\theta_i&-\sin\theta_i&0&0\\\sin\theta_i&\cos\theta_i&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&d_i\\0&0&0&1\end{bmatrix}\begin{bmatrix}1&0&0&a_i\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix}\begin{bmatrix}1&0&0&0\\0&\cos\alpha_i&-\sin\alpha_i&0\\0&\sin\alpha_i&\cos\alpha_i&0\\0&0&0&1\end{bmatrix}$}\end{center}
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle =\begin{bmatrix}\cos\theta_i&-\sin\theta_i\cos\alpha_i&\sin\theta_i\sin\alpha_i&a_i\cos\theta_i\\\sin\theta_i&\cos\theta_i\cos\alpha_i&-\cos\theta_i\sin\alpha_i&a_i\sin\theta_i\\0&\sin\alpha_i&\cos\alpha_i&d_i\\0&0&0&1\end{bmatrix}\qquad(1)$}\end{center}
+
+其中 $a_i$（连杆长度 link length）、$\alpha_i$（连杆扭转角 link twist）、$d_i$（连杆偏距 link offset）与 $\theta_i$（关节角 joint angle）是与连杆 $i$ 和关节 $i$ 相关联的参数。假设给定两个坐标系（坐标系 0 与坐标系 1），它们之间存在一个唯一的齐次变换矩阵 $A$，把坐标从坐标系 1 映射到坐标系 0。假设这两个坐标系满足两个条件：
+
+(DH1) 轴 $x_1$ 垂直于轴 $z_0$。
+
+(DH2) 轴 $x_1$ 与轴 $z_0$ 相交。
+
+我们的目标是证明 $A=R_{z,\theta}\operatorname{Trans}_{z,d}\operatorname{Trans}_{x,a}R_{x,\alpha}$，即式 (1)。
+
+(1) 证明四个参数 $\theta,a,d,\alpha$ 的存在性。[15 分]
+
+(2) 证明四个参数 $\theta,a,d,\alpha$ 的唯一性。[15 分]
+\end{hwproblem}
+
+\begin{hwsolution}
+(1) 存在性
+
+令 $A=\begin{bmatrix}R&\vec p\\0&1\end{bmatrix}$ 为由坐标系 1 到坐标系 0 的齐次变换，其中 $R\in SO(3)$ 是旋转矩阵，$\vec p\in\mathbb R^3$ 是 $O_1$ 在坐标系 0 中的位置矢量。我们将通过由给定坐标系构造出这些参数、再验证相应的变换确实给出 $A$，来证明它们的存在性。
+
+设 $x_1$ 在 $x_0y_0$ 平面上的投影为 $x_1'=\operatorname{proj}_{x_0y_0}x_1$。由条件 (DH1)，$x_1'$ 与 $x_1$ 具有相同的方向矢量，且 $x_1'\in x_0y_0$ 平面。定义 $\theta=\angle(x_0,x_1')$，则旋转矩阵
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R_{z,\theta}=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix},$}\end{center}
+
+绕旋转轴 $z_0$ 转动坐标系 0，使 $x_0$ 与 $x_1'$ 对齐，记新坐标系为 $0'$。
+
+令 $P$ 为由 (DH2) 得到的 $z_0$ 与 $x_1$ 的交点。定义 $d=O_0P$ 为沿 $z_0$ 从 $O_0$ 到 $P$ 的距离。于是平移矩阵
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{Trans}_{z,d}=\begin{bmatrix}1&0&0&0\\0&1&0&0\\0&0&1&d\\0&0&0&1\end{bmatrix},$}\end{center}
+
+把坐标系 $0'$ 沿 $z_0$ 平移 $d$，记新坐标系为 $0''$。在坐标系 $0''$ 中，轴 $x_{0''}$ 与 $x_1$ 重合。定义 $a=PO_1$ 为沿 $x_1$ 从 $P$ 到 $O_1$ 的有向距离。于是平移矩阵
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle \operatorname{Trans}_{x,a}=\begin{bmatrix}1&0&0&a\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{bmatrix},$}\end{center}
+
+把坐标系 $0''$ 沿 $x_{0''}$ 平移 $a$，记新坐标系为 $0'''$。
+
+最后，令 $\alpha$ 为 $z_0$ 与 $z_1$ 之间以 $x_1$ 为旋转轴的夹角。于是旋转矩阵
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle R_{x,\alpha}=\begin{bmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{bmatrix},$}\end{center}
+
+把 $z_{0'''}$ 与 $z_1$ 对齐。按顺序把这些变换相乘，得到
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=R_{z,\theta}\operatorname{Trans}_{z,d}\operatorname{Trans}_{x,a}R_{x,\alpha},$}\end{center}
+
+这就证明了参数的存在性。
+
+(2) 唯一性
+
+假设存在另一组参数 $\theta',a',d',\alpha'$ 同样满足
+
+\begin{center}\adjustbox{max width=\linewidth}{$\displaystyle A=R_{z,\theta'}\operatorname{Trans}_{z,d'}\operatorname{Trans}_{x,a'}R_{x,\alpha'}.$}\end{center}
+
+$d$ 的唯一性：$d'=A_{34}=d$。
+
+$\theta$ 的唯一性：$\theta'=\tan^{-1}\left(\frac{A_{21}}{A_{11}}\right)=\theta$。
+
+$a$ 的唯一性：$a'=\frac{A_{14}}{\cos\theta'}=\frac{A_{14}}{\cos\theta}=a$。
+
+$\alpha$ 的唯一性：$\alpha'=\tan^{-1}\left(\frac{A_{32}}{A_{33}}\right)=\alpha$。
+
+因此所有参数都被唯一确定，该分解是唯一的。
+\end{hwsolution}

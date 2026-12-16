@@ -1,0 +1,455 @@
+[[第 1 页]]
+
+Lecture 5: More Forward Kinematics
+Xiaoqiang JI
+
+[[第 2 页]]
+
+1 Homogeneous Transformation
+2 Denavit-Hartenberg Parameters
+
+[[第 3 页]]
+
+Solving the Dilemma of Uniforming Rotation and Translation
+Consider moving a point p by a translation vector d:
+(note that we used the notation of j p i for the translation vector
+in our last lecture)
+     
+px dx px + dx
+p + d =  py  +  dy  =  py + dy 
+pz dz pz + dz
+Not possible as matrix-vector multiplication
+    
+px px + dx
+ ?   py  =  py + dy 
+pz pz + dz
+
+[[第 4 页]]
+
+Another Understanding of Homogeneous Transformation
+Consider an augmented vector ph and an augmented matrix D:
+   
+px 1 0 0 dx
+ py   0 1 0 dy 
+ph =  
+ pz  D = 
+ 0 0 1 dz 
+
+1 0 0 0 1
+then we can rewrite:
+    
+1 0 0 dx px px + dx
+ 0 1 0 dy     
+Dph =    py  =  py + dy 
+ 0 0 1 dz   pz   pz + dz 
+0 0 0 1 1 1
+
+[[第 5 页]]
+
+Another Understanding of Homogeneous Transformation - Cont’d
+The augmented form of a rotation matrix R3×3 :
+  
+0
+ R3×3  0 
+R= 
+
+0 
+0 0 0 1
+     
+0 px
+ R3×3  0   py   R3×3 p 
+=⇒ Rph = 
+
+ = 
+0   pz   
+0 0 0 1 1 1
+
+[[第 6 页]]
+
+Another Understanding of Homogeneous Transformation - Cont’d
+=⇒ T = DR
+    
+1 0 0 0
+ 0 1  
+0 d   R3×3  0 
+= 0  
+
+0 1 0 
+0 0 0 1 0 0 0 1
+  
+ R3×3  d 
+=
+
+
+
+0 0 0 1
+This comes back to form on slide 35 in Lecture 5 part 1.
+[ j ]
+j Ri j pi
+Ti =
+0T 1
+
+[[第 7 页]]
+
+The Augmented Matrix Examples
+• The homogeneous transformation of a simple rotation
+about an axis is also denoted Rot
+e.g., a rotation of θ about an axis ẑ:
+ 
+cos θ − sin θ 0 0
+ sin θ cos θ 0 0 
+Rot(ẑ, θ) = 
+ 0
+
+0 1 0 
+0 0 0 1
+• Similarly, the homogeneous transformation of a simple
+tranlsation along an axis is also denoted Trans
+e.g., a tranlsation of d along an axis x̂:
+ 
+1 0 0 d
+ 0 1 0 0 
+Trans(x̂, d) = 
+ 0 0 1 0 
+
+0 0 0 1. . .
+
+[[第 8 页]]
+
+Inverse Transformation
+• The matrix j Ti transforms vectors from coordinate frame i
+to coordinate frame j.
+• Its inverse j T−1
+i transforms vectors from coordinate frame j
+to coordinate frame i.
+• That is, “undo” the original transformation.
+[ j ]
+RT −j RTj
+i pi
+j
+T−1 i
+i = Tj = T
+i
+0 1
+
+[[第 9 页]]
+
+Inverse Transformation
+Remark
+• A simplied form for better understanding:
+[ ]
+R d
+T=
+0 0 0 1
+• Inverse for an upper triangular matrix:
+[ ] [ −1 ]
+A C −1 A −A−1 CB −1
+U = =⇒ U =
+0 B 0 B −1
+• R is an orthogonal matrix (R−1 = RT )
+• Then [ ]
+−1 RT −RT d
+T =
+0 0 0 1
+
+[[第 10 页]]
+
+Forward Kinematics via Homogeneous Transformation
+Finally, we can transform frames by simple matrix
+multiplication, just as in the case of 3 × 3 rotation matrices!
+k
+Ti = kTjjTi
+Forward Kinematics is solved by:
+0
+T 6 = 0T 11T 22T 33T 44T 55T 6
+
+[[第 11 页]]
+
+Interpretation of Homogeneous Transformation
+Example
+Suppose frame {1} is rotated and translated relative to frame
+{0}. What is the pose of {1} expressed in {0}?
+0
+T 1 =?
+
+[[第 12 页]]
+
+Premultiply for Fixed Frame Interpretation
+Fixed frame interpretation (premultiply transformation
+matrices 绕固定坐标系 -> 左乘):
+Not changing any frames, but expressing all poses within the initial
+fixed frame, which is similar to Interpretation - 3 on Slides 21 and 27
+in Lecture 5.1
+1 Rotate in {0} to get {0’} ⇒R
+2 Then translate {0’} in {0} to get {1} ⇒ DR
+
+[[第 13 页]]
+
+Postmultiply for Moving Frame Interpretation
+Moving frame interpretation (postmultiply transformation
+matrices 绕运动坐标系 -> 右乘):
+First change a frame to establish a new frame, then express poses
+within/relative to the new frame (moving frame), which is similar to
+Interpretation - 2 on Slides 20 and 26 in Lecture 5.1
+1 Translate in {0} to get {0’} ⇒ 0 D0′
+′
+2 Then rotate {0’} in {0’} to get {1} ⇒ 0 D0′ 0 R1
+
+[[第 14 页]]
+
+1 Homogeneous Transformation
+2 Denavit-Hartenberg Parameters
+
+[[第 15 页]]
+
+Links and Joints
+• n joints, n + 1 links
+• link 0 is fixed (the base)
+• joint i connects link i − 1 to link i, i.e., link i moves when
+joint i is actuated. .
+
+[[第 16 页]]
+
+Establishing Frames
+
+[[第 17 页]]
+
+DH Parameters
+Problem
+How should we attach frames to serial links?
+• Arbritarily?
+• Better be convenient, not too many parameters (less than 6)
+
+[[第 18 页]]
+
+DH Parameters
+Problem
+How should we attach frames to serial links?
+• Arbritarily?
+• Better be convenient, not too many parameters (less than 6)
+Solution
+• Denavit J and Hartenberg RS, “A kinematic notation for
+lower-pair mechanisms based on matrices.”Trans ASME J. Appl.
+Mech, 23:215–221, 1955
+• Described a convention for standardizing the attachment of
+frames on links of a serial linkage.
+• Common convention for attaching reference frames on links of a
+serial manipulator and computing the transformations between
+frames. . . .
+
+[[第 19 页]]
+
+The Original DH Paper
+
+[[第 20 页]]
+
+The Original DH Paper
+
+[[第 21 页]]
+
+Video Visualization
+https://www.youtube.com/watch?v=rA9tm0gTln8
+
+[[第 22 页]]
+
+Denavit-Hartenberg Frames
+The two DH assumptions (constraints):
+1 (DH1) The axis x1 is perpendicular to the axis z0
+2 (DH2) The axis x1 intersects the axis z0 . . .
+
+[[第 23 页]]
+
+DH Parameters
+Theorem
+The two DH assumptions (constraints):
+1 (DH1) The axis x1 is perpendicular to the axis z0
+2 (DH2) The axis x1 intersects the axis z0
+If DH1 and DH2 are true, then there exists unique numbers a, d, θ, α such
+that
+T = Rz,θ Transz,d Transx,a Rx,α
+where:
+• a: link length (also denoted with symbol r to not be confused with α)
+• α: link twist
+• d: link offset
+• θ: joint angle
+https://users.cs.duke.edu/%7Ebrd/Teaching/Bio/asmb/current/Papers/chap3-
+forward-kinematics.pdf (for a Proof) .
+
+[[第 24 页]]
+
+DH Coordinates and Parameters
+• a: (link length) length of the common normal. Assuming a revolute
+joint, this is the radius about previous z.
+• α: (link twist) angle about common normal, from old z axis to new z
+axis
+• d: (link offset) offset along previous z to the common normal
+• θ: (joint angle) angle about previous z, from old x to new x
+
+[[第 25 页]]
+
+Homogeneous Transformation Matrix under DH Frames
+i−1
+T i = Rot(z, θi ) Trans(z, di ) Trans(x, ai ) R(x, αi )
+   
+cθi −sθi 0 0 1 0 0 0 1 0 0 ai
+ sθi cθi 0 0   0 1 0 0   0 1 0 0 
+= 0
+  
+0 1 0   0 0 1 di   0 0 1 0 
+0 0 0 1 0 0 0 1 0 0 0 1
+ 
+1 0 0 0
+ 0 cαi −sαi 0 
+ 
+ 0 sαi cαi 0 
+0 0 0 1
+ 
+cθi −sθi cαi sθi sαi ai cθi
+ sθi cθi cαi −cθi sαi ai sθi 
+= 0
+
+sα i cαi di 
+0 0 0 1 . . .
+
+[[第 26 页]]
+
+Warm-Up Example 1: Planar Elbow Manipulator
+The z-axes all point out of the page.
+
+[[第 27 页]]
+
+Warm-Up Example 1 - Cont’d
+Link paramters: (∗: link variable)
+   
+c1 −s1 0 a1 c1 c2 −s2 0 a2 c2
+ s1 c1 0 a1 s1   s2 c2 0 a2 s2 
+0
+T1 = A1 = 
+ 0
+ 1
+T2 = A2 =  
+0 1 0   0 0 1 0 
+0 0 0 1 0 0 0 1
+ 
+c12 −s12 0 a1 c1 + a2 c12
+ s12 c12 
+0 a1 s1 + a2 s12 
+0
+T2 = 0 T1 1 T2 = 
+ 0 
+0 1 0
+0 0 0 1
+
+[[第 28 页]]
+
+Example 2: The Three-link Cylindrical Manipulator
+How should we place frames?!
+
+[[第 29 页]]
+
+Step 1: Choose the z-axis for Each Frame
+• ẑi : axis of actuation for joint i + 1
+
+[[第 30 页]]
+
+Step 1: Choose the z-axis for Each Frame
+We do not yet know the origin
+of the frames; all we know at
+this point is that each zi points
+along a joint axis
+
+[[第 31 页]]
+
+Step 2: Establish Frame {0}
+1 place the origin O0
+anywhere on z0 ; (the choice
+of location is often
+obvious)
+2 choose x0 and y0 so that
+{0} is right-handed; (again,
+the choice of directions is
+often obvious)
+
+[[第 32 页]]
+
+Step 3: Iteratively Construct Frames {1}, {2}, {n − 1}
+
+[[第 33 页]]
+
+Step 3: Iteratively Construct Frames {1}, {2}, {n − 1}
+
+[[第 34 页]]
+
+Step 3: Iteratively Construct Frames {1}, {2}, {n − 1}
+
+[[第 35 页]]
+
+Step 3: Iteratively Construct Frames {1}, {2}, {n − 1}
+
+[[第 36 页]]
+
+Step 3: Iteratively Construct Frames {1}, {2}, {n − 1}
+
+[[第 37 页]]
+
+Step 3: Iteratively Construct Frames {1}, {2}, {n − 1}
+
+[[第 38 页]]
+
+Step 4: Place the End-Effector Frame
+
+[[第 39 页]]
+
+Step 5: Find the DH Parameters
+
+[[第 40 页]]
+
+Step 6: Compute the Transformation
+• Once the DH parameters are known, it is easy to construct
+the overall transformation
+ 
+c1 −s1 0 0
+ s1 c1 0 0 
+0
+T1 = Rz,θ1 Tz,d1 Tx,a1 Rx,α1 = 
+ 0
+
+0 1 d1 
+0 0 0 1
+
+[[第 41 页]]
+
+Step 6: Compute the Transformation
+ 
+1 0 0 0
+ 0 0 1 0 
+1
+T2 = Rz,θ2 Tz,d2 Tx,a2 Rx,α2 =  
+ 0 −1 0 d2 
+0 0 0 1
+
+[[第 42 页]]
+
+Step 6: Compute the Transformation
+ 
+1 0 0 0
+ 0 1 0 0 
+2
+T3 = Rz,θ3 Tz,d3 Tx,a3 Rx,α3 = 
+ 0
+
+0 1 d3 
+0 0 0 1
+
+[[第 43 页]]
+
+Step 6: Compute the Transformation
+Finally,
+ 
+c1 0 −s1 −s1 d3
+ s1 0 c1 c1 d3 
+0
+T3 = 0 T1 1 T2 2 T3 = 
+ 0 −1 0 d1 + d2 
+
+0 0 0 1
