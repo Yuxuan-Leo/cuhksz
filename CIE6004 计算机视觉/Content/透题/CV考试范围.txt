@@ -1,0 +1,19 @@
+考八道大题
+
+考的都是ppt里的例题
+
+第一道：Lec 2 的2D convolution会算
+
+第二道：Lec3 70页左右的Fully Connected
+
+第三道：Lec 4 从R-CNN，到Fast R-CNN，到Faster R-CNN，be careful about region proposal network.how capture changes one by one, why it is faster and faster
+
+第四道：Lec 6 Image Stitching，需要知道general pipeline of image stitching. also be careful about rasac, rasac怎么工作，为什么需要rasac。注意rasac为什么能做line fitting
+
+第五道：Lec 9 Stereo 需要知道传统的方法去做stereo，给你一个物体的很多视角，怎么获得match，不用deep learning
+
+第六道：Lec 10 Gaussain Splatting 和Assign 2有关（原话是你自己做了Assign 2自然会理解= =）
+
+第七道：Lec 11 3D-Understanding，be careful about frustum pointnet，怎么去both image去detection一些3D objection什么的，知道pipeline怎么运作
+
+第八道：Lec 12 Predict Meshes，大概32页的位置，理解archetecture design，motivation。怎么工作的。

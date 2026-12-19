@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>detr_complete_interactive_explainer</title><style>:root{
+--surface-0:hsl(40 10% 93%);--surface-1:hsl(40 9% 96%);--surface-2:#fff;
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 45%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">DETR 端到端目标检测完整交互讲解：8 步流程动画、张量形状变化、d 的解释、匈牙利一对一匹配对比与符号速查表</h2>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.df-wrap{display:grid;gap:10px;max-width:100%}
+.df-header h2{margin:0 0 4px;font-size:20px;font-weight:500}
+.df-header p{margin:0}
+.df-config{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-top:8px}
+.df-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.df-nav button{padding:6px 3px;font-size:11px;line-height:1.25;border:1px solid var(--border);background:var(--surface-1);color:var(--text-secondary)}
+.df-nav button.active{border-color:var(--accent);color:var(--accent);background:var(--bg-accent)}
+.df-nav b{display:block;font-weight:500;font-size:12px}
+.df-info p{margin:0}
+.df-title{font-size:16px;font-weight:500}
+.df-shape{font-family:var(--font-mono);font-size:13px;color:var(--accent)}
+.df-example{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
+#df-stage{display:block;width:100%;height:auto}
+#df-stage text{fill:var(--text-primary);font-family:var(--font-sans);font-size:14px;font-weight:400}
+#df-stage .small{font-size:12px;fill:var(--text-secondary)}
+#df-stage .tiny{font-size:11px;fill:var(--text-secondary)}
+#df-stage .mono{font-family:var(--font-mono)}
+#df-stage *{transform-box:fill-box;transform-origin:center}
+.df-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.df-controls input{flex:1;min-width:120px}
+.df-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary)}
+.c-teal{color:var(--c-teal)}.c-purple{color:var(--c-purple)}.c-green{color:var(--c-green)}
+.df-panel{fill:var(--surface-1);stroke:var(--border)}
+.df-arrow{stroke:var(--border-strong);stroke-width:2;fill:none}
+.df-dash{stroke:var(--border);stroke-width:1.4;fill:none;stroke-dasharray:5 5}
+.df-m7{display:grid;gap:8px}
+.df-m7top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.df-m7lab{font-size:13px;color:var(--text-secondary)}
+.df-rows{display:grid;gap:6px}
+.df-row{display:flex;align-items:baseline;gap:10px;padding:7px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);font-size:13px;flex-wrap:wrap}
+.df-row .who{font-family:var(--font-mono);font-weight:500;min-width:40px}
+.df-row .to{font-family:var(--font-mono);min-width:52px}
+.df-verdict{padding:10px 14px;border-radius:8px;font-size:13px;border:1px solid}
+.df-verdict.bad{border-color:#c0392b;color:#c0392b;background:rgba(192,57,43,.08)}
+.df-verdict.good{border-color:var(--c-green);color:var(--c-green);background:var(--c-green-fill)}
+.df-sym summary{cursor:pointer;font-weight:500;font-size:14px}
+.df-sym table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.df-sym th,.df-sym td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--border)}
+.df-sym th{font-weight:500;color:var(--text-secondary)}
+.df-sym .mono{font-family:var(--font-mono);color:var(--accent)}
+@media(max-width:600px){.df-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<div class="df-wrap">
+  <div class="card df-header">
+    <h2>DETR：端到端目标检测</h2>
+    <p class="muted">DEtection TRansformer · 从一张图片直接预测“类别＋边界框”的集合</p>
+    <div class="df-config">图中示例：输入 640×640 · backbone stride 32 · d=256 · N=100</div>
+  </div>
+  <div id="df-nav" class="df-nav" aria-label="DETR 总流程"></div>
+  <div class="card df-info">
+    <p id="df-title" class="df-title">1 / 8 · 输入：RGB 图片</p>
+    <p id="df-shape" class="df-shape">X ∈ R^(3 × H × W)</p>
+    <p id="df-body" class="muted">把 RGB 三个通道堆成一个张量；此时还没有任何检测框。</p>
+    <p id="df-example" class="df-example">例：3×640×640</p>
+  </div>
+  <svg id="df-stage" viewBox="0 0 760 390" role="img" aria-label="DETR 当前步骤详细动画">
+    <title>输入 RGB 图片</title><desc>RGB 三个通道组成三乘 H 乘 W 的图片张量。</desc>
+    <g class="c-teal"><rect x="45" y="90" width="145" height="108" rx="7" fill="var(--c-teal-fill)" stroke="var(--c-teal-stroke)"/><rect x="59" y="76" width="145" height="108" rx="7" fill="var(--surface-1)" stroke="var(--c-teal-stroke)"/><rect x="73" y="62" width="145" height="108" rx="7" fill="var(--surface-1)" stroke="var(--c-teal-stroke)"/><text x="145" y="123" text-anchor="middle">R / G / B</text><text x="145" y="148" text-anchor="middle" class="small">每个通道：H×W</text></g>
+    <path d="M238 140H318" class="df-arrow"/><path d="M318 140l-11-7v14z" fill="var(--border-strong)"/><text x="278" y="123" text-anchor="middle" class="small">通道堆叠</text>
+    <g><rect x="350" y="42" width="350" height="235" rx="8" class="df-panel"/><path d="M350 160H700" stroke="var(--border)"/><rect x="350" y="210" width="350" height="67" fill="var(--surface-2)"/><ellipse cx="452" cy="158" rx="42" ry="21" fill="var(--surface-0)" stroke="var(--border-strong)"/><circle cx="486" cy="137" r="14" fill="var(--surface-0)" stroke="var(--border-strong)"/><ellipse cx="565" cy="169" rx="42" ry="21" fill="var(--surface-0)" stroke="var(--border-strong)"/><circle cx="599" cy="148" r="14" fill="var(--surface-0)" stroke="var(--border-strong)"/><text x="525" y="314" text-anchor="middle" class="mono">X：3×H×W</text></g>
+  </svg>
+  <div class="df-controls">
+    <button id="df-prev">上一步</button><button id="df-play" class="primary" aria-pressed="false">播放全流程</button><button id="df-next">下一步</button>
+    <input id="df-range" type="range" min="0" max="7" step="1" value="0" aria-label="选择 DETR 流程步骤">
+  </div>
+  <div class="df-legend"><span class="c-teal">青绿：图像特征 / token</span><span class="c-purple">紫色：对象查询 / 候选预测</span><span class="c-green">绿色：正确匹配 / 最终检测</span><span>灰色：无物体 ∅</span><span style="color:#d97706">橙色：重复认领（仅老方法对比）</span></div>
+  <div class="card df-m7" id="df-m7" style="display:none">
+    <div class="df-m7top">
+      <span class="df-m7lab">切换训练时的分配方式：</span>
+      <button id="df-old">老方法：IoU 阈值 · 多对一</button>
+      <button id="df-hun" class="primary" aria-pressed="true">DETR：匈牙利 · 一对一</button>
+    </div>
+    <div class="df-rows" id="df-rows"></div>
+    <div class="df-verdict" id="df-verdict"></div>
+  </div>
+  <details class="card df-sym">
+    <summary>符号速查表（C · d · S · N · K · G · R）</summary>
+    <table>
+      <thead><tr><th>符号</th><th>含义</th><th>示例</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">C</td><td>backbone 输出通道数，由 CNN 结构决定</td><td class="mono">2048</td></tr>
+        <tr><td class="mono">d</td><td>每个 token 向量的长度＝Transformer 隐藏维度（自选超参数）</td><td class="mono">256</td></tr>
+        <tr><td class="mono">h × w</td><td>特征图空间网格（约 H/32 × W/32）</td><td class="mono">20 × 20</td></tr>
+        <tr><td class="mono">S = h·w</td><td>拉平后的 token 个数</td><td class="mono">400</td></tr>
+        <tr><td class="mono">N</td><td>对象查询个数；每个查询本身也是 d 维向量</td><td class="mono">100</td></tr>
+        <tr><td class="mono">K</td><td>物体类别数；分类头输出 K+1（含 ∅）</td><td class="mono">COCO 为 91</td></tr>
+        <tr><td class="mono">G</td><td>当前图片的真实物体（GT）个数</td><td class="mono">2</td></tr>
+        <tr><td class="mono">R</td><td>最终保留的有效检测数，R ≤ N</td><td class="mono">2</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+<script>
+(function(){
+var steps=[
+ {n:'图片',t:'输入：RGB 图片',s:'X ∈ R^(3 × H × W)',b:'把 RGB 三个通道堆成一个张量；此时还没有任何检测框。',e:'例：3×640×640'},
+ {n:'CNN',t:'CNN Backbone：提取图像特征',s:'X：3×H×W  →  F：C×h×w',b:'卷积逐层缩小空间分辨率、增加语义通道；常见 ResNet 最后一级 stride=32。',e:'例：3×640×640 → 2048×20×20'},
+ {n:'序列化',t:'投影、位置编码并拉平为 token 序列',s:'F：C×h×w  →  d×h×w  →  Z：S×d，S=h·w',b:'d＝每个 token 向量的长度（Transformer 隐藏维度，自选超参，论文取 256）；1×1 卷积负责把通道数 C 压到 d；位置编码提供坐标；再把 h×w 个位置拉平成序列。',e:'例：2048×20×20 → 256×20×20 → 400×256'},
+ {n:'编码器',t:'Transformer Encoder：建立全图关系',s:'Z：S×d  →  E：S×d',b:'多头自注意力＋FFN 更新每个 token；token 数 S 与维度 d 都不变，但每个 token 已获得全图上下文。',e:'例：400×256 → 400×256'},
+ {n:'解码器',t:'Transformer Decoder：N 个对象查询并行读取图像',s:'Q：N×d  ＋  E：S×d  →  O：N×d',b:'N 个可学习查询先自注意力、再交叉注意力读取图像记忆 E；每个查询独立形成一个候选。',e:'例：Q=100×256，E=400×256，O=100×256'},
+ {n:'预测头',t:'预测头：并行输出类别与边界框',s:'O：N×d  →  类别 N×(K+1)  ＋  框 N×4',b:'分类 FFN 输出 K 个类别＋∅ 的概率；框回归 FFN 输出归一化的中心坐标与宽高。',e:'例：100×256 → 100×(K+1) 与 100×4'},
+ {n:'二分匹配',t:'训练专用：匈牙利二分图匹配与损失',s:'N 个预测  ↔  G 个真实框；GT 空位用 ∅ 补到 N',b:'匹配＝训练时给无序候选“分对答案”：匈牙利算法按总成本（类别＋L1＋GIoU）挑出一对一分配；配到真值的算三项损失，其余学 ∅。下方可切换老方法对比。',e:'例：G=2、N=100；2 个匹配真实物体，98 个匹配 ∅'},
+ {n:'最终输出',t:'推理：过滤并输出最终检测集合',s:'N 个候选  →  R 个有效检测，R≤N',b:'训练匹配不参与推理；删除 ∅ 与低置信度候选，保留类别与边界框；无需 NMS。',e:'例：100 个候选 → 2 个有效检测（R=2）'}
+];
+var stage=document.getElementById('df-stage'),range=document.getElementById('df-range'),nav=document.getElementById('df-nav');
+var current=0,playing=false,timer=null,matchMode='hun';
+steps.forEach(function(st,i){var b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b>'+st.n;b.onclick=function(){current=i;render();};nav.appendChild(b);});
+function arrow(x1,y1,x2,y2,label){return '<path d="M'+x1+' '+y1+'H'+x2+'" class="df-arrow"/><path d="M'+x2+' '+y2+'l-11-7v14z" fill="var(--border-strong)"/>'+(label?'<text x="'+((x1+x2)/2)+'" y="'+(y1-13)+'" text-anchor="middle" class="small">'+label+'</text>':'');}
+function packet(x,y,dist,color){return '<rect class="c-'+color+'" x="'+x+'" y="'+y+'" width="16" height="16" rx="3" fill="var(--c-'+color+')" data-move="'+dist+'"/>';}
+function bird(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="0" rx="40" ry="20" fill="var(--surface-0)" stroke="var(--border-strong)" stroke-width="2"/><path d="M-29-4Q-5-28 23 2Q-3 11-29-4Z" fill="var(--text-muted)" opacity=".65"/><circle cx="30" cy="-20" r="13" fill="var(--surface-0)" stroke="var(--border-strong)" stroke-width="2"/><circle cx="34" cy="-23" r="2.2" fill="var(--text-primary)"/><path d="M42-21l17 5-17 5z" fill="var(--text-secondary)"/><path d="M-9 17v19m20-19v19M-15 36h12m6 0h12" stroke="var(--text-secondary)" stroke-width="2.5" fill="none"/></g>';}
+function picture(x,y,w,h,mode){var out='<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="var(--surface-1)" stroke="var(--border-strong)"/><path d="M'+x+' '+(y+h*.42)+'H'+(x+w)+'V'+(y+h*.72)+'H'+x+'Z" fill="var(--surface-0)"/><path d="M'+x+' '+(y+h*.48)+'q'+(w*.12)+' -9 '+(w*.24)+' 0t'+(w*.24)+' 0t'+(w*.24)+' 0t'+(w*.24)+' 0" fill="none" stroke="var(--border)"/><path d="M'+x+' '+(y+h*.7)+'Q'+(x+w*.2)+' '+(y+h*.62)+' '+(x+w*.4)+' '+(y+h*.73)+'T'+(x+w)+' '+(y+h*.7)+'V'+(y+h)+'H'+x+'Z" fill="var(--surface-2)"/><ellipse cx="'+(x+w*.17)+'" cy="'+(y+h*.88)+'" rx="'+(w*.14)+'" ry="'+(h*.08)+'" fill="var(--border)"/>'+bird(x+w*.3,y+h*.61,w/360)+bird(x+w*.63,y+h*.66,w/360)+'<path d="M'+(x+w*.07)+' '+(y+h*.93)+'l8-25m0 25l14-31m-2 31l12-19M'+(x+w*.86)+' '+(y+h*.94)+'l-4-28m8 28l8-22" stroke="var(--text-muted)" stroke-width="2" fill="none"/>';
+ if(mode==='final'){out+='<g class="c-green" data-final><rect x="'+(x+w*.12)+'" y="'+(y+h*.35)+'" width="'+(w*.36)+'" height="'+(h*.52)+'" rx="4" fill="none" stroke="var(--c-green)" stroke-width="4"/><rect x="'+(x+w*.45)+'" y="'+(y+h*.39)+'" width="'+(w*.36)+'" height="'+(h*.52)+'" rx="4" fill="none" stroke="var(--c-green)" stroke-width="4"/><rect x="'+(x+w*.12)+'" y="'+(y+h*.35-24)+'" width="96" height="24" rx="3" fill="var(--c-green-fill)" stroke="var(--c-green-stroke)"/><text x="'+(x+w*.12+7)+'" y="'+(y+h*.35-7)+'" class="small">鸟 0.98</text><rect x="'+(x+w*.45)+'" y="'+(y+h*.39-24)+'" width="96" height="24" rx="3" fill="var(--c-green-fill)" stroke="var(--c-green-stroke)"/><text x="'+(x+w*.45+7)+'" y="'+(y+h*.39-7)+'" class="small">鸟 0.97</text></g><g class="c-purple" data-empty><rect x="'+(x+w*.76)+'" y="'+(y+h*.09)+'" width="'+(w*.17)+'" height="'+(h*.23)+'" fill="none" stroke="var(--c-purple)" stroke-width="3" stroke-dasharray="6 4"/><text x="'+(x+w*.845)+'" y="'+(y+h*.07)+'" text-anchor="middle" class="small">∅</text></g>';}
+ return out+'</g>';}
+function mapGrid(x,y,w,h,n){var out='<g class="c-teal"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="var(--c-teal-fill)" stroke="var(--c-teal-stroke)" stroke-width="2"/>';for(var i=1;i<n;i++)out+='<path d="M'+(x+w*i/n)+' '+y+'V'+(y+h)+'M'+x+' '+(y+h*i/n)+'H'+(x+w)+'" stroke="var(--c-teal-stroke)" opacity=".5"/>';return out+'</g>';}
+function mapStack(x,y,w,h,count){var out='';for(var k=0;k<count;k++)out+='<rect class="c-teal" x="'+(x+k*8)+'" y="'+(y-k*7)+'" width="'+w+'" height="'+h+'" rx="5" fill="var(--surface-1)" stroke="var(--c-teal-stroke)"/>';return out+mapGrid(x+(count-1)*8,y-(count-1)*7,w,h,5);}
+function tokens(x,y,count,size,gap,color){var out='<g class="c-'+color+'">';for(var i=0;i<count;i++)out+='<rect x="'+(x+i*(size+gap))+'" y="'+y+'" width="'+size+'" height="'+size+'" rx="4" fill="var(--c-'+color+'-fill)" stroke="var(--c-'+color+'-stroke)" data-stagger data-delay="'+(i*.08)+'"/>';return out+'</g>';}
+function scene2(){
+ return '<text x="104" y="45" text-anchor="middle">Backbone 特征</text>'+mapStack(45,126,108,108,4)+'<text x="108" y="244" text-anchor="middle" class="mono">C×h×w</text>'+arrow(184,151,238,151,'1×1 卷积')+packet(196,143,31,'teal')+mapGrid(259,99,100,105,5)+'<text x="309" y="231" text-anchor="middle" class="mono">d×h×w</text><text x="309" y="254" text-anchor="middle" class="small">只减少通道数</text><text x="391" y="148" text-anchor="middle" style="font-size:24px">＋</text>'+mapGrid(414,99,57,105,4)+'<text x="442" y="231" text-anchor="middle" class="small">位置编码 P</text>'+arrow(485,151,526,151,'拉平')+packet(491,143,26,'teal')+tokens(545,115,6,27,6,'teal')+'<text x="640" y="103" text-anchor="middle" class="tiny">每个 token 都是 d 维</text><text x="635" y="172" text-anchor="middle" class="mono">Z：S×d</text><text x="635" y="197" text-anchor="middle" class="small">一行一个 token</text><text x="635" y="221" text-anchor="middle" class="small">共 S=h·w 行</text><rect x="73" y="278" width="614" height="82" rx="7" class="df-panel"/><text x="380" y="301" text-anchor="middle" class="small"><tspan style="font-weight:500">d ＝ 每个 token 的向量长度＝Transformer 隐藏维度</tspan>（自选超参，论文 d=256）</text><text x="380" y="324" text-anchor="middle" class="small">C 由 backbone 结构决定（ResNet 2048）；1×1 卷积负责 C→d 投影，网格 h×w 不变</text><text x="380" y="347" text-anchor="middle" class="mono">示例：C=2048 → d=256；20×20=400 个位置 → Z：400×256</text>';
+}
+function scene6(){
+ var ys=[60,115,170,225];
+ var rightInfo=matchMode==='hun'?[{l:'真实框 GT1',g:1},{l:'真实框 GT2',g:1},{l:'补位 ∅',g:0},{l:'补位 ∅',g:0}]:[{l:'真实框 GT1',g:1},{l:'真实框 GT2',g:1},{l:'背景',g:0},{l:'背景',g:0}];
+ var matches=matchMode==='hun'
+  ?[{p:0,t:0,c:'var(--c-green)',lab:'成本 0.10'},{p:1,t:2,c:'var(--text-muted)',lab:''},{p:2,t:1,c:'var(--c-green)',lab:'成本 0.20'},{p:3,t:3,c:'var(--text-muted)',lab:''}]
+  :[{p:0,t:0,c:'var(--c-green)',lab:'IoU 0.90'},{p:1,t:0,c:'#d97706',lab:'IoU 0.65'},{p:2,t:1,c:'var(--c-green)',lab:'IoU 0.88'},{p:3,t:2,c:'var(--text-muted)',lab:''}];
+ var cand='';ys.forEach(function(y1){ys.forEach(function(y2){cand+='<path d="M119 '+y1+'Q380 '+((y1+y2)/2)+' 641 '+y2+'" class="df-dash" data-candidates/>';});});
+ var lines='';matches.forEach(function(m){var midY=(ys[m.p]+ys[m.t])/2;lines+='<path d="M119 '+ys[m.p]+'C300 '+ys[m.p]+' 460 '+ys[m.t]+' 641 '+ys[m.t]+'" fill="none" stroke="'+m.c+'" stroke-width="3" data-match/>'+(m.lab?'<text x="380" y="'+(midY-9)+'" text-anchor="middle" class="tiny" style="fill:'+(m.c==='var(--text-muted)'?'var(--text-secondary)':m.c)+'">'+m.lab+'</text>':'');});
+ var left='';['p1','p2','p3','p4'].forEach(function(p,i){left+='<g class="c-purple"><circle cx="105" cy="'+ys[i]+'" r="11" fill="var(--c-purple)"/><text x="76" y="'+(ys[i]+5)+'" text-anchor="end" class="small">预测 '+p+'</text></g>';});
+ var right='';rightInfo.forEach(function(r,i){right+='<g><circle cx="655" cy="'+ys[i]+'" r="11" fill="'+(r.g?'var(--c-green)':'var(--text-muted)')+'"/><text x="682" y="'+(ys[i]+5)+'" class="small">'+r.l+'</text></g>';});
+ var panel=matchMode==='hun'
+  ?'<text x="380" y="105" text-anchor="middle" class="small">匹配成本</text><text x="380" y="132" text-anchor="middle" class="tiny">类别代价</text><text x="380" y="152" text-anchor="middle" class="tiny">＋ L1 框距离</text><text x="380" y="172" text-anchor="middle" class="tiny">＋ GIoU</text>'
+  :'<text x="380" y="105" text-anchor="middle" class="small">正样本规则</text><text x="380" y="132" text-anchor="middle" class="tiny">IoU 阈值 0.5</text><text x="380" y="152" text-anchor="middle" class="tiny">超过 → 正样本</text><text x="380" y="172" text-anchor="middle" class="tiny">允许多个认领</text>';
+ var box1=matchMode==='hun'
+  ?'<rect x="37" y="268" width="324" height="80" rx="7" fill="var(--c-green-fill)" stroke="var(--c-green-stroke)"/><text x="199" y="294" text-anchor="middle">匹配到真实物体的预测</text><text x="199" y="322" text-anchor="middle" class="small">分类损失 ＋ L1 损失 ＋ GIoU 损失</text>'
+  :'<rect x="37" y="268" width="324" height="80" rx="7" fill="var(--surface-1)" stroke="#d97706"/><text x="199" y="294" text-anchor="middle">同一物体被多个预测学习</text><text x="199" y="322" text-anchor="middle" class="small">p1、p2 都学 GT1 → 训练目标打架</text>';
+ var box2=matchMode==='hun'
+  ?'<rect x="399" y="268" width="324" height="80" rx="7" class="df-panel"/><text x="561" y="294" text-anchor="middle">未匹配到物体的预测</text><text x="561" y="322" text-anchor="middle" class="small">只训练其类别成为“无物体 ∅”</text>'
+  :'<rect x="399" y="268" width="324" height="80" rx="7" class="df-panel"/><text x="561" y="294" text-anchor="middle">其余预测学“背景”</text><text x="561" y="322" text-anchor="middle" class="small">推理时需要 NMS 删重复框</text>';
+ var cap=matchMode==='hun'
+  ?'匈牙利算法：每个真实框恰好一个预测负责 → 天然不重复 → 推理无需 NMS'
+  :'老方法：多个预测认领同一物体 → 模型学会“一物多框” → 推理必须 NMS';
+ return '<text x="105" y="27" text-anchor="middle">N 个预测</text><text x="655" y="27" text-anchor="middle">'+(matchMode==='hun'?'补到 N 的 GT':'GT 与背景')+'</text>'+cand+lines+left+right+'<rect x="330" y="82" width="100" height="104" rx="7" class="df-panel"/>'+panel+box1+box2+'<text x="380" y="374" text-anchor="middle" class="small">'+cap+'</text>';
+}
+function scene(i){var head='<title>'+steps[i].t+'</title><desc>'+steps[i].b+' '+steps[i].e+'</desc>';
+ if(i===0)return head+'<text x="132" y="36" text-anchor="middle">3 个二维通道</text><g class="c-teal"><rect x="43" y="103" width="150" height="112" rx="7" fill="var(--c-teal-fill)" stroke="var(--c-teal-stroke)"/><rect x="57" y="88" width="150" height="112" rx="7" fill="var(--surface-1)" stroke="var(--c-teal-stroke)"/><rect x="71" y="73" width="150" height="112" rx="7" fill="var(--surface-1)" stroke="var(--c-teal-stroke)"/><text x="146" y="117" text-anchor="middle">R / G / B</text><text x="146" y="143" text-anchor="middle" class="small">每个通道：H×W</text><text x="130" y="246" text-anchor="middle" class="mono">3 × H × W</text></g>'+arrow(236,145,320,145,'通道堆叠')+packet(258,137,44,'teal')+picture(350,40,355,240)+'<path d="M350 305H705M350 300v10m355-10v10" stroke="var(--border-strong)"/><text x="527" y="329" text-anchor="middle" class="small">W：图片宽度</text><path d="M727 40V280M722 40h10m-10 240h10" stroke="var(--border-strong)"/><text x="744" y="165" text-anchor="middle" class="small" transform="rotate(90 744 165)">H：图片高度</text><text x="527" y="363" text-anchor="middle" class="mono">输出张量 X：3×H×W</text>';
+ if(i===1){var layers='';for(var j=0;j<4;j++)layers+='<rect x="'+(257+j*10)+'" y="'+(90+j*39)+'" width="'+(135-j*20)+'" height="27" rx="4" fill="var(--surface-2)" stroke="var(--border-strong)"/><text x="324" y="'+(109+j*39)+'" text-anchor="middle" class="tiny">'+['Conv / Stage 1','Stage 2','Stage 3','Stage 4'][j]+'</text>';return head+'<text x="108" y="47" text-anchor="middle">输入图片</text>'+picture(24,70,175,155)+arrow(205,151,237,151,'')+packet(210,143,20,'teal')+'<rect x="242" y="59" width="166" height="220" rx="9" class="df-panel"/><text x="325" y="82" text-anchor="middle">CNN / ResNet</text>'+layers+arrow(420,151,463,151,'特征')+packet(427,143,27,'teal')+mapStack(490,126,145,120,5)+'<text x="585" y="230" text-anchor="middle" class="mono">F：C×h×w</text><text x="585" y="254" text-anchor="middle" class="small">C 层特征图，每层 h×w</text><text x="112" y="263" text-anchor="middle" class="mono">3×H×W</text><path d="M71 316H686" class="df-dash"/><text x="378" y="341" text-anchor="middle">空间分辨率降低　→　语义信息增强</text><text x="378" y="369" text-anchor="middle" class="small">典型 ResNet：h=H/32，w=W/32，C=2048</text>';}
+ if(i===2)return head+scene2();
+ if(i===3){var top=tokens(116,43,8,34,31,'teal'),bottom=tokens(116,307,8,34,31,'teal'),links='';for(var j=0;j<7;j++){var x=133+j*65;links+='<path d="M'+x+' 82Q'+(x+34)+' '+(88+(j%2)*14)+' '+(x+65)+' 82" fill="none" stroke="var(--c-teal-stroke)" stroke-width="2" data-match/>';}return head+'<text x="380" y="25" text-anchor="middle" class="mono">输入 Z：S×d</text>'+top+links+'<path d="M380 88V116" class="df-arrow"/><path d="M380 116l-7-11h14z" fill="var(--border-strong)"/><rect x="93" y="121" width="574" height="139" rx="9" class="df-panel"/><rect x="119" y="145" width="522" height="38" rx="5" fill="var(--c-teal-fill)" stroke="var(--c-teal-stroke)"/><text x="380" y="170" text-anchor="middle">多头自注意力：每个 token 关注全部 S 个 token</text><rect x="119" y="199" width="522" height="38" rx="5" fill="var(--surface-2)" stroke="var(--border-strong)"/><text x="380" y="224" text-anchor="middle">残差连接 · 归一化 · 前馈网络 FFN</text><path d="M380 265V296" class="df-arrow"/><path d="M380 296l-7-11h14z" fill="var(--border-strong)"/>'+bottom+'<text x="380" y="373" text-anchor="middle" class="mono">输出图像记忆 E：S×d（形状完全不变）</text>';}
+ if(i===4){var q='',o='';for(var j=0;j<5;j++){q+='<g class="c-purple"><rect x="30" y="'+(52+j*40)+'" width="132" height="26" rx="5" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="96" y="'+(70+j*40)+'" text-anchor="middle" class="small">对象查询 q'+(j+1)+'</text></g>';o+='<g class="c-purple" data-stagger data-delay="'+(j*.1)+'"><rect x="602" y="'+(52+j*40)+'" width="128" height="26" rx="5" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="666" y="'+(70+j*40)+'" text-anchor="middle" class="small">候选嵌入 o'+(j+1)+'</text></g>';}return head+'<text x="96" y="31" text-anchor="middle" class="mono">Q：N×d</text>'+q+'<text x="96" y="277" text-anchor="middle" class="small">可学习向量，通常 N=100</text>'+arrow(174,139,238,139,'输入查询')+packet(188,131,36,'purple')+'<rect x="249" y="48" width="264" height="211" rx="9" class="df-panel"/><text x="381" y="76" text-anchor="middle">Transformer Decoder</text><rect x="274" y="94" width="214" height="37" rx="5" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="381" y="119" text-anchor="middle" class="small">① 查询之间自注意力</text><rect x="274" y="145" width="214" height="42" rx="5" fill="var(--c-teal-fill)" stroke="var(--c-teal-stroke)"/><text x="381" y="163" text-anchor="middle" class="small">② 与图像记忆交叉注意力</text><text x="381" y="180" text-anchor="middle" class="tiny">query 读 E 的 key / value</text><rect x="274" y="201" width="214" height="35" rx="5" fill="var(--surface-2)" stroke="var(--border-strong)"/><text x="381" y="224" text-anchor="middle" class="small">③ FFN 更新查询</text>'+arrow(525,139,590,139,'并行输出')+packet(539,131,37,'purple')+o+'<text x="666" y="277" text-anchor="middle" class="mono">O：N×d</text>'+tokens(214,318,8,30,17,'teal')+'<path d="M381 302V270" class="df-arrow"/><path d="M381 270l-7 11h14z" fill="var(--border-strong)"/><text x="600" y="340" class="mono">E：S×d</text><text x="600" y="363" class="small">编码器输出的全图特征</text>';}
+ if(i===5){var bars='';for(var j=0;j<4;j++)bars+='<rect class="c-purple" x="30" y="'+(91+j*42)+'" width="119" height="27" rx="5" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/>';return head+'<text x="90" y="55" text-anchor="middle" class="mono">O：N×d</text>'+bars+'<text x="90" y="281" text-anchor="middle" class="small">每个候选一个 d 维向量</text><path d="M166 166H211Q239 166 251 128L274 94M211 166Q239 166 251 208L274 246" class="df-arrow"/><rect x="278" y="63" width="134" height="59" rx="7" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="345" y="88" text-anchor="middle">分类 FFN</text><text x="345" y="109" text-anchor="middle" class="small">＋ Softmax</text><rect x="278" y="220" width="134" height="59" rx="7" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="345" y="245" text-anchor="middle">框回归 FFN</text><text x="345" y="266" text-anchor="middle" class="small">＋ Sigmoid</text>'+arrow(422,93,455,93,'')+arrow(422,250,455,250,'')+'<g class="c-purple"><rect x="466" y="37" width="260" height="137" rx="7" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="485" y="64" class="mono">N×(K+1)</text><text x="485" y="91" class="small">鸟　■■■■■■■■　0.98</text><text x="485" y="117" class="small">其他类别　■■　　　低</text><text x="485" y="143" class="small">∅　■　　　　　低</text><text x="485" y="163" class="tiny">每一行是一组类别概率</text></g><g class="c-purple"><rect x="466" y="199" width="260" height="137" rx="7" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)"/><text x="485" y="226" class="mono">N×4</text><text x="485" y="254" class="mono">(cₓ, cᵧ, w, h)</text><text x="485" y="282" class="small">例：(0.30, 0.61, 0.36, 0.52)</text><text x="485" y="309" class="tiny">中心点＋宽高，均相对原图归一化</text></g><text x="380" y="374" text-anchor="middle">N 个候选同时预测，不逐个滑动窗口，也不使用锚框</text>';}
+ if(i===6)return head+scene6();
+ return head+picture(27,59,443,258,'final')+'<text x="248" y="350" text-anchor="middle" class="mono">最终集合：{(鸟, box₁), (鸟, box₂)}</text><g class="c-green" data-final><rect x="506" y="50" width="220" height="75" rx="7" fill="var(--c-green-fill)" stroke="var(--c-green-stroke)"/><text x="524" y="78" class="mono">检测 1：鸟 0.98</text><text x="524" y="105" class="small">保留对应边界框 box₁</text><rect x="506" y="141" width="220" height="75" rx="7" fill="var(--c-green-fill)" stroke="var(--c-green-stroke)"/><text x="524" y="169" class="mono">检测 2：鸟 0.97</text><text x="524" y="196" class="small">保留对应边界框 box₂</text></g><g data-empty><text x="516" y="251" class="small">其余候选预测 ∅</text><text x="516" y="277" class="small">或置信度过低 → 删除</text></g><rect x="506" y="304" width="220" height="51" rx="7" class="df-panel"/><text x="616" y="327" text-anchor="middle">无锚框 · 无候选区域</text><text x="616" y="348" text-anchor="middle" class="c-green">无需 NMS 去重</text>';
+}
+var MODES={
+ hun:{rows:[['p1','→ GT1','匹配成本 0.10 全场最低 → 认领 GT1：算 分类＋L1＋GIoU 损失'],['p2','→ ∅','GT1 已被 p1 认领（一对一）→ 只学“无物体 ∅”'],['p3','→ GT2','匹配成本 0.20 → 认领 GT2：算 分类＋L1＋GIoU 损失'],['p4','→ ∅','认领 ∅ 补位 → 只学“无物体 ∅”']],v:['good','关键：每个真实物体恰好一个预测负责，其余全部学 ∅ → 模型天然不重复预测 → 推理不需要 NMS。']},
+ old:{rows:[['p1','→ GT1','IoU 0.90 ＞ 阈值 0.5 → 正样本，学“鸟”'],['p2','→ GT1','IoU 0.65 ＞ 阈值 0.5 → 也是正样本，也学“鸟”（与 p1 冲突）'],['p3','→ GT2','IoU 0.88 → 正样本，学“鸟”'],['p4','→ 背景','无重叠 → 负样本，学“∅”']],v:['bad','问题：一个物体被多个预测学习 → 训练目标打架 → 模型倾向“一物多框”，推理必须靠 NMS 删重复框。']}
+};
+var m7=document.getElementById('df-m7'),rowsEl=document.getElementById('df-rows'),verdictEl=document.getElementById('df-verdict');
+var btnOld=document.getElementById('df-old'),btnHun=document.getElementById('df-hun');
+function showMode(){var m=MODES[matchMode];rowsEl.innerHTML=m.rows.map(function(r){return '<div class="df-row"><span class="who">'+r[0]+'</span><span class="to">'+r[1]+'</span><span>'+r[2]+'</span></div>';}).join('');verdictEl.className='df-verdict '+m.v[0];verdictEl.textContent=m.v[1];btnHun.classList.toggle('primary',matchMode==='hun');btnHun.setAttribute('aria-pressed',String(matchMode==='hun'));btnOld.classList.toggle('primary',matchMode==='old');btnOld.setAttribute('aria-pressed',String(matchMode==='old'));}
+btnHun.onclick=function(){matchMode='hun';showMode();stage.innerHTML=scene(6);};
+btnOld.onclick=function(){matchMode='old';showMode();stage.innerHTML=scene(6);};
+function render(){document.getElementById('df-title').textContent=(current+1)+' / '+steps.length+' · '+steps[current].t;document.getElementById('df-shape').textContent=steps[current].s;document.getElementById('df-body').textContent=steps[current].b;document.getElementById('df-example').textContent=steps[current].e;range.value=current;Array.prototype.forEach.call(nav.children,function(b,i){b.classList.toggle('active',i===current);b.setAttribute('aria-current',i===current?'step':'false');});m7.style.display=current===6?'grid':'none';if(current===6)showMode();stage.innerHTML=scene(current);stage.setAttribute('aria-label',steps[current].t+'：'+steps[current].b);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&stage.animate)stage.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'});}
+function go(d){current=(current+d+steps.length)%steps.length;render();}
+document.getElementById('df-prev').onclick=function(){go(-1);};document.getElementById('df-next').onclick=function(){go(1);};range.oninput=function(){current=Number(range.value);render();};
+document.getElementById('df-play').onclick=function(){playing=!playing;this.textContent=playing?'暂停':'播放全流程';this.setAttribute('aria-pressed',String(playing));if(playing)timer=setInterval(function(){if(!document.hidden)go(1);},6500);else if(timer){clearInterval(timer);timer=null;}};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(ts){var t=(ts%2000)/2000,phase=.5-.5*Math.cos(2*Math.PI*t);stage.querySelectorAll('[data-move]').forEach(function(el){var d=Number(el.getAttribute('data-move'))||40;el.style.transform='translateX('+(d*t)+'px)';el.style.opacity=String(Math.sin(Math.PI*t));});stage.querySelectorAll('[data-stagger]').forEach(function(el){var d=Number(el.getAttribute('data-delay'))||0;el.style.opacity=String(.42+.58*(.5+.5*Math.sin(2*Math.PI*(t+d))));});stage.querySelectorAll('[data-candidates]').forEach(function(el){el.style.opacity=String(.06+.32*(1-phase));});stage.querySelectorAll('[data-match]').forEach(function(el){el.style.opacity=String(.12+.88*phase);});stage.querySelectorAll('[data-empty]').forEach(function(el){el.style.opacity=String(1-.92*phase);});stage.querySelectorAll('[data-final]').forEach(function(el){el.style.opacity=String(.35+.65*phase);});requestAnimationFrame(tick);}
+render();if(!reduce)requestAnimationFrame(tick);
+})();
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

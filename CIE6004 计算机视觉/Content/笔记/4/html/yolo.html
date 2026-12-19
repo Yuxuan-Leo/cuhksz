@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>yolo_animated_pipeline_v2</title><style>:root{
+--surface-0:hsl(40 10% 93%);--surface-1:hsl(40 9% 96%);--surface-2:#fff;
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 45%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">YOLO 流程动画改进版：用放大镜面板讲清基准框是什么</h2>
+<style>
+#scene text{font-family:var(--font-sans)}
+#scene .th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+#scene .t{font-size:13px;fill:var(--text-primary)}
+#scene .ts{font-size:12px;fill:var(--text-secondary)}
+</style>
+<div class="card" style="max-width:760px;margin:0 auto">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span class="chip" id="ph-num">1 / 10</span>
+    <span id="ph-title" style="font-weight:500;font-size:15px">输入图像 3×H×W</span>
+  </div>
+  <p id="ph-body" class="muted" style="margin:6px 0 10px">彩色图像 = 红/绿/蓝 3 层数字表叠加。</p>
+  <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:10px"><div id="bar" style="height:100%;width:0%;background:var(--accent)"></div></div>
+  <svg id="scene" width="100%" viewBox="0 0 680 365" role="img" aria-label="YOLO 流程动画">
+    <title>YOLO 流程动画：基准框放大讲解版</title>
+    <desc>从 RGB 输入到最终检测，右侧放大镜面板逐步展示基准框的含义与回归过程</desc>
+    <text class="ts" x="285" y="50" text-anchor="middle">输入图像 3×H×W（<tspan style="fill:var(--c-green-text)">绿=树</tspan> · <tspan style="fill:var(--c-red-text)">红=狗</tspan> · <tspan style="fill:var(--c-blue-text)">蓝=猫</tspan>）</text>
+    <g id="gImg">
+      <rect x="160" y="60" width="250" height="250" rx="6" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <polygon points="262,78 222,150 302,150" fill="var(--c-green)" opacity="0.35"/>
+      <polygon points="262,100 214,178 310,178" fill="var(--c-green)" opacity="0.35"/>
+      <rect x="256" y="178" width="12" height="16" fill="var(--border-strong)" opacity="0.6"/>
+      <line x1="162" y1="292" x2="408" y2="292" stroke="var(--border)"/>
+      <g>
+        <rect x="190" y="206" width="78" height="68" rx="14" fill="var(--c-red-fill)"/>
+        <circle cx="252" cy="200" r="17" fill="var(--c-red-fill)"/>
+        <polygon points="242,188 237,173 251,182" fill="var(--c-red-fill)"/>
+        <circle cx="258" cy="197" r="2" fill="var(--text-secondary)"/>
+      </g>
+      <g>
+        <rect x="315" y="232" width="46" height="52" rx="12" fill="var(--c-blue-fill)"/>
+        <circle cx="338" cy="226" r="13" fill="var(--c-blue-fill)"/>
+        <polygon points="329,218 327,206 337,214" fill="var(--c-blue-fill)"/>
+        <polygon points="347,218 351,206 341,214" fill="var(--c-blue-fill)"/>
+      </g>
+    </g>
+    <g id="rgbG" opacity="0">
+      <rect id="rbR" x="184" y="46" width="240" height="240" fill="var(--c-red-fill)" fill-opacity="0.3" stroke="var(--c-red)" stroke-width="1.2"/>
+      <rect id="rbG" x="172" y="53" width="240" height="240" fill="var(--c-green)" fill-opacity="0.22" stroke="var(--c-green)" stroke-width="1.2"/>
+      <rect id="rbB" x="160" y="60" width="240" height="240" fill="var(--c-blue-fill)" fill-opacity="0.3" stroke="var(--c-blue)" stroke-width="1.2"/>
+      <text class="ts" id="rgbLR" x="432" y="66" style="fill:var(--c-red-text)">R 通道（红）</text>
+      <text class="ts" id="rgbLG" x="420" y="82" style="fill:var(--c-green-text)">G 通道（绿）</text>
+      <text class="ts" id="rgbLB" x="408" y="98" style="fill:var(--c-blue-text)">B 通道（蓝）</text>
+    </g>
+    <g id="gGrid"></g>
+    <g id="gDots"></g>
+    <rect id="cellD" x="195.7" y="202.9" width="35.7" height="35.7" fill="var(--bg-accent)" stroke="var(--accent)" stroke-width="1.5" opacity="0"/>
+    <rect id="cellC" x="338.6" y="238.6" width="35.7" height="35.7" fill="var(--bg-accent)" stroke="var(--accent)" stroke-width="1.5" opacity="0"/>
+    <line id="lead" x1="232" y1="221" x2="433" y2="186" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3" opacity="0"/>
+    <g fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 3">
+      <rect id="bd0" opacity="0"/><rect id="bd1" opacity="0"/><rect id="bd2" opacity="0"/>
+      <rect id="bc0" opacity="0"/><rect id="bc1" opacity="0"/><rect id="bc2" opacity="0"/>
+    </g>
+    <rect id="finalDog" x="0" y="0" width="0" height="0" fill="none" stroke="var(--c-red)" stroke-width="2.5" opacity="0"/>
+    <rect id="finalCat" x="0" y="0" width="0" height="0" fill="none" stroke="var(--c-blue)" stroke-width="2.5" opacity="0"/>
+    <rect id="ghost" x="252" y="118" width="52" height="40" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0"/>
+    <line id="slash" x1="248" y1="162" x2="308" y2="114" stroke="var(--danger)" stroke-width="2" opacity="0"/>
+    <text id="ghostT" class="ts" x="278" y="112" text-anchor="middle" opacity="0">0.31</text>
+    <text id="labDog" class="t" x="229" y="304" text-anchor="middle" font-weight="500" style="fill:var(--c-red-text)" opacity="0">狗 0.92</text>
+    <text id="labCat" class="t" x="339" y="306" text-anchor="middle" font-weight="500" style="fill:var(--c-blue-text)" opacity="0">猫 0.87</text>
+    <rect id="cnnGlow" x="40" y="95" width="84" height="170" rx="8" fill="var(--bg-accent)" opacity="0"/>
+    <g class="c-purple">
+      <rect x="40" y="95" width="84" height="170" rx="8" fill="none" stroke-width="1.5"/>
+      <text class="th" x="82" y="172" text-anchor="middle" dominant-baseline="central">CNN</text>
+      <text class="ts" x="82" y="196" text-anchor="middle" dominant-baseline="central">骨干网络</text>
+    </g>
+    <g id="arrC" opacity="0">
+      <line x1="126" y1="180" x2="150" y2="180" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <polygon points="158,180 148,175.5 148,184.5" fill="var(--text-secondary)"/>
+    </g>
+    <g id="arrT" opacity="0">
+      <line x1="413" y1="185" x2="424" y2="185" stroke="var(--text-secondary)" stroke-width="1.5"/>
+      <polygon points="432,185 422,180.5 422,189.5" fill="var(--text-secondary)"/>
+    </g>
+    <g id="gPanel" opacity="0">
+      <rect x="435" y="70" width="237" height="232" rx="10" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.2"/>
+      <text id="pTitle" class="t" x="553" y="90" text-anchor="middle" font-weight="500"></text>
+      <g id="gZoom1" opacity="0">
+        <rect x="473" y="105" width="160" height="160" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+        <rect x="521" y="199" width="66" height="36" rx="12" fill="var(--c-red-fill)"/>
+        <circle cx="572" cy="192" r="12" fill="var(--c-red-fill)"/>
+        <polygon points="563,182 560,170 571,178" fill="var(--c-red-fill)"/>
+        <rect id="z1" x="505" y="137" width="96" height="96" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <rect id="z2" x="479" y="149" width="148" height="72" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="12 5"/>
+        <rect id="z3" x="517" y="111" width="72" height="148" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <circle cx="553" cy="185" r="4" fill="var(--accent)"/>
+        <text id="lb1" class="ts" x="553" y="131" text-anchor="middle">B1 方</text>
+        <text id="lb2" class="ts" x="480" y="144">B2 扁</text>
+        <text id="lb3" class="ts" x="553" y="102" text-anchor="middle">B3 竖长</text>
+      </g>
+      <g id="gZoom2" opacity="0">
+        <g id="gR1" opacity="0">
+          <rect x="466" y="116" width="28" height="28" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <line x1="502" y1="130" x2="514" y2="130" stroke="var(--text-secondary)" stroke-width="1.2"/>
+          <polygon points="521,130 512,126 512,134" fill="var(--text-secondary)"/>
+          <circle cx="537" cy="130" r="10" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <path d="M529 128 q8 -6 16 0" stroke="var(--border-strong)" fill="none"/>
+          <text class="ts" x="554" y="134">适合方形物体</text>
+        </g>
+        <g id="gR2" opacity="0">
+          <rect x="458" y="174" width="44" height="22" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="12 5"/>
+          <line x1="510" y1="185" x2="520" y2="185" stroke="var(--text-secondary)" stroke-width="1.2"/>
+          <polygon points="527,185 518,181 518,189" fill="var(--text-secondary)"/>
+          <rect x="532" y="180" width="28" height="15" rx="6" fill="var(--c-red-fill)"/>
+          <circle cx="564" cy="181" r="7" fill="var(--c-red-fill)"/>
+          <polygon points="559,175 557,167 564,172" fill="var(--c-red-fill)"/>
+          <text class="ts" x="578" y="189">趴着的狗</text>
+        </g>
+        <g id="gR3" opacity="0">
+          <rect x="469" y="218" width="22" height="44" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <line x1="499" y1="240" x2="511" y2="240" stroke="var(--text-secondary)" stroke-width="1.2"/>
+          <polygon points="518,240 509,236 509,244" fill="var(--text-secondary)"/>
+          <rect x="526" y="228" width="13" height="24" rx="5" fill="var(--c-blue-fill)"/>
+          <circle cx="532" cy="221" r="7" fill="var(--c-blue-fill)"/>
+          <polygon points="527,215 526,206 532,212" fill="var(--c-blue-fill)"/>
+          <polygon points="537,215 538,206 533,212" fill="var(--c-blue-fill)"/>
+          <text class="ts" x="550" y="244">站立的猫</text>
+        </g>
+        <text class="ts" x="553" y="286" text-anchor="middle">模板形状是人为设定的超参数</text>
+      </g>
+      <g id="gZoom3" opacity="0">
+        <rect x="473" y="105" width="160" height="160" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+        <rect x="505" y="137" width="96" height="96" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.22"/>
+        <rect x="517" y="111" width="72" height="148" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.22"/>
+        <rect id="zg2" x="479" y="149" width="148" height="72" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="12 5"/>
+        <rect id="zr" x="479" y="149" width="148" height="72" fill="none" stroke="var(--c-red)" stroke-width="2.5" opacity="0"/>
+        <circle cx="553" cy="185" r="4" fill="var(--accent)"/>
+        <g id="zArr" opacity="0">
+          <line x1="553" y1="185" x2="540" y2="181" stroke="var(--accent)" stroke-width="1.5"/>
+          <polygon points="534,180 543,177 542,185" fill="var(--accent)"/>
+          <text class="ts" x="548" y="170" text-anchor="middle" style="fill:var(--accent)">dx, dy</text>
+        </g>
+        <text id="zT5" class="ts" x="553" y="254" text-anchor="middle" opacity="0">5 个数：dx dy dh dw + confidence</text>
+        <text id="zTc" class="ts" x="553" y="274" text-anchor="middle" style="fill:var(--c-red-text)" opacity="0">confidence = 0.92 —— 有狗的把握</text>
+      </g>
+      <g id="gT">
+        <rect id="slab3" x="525" y="94" width="112" height="124" rx="4" fill="var(--surface-2)" stroke="var(--border-strong)" opacity="0"/>
+        <rect id="slab2" x="516" y="102" width="112" height="124" rx="4" fill="var(--surface-2)" stroke="var(--border-strong)" opacity="0"/>
+        <rect id="slab1" x="507" y="110" width="112" height="124" rx="4" fill="var(--surface-2)" stroke="var(--border-strong)" opacity="0"/>
+        <rect id="slab0" x="498" y="118" width="112" height="124" rx="4" fill="var(--surface-1)" stroke="var(--border-strong)" opacity="0"/>
+        <g id="gSGrid" opacity="0"></g>
+        <rect id="hlCell" x="514" y="200.7" width="16" height="20.7" fill="var(--bg-accent)" stroke="var(--accent)" opacity="0"/>
+        <text id="tLab1" class="th" x="553" y="266" text-anchor="middle" opacity="0">输出张量 7×7×18</text>
+        <text id="tLab2" class="ts" x="553" y="286" text-anchor="middle" opacity="0">每格：3 框×5 数 + 3 类别 = 18</text>
+      </g>
+    </g>
+    <text class="ts" x="95" y="344" text-anchor="middle">整图只跑一次</text>
+    <text class="ts" id="rgbNote" x="280" y="344" text-anchor="middle" opacity="0">同一像素位置，3 层各存一个数</text>
+    <text class="ts" x="495" y="344" text-anchor="middle">7×7 网格 = 特征图的空间结构</text>
+    <g id="flow" opacity="0">
+      <rect x="0" y="0" width="64" height="64" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+      <rect x="10" y="26" width="22" height="20" rx="5" fill="var(--c-red-fill)"/>
+      <rect x="40" y="34" width="15" height="18" rx="4" fill="var(--c-blue-fill)"/>
+    </g>
+  </svg>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+    <button id="b-prev">上一步</button>
+    <button id="b-play" class="primary">暂停</button>
+    <button id="b-next">下一步</button>
+    <button id="b-restart">重播</button>
+  </div>
+</div>
+<script>
+var S=function(id){return document.getElementById(id);};
+var NS='http://www.w3.org/2000/svg';
+function mk(n,at,parent){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e;}
+function cl(v){return v<0?0:v>1?1:v;}
+function es(v){v=cl(v);return v*v*(3-2*v);}
+function rp(u,a,b,c,d){return es((u-a)/(b-a))*(1-es((u-c)/(d-c)));}
+function setO(id,v){S(id).setAttribute('opacity',v);}
+function tr(id,ox,oy,t){S(id).setAttribute('transform','translate('+((1-t)*ox).toFixed(2)+' '+((1-t)*oy).toFixed(2)+')');}
+var cs=250/7,gG=S('gGrid'),GL=[],i,j;
+for(i=1;i<=6;i++)GL.push(mk('line',{x1:160+i*cs,y1:60,x2:160+i*cs,y2:310,stroke:'var(--border-strong)','stroke-width':1},gG));
+for(j=1;j<=6;j++)GL.push(mk('line',{x1:160,y1:60+j*cs,x2:410,y2:60+j*cs,stroke:'var(--border-strong)','stroke-width':1},gG));
+var gD=S('gDots'),DD=[];
+for(i=0;i<7;i++)for(j=0;j<7;j++){DD.push((i+j)*0.02);mk('circle',{cx:160+(i+0.5)*cs,cy:60+(j+0.5)*cs,r:1.6,fill:'var(--text-muted)'},gD);}
+var gSG=S('gSGrid');
+for(i=1;i<=6;i++)mk('line',{x1:498+i*18.667,y1:118,x2:498+i*18.667,y2:242,stroke:'var(--border-strong)','stroke-width':0.7},gSG);
+for(j=1;j<=6;j++)mk('line',{x1:498,y1:118+j*20.667,x2:610,y2:118+j*20.667,stroke:'var(--border-strong)','stroke-width':0.7},gSG);
+var DW=[36,66,28],DH=[36,28,58],CW=[30,56,24],CH=[30,24,48];
+var dogC={x:213.6,y:220.7},catC={x:356.4,y:256.4};
+var HT=[
+['输入图像 3×H×W','彩色图像 = 红/绿/蓝 3 层数字表叠加（绿=树、红=狗、蓝=猫）。'],
+['RGB 三通道','同一个像素位置在 3 层各存一个数：整张图就是 3×H×W 个数值。'],
+['三通道一起送入 CNN','三层叠回原图，整幅图只经过一次卷积网络——"You Only Look Once"。'],
+['特征图 = 7×7 网格','CNN 输出特征图天然有 7×7 个位置，每个位置对应原图一块区域。'],
+['格子负责制','物体中心落在哪个格子，就由哪个格子负责报告它：高亮两格分别负责狗和猫。'],
+['放大看：基准框是什么','在狗所在格子的中心，预先钉好 3 个虚线框——基准框。它们是预设的"模板"，不是网络画出来的。'],
+['基准框 = 预设的尺码模板','像成衣的 S / M / L：方、扁、竖长三种模板对应不同形状的物体，总有一个比较接近真实物体。'],
+['回归：选模板 → 微调 → 最终框','扁模板最接近趴着的狗。网络输出 5 个数（dx dy 平移、dh dw 缩放、confidence 把握度），把虚线模板推拉成实线红框。'],
+['汇总为输出张量 7×7×(5B+C)','每格 3 框×5 数 + 3 类别分数 = 18 通道；全图预测 = 7×7×18。'],
+['过滤 + NMS → 最终结果','低分框（0.31）丢弃，同类重复框被抑制，留下 狗 0.92 与 猫 0.87。']
+];
+var PT=['','','','','','放大：狗所在格子','三种模板 = 三种尺码','微调模板 → 最终框','输出张量 7×7×(5B+C)','输出张量 7×7×(5B+C)'];
+var u=0,lastPh=-1,playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,last=0;
+var SL=['slab0','slab1','slab2','slab3'];
+function render(u){
+  var ph=Math.min(9,Math.floor(u));
+  if(ph!==lastPh){lastPh=ph;S('ph-num').textContent=(ph+1)+' / 10';S('ph-title').textContent=HT[ph][0];S('ph-body').textContent=HT[ph][1];S('pTitle').textContent=PT[ph];}
+  S('bar').style.width=(u/10*100).toFixed(1)+'%';
+  var t=es(cl((u-1.0)/0.5))*(1-es(cl((u-2.0)/0.5)));
+  setO('rgbG',(t*0.95).toFixed(3));
+  tr('rbR',-24,14,t);tr('rbG',-12,7,t);tr('rbB',0,0,t);
+  setO('rgbNote',rp(u,1.2,1.5,2.9,3.1).toFixed(3));
+  var fOp=rp(u,2.85,2.95,3.55,3.7),s=es(cl((u-2.9)/0.7));
+  var fx=285+(82-285)*s,fy=185+(180-185)*s,sc=1-0.65*s;
+  S('flow').setAttribute('transform','translate('+(fx-32*sc)+' '+(fy-32*sc)+') scale('+sc+')');
+  setO('flow',fOp);
+  setO('cnnGlow',(0.5*rp(u,2.95,3.25,8.0,8.4)).toFixed(3));
+  setO('arrC',rp(u,2.95,3.1,9.85,9.95).toFixed(3));
+  setO('arrT',rp(u,8.0,8.15,9.85,9.95).toFixed(3));
+  var dimF=1-0.65*es(cl((u-8.2)/0.4));
+  S('gImg').setAttribute('opacity',dimF.toFixed(3));
+  var k;
+  for(k=0;k<12;k++)GL[k].setAttribute('opacity',(0.9*es(cl((u-(3.6+k*0.045))/0.5))*dimF).toFixed(3));
+  for(k=0;k<49;k++)gD.childNodes[k].setAttribute('opacity',(0.8*es(cl((u-(3.75+DD[k]))/0.4))*dimF).toFixed(3));
+  var cOp=0.55*rp(u,4.4,4.8,9.85,9.95);
+  setO('cellD',cOp.toFixed(3));setO('cellC',cOp.toFixed(3));
+  setO('lead',(es(cl((u-5.05)/0.2))*(1-es(cl((u-5.95)/0.2)))*0.6).toFixed(3));
+  var pt=es(cl((u-5.0)/0.3)),pfo=1-es(cl((u-9.85)/0.13));
+  S('gPanel').setAttribute('transform','translate('+((1-pt)*80).toFixed(2)+',0)');
+  S('gPanel').setAttribute('opacity',(pt*pfo).toFixed(3));
+  var z1o=es(cl((u-5.05)/0.2))*(1-es(cl((u-5.95)/0.2)));
+  setO('gZoom1',z1o.toFixed(3));
+  var a1=es(cl((u-5.2)/0.22)),a2=es(cl((u-5.38)/0.22)),a3=es(cl((u-5.56)/0.22));
+  var e;
+  e=S('z1');e.setAttribute('x',553-48*a1);e.setAttribute('y',185-48*a1);e.setAttribute('width',96*a1);e.setAttribute('height',96*a1);
+  e=S('z2');e.setAttribute('x',553-74*a2);e.setAttribute('y',185-36*a2);e.setAttribute('width',148*a2);e.setAttribute('height',72*a2);
+  e=S('z3');e.setAttribute('x',553-36*a3);e.setAttribute('y',185-74*a3);e.setAttribute('width',72*a3);e.setAttribute('height',148*a3);
+  setO('lb1',a1.toFixed(3));setO('lb2',a2.toFixed(3));setO('lb3',a3.toFixed(3));
+  var z2o=es(cl((u-6.1)/0.2))*(1-es(cl((u-6.95)/0.18)));
+  setO('gZoom2',z2o.toFixed(3));
+  setO('gR1',(es(cl((u-6.15)/0.2))).toFixed(3));
+  setO('gR2',(es(cl((u-6.32)/0.2))).toFixed(3));
+  setO('gR3',(es(cl((u-6.49)/0.2))).toFixed(3));
+  var z3o=es(cl((u-7.1)/0.2))*(1-es(cl((u-7.95)/0.18)));
+  setO('gZoom3',z3o.toFixed(3));
+  var m=es(cl((u-7.3)/0.5));
+  setO('zg2',(0.9*(1-0.85*m)).toFixed(3));
+  e=S('zr');e.setAttribute('x',479-36*m);e.setAttribute('y',149-23*m);e.setAttribute('width',148+36*m);e.setAttribute('height',72+36*m);
+  e.setAttribute('opacity',(0.95*m).toFixed(3));
+  setO('zArr',m.toFixed(3));
+  setO('zT5',rp(u,7.3,7.5,7.95,8.05).toFixed(3));
+  setO('zTc',rp(u,7.5,7.7,7.95,8.05).toFixed(3));
+  var ef=1-es(cl((u-9.85)/0.13));
+  for(k=0;k<4;k++)setO(SL[k],(es(cl((u-(8.05+k*0.1))/0.35))*ef).toFixed(3));
+  var sg=es(cl((u-8.45)/0.35))*ef;
+  S('gSGrid').setAttribute('opacity',(sg*0.8).toFixed(3));
+  setO('hlCell',sg.toFixed(3));
+  setO('tLab1',rp(u,8.5,8.8,9.85,9.95).toFixed(3));
+  setO('tLab2',rp(u,8.5,8.8,9.85,9.95).toFixed(3));
+  for(k=0;k<3;k++){
+    var aK=es(cl((u-(6.95+k*0.06))/0.25)),fadeM=es(cl((u-7.35)/0.35)),op0=aK*(1-fadeM);
+    var bd=S('bd'+k),w=DW[k]*aK,h=DH[k]*aK;
+    bd.setAttribute('x',dogC.x-w/2);bd.setAttribute('y',dogC.y-h/2);bd.setAttribute('width',w);bd.setAttribute('height',h);bd.setAttribute('opacity',(op0*0.9).toFixed(3));
+    var bc=S('bc'+k),w2=CW[k]*aK,h2=CH[k]*aK;
+    bc.setAttribute('x',catC.x-w2/2);bc.setAttribute('y',catC.y-h2/2);bc.setAttribute('width',w2);bc.setAttribute('height',h2);bc.setAttribute('opacity',(op0*0.9).toFixed(3));
+  }
+  var g=es(cl((u-7.25)/0.5)),fop=rp(u,7.45,7.65,9.85,9.95);
+  var fd=S('finalDog'),cx1=213.6+15.4*g,cy1=220.7+13.3*g,w1=66+22*g,h1=28+70*g;
+  fd.setAttribute('x',cx1-w1/2);fd.setAttribute('y',cy1-h1/2);fd.setAttribute('width',w1);fd.setAttribute('height',h1);fd.setAttribute('opacity',fop.toFixed(3));
+  var fc=S('finalCat'),cx2=356.4-17.4*g,cy2=256.4-8.4*g,w3=56+2*g,h3=24+56*g;
+  fc.setAttribute('x',cx2-w3/2);fc.setAttribute('y',cy2-h3/2);fc.setAttribute('width',w3);fc.setAttribute('height',h3);fc.setAttribute('opacity',fop.toFixed(3));
+  var gh=0.85*rp(u,9.0,9.2,9.55,9.75);
+  setO('ghost',gh.toFixed(3));setO('ghostT',gh.toFixed(3));
+  setO('slash',rp(u,9.25,9.4,9.55,9.7).toFixed(3));
+  setO('labDog',rp(u,9.2,9.45,9.85,9.95).toFixed(3));
+  setO('labCat',rp(u,9.2,9.45,9.85,9.95).toFixed(3));
+}
+function frame(now){
+  var dt=last?now-last:0;last=now;
+  if(playing){u+=dt/2400;if(u>=10)u-=10;}
+  render(u);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+S('b-play').textContent=playing?'暂停':'播放';
+S('b-play').onclick=function(){playing=!playing;this.textContent=playing?'暂停':'播放';};
+S('b-next').onclick=function(){u=(Math.floor(u)+1)%10;};
+S('b-prev').onclick=function(){u=(Math.floor(u)+9)%10;};
+S('b-restart').onclick=function(){u=0;playing=true;S('b-play').textContent='暂停';};
+</script>
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>
