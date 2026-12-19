@@ -14,20 +14,19 @@
 | `assignment2-release.zip` | 287 MB | `项目/02 Project 2/题目/Assignment2_release.zip` |
 | `group-project.zip.part01`–`part05` | 合计约 7.99 GB | `项目/03 Group Project/Final/CIE6004组队项目.zip`，合并方法见下 |
 
-> Lecture Slides 的 PDF 版本、笔记、透题录音/视频/文档、作业提交文件都在本目录内。
+> Lecture Slides 的 PDF 版本、考试回忆、透题录音/视频/文档、作业提交文件都在本目录内。
 
 ## 目录结构
 
 - `Assessment Scheme/`：Group Project Requirements
 - `Content/`
   - `Lecture Slides/`：各讲 PDF（PPTX 在 Release 的 `CIE6004-LectureSlides-PPT.zip`）
-  - `笔记/`：可交互 HTML 笔记与 ipynb
   - `透题/`：考前资料、录音、视频（`谢总录.MOV` 在 Release）
 - `项目/`
   - `01 Project 1/`：两次提交文件（题目 tar.gz 在 Release）
   - `02 Project 2/`：提交文件 `submitted.zip`（题目 zip 在 Release）
   - `03 Group Project/`：题目要求 docx（组队项目 Final zip 在 Release 分卷）
-- `期中/`：具身期中回忆
+- `考试回忆/`：CV 期末考试回忆题（回忆整理，非官方答案）
 
 ## 合并 group-project 分卷
 

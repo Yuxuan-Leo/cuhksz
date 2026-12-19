@@ -27,7 +27,7 @@
   ├─ PPT模板/English/      同一套模板的英文版（XeLaTeX 编译）
   ├─ 港中深 AI 平台        ai.cuhk.edu.cn/chat，学生每天有免费额度
   └─ 彭总的 MAIR 资料汇总  飞书多维表格，内容全但更新偏慢
-CIE6004 计算机视觉/        计算机视觉课程资料（PDF/笔记/透题/作业提交在仓库；PPT 包与项目大文件见 Release）
+CIE6004 计算机视觉/        计算机视觉课程资料（PDF/考试回忆/透题/作业提交在仓库；PPT 包与项目大文件见 Release）
 AIR5058 具身智能/          具身智能：讲义 + 两个仿真 lab 的代码、报告与演示
 DDA5001-DAI 机器学习（代忠祥）/  机器学习：Week 1–12 讲义、Tutorial、五次作业与项目
 DDA5001-LiXiao 机器学习（李肖）/  机器学习（LiXiao 班）：讲义、作业、项目、复习手册；Tutorial 录屏见 Release
