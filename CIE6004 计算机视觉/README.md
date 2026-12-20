@@ -18,7 +18,6 @@
 
 ## 目录结构
 
-- `Assessment Scheme/`：Group Project Requirements
 - `Content/`
   - `Lecture Slides/`：各讲 PDF（PPTX 在 Release 的 `CIE6004-LectureSlides-PPT.zip`）
   - `透题/`：考前资料、录音、视频（`谢总录.MOV` 在 Release）
