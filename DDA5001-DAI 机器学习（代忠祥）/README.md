@@ -46,5 +46,5 @@ DDA5001/
 - 时间：**2026-12-19（周六）15:00–17:00**，2 小时
 - 地点：**Liwen Hall**
 - 形式：**闭卷、闭书**，不允许 cheat sheet（老师说这也让卷子简单一些）
-- 样卷：Blackboard 的 `Content / Final Exam` 文件夹；仓库根目录也有 `DDA5001_26fall_sample_final.pdf` 与 `..._SLU.pdf`
+- 样卷：Blackboard 的 `Content / Final Exam` 文件夹；`Content/Exam Samples/` 里也有 `DDA5001_26fall_sample_final.pdf` 与 `..._SLU.pdf`
 - 复习材料：lecture slides、homework、sample final

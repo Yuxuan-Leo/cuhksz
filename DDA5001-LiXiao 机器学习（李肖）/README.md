@@ -15,7 +15,7 @@ DDA5001-LiXiao 机器学习（李肖）/
 │  ├─ Other Materials/    英中术语表
 │  ├─ Information/        Syllabus、学期计划
 │  └─ Tutorial Recordings/ 三次 Tutorial 录屏（体积大，放在 Release，见目录内 README）
-├─ 复习资料/              机器学习期末复习手册（**某匿名大佬** 整理）
+├─ 复习资料/              期末复习手册（**某匿名大佬** 整理）与期末样卷
 ├─ 考试回忆/              2026-12-19 期末回忆：部分整理 + 手写原始稿
 └─ README.md
 ```
@@ -35,5 +35,5 @@ DDA5001-LiXiao 机器学习（李肖）/
 - 时间：**2026-12-19（周六）15:00–17:00**，2 小时
 - 地点：**Liwen Hall**
 - 形式：**闭卷、闭书**，不允许 cheat sheet（老师说这也让卷子简单一些）
-- 样卷：Blackboard 的 `Content / Final Exam` 文件夹；仓库根目录也有 `DDA5001_26fall_sample_final.pdf` 与 `..._SLU.pdf`
+- 样卷：Blackboard 的 `Content / Final Exam` 文件夹；`复习资料/` 里也有 `DDA5001_26fall_sample_final.pdf` 与 `..._SLU.pdf`
 - 复习材料：lecture slides、homework、sample final
