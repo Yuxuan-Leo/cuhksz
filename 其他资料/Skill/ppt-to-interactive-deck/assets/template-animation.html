@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法同步动图模板 · Bellman-Ford</title>
+<!--
+  单文件算法/概念动图模板（零外部依赖）。
+  使用方式：替换 GRAPH / STEPS / RULES / 文案即可。
+  硬性要求：单文件；无 CDN/外部图片/fetch；用 requestAnimationFrame 驱动动画；
+  每个步骤可手动查看；有规则卡片 + 全过程 trace 表。
+-->
+<style>
+  :root{
+    --bg:#f4f4f1; --surface-1:#ffffff; --surface-2:#f7f7f4;
+    --text-primary:#16181c; --text-secondary:#40454d; --text-muted:#727882;
+    --border:#e2e3df; --border-strong:#cfd2cd; --accent:#5c7cfa; --accent-soft:#eef3ff;
+    --blue:#3b6fd8; --blue-bg:#eef4ff; --green:#2e8b6d; --green-bg:#eef8f3;
+    --amber:#b26a12; --amber-bg:#fdf5e6; --coral:#c0503f; --coral-bg:#fdf1ee;
+    --purple:#6b56c8; --purple-bg:#f3f0ff; --radius:12px;
+    --shadow:0 1px 2px rgba(20,22,26,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121417; --surface-1:#1a1d22; --surface-2:#20242a;
+      --text-primary:#eceef1; --text-secondary:#c2c6cd; --text-muted:#8d949e;
+      --border:#2c3139; --border-strong:#3d444e; --accent-soft:#1e2a44;
+      --blue-bg:#14213a; --green-bg:#12261f; --amber-bg:#2a2214; --coral-bg:#2b1815;
+      --purple-bg:#1f1a36; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text-primary);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  button,select{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1120px; margin:0 auto; padding:24px 18px 44px}
+  .top{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+  .top h1{font-size:22px; line-height:1.3; margin:0 0 4px; letter-spacing:.2px}
+  .top .sub{font-size:13.5px; color:var(--text-muted); margin:0}
+  .kbd-hint{font-size:12px; color:var(--text-secondary); background:var(--surface-1); border:1px solid var(--border); border-radius:999px; padding:6px 11px; white-space:nowrap}
+  .stage{
+    background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius);
+    padding:16px 18px 18px; box-shadow:var(--shadow);
+  }
+  .controls{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary);
+    border-radius:9px; padding:8px 13px; font-size:14px; line-height:1.2; white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--border-strong)}
+  .btn.primary{background:#16181c; color:#fff; border-color:#16181c; min-width:88px}
+  .btn.primary:hover{opacity:.9}
+  .btn:disabled{opacity:.4; cursor:not-allowed}
+  .speed{display:flex; align-items:center; gap:6px; color:var(--text-muted); font-size:13px}
+  .speed select{
+    border:1px solid var(--border); border-radius:8px; background:var(--surface-1);
+    color:var(--text-primary); padding:6px 8px;
+  }
+  .meta-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 6px}
+  .step-badge{
+    display:inline-flex; align-items:center; justify-content:center; min-width:76px;
+    padding:4px 11px; border-radius:999px; background:var(--accent-soft); color:var(--blue);
+    font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+  }
+  .round-badge{font-size:12.5px; color:var(--text-secondary); background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:4px 10px}
+  .bar{flex:1 1 160px; height:7px; min-width:100px; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; overflow:hidden}
+  .bar > i{display:block; height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .18s ease}
+  .step-chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px}
+  .chip{
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text-secondary);
+    border-radius:8px; padding:4px 9px; font-size:12px; font-variant-numeric:tabular-nums;
+  }
+  .chip:hover{border-color:var(--border-strong)}
+  .chip.active{background:var(--accent-soft); border-color:#9db8f5; color:var(--blue); font-weight:700}
+  .grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr); gap:14px; align-items:start}
+  .panel{background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px; min-width:0}
+  .panel h2{font-size:14px; margin:0 0 8px; font-weight:700; color:var(--text-primary)}
+  .svg-wrap{width:100%; overflow-x:auto; overflow-y:hidden}
+  .svg-wrap svg{display:block; width:100%; height:auto; min-width:420px}
+  .edge{stroke:#aab2be; stroke-width:2; fill:none}
+  .edge-active{stroke:#e08a1e; stroke-width:3.4; fill:none}
+  .node circle{fill:#fff; stroke:#6f7a8c; stroke-width:1.6}
+  .node.updated circle{fill:#e9f7f1; stroke:#2e8b6d; stroke-width:2.4}
+  .node text.nname{font-size:14px; font-weight:700; fill:#16181c; text-anchor:middle; dominant-baseline:central}
+  .node text.ndist{font-size:12.5px; font-weight:700; fill:#40454d; text-anchor:middle}
+  .node.updated text.ndist{fill:#1e7a5c}
+  .eweight{font-size:12px; fill:#40454d; text-anchor:middle; font-weight:600}
+  .eweight-bg{fill:#f7f7f4; stroke:none}
+  .walker{fill:#e08a1e; stroke:#fff; stroke-width:1.5}
+  .panel-tip{font-size:12px; color:var(--text-muted); margin:6px 0 0}
+  .step-card{border-left:4px solid var(--accent); background:var(--surface-1); border-radius:8px; padding:10px 12px; margin-bottom:10px}
+  .step-card .k{font-size:12px; color:var(--text-muted); margin-bottom:2px}
+  .step-card .v{font-size:15px; font-weight:600; line-height:1.45}
+  .dist{width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0 8px; font-variant-numeric:tabular-nums}
+  .dist th,.dist td{text-align:center; padding:6px 5px; border-bottom:1px solid var(--border)}
+  .dist th{font-weight:700; color:var(--text-secondary); background:var(--surface-1)}
+  .dist td.upd{background:var(--green-bg); color:#1e7a5c; font-weight:700}
+  .hint{font-size:12px; color:var(--text-muted); line-height:1.55}
+  .rules{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0}
+  .rule{
+    background:var(--blue-bg); border:1px solid #c7d9f8; color:var(--text-primary);
+    border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.55;
+  }
+  .rule b{display:block; color:var(--blue); margin-bottom:2px; font-size:12.5px; letter-spacing:.2px}
+  .rule.g{background:var(--green-bg); border-color:#c4e3d6} .rule.g b{color:#2e8b6d}
+  .rule.a{background:var(--amber-bg); border-color:#ecd9b1} .rule.a b{color:#b26a12}
+  .trace-title{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:4px 0 6px}
+  .trace-title h2{font-size:15px; margin:0}
+  .trace-title .hint{font-size:12px}
+  .trace-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:var(--surface-1)}
+  table.trace{width:100%; border-collapse:collapse; font-size:12.5px; min-width:720px; font-variant-numeric:tabular-nums}
+  table.trace th, table.trace td{border-bottom:1px solid var(--border); padding:7px 8px; text-align:left; vertical-align:top}
+  table.trace th{background:var(--surface-2); position:sticky; top:0; font-weight:700; color:var(--text-secondary); white-space:nowrap}
+  table.trace tbody tr{cursor:pointer}
+  table.trace tbody tr:hover>td{background:var(--surface-2)}
+  table.trace tbody tr.active>td{background:var(--accent-soft)}
+  table.trace td.d{text-align:center; white-space:nowrap}
+  .foot{font-size:12px; color:var(--text-muted); margin-top:12px}
+  .scroll-hint{display:none; text-align:center; font-size:12px; color:var(--text-muted); margin:6px 0 0}
+  @media (max-width:840px){
+    .wrap{padding:16px 12px 30px}
+    .top h1{font-size:19px}
+    .stage{padding:13px 12px 14px}
+    .grid{grid-template-columns:1fr}
+    .rules{grid-template-columns:1fr}
+    .svg-wrap svg{min-width:520px}
+    .scroll-hint{display:block}
+  }
+  @media (max-width:460px){
+    .btn{padding:8px 10px; font-size:13px}
+    .step-badge{min-width:66px}
+    .speed select{padding:5px 7px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>Bellman-Ford 单源最短路 · 双视图同步动图</h1>
+      <p class="sub">模板演示：任意算法都可把「结构图 + 状态表 + 规则卡 + 全过程 trace」放进同一个页面。</p>
+    </div>
+    <span class="kbd-hint">← / → 切步 · 空格 播放/暂停</span>
+  </header>
+
+  <section class="stage" aria-label="算法同步动图">
+    <div class="controls">
+      <button class="btn" id="prev" type="button">◀ 上一步</button>
+      <button class="btn primary" id="play" type="button" aria-pressed="false">▶ 播放</button>
+      <button class="btn" id="next" type="button">下一步 ▶</button>
+      <button class="btn" id="reset" type="button">↻ 重播</button>
+      <label class="speed">速度
+        <select id="speed" aria-label="播放速度">
+          <option value="0.6">0.6×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="meta-row">
+      <span class="step-badge" id="stepBadge">1 / 8</span>
+      <span class="round-badge" id="roundBadge">初始化</span>
+      <span class="bar" aria-hidden="true"><i id="progress"></i></span>
+    </div>
+    <div class="step-chips" id="chips" aria-label="跳转到指定步骤"></div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>结构视图：原图与当前松弛边</h2>
+        <div class="svg-wrap">
+          <svg id="graph" viewBox="0 0 560 440" role="img" aria-label="带权有向图：s 到 a b c d e">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#aab2be"></path>
+              </marker>
+              <marker id="arrow-hi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#e08a1e"></path>
+              </marker>
+            </defs>
+            <g id="edges"></g>
+            <circle id="walker" class="walker" cx="0" cy="0" r="5" opacity="0"></circle>
+            <g id="nodes"></g>
+          </svg>
+        </div>
+        <p class="panel-tip" id="graphTip">当前还没有选中边；点「下一步」或「播放」开始。</p>
+        <p class="scroll-hint">← 左右滑动查看完整图 →</p>
+      </div>
+
+      <div class="panel">
+        <h2>状态视图：当前这一步在做什么</h2>
+        <div class="step-card">
+          <div class="k" id="stepKicker">当前步骤</div>
+          <div class="v" id="stepText">初始化</div>
+        </div>
+        <table class="dist" aria-label="距离表">
+          <thead><tr id="distHead"></tr></thead>
+          <tbody><tr id="distRow"></tr></tbody>
+        </table>
+        <p class="hint" id="stepHint"></p>
+      </div>
+    </div>
+
+    <div class="rules" id="rules"></div>
+
+    <div class="trace-title">
+      <h2>全过程 trace 表（点击任意一行可跳到该步）</h2>
+      <span class="hint">不用点动画，也能一眼看完整个算法过程</span>
+    </div>
+    <div class="trace-wrap">
+      <table class="trace" id="trace"></table>
+    </div>
+    <p class="foot">模板说明：演示数据与步骤由 <code>STEPS</code> 数组驱动；实际项目请替换图、步骤与规则文字，并保持「每一步数值 = 原题/课件数值」。</p>
+  </section>
+</main>
+
+<script>
+/* ===== 演示数据：替换 GRAPH / STEPS / RULES 即可 ===== */
+const NODES = [
+  { id: "s", x: 70,  y: 230 },
+  { id: "a", x: 180, y: 300 },
+  { id: "b", x: 310, y: 190 },
+  { id: "c", x: 310, y: 360 },
+  { id: "d", x: 450, y: 120 },
+  { id: "e", x: 450, y: 310 }
+];
+const EDGES = [
+  { u: "s", v: "a", w: 5 },
+  { u: "a", v: "b", w: 3 },
+  { u: "a", v: "c", w: 2 },
+  { u: "c", v: "b", w: -6 },
+  { u: "b", v: "d", w: 4 },
+  { u: "c", v: "e", w: 5 }
+];
+const START = { s: 0, a: Infinity, b: Infinity, c: Infinity, d: Infinity, e: Infinity };
+const STEPS = [
+  { round: "初始化", edge: null, dist: { s:0, a:Infinity, b:Infinity, c:Infinity, d:Infinity, e:Infinity },
+    text: "D(s)=0，其余顶点 D(·)=∞（还没有开始松弛任何边）。", hint: "起点 s 到自己是 0；未到达的顶点记 ∞。" },
+  { round: "第 1 轮", edge: "s->a", dist: { s:0, a:5, b:Infinity, c:Infinity, d:Infinity, e:Infinity },
+    text: "松弛 s→a：5+5 比 ∞ 小，a 更新为 5。", hint: "D(a)=min(∞, D(s)+w(s,a))=5。" },
+  { round: "第 1 轮", edge: "a->b", dist: { s:0, a:5, b:8, c:Infinity, d:Infinity, e:Infinity },
+    text: "松弛 a→b：D(a)+3=8，b 更新为 8。", hint: "b 当前估计 8，还要看后面会不会被更短的路径更新。" },
+  { round: "第 1 轮", edge: "a->c", dist: { s:0, a:5, b:8, c:7, d:Infinity, e:Infinity },
+    text: "松弛 a→c：D(a)+2=7，c 更新为 7。", hint: "D(c)=min(∞, D(a)+w(a,c))=7。" },
+  { round: "第 1 轮", edge: "c->b", dist: { s:0, a:5, b:1, c:7, d:Infinity, e:Infinity },
+    text: "松弛 c→b：D(c)−6=1，比 b 原来的 8 更小，b 更新为 1。", hint: "这是本图的负权边；b 从 8 被改进到 1。" },
+  { round: "第 1 轮", edge: "b->d", dist: { s:0, a:5, b:1, c:7, d:5, e:Infinity },
+    text: "松弛 b→d：D(b)+4=5，d 更新为 5。", hint: "D(d)=min(∞, D(b)+w(b,d))=5。" },
+  { round: "第 1 轮", edge: "c->e", dist: { s:0, a:5, b:1, c:7, d:5, e:12 },
+    text: "松弛 c→e：D(c)+5=12，e 更新为 12。第 1 轮结束。", hint: "本轮所有边都扫了一遍；记住这些距离，下一轮继续。" },
+  { round: "第 2 轮", edge: null, dist: { s:0, a:5, b:1, c:7, d:5, e:12 },
+    text: "第 2 轮再扫所有边：没有任何顶点能被更新 → 提前结束。", hint: "若某轮没有松弛发生，说明距离表已收敛（没有可达负环）。" }
+];
+const RULES = [
+  { tone: "", title: "状态定义", html: "D(v) = 从 s 到 v 的最短距离估计；初始 D(s)=0，其余 ∞。每轮最多用 <b>i</b> 条边。" },
+  { tone: "g", title: "松弛操作", html: "对每条边 (u,v,w)：D(v) ← min(D(v), D(u)+w)。只允许用上一轮的值计算，或按题目规定顺序同步更新。" },
+  { tone: "a", title: "负环判定", html: "再做第 n 轮：若还有顶点能被松弛，则存在从 s 可达的负权环；否则提前停止。" }
+];
+
+/* ===== 以下为通用引擎（一般不需要改） ===== */
+const nodeById = Object.fromEntries(NODES.map(n => [n.id, n]));
+const edgeKey = e => e.u + "->" + e.v;
+const edgeByKey = Object.fromEntries(EDGES.map(e => [edgeKey(e), e]));
+
+const $ = id => document.getElementById(id);
+const state = { i: 0, playing: false, speed: 1, dotT: 0, autoLeft: 0 };
+const DURATION = 2.6;      // 每步自动播放时长（秒，1x）
+const DOT_TIME = 0.95;     // 光点沿当前边移动时长（秒，1x）
+
+function svgEl(tag, attrs, parent) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+function fmt(v) { return v === Infinity ? "∞" : String(v); }
+
+function buildGraph() {
+  const edgesG = $("edges");
+  for (const e of EDGES) {
+    const a = nodeById[e.u], b = nodeById[e.v];
+    const line = svgEl("line", {
+      x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+      class: "edge", "marker-end": "url(#arrow)", "data-edge": edgeKey(e)
+    }, edgesG);
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const tw = 24, th = 17;
+    svgEl("rect", { x: mx - tw / 2, y: my - th / 2, width: tw, height: th, rx: 4, class: "eweight-bg", "data-wbg": edgeKey(e) }, edgesG);
+    const t = svgEl("text", { x: mx, y: my + 4, class: "eweight", "data-w": edgeKey(e) }, edgesG);
+    t.textContent = String(e.w);
+    e._line = line; e._wbg = edgesG.querySelector('[data-wbg="' + edgeKey(e) + '"]'); e._wt = t;
+  }
+  const nodesG = $("nodes");
+  for (const n of NODES) {
+    const g = svgEl("g", { class: "node", "data-node": n.id }, nodesG);
+    svgEl("circle", { cx: n.x, cy: n.y, r: 23 }, g);
+    const nt = svgEl("text", { x: n.x, y: n.y, class: "nname" }, g);
+    nt.textContent = n.id;
+    const dt = svgEl("text", { x: n.x, y: n.y + 42, class: "ndist" }, g);
+    dt.textContent = "∞";
+    n._g = g; n._dist = dt;
+  }
+}
+
+function buildStepUi() {
+  const head = $("distHead"), row = $("distRow");
+  head.innerHTML = '<th>D(v)</th>' + NODES.map(n => '<th>' + n.id + '</th>').join("");
+  row.innerHTML = NODES.map(n => '<td data-d="' + n.id + '">∞</td>').join("");
+  const chips = $("chips");
+  chips.innerHTML = "";
+  STEPS.forEach((_, k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = String(k + 1);
+    b.setAttribute("aria-label", "跳到第 " + (k + 1) + " 步");
+    b.addEventListener("click", () => { pause(); go(k); });
+    chips.appendChild(b);
+  });
+  const rules = $("rules");
+  rules.innerHTML = RULES.map(r =>
+    '<div class="rule ' + r.tone + '"><b>' + r.title + '</b>' + r.html + '</div>'
+  ).join("");
+  const trace = $("trace");
+  trace.innerHTML = "<thead><tr><th>步骤</th><th>轮次</th><th>松弛边</th>" +
+    NODES.map(n => "<th>" + n.id + "</th>").join("") + "<th>说明</th></tr></thead><tbody></tbody>";
+  const tb = trace.querySelector("tbody");
+  STEPS.forEach((s, k) => {
+    const tr = document.createElement("tr");
+    tr.setAttribute("data-step", String(k));
+    tr.setAttribute("tabindex", "0");
+    tr.innerHTML = "<td>" + (k + 1) + "</td><td>" + s.round + "</td><td>" +
+      (s.edge ? s.edge.replace("->", " → ") : "—") + "</td>" +
+      NODES.map(n => '<td class="d">' + fmt(s.dist[n.id]) + "</td>").join("") +
+      "<td>" + s.text + "</td>";
+    tr.addEventListener("click", () => { pause(); go(k); });
+    tr.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pause(); go(k); } });
+    tb.appendChild(tr);
+  });
+}
+
+function render() {
+  const s = STEPS[state.i];
+  const prev = state.i > 0 ? STEPS[state.i - 1].dist : null;
+  // 图与边高亮
+  for (const e of EDGES) {
+    const on = s.edge === edgeKey(e);
+    e._line.setAttribute("class", on ? "edge edge-active" : "edge");
+    e._line.setAttribute("marker-end", on ? "url(#arrow-hi)" : "url(#arrow)");
+    e._wt.style.fill = on ? "#b26a12" : "";
+  }
+  for (const n of NODES) {
+    const v = s.dist[n.id];
+    n._dist.textContent = fmt(v);
+    const changed = prev && prev[n.id] !== v;
+    n._g.classList.toggle("updated", !!changed);
+  }
+  // 状态表
+  const row = $("distRow");
+  NODES.forEach(n => {
+    const cell = row.querySelector('[data-d="' + n.id + '"]');
+    cell.textContent = fmt(s.dist[n.id]);
+    cell.classList.toggle("upd", !!(prev && prev[n.id] !== s.dist[n.id]));
+  });
+  // 文案
+  $("stepBadge").textContent = (state.i + 1) + " / " + STEPS.length;
+  $("roundBadge").textContent = s.round;
+  $("stepText").textContent = s.text;
+  $("stepHint").textContent = s.hint;
+  $("progress").style.width = ((state.i + 1) / STEPS.length * 100) + "%";
+  $("play").textContent = state.playing ? "⏸ 暂停" : "▶ 播放";
+  $("play").setAttribute("aria-pressed", state.playing ? "true" : "false");
+  $("prev").disabled = state.i === 0;
+  $("next").disabled = state.i === STEPS.length - 1;
+  $("graphTip").textContent = s.edge
+    ? "当前高亮边：" + s.edge.replace("->", " → ") + "（光点从左端移动到右端）"
+    : (state.i === 0 ? "初始化阶段：还没有选中边。" : "本轮没有发生松弛（或已经收敛）。");
+  document.querySelectorAll("#chips .chip").forEach((c, k) => c.classList.toggle("active", k === state.i));
+  document.querySelectorAll("#trace tbody tr").forEach((tr, k) => tr.classList.toggle("active", k === state.i));
+  // 光点重置
+  state.dotT = 0;
+  renderWalker();
+}
+
+function renderWalker() {
+  const s = STEPS[state.i];
+  const dot = $("walker");
+  if (!s.edge) { dot.setAttribute("opacity", "0"); return; }
+  const e = edgeByKey[s.edge];
+  const a = nodeById[e.u], b = nodeById[e.v];
+  const p = Math.max(0, Math.min(1, state.dotT));
+  const t = p * p * (3 - 2 * p);
+  dot.setAttribute("cx", (a.x + (b.x - a.x) * t).toFixed(2));
+  dot.setAttribute("cy", (a.y + (b.y - a.y) * t).toFixed(2));
+  dot.setAttribute("opacity", "1");
+}
+
+let last = 0;
+function frame(now) {
+  if (!last) last = now;
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (state.dotT < 1) {
+    state.dotT = Math.min(1, state.dotT + dt / (DOT_TIME / state.speed));
+    renderWalker();
+  }
+  if (state.playing) {
+    state.autoLeft -= dt;
+    if (state.autoLeft <= 0) {
+      if (state.i < STEPS.length - 1) {
+        state.i++;
+        state.autoLeft = DURATION / state.speed;
+        render();
+      } else {
+        pause();
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function go(k) {
+  state.i = Math.max(0, Math.min(STEPS.length - 1, k));
+  state.autoLeft = DURATION / state.speed;
+  render();
+}
+function pause() {
+  state.playing = false;
+  $("play").textContent = "▶ 播放";
+  $("play").setAttribute("aria-pressed", "false");
+}
+function play() {
+  if (state.i >= STEPS.length - 1) { state.i = 0; }
+  state.playing = true;
+  state.autoLeft = DURATION / state.speed;
+  $("play").textContent = "⏸ 暂停";
+  $("play").setAttribute("aria-pressed", "true");
+  render();
+}
+
+$("prev").addEventListener("click", () => { pause(); go(state.i - 1); });
+$("next").addEventListener("click", () => { pause(); go(state.i + 1); });
+$("reset").addEventListener("click", () => { pause(); go(0); });
+$("play").addEventListener("click", () => { state.playing ? pause() : play(); });
+$("speed").addEventListener("change", ev => {
+  state.speed = parseFloat(ev.target.value) || 1;
+  state.autoLeft = DURATION / state.speed;
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "ArrowLeft") { ev.preventDefault(); pause(); go(state.i - 1); }
+  else if (ev.key === "ArrowRight") { ev.preventDefault(); pause(); go(state.i + 1); }
+  else if (ev.key === " " && !(ev.target instanceof HTMLButtonElement) && !(ev.target instanceof HTMLSelectElement)) {
+    ev.preventDefault(); state.playing ? pause() : play();
+  }
+});
+
+buildGraph();
+buildStepUi();
+render();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
