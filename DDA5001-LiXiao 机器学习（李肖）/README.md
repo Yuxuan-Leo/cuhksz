@@ -12,9 +12,9 @@ DDA5001-LiXiao 机器学习（李肖）/
 │  ├─ Homework/           HW1–HW3 题目与答案；Assignment 1 / 2 的代码压缩包
 │  ├─ Final Project/      P1–P3 Project Handbook、工作站快速指南
 │  ├─ Tutorial/           Tutorial 1 / 2 / 4 讲义
-│  └─ Other Materials/    英中术语表
-├─ Information/           Syllabus、学期计划
-├─ Tutorial Recordings/   三次 Tutorial 录屏（体积大，放在 Release，见目录内 README）
+│  ├─ Other Materials/    英中术语表
+│  ├─ Information/        Syllabus、学期计划
+│  └─ Tutorial Recordings/ 三次 Tutorial 录屏（体积大，放在 Release，见目录内 README）
 ├─ 复习资料/              机器学习期末复习手册（**某匿名大佬** 整理）
 ├─ 考试回忆/              2026-12-19 期末回忆：部分整理 + 手写原始稿
 └─ README.md
@@ -23,7 +23,7 @@ DDA5001-LiXiao 机器学习（李肖）/
 ## 说明
 
 - 作业代码以 `Assignment 1 / Assignment 2` 内的 zip 原包为准，解压后即可运行。
-- `Tutorial Recordings/` 里只有 README，视频在 Release：
+- `Content/Tutorial Recordings/` 里只有 README，视频在 Release：
   https://github.com/Yuxuan-Leo/cuhksz/releases/tag/dda5001-tutorials
 - `复习资料/机器学习期末复习手册.pdf` 由**某匿名大佬**整理，
   **未经允许，禁止外传**，请勿转载到公开平台或再分发。
