@@ -19,7 +19,7 @@
 ## 结构
 
 ```
-0.资料/                    通用资料与工具
+其他资料/                   通用资料与工具
   ├─ Skill/                可复用的 AI agent 技能（DSH skill）
   │   ├─ cuhksz-mail-triage/  学校 Outlook 收件箱自动分桶（Graph + 设备码登录）
   │   └─ bb-download/         Blackboard 课程全量归档与校验（指向上游 BradleyMao2/bb-download）
@@ -60,8 +60,8 @@ CSC5051 自然语言处理/      自然语言处理：Lecture、作业与 Final 
 
 - 仅个人学习整理，课件版权归授课教师与学校所有。
 - 目录与文件命名尽量与课程一致，方便检索。
-- 「0.资料」里的在线资源（港中深 AI 平台、彭总 MAIR 汇总）在 [0.资料/README](0.资料/README.md) 里有详细说明。
-- 可复用的技能（邮件整理、课件下载、PPT 转中文交互网页）在 [0.资料/Skill/](0.资料/Skill/README.md)，装到 `~/.dsh/skills/` 即可使用。
+- 「其他资料」里的在线资源（港中深 AI 平台、彭总 MAIR 汇总）在 [其他资料/README](其他资料/README.md) 里有详细说明。
+- 可复用的技能（邮件整理、课件下载、PPT 转中文交互网页）在 [其他资料/Skill/](其他资料/Skill/README.md)，装到 `~/.dsh/skills/` 即可使用。
 
 ## 许可
 

@@ -17,8 +17,8 @@ $SKILLS = "$env:USERPROFILE\.dsh\skills"
 New-Item -ItemType Directory -Force $SKILLS | Out-Null
 
 # 仓库内置的，直接复制
-Copy-Item "<本仓库>\0.资料\Skill\cuhksz-mail-triage" $SKILLS -Recurse -Force
-Copy-Item "<本仓库>\0.资料\Skill\ppt-to-interactive-deck" $SKILLS -Recurse -Force
+Copy-Item "<本仓库>\其他资料\Skill\cuhksz-mail-triage" $SKILLS -Recurse -Force
+Copy-Item "<本仓库>\其他资料\Skill\ppt-to-interactive-deck" $SKILLS -Recurse -Force
 
 # 指向上游的，按各自 README 里的命令安装
 ```
