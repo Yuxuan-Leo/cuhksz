@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>csc5001_np_all_4_lectures_deck</title><style>:root{
+--surface-0:hsl(40 10% 93%);--surface-1:hsl(40 9% 96%);--surface-2:#fff;
+--text-primary:hsl(0 0% 9%);--text-secondary:hsl(0 0% 32%);--text-muted:hsl(0 0% 45%);
+--border:rgba(0,0,0,.14);--border-strong:rgba(0,0,0,.3);
+--accent:#185FA5;--danger:#A32D2D;--success:#3B6D11;--warning:#854F0B;
+--bg-accent:#E6F1FB;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--bg-warning:#FAEEDA;
+--font-sans:system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--radius:8px;
+--c-purple:#7F77DD;--c-purple-fill:#EEEDFE;--c-purple-stroke:#534AB7;--c-purple-text:#3C3489;
+--c-teal:#1D9E75;--c-teal-fill:#E1F5EE;--c-teal-stroke:#0F6E56;--c-teal-text:#085041;
+--c-coral:#D85A30;--c-coral-fill:#FAECE7;--c-coral-stroke:#993C1D;--c-coral-text:#712B13;
+--c-pink:#D4537E;--c-pink-fill:#FBEAF0;--c-pink-stroke:#993556;--c-pink-text:#72243E;
+--c-gray:#888780;--c-gray-fill:#F1EFE8;--c-gray-stroke:#5F5E5A;--c-gray-text:#444441;
+--c-blue:#378ADD;--c-blue-fill:#E6F1FB;--c-blue-stroke:#185FA5;--c-blue-text:#0C447C;
+--c-green:#639922;--c-green-fill:#EAF3DE;--c-green-stroke:#3B6D11;--c-green-text:#27500A;
+--c-amber:#BA7517;--c-amber-fill:#FAEEDA;--c-amber-stroke:#854F0B;--c-amber-text:#633806;
+--c-red:#E24B4A;--c-red-fill:#FCEBEB;--c-red-stroke:#A32D2D;--c-red-text:#791F1F;
+}
+:root[data-theme="dark"]{
+--surface-0:hsl(0 0% 13%);--surface-1:hsl(0 0% 16%);--surface-2:hsl(0 0% 20%);
+--text-primary:hsl(0 0% 98%);--text-secondary:hsl(0 0% 78%);--text-muted:hsl(0 0% 64%);
+--border:rgba(255,255,255,.14);--border-strong:rgba(255,255,255,.3);
+--accent:#85B7EB;--danger:#F09595;--success:#97C459;--warning:#EF9F27;
+--bg-accent:#0C447C;--bg-danger:#791F1F;--bg-success:#27500A;--bg-warning:#633806;
+--c-purple-fill:#3C3489;--c-purple-stroke:#AFA9EC;--c-purple-text:#CECBF6;
+--c-teal-fill:#085041;--c-teal-stroke:#5DCAA5;--c-teal-text:#9FE1CB;
+--c-coral-fill:#712B13;--c-coral-stroke:#F0997B;--c-coral-text:#F5C4B3;
+--c-pink-fill:#72243E;--c-pink-stroke:#ED93B1;--c-pink-text:#F4C0D1;
+--c-gray-fill:#444441;--c-gray-stroke:#B4B2A9;--c-gray-text:#D3D1C7;
+--c-blue-fill:#0C447C;--c-blue-stroke:#85B7EB;--c-blue-text:#B5D4F4;
+--c-green-fill:#27500A;--c-green-stroke:#97C459;--c-green-text:#C0DD97;
+--c-amber-fill:#633806;--c-amber-stroke:#EF9F27;--c-amber-text:#FAC775;
+--c-red-fill:#791F1F;--c-red-stroke:#F09595;--c-red-text:#F7C1C1;
+}
+@media (min-resolution: 1.5dppx){:root{--font-sans:"MiSans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif}}
+html,body{margin:0;padding:0;background:transparent}
+html{overflow-x:auto;overflow-y:hidden}
+body{font:400 16px/1.7 var(--font-sans);color:var(--text-primary);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#widget-root{padding:2px;overflow-wrap:anywhere}
+#widget-root>svg{display:block;max-width:100%;height:auto;margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+.c-purple{--fill:var(--c-purple-fill);--stroke:var(--c-purple-stroke);--ink:var(--c-purple-text);--ink-sub:var(--c-purple-stroke)}
+.c-teal{--fill:var(--c-teal-fill);--stroke:var(--c-teal-stroke);--ink:var(--c-teal-text);--ink-sub:var(--c-teal-stroke)}
+.c-coral{--fill:var(--c-coral-fill);--stroke:var(--c-coral-stroke);--ink:var(--c-coral-text);--ink-sub:var(--c-coral-stroke)}
+.c-pink{--fill:var(--c-pink-fill);--stroke:var(--c-pink-stroke);--ink:var(--c-pink-text);--ink-sub:var(--c-pink-stroke)}
+.c-gray{--fill:var(--c-gray-fill);--stroke:var(--c-gray-stroke);--ink:var(--c-gray-text);--ink-sub:var(--c-gray-stroke)}
+.c-blue{--fill:var(--c-blue-fill);--stroke:var(--c-blue-stroke);--ink:var(--c-blue-text);--ink-sub:var(--c-blue-stroke)}
+.c-green{--fill:var(--c-green-fill);--stroke:var(--c-green-stroke);--ink:var(--c-green-text);--ink-sub:var(--c-green-stroke)}
+.c-amber{--fill:var(--c-amber-fill);--stroke:var(--c-amber-stroke);--ink:var(--c-amber-text);--ink-sub:var(--c-amber-stroke)}
+.c-red{--fill:var(--c-red-fill);--stroke:var(--c-red-stroke);--ink:var(--c-red-text);--ink-sub:var(--c-red-stroke)}
+svg{font-family:var(--font-sans)}
+:where(svg text:not([fill])){fill:var(--ink,var(--text-primary))}
+:where(svg text:not([font-size])){font-size:14px}
+:where(svg :is(rect,circle,ellipse,polygon):not([fill])){fill:var(--fill,var(--surface-1))}
+:where(svg :is(rect,circle,ellipse,polygon):not([stroke])){stroke:var(--stroke,var(--border-strong))}
+:where(svg :is(path,line,polyline):not([stroke])){stroke:var(--stroke,var(--text-muted))}
+:where(svg :is(path,polyline):not([fill])){fill:none}
+svg .t{font-size:14px;font-weight:400}
+svg .ts{font-size:12px;font-weight:400;fill:var(--ink-sub,var(--text-secondary))}
+svg .th{font-size:14px;font-weight:500}
+svg .box{fill:var(--surface-1);stroke:var(--border-strong)}
+svg .arr{fill:none;stroke:var(--text-muted);stroke-width:1.5}
+svg .leader{fill:none;stroke:var(--text-secondary);stroke-width:.5;stroke-dasharray:3 3}
+svg .arrowhead{fill:none;stroke:var(--text-muted);stroke:context-stroke;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node{cursor:pointer}
+.node:hover{opacity:.82}
+h1,h2,h3{font-weight:500;line-height:1.35;margin:0 0 .5em}
+h1{font-size:22px}h2{font-size:18px}h3{font-size:16px}
+p{margin:0 0 .75em}
+small,.muted{color:var(--text-secondary);font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:var(--font-mono);font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--border);text-align:left}
+th{font-weight:500;color:var(--text-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1)}
+input[type=range]{width:100%;accent-color:var(--text-primary)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px}
+.chip{display:inline-block;padding:2px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--surface-1)}
+:is(.c-purple,.c-teal,.c-coral,.c-pink,.c-gray,.c-blue,.c-green,.c-amber,.c-red):not(svg):not(svg *){background:var(--fill);border-color:var(--stroke);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{background:var(--surface-0)}html{overflow-y:auto}#widget-root{max-width:720px;margin:0 auto;padding:24px 16px}</style><script>
+(function () {
+  var root = document.documentElement;
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+    window.dispatchEvent(new CustomEvent("themechange"));
+  }
+  if (dark && dark.addEventListener) dark.addEventListener("change", apply);
+  root.setAttribute("data-theme", dark && dark.matches ? "dark" : "light");
+  window.sendPrompt = function () {};
+  window.isExpanded = function () { return false; };
+  window.openLink = function (url) { window.open(String(url), "_blank", "noopener,noreferrer"); };
+  window.cssVar = function (name) {
+    return getComputedStyle(root).getPropertyValue(String(name)).trim();
+  };
+})();</script>
+</head>
+<body><div id="widget-root">
+<h2 class="sr-only">CSC5001 第18至21讲 NP完全性全套中文翻页课件（共4分栏107页，含全部原图重绘）</h2>
+<style>
+.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.top-title{font-size:15px;font-weight:500;color:var(--text-primary)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;margin-bottom:10px}
+.tab-b{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-secondary);cursor:pointer;text-align:left;transition:all .15s ease}
+.tab-b:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.tab-b.active{background:var(--bg-accent);border-color:var(--accent);color:var(--accent)}
+.tab-b .tn{display:block;font-size:12.5px;font-weight:500}
+.tab-b .tc{display:block;font-size:11px;opacity:.8;margin-top:2px}
+.p-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.p-bg{flex:1;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.p-fg{height:100%;background:var(--accent);transition:width .2s ease}
+.deck{min-height:330px;display:flex;flex-direction:column;border-radius:12px}
+.d-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.d-title{font-size:15px;font-weight:500;color:var(--text-primary)}
+.d-badge{font-size:11.5px;font-family:var(--font-mono);padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-secondary);white-space:nowrap}
+.d-body{font-size:13.5px;line-height:1.68;color:var(--text-primary);flex:1}
+.d-body ul,.d-body ol{margin:5px 0;padding-left:20px}
+.d-body li{margin:4px 0}
+.bx{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px;border:1px solid var(--border);background:var(--surface-2)}
+.bx-g{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px;background:var(--c-green-fill);border:1px solid var(--c-green-stroke);color:var(--c-green-text)}
+.bx-b{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px;background:var(--c-blue-fill);border:1px solid var(--c-blue-stroke);color:var(--c-blue-text)}
+.bx-a{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px;background:var(--c-amber-fill);border:1px solid var(--c-amber-stroke);color:var(--c-amber-text)}
+.bx-c{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px;background:var(--c-coral-fill);border:1px solid var(--c-coral-stroke);color:var(--c-coral-text)}
+.bx-p{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:13px;background:var(--c-purple-fill);border:1px solid var(--c-purple-stroke);color:var(--c-purple-text)}
+.stbl{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.stbl th,.stbl td{border:1px solid var(--border);padding:4px 6px;text-align:center}
+.stbl th{background:var(--surface-2);font-weight:500}
+.fg{margin:8px 0;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface-0)}
+.ftr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.mono{font-family:var(--font-mono)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+</style>
+
+<div class="top-bar">
+  <span class="top-title">CSC5001 NP-Complete 全套中文交互课件（第18–21讲）</span>
+  <div style="display:flex;gap:6px;align-items:center">
+    <select id="pg-sel" style="font-size:12px;padding:4px 8px;max-width:210px"></select>
+    <span class="chip c-purple" style="font-size:11px">键盘 ← → 翻页</span>
+  </div>
+</div>
+
+<div class="tabs" id="lec-tabs">
+  <button class="tab-b active" data-l="0"><span class="tn">Lecture 18 · NP与归约</span><span class="tc">28 页 · 基础与概念</span></button>
+  <button class="tab-b" data-l="1"><span class="tn">Lecture 19 · 3-SAT</span><span class="tc">22 页 · SAT→3SAT</span></button>
+  <button class="tab-b" data-l="2"><span class="tn">Lecture 20 · 图论问题</span><span class="tc">41 页 · IS/团/点覆盖</span></button>
+  <button class="tab-b" data-l="3"><span class="tn">Lecture 21 · 背包与子集和</span><span class="tc">16 页 · 3SAT→SS→KS</span></button>
+</div>
+
+<div class="p-wrap">
+  <div class="p-bg"><div id="p-fg" class="p-fg" style="width:3.57%"></div></div>
+  <span id="p-txt" class="mono" style="font-size:11.5px;color:var(--text-muted)">1 / 28</span>
+</div>
+
+<div class="card deck">
+  <div class="d-head">
+    <span id="d-title" class="d-title">加载中...</span>
+    <span id="d-badge" class="d-badge">Lec 18 · 1/28</span>
+  </div>
+  <div id="d-body" class="d-body"></div>
+</div>
+
+<div class="ftr">
+  <button id="btn-prev">← 上一页</button>
+  <div style="display:flex;gap:6px">
+    <button id="btn-first" style="font-size:12px">首页</button>
+    <button id="btn-last" style="font-size:12px">末页</button>
+  </div>
+  <button id="btn-next" class="primary">下一页 →</button>
+</div>
+
+<script>
+(function(){
+  function cover(num, sub){
+    return '<div class="bx-b"><b>课程主页：</b><span class="mono">https://boxi-cs.github.io/csc5001/</span><br><b>讲次主题：</b>CSC5001 Lecture '+num+' · NP Complete（'+sub+'）<br><b>主讲教师：</b>刘萌萌 Mengmeng (Helen) Liu · 香港中文大学（深圳）SDS</div>'
+      +'<ul><li><b>邮箱：</b><span class="mono">helenliu@cuhk.edu.cn</span></li><li><b>电话：</b>+86-13172491399（手机），235-17221（办公）</li><li><b>办公室：</b>知新楼 405a 室（Zhi Xin Building, Room 405a）</li></ul>';
+  }
+  function outline(hl){
+    return '<div class="split"><div class="bx"><b>归约（Reductions）</b><ul><li>K-SAT</li><li>K-Coloring</li><li>MST（最小生成树）</li><li>Knapsack（背包）</li></ul></div>'
+      +'<div class="bx-p"><b>NP 完全性（Proof）</b><ul><li>'+(hl===19?'<b>3-SAT (SAT → 3SAT)</b>':'3-SAT')+'</li><li>'+(hl===20?'<b>图论问题 (3SAT→IS→Clique, VC)</b>':'图论问题')+'</li><li>'+(hl===21?'<b>背包 (3SAT→Subset-Sum→Knapsack)</b>':'背包问题')+'</li></ul></div></div>';
+  }
+
+  var f18_2 = '<div class="fg"><svg width="100%" viewBox="0 0 600 170" role="img"><title>图2.1 归约树</title><desc>SAT到3SAT、独立集、团、顶点覆盖和子集和、背包</desc>'
+    +'<path class="arr" d="M240 34 L240 48" marker-end="url(#arrow)"/><path class="arr" d="M215 76 L140 94" marker-end="url(#arrow)"/><path class="arr" d="M265 76 L355 94" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M115 122 L72 136" marker-end="url(#arrow)"/><path class="arr" d="M155 122 L198 136" marker-end="url(#arrow)"/><path class="arr" d="M365 122 L365 136" marker-end="url(#arrow)"/>'
+    +'<g class="c-purple"><rect x="195" y="8" width="90" height="26" rx="5"/><text class="ts" x="240" y="21" text-anchor="middle" dominant-baseline="central" font-weight="500">SAT</text></g>'
+    +'<g class="c-purple"><rect x="195" y="50" width="90" height="26" rx="5"/><text class="ts" x="240" y="63" text-anchor="middle" dominant-baseline="central" font-weight="500">3SAT</text></g>'
+    +'<g class="c-teal"><rect x="85" y="96" width="105" height="26" rx="5"/><text class="ts" x="137" y="109" text-anchor="middle" dominant-baseline="central">IS (独立集)</text></g>'
+    +'<g class="c-coral"><rect x="305" y="96" width="120" height="26" rx="5"/><text class="ts" x="365" y="109" text-anchor="middle" dominant-baseline="central">Subset-Sum</text></g>'
+    +'<g class="c-teal"><rect x="20" y="138" width="104" height="26" rx="5"/><text class="ts" x="72" y="151" text-anchor="middle" dominant-baseline="central">Clique (团)</text></g>'
+    +'<g class="c-teal"><rect x="136" y="138" width="124" height="26" rx="5"/><text class="ts" x="198" y="151" text-anchor="middle" dominant-baseline="central">Vertex Cover</text></g>'
+    +'<g class="c-coral"><rect x="285" y="138" width="165" height="30" rx="5"/><text class="ts" x="367" y="153" text-anchor="middle">Knapsack: O(nB) 非多项式</text></g>'
+    +'<g class="c-red"><rect x="478" y="50" width="108" height="44" rx="6"/><text class="ts" x="532" y="66" text-anchor="middle" font-weight="500">停机问题</text><text class="ts" x="532" y="83" text-anchor="middle">不可判定</text></g>'
+    +'</svg></div>';
+
+  var f18_4 = '<div class="fg"><svg width="100%" viewBox="0 0 600 164" role="img"><title>P与NP关系图</title><desc>P包含于NP，内含MST/2-SAT/SCC，外圈含Knapsack-Search/Coloring/SAT/TSP</desc>'
+    +'<ellipse id="f4-np" cx="215" cy="84" rx="170" ry="74" class="c-blue" fill-opacity="0.3" stroke-width="2"/>'
+    +'<text class="ts" x="215" y="26" text-anchor="middle" font-weight="500" fill="var(--c-blue-text)">NP（解可多项式验证）</text>'
+    +'<ellipse id="f4-p" cx="150" cy="96" rx="82" ry="50" class="c-green" fill-opacity="0.6" stroke-width="2"/>'
+    +'<text class="ts" x="150" y="64" text-anchor="middle" font-weight="500" fill="var(--c-green-text)">P（多项式可解）</text>'
+    +'<g class="ts" fill="var(--c-green-text)"><text x="120" y="86">• MST</text><text x="120" y="104">• 2-SAT</text><text x="120" y="122">• SCC</text></g>'
+    +'<g class="ts" fill="var(--c-blue-text)"><text x="255" y="52">• Knapsack-Search</text><text x="275" y="80">• Coloring</text><text x="270" y="108">• SAT</text><text x="245" y="134">• TSP</text></g>'
+    +'<text class="th" x="440" y="76" fill="var(--c-red-text)">P ⊆ NP</text>'
+    +'<text class="ts" x="440" y="100" fill="var(--text-secondary)">点击按钮切换 P=NP</text>'
+    +'</svg><button id="btn-pnp" style="font-size:11.5px;margin-top:4px">切换情景：若 P = NP</button></div>';
+
+  var f18_8 = '<div class="fg"><svg width="100%" viewBox="0 0 600 132" role="img"><title>图8.1 MST示例</title><desc>6顶点带权无向图与最小生成树对照</desc>'
+    +'<g stroke="var(--border-strong)" stroke-width="1.6" font-size="10" font-family="var(--font-mono)">'
+    +'<line x1="45" y1="26" x2="125" y2="26"/><text x="85" y="20" text-anchor="middle" fill="var(--text-secondary)">1</text>'
+    +'<line x1="125" y1="26" x2="125" y2="102"/><text x="133" y="66" fill="var(--text-secondary)">2</text>'
+    +'<line x1="45" y1="26" x2="125" y2="102"/><text x="72" y="62" fill="var(--text-secondary)">3</text>'
+    +'<line x1="45" y1="26" x2="45" y2="102"/><text x="34" y="66" fill="var(--text-secondary)">4</text>'
+    +'<line x1="45" y1="102" x2="125" y2="26"/><text x="95" y="62" fill="var(--text-secondary)">4</text>'
+    +'<line x1="45" y1="102" x2="125" y2="102"/><text x="85" y="116" text-anchor="middle" fill="var(--text-secondary)">4</text>'
+    +'<line x1="125" y1="26" x2="205" y2="102"/><text x="172" y="62" fill="var(--text-secondary)">4</text>'
+    +'<line x1="205" y1="26" x2="205" y2="102"/><text x="215" y="66" fill="var(--text-secondary)">5</text>'
+    +'<line x1="125" y1="102" x2="205" y2="102"/><text x="165" y="116" text-anchor="middle" fill="var(--text-secondary)">6</text></g>'
+    +'<g class="c-gray" font-size="10.5" font-weight="500"><circle cx="45" cy="26" r="12"/><text x="45" y="26" text-anchor="middle" dominant-baseline="central">A</text><circle cx="45" cy="102" r="12"/><text x="45" y="102" text-anchor="middle" dominant-baseline="central">B</text><circle cx="125" cy="26" r="12"/><text x="125" y="26" text-anchor="middle" dominant-baseline="central">C</text><circle cx="125" cy="102" r="12"/><text x="125" y="102" text-anchor="middle" dominant-baseline="central">D</text><circle cx="205" cy="26" r="12"/><text x="205" y="26" text-anchor="middle" dominant-baseline="central">E</text><circle cx="205" cy="102" r="12"/><text x="205" y="102" text-anchor="middle" dominant-baseline="central">F</text></g>'
+    +'<line class="arr" x1="242" y1="64" x2="318" y2="64" marker-end="url(#arrow)"/><text class="th" x="280" y="50" text-anchor="middle" fill="var(--c-coral-text)">MST</text>'
+    +'<g stroke="var(--c-teal)" stroke-width="2.8" font-size="10" font-family="var(--font-mono)"><line x1="365" y1="26" x2="445" y2="26"/><text x="405" y="20" text-anchor="middle" stroke="none" fill="var(--c-teal-text)">1</text><line x1="445" y1="26" x2="445" y2="102"/><text x="454" y="66" stroke="none" fill="var(--c-teal-text)">2</text><line x1="365" y1="102" x2="445" y2="102"/><text x="405" y="116" text-anchor="middle" stroke="none" fill="var(--c-teal-text)">4</text><line x1="445" y1="26" x2="525" y2="102"/><text x="492" y="62" stroke="none" fill="var(--c-teal-text)">4</text><line x1="525" y1="26" x2="525" y2="102"/><text x="535" y="66" stroke="none" fill="var(--c-teal-text)">5</text></g>'
+    +'<g class="c-teal" font-size="10.5" font-weight="500"><circle cx="365" cy="26" r="12"/><text x="365" y="26" text-anchor="middle" dominant-baseline="central">A</text><circle cx="365" cy="102" r="12"/><text x="365" y="102" text-anchor="middle" dominant-baseline="central">B</text><circle cx="445" cy="26" r="12"/><text x="445" y="26" text-anchor="middle" dominant-baseline="central">C</text><circle cx="445" cy="102" r="12"/><text x="445" y="102" text-anchor="middle" dominant-baseline="central">D</text><circle cx="525" cy="26" r="12"/><text x="525" y="26" text-anchor="middle" dominant-baseline="central">E</text><circle cx="525" cy="102" r="12"/><text x="525" y="102" text-anchor="middle" dominant-baseline="central">F</text></g></svg></div>';
+
+  function fBlackBox(A, B, inp, outp, sol, sOut, hi){
+    var cf = hi==="f" ? "c-amber" : "c-teal", ch = hi==="h" ? "c-amber" : "c-teal";
+    return '<div class="fg"><svg width="100%" viewBox="0 0 600 130" role="img"><title>归约黑盒转换图</title><desc>将问题A的输入转换后交由问题B求解</desc>'
+      +'<rect x="76" y="10" width="430" height="112" rx="10" fill="var(--surface-1)" stroke="var(--border-strong)"/>'
+      +'<text class="ts" x="291" y="25" text-anchor="middle" font-weight="500" fill="var(--text-primary)">'+A+' 的算法</text>'
+      +'<text class="ts" x="14" y="70" fill="var(--text-primary)">'+inp+'</text><line class="arr" x1="50" y1="66" x2="86" y2="66" marker-end="url(#arrow)"/>'
+      +'<g class="'+cf+'"><rect x="90" y="48" width="36" height="36" rx="5"/><text class="th" x="108" y="66" text-anchor="middle" dominant-baseline="central">f</text></g>'
+      +'<line class="arr" x1="126" y1="66" x2="196" y2="66" marker-end="url(#arrow)"/><text class="ts" x="161" y="56" text-anchor="middle" fill="var(--text-secondary)">'+outp+'</text>'
+      +'<g class="c-purple"><rect x="200" y="40" width="104" height="54" rx="7"/><text class="ts" x="252" y="61" text-anchor="middle" font-weight="500">'+B+'</text><text class="ts" x="252" y="78" text-anchor="middle" font-weight="500">求解算法</text></g>'
+      +'<line class="arr" x1="304" y1="53" x2="404" y2="53" marker-end="url(#arrow)"/><text class="ts" x="354" y="44" text-anchor="middle" fill="var(--c-green-text)">'+sol+'</text>'
+      +'<g class="'+ch+'"><rect x="408" y="38" width="34" height="30" rx="5"/><text class="th" x="425" y="53" text-anchor="middle" dominant-baseline="central">h</text></g>'
+      +'<line class="arr" x1="442" y1="53" x2="514" y2="53" marker-end="url(#arrow)"/><text class="ts" x="520" y="57" fill="var(--c-green-text)">'+sOut+'</text>'
+      +'<line class="arr" x1="304" y1="86" x2="514" y2="86" marker-end="url(#arrow)"/><text class="ts" x="408" y="102" text-anchor="middle" fill="var(--c-coral-text)">无解 (NO)</text><text class="ts" x="520" y="90" fill="var(--c-coral-text)">NO</text>'
+      +'<circle id="red-ball" cx="54" cy="66" r="4.5" fill="var(--accent)"/></svg></div>';
+  }
+
+  var f18_23 = '<div class="fg"><svg width="100%" viewBox="0 0 600 198" role="img"><title>Figure 8.7 归约图谱</title><desc>从All of NP经SAT和3SAT到下游NPC问题</desc>'
+    +'<path class="arr" d="M300 26 L300 38" marker-end="url(#arrow)"/><path class="arr" d="M300 62 L300 74" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M278 98 L165 110" marker-end="url(#arrow)"/><path class="arr" d="M322 98 L435 110" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M135 136 L80 150" marker-end="url(#arrow)"/><path class="arr" d="M175 136 L220 150" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M435 136 L435 146" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M412 168 L320 176" marker-end="url(#arrow)"/><path class="arr" d="M435 168 L435 176" marker-end="url(#arrow)"/><path class="arr" d="M458 168 L535 176" marker-end="url(#arrow)"/>'
+    +'<g class="c-gray"><rect x="245" y="4" width="110" height="22" rx="4"/><text class="ts" x="300" y="15" text-anchor="middle" dominant-baseline="central">All of NP</text></g>'
+    +'<g class="c-purple"><rect x="260" y="40" width="80" height="22" rx="4"/><text class="ts" x="300" y="51" text-anchor="middle" dominant-baseline="central">SAT</text></g>'
+    +'<g class="c-purple"><rect x="260" y="76" width="80" height="22" rx="4"/><text class="ts" x="300" y="87" text-anchor="middle" dominant-baseline="central">3SAT</text></g>'
+    +'<g class="c-teal"><rect x="95" y="112" width="120" height="24" rx="4"/><text class="ts" x="155" y="124" text-anchor="middle" dominant-baseline="central">独立集 (IS)</text></g>'
+    +'<g class="c-coral"><rect x="370" y="112" width="130" height="24" rx="4"/><text class="ts" x="435" y="124" text-anchor="middle" dominant-baseline="central">三维匹配 (3DM)</text></g>'
+    +'<g class="c-teal"><rect x="20" y="152" width="115" height="24" rx="4"/><text class="ts" x="77" y="164" text-anchor="middle" dominant-baseline="central">顶点覆盖 (VC)</text></g>'
+    +'<g class="c-teal"><rect x="160" y="152" width="110" height="24" rx="4"/><text class="ts" x="215" y="164" text-anchor="middle" dominant-baseline="central">团 (Clique)</text></g>'
+    +'<g class="c-coral"><rect x="395" y="148" width="80" height="20" rx="4"/><text class="ts" x="435" y="158" text-anchor="middle" dominant-baseline="central">ZOE</text></g>'
+    +'<g class="c-coral"><rect x="268" y="176" width="104" height="20" rx="4"/><text class="ts" x="320" y="186" text-anchor="middle" dominant-baseline="central">子集和</text></g>'
+    +'<g class="c-coral"><rect x="392" y="176" width="86" height="20" rx="4"/><text class="ts" x="435" y="186" text-anchor="middle" dominant-baseline="central">ILP</text></g>'
+    +'<g class="c-coral"><rect x="490" y="176" width="102" height="20" rx="4"/><text class="ts" x="541" y="186" text-anchor="middle" dominant-baseline="central">哈密顿圈→TSP</text></g></svg></div>';
+
+  var f18_26 = '<div class="fg"><svg width="100%" viewBox="0 0 600 144" role="img"><title>图26.1 哈密顿路径示例</title><desc>11顶点菱形图与蓝色哈密顿路径</desc><g id="f26-e"></g><g id="f26-v"></g>'
+    +'<text class="ts" x="330" y="50" fill="var(--text-primary)">蓝色粗线为穿过全部 11 个顶点的哈密顿路径。</text>'
+    +'<text class="ts" x="330" y="74" fill="var(--text-secondary)">点击按钮体验第27页「逐边试删法」：</text></svg>'
+    +'<div style="margin-top:4px;display:flex;gap:8px;align-items:center"><button id="f26-del" class="primary" style="font-size:11.5px">删去非路径边</button><button id="f26-rst" style="font-size:11.5px">还原原图</button><span id="f26-st" class="mono" style="font-size:11.5px;color:var(--text-muted)">共 18 条边</span></div></div>';
+
+  var f19_4 = '<div class="fg"><svg width="100%" viewBox="0 0 600 226" role="img"><title>Karp 1972年的21个NPC问题</title><desc>SAT下游分支出的21个经典NP完全问题归约树</desc>'
+    +'<g class="arr" stroke="var(--c-amber-stroke)">'
+    +'<line x1="60" y1="113" x2="96" y2="42"/><line x1="60" y1="113" x2="96" y2="82"/><line x1="60" y1="113" x2="96" y2="122"/>'
+    +'<line x1="204" y1="42" x2="238" y2="26"/><line x1="204" y1="42" x2="238" y2="56"/>'
+    +'<line x1="330" y1="56" x2="366" y2="18"/><line x1="330" y1="56" x2="366" y2="48"/><line x1="330" y1="56" x2="366" y2="78"/><line x1="330" y1="56" x2="366" y2="108"/>'
+    +'<line x1="186" y1="122" x2="186" y2="146"/>'
+    +'<line x1="226" y1="160" x2="254" y2="144"/><line x1="226" y1="160" x2="254" y2="176"/>'
+    +'<line x1="340" y1="176" x2="372" y2="138"/><line x1="340" y1="176" x2="372" y2="164"/><line x1="340" y1="176" x2="372" y2="190"/><line x1="340" y1="176" x2="372" y2="214"/>'
+    +'<line x1="466" y1="190" x2="496" y2="176"/><line x1="466" y1="190" x2="496" y2="206"/>'
+    +'</g>'
+    +'<g class="c-amber"><rect x="10" y="99" width="50" height="28" rx="5"/><text class="ts" x="35" y="113" text-anchor="middle" dominant-baseline="central" font-weight="500">SAT</text></g>'
+    +'<g class="c-amber"><rect x="96" y="29" width="108" height="26" rx="5"/><text class="ts" x="150" y="42" text-anchor="middle" dominant-baseline="central">Independent Set</text></g>'
+    +'<g class="c-gray"><rect x="96" y="68" width="108" height="28" rx="5"/><text class="ts" x="150" y="82" text-anchor="middle" dominant-baseline="central">0-1 整数规划</text></g>'
+    +'<g class="c-amber"><rect x="96" y="109" width="108" height="26" rx="5"/><text class="ts" x="150" y="122" text-anchor="middle" dominant-baseline="central" font-weight="500">3-SAT</text></g>'
+    +'<g class="c-gray"><rect x="238" y="14" width="92" height="24" rx="5"/><text class="ts" x="284" y="26" text-anchor="middle" dominant-baseline="central">Set Packing</text></g>'
+    +'<g class="c-amber"><rect x="238" y="44" width="92" height="24" rx="5"/><text class="ts" x="284" y="56" text-anchor="middle" dominant-baseline="central">Vertex Cover</text></g>'
+    +'<g class="c-amber"><rect x="366" y="6" width="110" height="24" rx="5"/><text class="ts" x="421" y="18" text-anchor="middle" dominant-baseline="central">Set Covering</text></g>'
+    +'<g class="c-gray"><rect x="366" y="36" width="110" height="24" rx="5"/><text class="ts" x="421" y="48" text-anchor="middle" dominant-baseline="central">Feedback Node</text></g>'
+    +'<g class="c-gray"><rect x="366" y="66" width="110" height="24" rx="5"/><text class="ts" x="421" y="78" text-anchor="middle" dominant-baseline="central">Feedback Arc</text></g>'
+    +'<g class="c-gray"><rect x="366" y="96" width="110" height="24" rx="5"/><text class="ts" x="421" y="108" text-anchor="middle" dominant-baseline="central">有向哈密顿圈</text></g>'
+    +'<g class="c-amber"><rect x="134" y="147" width="92" height="26" rx="5"/><text class="ts" x="180" y="160" text-anchor="middle" dominant-baseline="central">图着色 Coloring</text></g>'
+    +'<g class="c-gray"><rect x="254" y="132" width="86" height="24" rx="5"/><text class="ts" x="297" y="144" text-anchor="middle" dominant-baseline="central">Clique Cover</text></g>'
+    +'<g class="c-amber"><rect x="254" y="164" width="86" height="24" rx="5"/><text class="ts" x="297" y="176" text-anchor="middle" dominant-baseline="central">Exact Cover</text></g>'
+    +'<g class="c-gray"><rect x="372" y="126" width="94" height="22" rx="4"/><text class="ts" x="419" y="137" text-anchor="middle" dominant-baseline="central">Hitting Set</text></g>'
+    +'<g class="c-gray"><rect x="372" y="152" width="94" height="22" rx="4"/><text class="ts" x="419" y="163" text-anchor="middle" dominant-baseline="central">Steiner Tree</text></g>'
+    +'<g class="c-amber"><rect x="372" y="178" width="94" height="22" rx="4"/><text class="ts" x="419" y="189" text-anchor="middle" dominant-baseline="central" font-weight="500">Knapsack</text></g>'
+    +'<g class="c-gray"><rect x="372" y="203" width="94" height="21" rx="4"/><text class="ts" x="419" y="213" text-anchor="middle" dominant-baseline="central">3D Matching</text></g>'
+    +'<g class="c-gray"><rect x="496" y="164" width="96" height="22" rx="4"/><text class="ts" x="544" y="175" text-anchor="middle" dominant-baseline="central">作业排序</text></g>'
+    +'<g class="c-gray"><rect x="496" y="194" width="96" height="22" rx="4"/><text class="ts" x="544" y="205" text-anchor="middle" dominant-baseline="central">划分 Partition</text></g>'
+    +'</svg></div>';
+
+  // Reusable 11-vertex graph from Lecture 20 (Fig 4.1, 4.2, 18.1, 22.1, 24.1, 24.2)
+  function g11(cols, label){
+    var pts = [[20,96],[24,132],[74,128],[74,56],[156,118],[136,80],[136,28],[216,20],[290,12],[284,88],[216,130]];
+    var es = [[0,2],[0,5],[1,2],[2,3],[2,4],[2,10],[3,6],[5,6],[5,7],[5,8],[5,9],[5,10],[6,7],[6,9],[6,10],[7,8],[7,10],[8,9],[8,10],[9,10]];
+    var s = '<div class="fg"><svg width="100%" viewBox="0 0 560 146" role="img"><title>'+label+'</title><desc>11顶点无向图示例</desc>';
+    for(var i=0;i<es.length;i++){
+      var e = es[i];
+      s += '<line x1="'+pts[e[0]][0]+'" y1="'+pts[e[0]][1]+'" x2="'+pts[e[1]][0]+'" y2="'+pts[e[1]][1]+'" stroke="var(--border-strong)" stroke-width="1.8"/>';
+    }
+    for(var j=0;j<pts.length;j++){
+      var c = cols[j] || "w";
+      var fill = c==="g" ? "var(--c-green)" : (c==="r" ? "var(--c-red)" : (c==="k" ? "var(--surface-2)" : "var(--surface-0)"));
+      s += '<circle cx="'+pts[j][0]+'" cy="'+pts[j][1]+'" r="9.5" fill="'+fill+'" stroke="var(--border-strong)" stroke-width="1.6"/>';
+    }
+    s += '<text class="ts" x="320" y="76" fill="var(--text-primary)">'+label+'</text></svg></div>';
+    return s;
+  }
+
+  // Lecture 20 Fig 9.1 & 10.1 (3-clause 3SAT->IS)
+  function g3c(withVar){
+    var s = '<div class="fg"><svg width="100%" viewBox="0 0 560 156" role="img"><title>3SAT转IS示例</title><desc>子句内部连边与变量矛盾连边</desc>';
+    s += '<polygon points="160,18 110,72 210,72" fill="none" stroke="var(--c-blue)" stroke-width="2"/>';
+    s += '<line x1="110" y1="104" x2="210" y2="104" stroke="var(--c-blue)" stroke-width="2.5"/>';
+    if(withVar) s += '<path d="M160 18 Q55 80 120 138" fill="none" stroke="var(--c-coral)" stroke-width="2"/>';
+    s += '<circle cx="160" cy="18" r="5" fill="'+(withVar?'var(--c-blue)':'var(--c-coral)')+'"/><text class="ts" x="160" y="10" text-anchor="middle">x₁</text>';
+    s += '<circle cx="110" cy="72" r="5" fill="var(--c-blue)"/><text class="ts" x="92" y="76">¬x₃</text>';
+    s += '<circle cx="210" cy="72" r="5" fill="'+(withVar?'var(--c-coral)':'var(--c-blue)')+'"/><text class="ts" x="220" y="76">x₂</text>';
+    s += '<circle cx="110" cy="104" r="5" fill="var(--c-blue)"/><text class="ts" x="90" y="108">¬x₄</text>';
+    s += '<circle cx="210" cy="104" r="5" fill="var(--c-coral)"/><text class="ts" x="220" y="108">x₅</text>';
+    if(withVar){ s += '<circle cx="120" cy="138" r="5" fill="var(--c-coral)"/><text class="ts" x="134" y="142">¬x₁</text>'; }
+    s += '<text class="ts" x="280" y="54" fill="var(--c-blue-text)">• 蓝边（子句边）：同子句内至多选 1 个</text>';
+    s += '<text class="ts" x="280" y="80" fill="var(--c-coral-text)">• 橙边（变量边）：互反文字 xᵢ 与 ¬xᵢ 不能同选</text>';
+    s += '<text class="ts" x="280" y="106" fill="var(--text-secondary)">• 目标 g = m = 3 → 每子句必选恰好 1 个！</text>';
+    return s + '</svg></div>';
+  }
+
+  // Lecture 20 Fig 11.1-14.1 (4-clause 3SAT->IS)
+  function g4c(hi, cap){
+    var nodes = [
+      {x:68,y:32,t:"x̄"},{x:32,y:92,t:"y"},{x:104,y:92,t:"z̄"},
+      {x:184,y:32,t:"x"},{x:148,y:92,t:"ȳ"},{x:220,y:92,t:"w"},
+      {x:288,y:32,t:"x̄"},{x:288,y:92,t:"w̄"},
+      {x:400,y:32,t:"ȳ"},{x:364,y:92,t:"z"},{x:436,y:92,t:"w"}
+    ];
+    var s = '<div class="fg"><svg width="100%" viewBox="0 0 472 132" role="img"><title>4子句3SAT转IS</title><desc>4个子句与变量冲突边的完整构造</desc>';
+    // Clause edges (blue)
+    s += '<g stroke="var(--c-blue)" stroke-width="1.8" fill="none">'
+      +'<polygon points="68,32 32,92 104,92"/><polygon points="184,32 148,92 220,92"/>'
+      +'<line x1="288" y1="32" x2="288" y2="92"/><polygon points="400,32 364,92 436,92"/></g>';
+    // Variable conflict edges (coral)
+    s += '<g stroke="var(--c-coral)" stroke-width="1.5" fill="none">'
+      +'<path d="M68 32 Q126 10 184 32"/><path d="M184 32 Q236 10 288 32"/>'
+      +'<path d="M32 92 Q90 124 148 92"/><path d="M32 92 Q140 -6 400 32"/>'
+      +'<path d="M104 92 Q234 128 364 92"/><line x1="220" y1="92" x2="288" y2="92"/>'
+      +'<path d="M288 92 Q362 126 436 92"/></g>';
+    for(var i=0;i<nodes.length;i++){
+      var nd = nodes[i], sel = hi.indexOf(i)!==-1;
+      s += '<circle cx="'+nd.x+'" cy="'+nd.y+'" r="13" fill="var(--surface-0)" stroke="'+(sel?'var(--c-blue)':'var(--c-green)')+'" stroke-width="'+(sel?'3.2':'1.6')+'"/>';
+      s += '<text class="ts" x="'+nd.x+'" y="'+nd.y+'" text-anchor="middle" dominant-baseline="central" font-weight="'+(sel?'500':'400')+'">'+nd.t+'</text>';
+    }
+    s += '<text class="ts" x="236" y="124" text-anchor="middle" fill="var(--c-blue-text)">'+cap+'</text></svg></div>';
+    return s;
+  }
+
+  var f20_17 = '<div class="fg"><svg width="100%" viewBox="0 0 560 156" role="img"><title>NP/NPC/NP-Hard关系</title><desc>P≠NP下的复杂度集合包含图</desc>'
+    +'<path d="M130 6 C140 88 260 88 270 6" fill="var(--c-coral-fill)" stroke="var(--c-coral-stroke)" stroke-width="1.5"/>'
+    +'<circle cx="200" cy="86" r="56" fill="var(--c-blue-fill)" fill-opacity="0.45" stroke="var(--c-blue-stroke)" stroke-width="1.8"/>'
+    +'<ellipse cx="200" cy="52" rx="44" ry="20" fill="var(--c-purple-fill)" stroke="var(--c-purple-stroke)" stroke-width="1.5"/>'
+    +'<ellipse cx="200" cy="116" rx="34" ry="22" fill="var(--c-green-fill)" stroke="var(--c-green-stroke)" stroke-dasharray="3 3" stroke-width="1.5"/>'
+    +'<text class="ts" x="200" y="22" text-anchor="middle" font-weight="500" fill="var(--c-coral-text)">NP-Hard</text>'
+    +'<text class="ts" x="200" y="54" text-anchor="middle" font-weight="500" fill="var(--c-purple-text)">NP-Complete</text>'
+    +'<text class="ts" x="160" y="88" font-weight="500" fill="var(--c-blue-text)">NP</text>'
+    +'<text class="ts" x="200" y="118" text-anchor="middle" font-weight="500" fill="var(--c-green-text)">P</text>'
+    +'<text class="ts" x="300" y="64" fill="var(--text-primary)">• IS → MIS（最大独立集）</text>'
+    +'<text class="ts" x="300" y="88" fill="var(--text-secondary)">• MIS 至少与所有 NP 问题一样难</text>'
+    +'<text class="ts" x="300" y="112" fill="var(--c-coral-text)">• 定理：MIS 是 NP-Hard（未必在 NP 中）</text></svg></div>';
+
+  var f21_3 = '<div class="fg"><svg width="100%" viewBox="0 0 580 184" role="img"><title>第21讲归约总图</title><desc>All of NP 到 Subset-Sum 与 Knapsack Search</desc>'
+    +'<path class="arr" d="M240 26 L240 38" marker-end="url(#arrow)"/><path class="arr" d="M240 62 L240 74" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M215 98 L145 112" marker-end="url(#arrow)"/><path class="arr" d="M265 98 L345 112" marker-end="url(#arrow)"/>'
+    +'<path class="arr" d="M115 138 L75 152" marker-end="url(#arrow)"/><path class="arr" d="M155 138 L195 152" marker-end="url(#arrow)"/><path class="arr" d="M360 138 L360 150" marker-end="url(#arrow)"/>'
+    +'<g class="c-gray"><rect x="190" y="4" width="100" height="22" rx="4"/><text class="ts" x="240" y="15" text-anchor="middle" dominant-baseline="central">All of NP</text></g>'
+    +'<g class="c-purple"><rect x="195" y="40" width="90" height="22" rx="4"/><text class="ts" x="240" y="51" text-anchor="middle" dominant-baseline="central" font-weight="500">SAT</text></g>'
+    +'<g class="c-purple"><rect x="195" y="76" width="90" height="22" rx="4"/><text class="ts" x="240" y="87" text-anchor="middle" dominant-baseline="central">3SAT</text></g>'
+    +'<g class="c-teal"><rect x="85" y="114" width="100" height="24" rx="4"/><text class="ts" x="135" y="126" text-anchor="middle" dominant-baseline="central">IS</text></g>'
+    +'<g class="c-red"><rect x="295" y="114" width="130" height="24" rx="4"/><text class="ts" x="360" y="126" text-anchor="middle" dominant-baseline="central" font-weight="500">Subset-Sum (核心)</text></g>'
+    +'<g class="c-teal"><rect x="25" y="154" width="95" height="24" rx="4"/><text class="ts" x="72" y="166" text-anchor="middle" dominant-baseline="central">Clique</text></g>'
+    +'<g class="c-teal"><rect x="140" y="154" width="110" height="24" rx="4"/><text class="ts" x="195" y="166" text-anchor="middle" dominant-baseline="central">Vertex Cover</text></g>'
+    +'<g class="c-amber"><rect x="280" y="152" width="165" height="28" rx="4"/><text class="ts" x="362" y="166" text-anchor="middle" dominant-baseline="central">Knapsack Search (O(nB)非P)</text></g></svg></div>';
+
+  var ssTblEmpty = '<table class="stbl"><tr><th></th><th>x₁</th><th>x₂</th><th>x₃</th><th>C₁</th><th>C₂</th><th>C₃</th><th>C₄</th></tr>'
+    +'<tr><td><b>v₁</b></td><td>1</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td><b>v₁′</b></td><td>1</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr><td><b>v₂</b></td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td><b>v₂′</b></td><td>0</td><td>1</td><td>0</td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr><td><b>v₃</b></td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td><b>v₃′</b></td><td>0</td><td>0</td><td>1</td><td></td><td></td><td></td><td></td></tr>'
+    +'<tr><td><b>s₁..s₄′</b></td><td>0</td><td>0</td><td>0</td><td colspan="4" class="muted">（第10页填满子句与缓冲列）</td></tr>'
+    +'<tr><td><b>t</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td></td><td></td><td></td><td></td></tr></table>';
+
+  var ssTblFull = '<table class="stbl"><tr><th></th><th>x₁</th><th>x₂</th><th>x₃</th><th>C₁</th><th>C₂</th><th>C₃</th><th>C₄</th></tr>'
+    +'<tr><td><b>v₁</b></td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>'
+    +'<tr><td><b>v₁′</b></td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>'
+    +'<tr><td><b>v₂</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>'
+    +'<tr><td><b>v₂′</b></td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>'
+    +'<tr><td><b>v₃</b></td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>'
+    +'<tr><td><b>v₃′</b></td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>'
+    +'<tr><td><b>sⱼ, sⱼ′</b></td><td>0</td><td>0</td><td>0</td><td>1,1</td><td>1,1</td><td>1,1</td><td>1,1</td></tr>'
+    +'<tr style="background:var(--c-teal-fill)"><td><b>t</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>3</b></td><td><b>3</b></td><td><b>3</b></td><td><b>3</b></td></tr></table>';
+
+  // ==================== ALL 4 LECTURES DATA ====================
+  var L = [
+    // ---------- LECTURE 18 (28 pages) ----------
+    [
+      {t:"封面 · CSC5001 第18讲：NP 完全（归约）", h:cover(18,"归约 Reductions")},
+      {t:"本讲提纲与归约树", h:outline(0)+f18_2},
+      {t:"《NP 完全最长路径之歌》(1988 · Daniel Barrett)", h:'<div class="bx">曲调：Billy Joel《<i>The Longest Time</i>》｜写于约翰霍普金斯大学艰难的算法期末考期间</div><div style="font-size:12.5px;line-height:1.58">哦—哦—哦—哦，寻找那条最长路径！<br>若你今晚宣布 P=NP，世上仍有论文要写；我沉迷完全性，一直在寻最长路径。<br>渴望多项式阶算法却总寻不到决定性证据；钻研很久誓言正确却被判错，GPA 2.1 已是奢望。<br>Garey、Johnson、Karp 曾想把它做到 O(N log N)；难道我要在研究生院耗尽一生追随最长路径吗？</div>'},
+      {t:"NP 术语与 P ⊆ NP", h:'<ul><li><b>P：</b>能在<b>多项式时间</b>内求解的搜索问题。</li><li><b>NP：</b>解可在<b>多项式时间</b>内猜测并<b>验证（verify）</b>的搜索问题。</li></ul>'+f18_4},
+      {t:"NP 完全性（NP-Completeness）", h:'<div class="bx-c"><b>若 P ≠ NP，什么是“难解问题”？</b> → <b>NP 完全问题</b></div><ul><li>若 <b>P ≠ NP</b>，则<b>所有</b> NP 完全问题都不在 P 中。</li><li><b>⇔</b> 只要<b>有一个</b> NPC 问题能在多项式时间内求解，则 <b>NP 中所有问题</b>都能多项式求解。</li></ul>'},
+      {t:"搜索问题（Search Problem）定义", h:'<div class="bx-b"><b>输入输出形式：</b>给定实例 I；存在解则输出 S，否则输出 NO。</div><div class="bx-g"><b>额外要求：</b>给定实例 I 与解 S，能在关于 |I| 的<b>多项式时间</b>内验证 S 确实是 I 的解。</div>'},
+      {t:"例子 1：K-着色问题（K-Coloring）", h:'<ul><li><b>输入：</b>无向图 G=(V,E) 与整数 k &gt; 0。</li><li><b>输出：</b>为每点赋色 {1,…,k} 使相邻顶点异色；否则 NO。</li></ul><div class="bx-g"><b>✓ k-coloring ∈ NP：</b>给定 G 与着色方案，逐条检查边 (v,w)∈E 两端颜色是否不同，<b>O(m)</b> 可验。</div>'},
+      {t:"例子 2：最小生成树（MST）", h:'<ul><li>无向带权图 G=(V,E)，目标：找生成树 T=(V,E′) 最小化 <b>W(T)=∑<sub>e∈E′</sub> w(e)</b>。</li><li><b>生成树：</b>边数最少的连通子图。</li></ul>'+f18_8},
+      {t:"NP：MST ∈ NP 吗？", h:'<p><b>问：</b>MST ∈ NP？ MST ∈ P？</p><div class="bx-g"><b>✓ MST ∈ NP（真）：</b>给定 G 和树 T，可多项式验证：<ul><li><b>判树：</b>跑 BFS/DFS 看连通全顶点且无环 → <b>O(n+m)</b>；</li><li><b>判最小权：</b>跑 Kruskal <b>O(m log n)</b> 或 Prim <b>O((m+n)log n)</b> 核对权重。</li></ul></div>'},
+      {t:"NP：MST ∈ P 吗？", h:'<p><b>问：</b>MST ∈ NP？ MST ∈ P？</p><div class="bx-g"><b>✓ MST ∈ P（真）：</b>MST 是搜索问题，且能直接在多项式时间内求得解（Kruskal O(m log n) / Prim O((m+n)log n)）。</div>'},
+      {t:"例子 3：背包问题（DP 版本，B=11）", h:'<ul><li>n 件物品重 wᵢ&gt;0、值 vᵢ&gt;0，容量 B=11。求子集 S 使 ∑wᵢ≤B 且<b>最大化 ∑vᵢ</b>（V1 限1件 / V2 无限）。</li></ul><table class="stbl"><tr><th>#</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td><b>价值 vᵢ</b></td><td>1</td><td>6</td><td>18</td><td>22</td><td>28</td></tr><tr><td><b>重量 wᵢ</b></td><td>1</td><td>2</td><td>5</td><td>6</td><td>7</td></tr></table><div class="bx">选 #3+#4：总重 11≤11，最大价值 40。</div>'},
+      {t:"NP：最优化背包在 NP 或 P 中吗？", h:'<div class="bx-a">给定实例与解 S：<ul><li>核验总重 ≤ B → O(n)；</li><li><b>核验“总价值最大”：</b>需与 DP 结果比对，而 DP 耗时 <b>O(nB)</b>（B 指数于输入比特长，属伪多项式时间）。</li></ul></div><div class="bx-c"><b>结论：</b>最优化版 Knapsack <b>未知是否属于 NP（或 P）</b>。</div>'},
+      {t:"NP：背包搜索版（Knapsack-Search）", h:'<ul><li>新增下限 <b>g</b>，要求 ∑wᵢ ≤ B 且 <b>∑vᵢ ≥ g</b>（可 O(n) 多项式验证 → <b>∈ NP</b>！）。</li></ul><div class="bx-b"><b>思考：</b>若能多项式解 Knapsack-Search，如何解最大化背包？→ 对阈值 g 在 [0, ∑vᵢ] 上做<b>二分查找</b>。</div>'},
+      {t:"例子 4：SAT 问题（布尔可满足性）", h:'<ul><li>输入含 n 变量、m 子句的 CNF 公式 f，求满足赋值（无则 NO）。</li></ul><div class="bx"><b>f₁ = (¬x₁∨¬x₂∨x₃) ∧ (x₂∨x₃) ∧ (¬x₃∨¬x₁) ∧ (¬x₃)</b><br>解：<b>x₁ = F, x₂ = T, x₃ = F</b>。</div><div class="bx-g"><b>✓ SAT ∈ NP：</b>代入 T/F 赋值可在多项式时间内逐子句验证。</div>'},
+      {t:"SAT 是 NP 完全问题", h:'<div class="bx-c"><b>SAT 是 NP 完全的（Cook-Levin）。</b></div><ul><li>若存在多项式时间解 SAT 的算法，就能把它当成<b>黑盒</b>，在多项式时间内解决<b>所有其他 NP 问题</b>。</li></ul>'},
+      {t:"归约（Reductions）：A → B / A ≤ B", h:'<ul><li>例：A = Coloring，B = SAT。若 B 可多项式求解，则 A 也可多项式求解。</li></ul>'+fBlackBox("问题 A","问题 B","实例 I","实例 f(I)","S","h(S)","")},
+      {t:"通过归约证明 A ∈ P", h:fBlackBox("问题 A","问题 B","实例 I","实例 f(I)","S","h(S)","")+'<ol><li>用多项式归约算法把 A 转为 B；</li><li>运行已知的 B 多项式算法；</li><li>把 B 的答案还原成 A 的答案（例：k-聚类 → MST）。</li></ol>'},
+      {t:"归约示例：Colorings → SAT", h:'<div class="bx"><b>1) 定义变换函数 f 与 h：</b><br>• f：(G, k) → f(G, k)（着色输入转 SAT）<br>• h：S → h(S)（SAT 解转着色方案）</div><div class="bx-g"><b>2) 必须证明双向等价：</b> S 是 f(G,k) 的解 &nbsp;⟺&nbsp; h(S) 是 (G,k) 的解</div>'},
+      {t:"证明 NP 完全性的三步法", h:'<div class="bx-b"><b>核心定理：</b>若 X ∈ NPC，且 Y ∈ NP 满足 <b>X ≤<sub>P</sub> Y</b>，则 Y ∈ NPC。</div><div class="bx-g"><ol><li><b>第 1 步：</b>证 Y ∈ NP；</li><li><b>第 2 步：</b>选一个已知 NPC 问题 X；</li><li><b>第 3 步：</b>证 <b>X ≤<sub>P</sub> Y</b>。</li></ol></div>'},
+      {t:"NP 完全性证明示例：独立集（IS）", h:'<ul><li>已知 SAT 是 NP 完全的。要证 <b>Independent Set (IS)</b> 是 NPC，只需：</li></ul><div class="bx-g"><ol><li><b>IS ∈ NP</b>；</li><li><b>SAT → IS</b>（即 SAT ≤<sub>P</sub> IS）。</li></ol></div>'},
+      {t:"P 与 NPC 对比（一）：最短路径 vs 最长路径", h:'<table class="stbl"><tr><th>问题</th><th>复杂度 / 类别</th></tr><tr><td><b>最短简单路径</b>（源点到各点）</td><td style="color:var(--c-green-text)"><b>P</b>：O(|V||E|)</td></tr><tr><td><b>最长简单路径</b>（源点到各点）</td><td style="color:var(--c-coral-text)"><b>NP 完全</b></td></tr></table>'},
+      {t:"P 与 NPC 对比（二）：欧拉回路 vs 哈密顿圈", h:'<table class="stbl"><tr><th>问题</th><th>要求</th><th>类别</th></tr><tr><td><b>欧拉回路</b></td><td><b>每条边</b>恰好经过一次（顶点可重）</td><td style="color:var(--c-green-text)"><b>P</b>：O(|E|)</td></tr><tr><td><b>哈密顿圈</b></td><td><b>每个顶点</b>恰好访问一次</td><td style="color:var(--c-coral-text)"><b>NP 完全</b></td></tr></table>'},
+      {t:"常见 NPC 问题总结图谱（Figure 8.7）", h:f18_23+'<p class="muted" style="font-size:12px">更多 NPC 问题见维基百科 List of NP-complete problems。</p>'},
+      {t:"练习 1（DPV 8.1）：TSP 优化版 vs 搜索版", h:'<ul><li><b>TSP（搜索）：</b>给定距离矩阵和预算 b，找总长 ≤ b 的城市巡回。</li><li><b>TSP-OPT（优化）：</b>直接求最短巡回。</li></ul><div class="bx-b"><b>求证：</b>若 TSP 可多项式求解，则 TSP-OPT 也可以。</div>'},
+      {t:"练习 1 解答：TSP-OPT → TSP", h:'<div class="bx-g">令总边权 <b>S = ∑|e|</b>，最短巡回长度必 ≤ S。<br>在区间 <b>[0, S]</b> 上对预算 b 跑<b>二分查找</b>反复询问 TSP(G, b)，仅需 O(log S) 次调用即可求得最短巡回！</div>'},
+      {t:"练习 2（DPV 8.4）：搜索版 vs 判定版", h:'<p>给定多项式判定过程 HP(G) 只返回 True/False，如何实际找出一条<b>哈密顿（Rudrata）路径</b>？</p>'+f18_26},
+      {t:"练习 2 解答：逐边试删法", h:'<div class="bx-g"><ol><li>若 HP(G)=True，遍历每条边 e∈E 询问 <b>HP(G−{e})</b>：</li><li>若返回 <b>False</b> → e 不可或缺，<b>保留</b>；</li><li>若返回 <b>True</b> → 仍有其他路径，<b>删除 e</b>；</li><li>直到无边可删，剩余边即为完整哈密顿路径。</li></ol></div>'},
+      {t:"第 28 页：扩展阅读（Readings）", h:'<div class="bx"><ul><li>Summary of NP, NP-hard and NP-complete problems</li><li>Examples of NP-complete problems</li><li>Rudrata’s path based Image Encryption</li><li>Jim Royer’s NP-Complete Lecture Slides</li></ul></div>'}
+    ],
+
+    // ---------- LECTURE 19 (22 pages) ----------
+    [
+      {t:"封面 · CSC5001 第19讲：NP 完全（3-SAT）", h:cover(19,"3-SAT")},
+      {t:"本讲提纲", h:outline(19)},
+      {t:"NP 完全性证明历史：Cook-Levin & Karp", h:'<div class="bx-b"><b>Cook-Levin 定理（1971）：</b>证明了「SAT 是 NP 完全的」（Stephen Cook & Leonid Levin）。</div><div class="bx-p"><b>Karp（1972）：</b>证明了另外 21 个问题也是 NP 完全的（Cook 与 Karp 获图灵奖）。<br>核心第一跳：<b>SAT → 3SAT</b></div>'},
+      {t:"Karp 的 21 个 NP 完全问题图谱", h:f19_4},
+      {t:"3-SAT 问题定义与证明目标", h:'<ul><li><b>输入：</b>n 个变量、m 个子句的 CNF 公式 f，<b>每个子句大小 ≤ 3</b>。</li><li><b>输出：</b>满足赋值（无则 NO）。</li></ul><div class="bx-g"><b>证明 3SAT 是 NP 完全：</b>需证 ① <b>3SAT ∈ NP</b>；② <b>SAT → 3SAT</b>。<br>由此对所有 A∈NP，都有 A → 3SAT。</div>'},
+      {t:"证明第 1 步：3SAT ∈ NP", h:'<div class="bx-g">给定 3SAT 公式 f 与一组 T/F 赋值：对每个子句 C∈f，在 O(1) 时间内检查是否至少一个文字为真 → 总计 <b>O(m)</b> 时间即可验证！</div>'+fBlackBox("问题 A","3SAT","I","f(I)","S","h(S)","")},
+      {t:"证明第 2 步：SAT → 3SAT 框架", h:'<ul><li>接收 SAT 的输入 f → 构造 3SAT 的输入 f′；</li><li>把 f′ 的满足赋值 σ′ 还原为 f 的满足赋值 σ。</li></ul>'+fBlackBox("SAT","3SAT","f","f′","σ′","σ","")+'<div class="bx-a" style="text-align:center"><b>σ′ 满足 f′ &nbsp;⟺&nbsp; σ 满足 f</b></div>'},
+      {t:"具体例子：4SAT → 3SAT", h:'<div class="bx"><b>原公式：</b><span class="mono">f = (x₃) ∧ (¬x₂ ∨ x₃ ∨ ¬x₁ ∨ ¬x₄) ∧ (x₂ ∨ x₁)</span><br>• C₁, C₃ 长度 ≤ 3 保持不变；<br>• 对 4 文字子句 C₂，引入新变量 <b>y</b> 拆成两句：</div><div class="bx-p"><span class="mono">C₂′ = (¬x₂ ∨ x₃ ∨ y) ∧ (¬y ∨ ¬x₁ ∨ ¬x₄)</span><br><b>命题：</b>C₂ 可满足 ⟺ C₂′ 可满足</div>'},
+      {t:"4SAT → 3SAT 证明（正向 ⇒）", h:'<div class="bx"><span class="mono">C₂ = (¬x₂ ∨ x₃ ∨ ¬x₁ ∨ ¬x₄)</span><br><span class="mono">C₂′ = (¬x₂ ∨ x₃ ∨ y) ∧ (¬y ∨ ¬x₁ ∨ ¬x₄)</span></div><div class="bx-g"><b>⇒ 设 C₂ 已有满足赋值：</b><ul><li>若前两项满足（x₂=F 或 x₃=T）：令 <b>y = F</b>（使第二子句 ¬y=T 自动满足）；</li><li>若后两项满足（x₁=F 或 x₄=F）：令 <b>y = T</b>（使第一子句 y=T 自动满足）。</li></ul></div>'},
+      {t:"4SAT → 3SAT 证明（反向 ⇐）", h:'<div class="bx"><span class="mono">C₂′ = (¬x₂ ∨ x₃ ∨ y) ∧ (¬y ∨ ¬x₁ ∨ ¬x₄)</span></div><div class="bx-g"><b>⇐ 设 C₂′ 有满足赋值：</b><ul><li>若 <b>y = T</b>：第二子句中 ¬y=F，故必有 <b>x₁=F 或 x₄=F</b>；</li><li>若 <b>y = F</b>：第一子句中 y=F，故必有 <b>x₂=F 或 x₃=T</b>。</li></ul>两种情况都使原 C₂ 为真！</div>'},
+      {t:"小测验：5SAT → 3SAT 怎么拆？", h:'<p><b>C = (¬x₂ ∨ x₃ ∨ ¬x₁ ∨ ¬x₄ ∨ x₅)</b>（提示：引入 2 个新变量 y, z）</p><div class="bx-p"><b>答案：</b><span class="mono">C′ = (¬x₂ ∨ x₃ ∨ y) ∧ (¬y ∨ ¬x₁ ∨ z) ∧ (¬z ∨ ¬x₄ ∨ x₅)</span></div><p class="muted">每句大小 ≤ 3，且 C 可满足 ⟺ C′ 可满足。</p>'},
+      {t:"5SAT → 3SAT 双向证明", h:'<div class="bx"><span class="mono">C′ = (¬x₂ ∨ x₃ ∨ y) ∧ (¬y ∨ ¬x₁ ∨ z) ∧ (¬z ∨ ¬x₄ ∨ x₅)</span></div><div class="bx-g"><b>C ⇒ C′：</b>沿用 C 赋值，按首个真文字位置设 y, z 即可。<br><b>C′ ⇒ C：</b>若 y=F 则 (¬x₂∨x₃) 必真；若 z=T 则 (¬x₄∨x₅) 必真；若 y=T 且 z=F 则中间句迫使 ¬x₁=T (x₁=F)。</div>'},
+      {t:"一般情形：kSAT → 3SAT（大子句拆解）", h:'<p>对 k 个文字的大子句 <span class="mono">C = (a₁ ∨ a₂ ∨ … ∨ aₖ)</span>：</p><div class="bx-b">引入 <b>(k − 3)</b> 个新变量 y₁, y₂, …, y<sub>k−3</sub>，替换成 <b>(k − 2)</b> 个长度为 3 的子句：<br><span class="mono">C′ = (a₁ ∨ a₂ ∨ y₁) ∧ (¬y₁ ∨ a₃ ∨ y₂) ∧ … ∧ (¬y<sub>k−3</sub> ∨ a<sub>k−1</sub> ∨ aₖ)</span></div><p>命题：C 可满足 ⟺ C′ 可满足</p>'},
+      {t:"kSAT → 3SAT 证明（正向 ⇒）", h:'<div class="bx-g">取满足 C 的赋值，令 <b>aᵢ</b> 为首个为真的文字（最小下标 i）：<ul><li>第 (i−1) 个子句 <span class="mono">(¬y<sub>i−2</sub> ∨ aᵢ ∨ y<sub>i−1</sub>)</span> 因 aᵢ=T 已满足；</li><li>令 <b>y₁ = … = y<sub>i−2</sub> = T</b>，满足前 i−2 个子句；</li><li>令 <b>y<sub>i−1</sub> = … = y<sub>k−3</sub> = F</b>，使 ¬y=T 满足其余子句。</li></ul></div>'},
+      {t:"kSAT → 3SAT 证明（反向 ⇐ · 反证法）", h:'<div class="bx-c"><b>假设 C′ 满足，但反设 a₁ = a₂ = … = aₖ = F：</b><ul><li>由第 1 句 (a₁∨a₂∨y₁) ⇒ <b>y₁ = T</b>；</li><li>由第 2 句 (¬y₁∨a₃∨y₂) ⇒ <b>y₂ = T</b>；……</li><li>一路递推到第 k−3 句 ⇒ <b>y<sub>k−3</sub> = T</b>；</li><li>最终末句 (¬y<sub>k−3</sub>∨a<sub>k−1</sub>∨aₖ) 全为 F → <b>矛盾！</b></li></ul>故 a₁…aₖ 中必至少有一个为 T。</div>'},
+      {t:"完整构造：从 SAT 公式 f 生成 3SAT 公式 f′", h:'<div class="bx">对 f 中每个子句 C：<ul><li>若 |C| ≤ 3：直接放入 f′；</li><li>若 |C| = k &gt; 3：引入 k−3 个新变量拆成 k−2 个 3-子句放入 f′。</li></ul></div>'+fBlackBox("SAT","3SAT","f","f′","σ′","σ","f")},
+      {t:"整公式等价性说明", h:'<div class="bx-g"><ul><li>SAT 要求<b>每个</b>子句都满足，只需对单个子句证等价即可：</li><li><b>⇒：</b>原赋值满足 C ∈ f ⇒ 可配出 (k−3) 个新变量的赋值使 C′ 满足；</li><li><b>⇐：</b>任一满足 f′ 的赋值，在 C′ 的对应原文字中必至少有一个满足。</li></ul></div>'},
+      {t:"由 σ′ 还原 σ（高亮输出映射 h）", h:fBlackBox("SAT","3SAT","f","f′","σ′","σ","h")+'<div class="bx-b"><b>问：</b>拿到 f′ 的满足赋值 σ′ 后如何得到 f 的赋值 σ？<br><b>答：</b>直接<b>丢弃（忽略）所有新引入的辅助变量 y</b>，仅保留原变量 x₁…xₙ 的赋值即得 σ！</div>'},
+      {t:"练习题 1：DPV 8.3 · STINGY SAT（吝啬 SAT）", h:'<div class="bx">给定子句集与整数 k，问是否存在至多 k 个变量取 T 的满足赋值。证其是 NPC。</div><div class="bx-g"><ul><li><b>∈ NP：</b>核验子句满足且 True 变量数 ≤ k（多项式时间）；</li><li><b>SAT → STINGY SAT：</b>令 <b>k = SAT 的总变量数 n</b>（此时“至多 k 个为 T”无任何额外限制，直接等价！）。</li></ul></div>'},
+      {t:"练习题 2：DPV 8.8 · EXACT 4SAT（恰好4文字）", h:'<div class="bx">每个子句恰好包含 4 个互异文字（每变量最多出现 1 次），证 EXACT 4SAT 是 NPC。</div><div class="bx-g"><ul><li>给定解可多项式验证 → <b>EXACT 4SAT ∈ NP</b>；</li><li>归约路线：<b>3SAT → EXACT 4SAT</b>（见下一页构造）。</li></ul></div>'},
+      {t:"3SAT → EXACT 4SAT 具体补全方法", h:'<ul><li>重复文字合并为 1 次；若同时含 aᵢ 与 ¬aᵢ 则该句恒真可直接删去；</li><li>引入新辅助变量 yᵢ 把不足 4 文字的子句补齐到恰好 4 个。</li></ul><div class="bx-p"><span class="mono">C = (a₁∨a₂∨a₃) ∧ (a₁∨¬a₂∨¬a₃) ∧ (¬a₁∨a₂)</span><br>↓<br><span class="mono">C′ = (a₁∨a₂∨a₃∨y₁) ∧ (a₁∨¬a₂∨¬a₃∨y₂) ∧ (¬a₁∨a₂∨y₃∨y₄)</span></div>'},
+      {t:"第 22 页：扩展阅读（Readings）", h:'<div class="bx"><ul><li>The Cook-Levin Theorem (Drexel / Toronto / Baeldung)</li><li>Richard Karp (1972): <i>Reducibility Among Combinatorial Problems</i></li></ul></div>'}
+    ],
+
+    // ---------- LECTURE 20 (41 pages) ----------
+    [
+      {t:"封面 · CSC5001 第20讲：NP 完全（图论问题）", h:cover(20,"图论问题 Graph Problems")},
+      {t:"本讲提纲", h:outline(20)},
+      {t:"图论问题路线与习题预告", h:'<div class="bx-p"><ul><li><b>独立集 (IS)：</b>3SAT → Independent Set → MIS</li><li><b>团 (Clique)：</b>Independent Set → Clique</li><li><b>顶点覆盖 (Vertex Cover)：</b>Independent Set → Vertex Cover</li><li><b>练习题：</b>DPV 8.4, 8.10, 8.14, 8.19</li></ul></div>'},
+      {t:"独立集（Independent Set, IS）定义", h:'<p>无向图 G=(V,E) 中，子集 S⊆V 称为独立集，若 S 内<b>没有任何边</b>（∀x,y∈S, (x,y)∉E）。</p>'+g11(["g","w","w","w","w","w","w","g","w","w","g"],"绿点 {3个}：互不相邻 → 是独立集")+g11(["g","g","w","g","g","w","w","g","w","w","g"],"更进一步：这 6 个标色点也两两无边 → 更大独立集")},
+      {t:"最大独立集（MIS）在 NP 中吗？", h:'<div class="bx"><b>MIS：</b>输入无向图 G=(V,E)，输出<b>尺寸最大</b>的独立集 S。</div><div class="bx-a"><b>问：Max Independent Set (MIS) ∈ NP，True or False？</b><br>（提示：类似第18讲最优化版背包，无法在多项式时间内验证 S 确为“最大” → <b>False / 未知是否在 NP</b>，属 NP-Hard。）</div>'},
+      {t:"独立集搜索版（Independent Set Search）", h:'<div class="bx-b"><b>输入：</b>无向图 G=(V,E) 与目标整数 <b>g</b>。<br><b>输出：</b>尺寸 <b>|S| ≥ g</b> 的独立集 S（无则 NO）。</div><div class="bx-c"><b>定理：</b>独立集（搜索版）是 NP 完全的。</div>'},
+      {t:"证明独立集问题 ∈ NPC 的两步", h:'<div class="bx-g"><b>a) IS ∈ NP：</b>给定 (G, g) 与 S，检查 ∀x,y∈S 无边 <b>O(n²)</b>，检查 |S|≥g <b>O(n)</b>。</div><div class="bx-p"><b>b) 已知 NPC → IS：</b>采用 <b>3SAT → Independent Set</b>。</div>'},
+      {t:"3SAT → Independent Set 构造思路", h:'<ul><li><b>3SAT 输入：</b>n 个变量，m 个子句（|Cᵢ| ≤ 3）。</li><li><b>IS 图构造：</b>对每个子句 Cᵢ 创建 |Cᵢ| 个顶点（每个文字 1 个点），设置目标 <b>g = m</b>。</li></ul>'},
+      {t:"构造第 1 步：子句边（Clause Edges）", h:'<p>将同一子句内的顶点两两相连，迫使独立集在每个子句里<b>至多选 1 个点</b>；结合 g=m，必须<b>每句恰选 1 个点</b>。</p>'+g3c(false)},
+      {t:"构造第 2 步：变量冲突边（Variable Edges）", h:'<p>对每个变量 xᵢ，在所有 <b>xᵢ</b> 顶点与所有 <b>¬xᵢ</b> 顶点之间连边，防止“既选 xᵢ 又选 ¬xᵢ”的自相矛盾。</p>'+g3c(true)},
+      {t:"完整算例：4 变量 4 子句构造图", h:'<p class="mono" style="font-size:12px">f = (x̄∨y∨z̄) ∧ (x∨ȳ∨w) ∧ (x̄∨w̄) ∧ (ȳ∨z∨w)</p>'+g4c([0,4,7,8],"蓝边=子句内互斥，橙边=x 与 ¬x 互斥；当前蓝圈为一组独立集 {x̄, ȳ, w̄, ȳ}")},
+      {t:"算例赋值对应（1）", h:'<p class="mono" style="font-size:12px">赋值：x=F, y=F, w=F, z=T</p>'+g4c([0,4,7,9],"对应独立集 IS = {x̄, ȳ, w̄, z}（第4句选 z，也可挑 ȳ）")},
+      {t:"算例赋值对应（2）", h:'<p class="mono" style="font-size:12px">赋值：x=F, y=F, w=F, z=F</p>'+g4c([0,4,7,8],"对应独立集 IS = {x̄, ȳ, w̄, ȳ}（或用第1句 z̄ 替换 x̄）")},
+      {t:"算例赋值对应（3）", h:'<p class="mono" style="font-size:12px">赋值：x=T, y=T, z=T, w=F</p>'+g4c([1,3,7,9],"对应唯一独立集 IS = {y, x, w̄, z}")},
+      {t:"正确性证明（正向 ⇒）", h:'<div class="bx-g"><b>f 有满足赋值 ⇒ G 有尺寸 ≥ g 的独立集：</b><br>对每个子句挑出 1 个取值为 T 的文字加入 S：<br>• 每句 1 点 ⇒ |S| = m = g；<br>• 不同句互不共子句边；<br>• 同一合法赋值不会同时让 xᵢ 和 ¬xᵢ 为 T ⇒ 无变量冲突边。<br>故 S 必为独立集！</div>'},
+      {t:"正确性证明（反向 ⇐）", h:'<div class="bx-g"><b>G 有尺寸 ≥ m 的独立集 S ⇒ f 可满足：</b><br>• 因每子句至多选 1 点，|S|≥m 迫使每句<b>恰好选 1 点</b>；<br>• 令 S 中所有文字为 T（无变量冲突边保证不矛盾，未出现的变量任取）；<br>• 每个子句至少 1 个文字为 T ⇒ 公式 f 被满足！</div>'},
+      {t:"NP-Hard：最大独立集（MIS）", h:'<div class="bx-c">因为 <b>Independent Set → MIS</b>，所以 MIS 至少与所有 NP 问题一样难 → <b>MIS 是 NP-Hard</b>！</div>'+f20_17},
+      {t:"团（Clique）定义与问题", h:'<p><b>团（Clique）</b>＝全连通子图（S 中任意两点之间都有边）。搜索版输入 (G, g)，找尺寸 |S| ≥ g 的团。</p>'+g11(["w","w","w","w","w","r","r","r","w","r","r"],"图中 5 个红点两两相连，构成尺寸为 5 的团（Clique）")},
+      {t:"团（Clique）的 NP 完全性证明", h:'<div class="bx-g"><b>a) Clique ∈ NP：</b>对 ∀x,y∈S 查 (x,y)∈E 需 O(n²)，查 |S|≥g 需 O(n)。</div><div class="bx-p"><b>b) Independent Set → Clique：</b>通过补图直接归约。</div>'},
+      {t:"关键构造：Independent Set → Clique（补图）", h:'<div class="bx-b"><b>核心观察：</b>团是独立集的“反面”（S 内全有边 vs S 内全无边）！<br>构造补图 <b>Ḡ = (V, Ē)</b>，其中 (x,y)∈Ē ⟺ (x,y)∉E。</div><div class="bx-g"><b>结论：</b>S 是 Ḡ 中的团 &nbsp;⟺&nbsp; S 是 G 中的独立集</div>'},
+      {t:"IS → Clique 变换函数 f 与 h", h:'<div class="bx">给定 IS 输入 (G, g)：<ul><li><b>输入变换 f：</b>把 <b>(Ḡ, g)</b> 送给 Clique 问题；</li><li><b>输出还原 h：</b>若 Clique 返回解 S，直接把 <b>S</b> 当作 IS 的解返回；若返回 NO 则返回 NO。</li></ul></div>'},
+      {t:"顶点覆盖（Vertex Cover, VC）定义", h:'<p>S⊆V 是顶点覆盖，若<b>每条边</b> (x,y)∈E 至少一端在 S 中（x∈S 或 y∈S）。给定 (G, b)，求大小 <b>|S| ≤ b</b> 的顶点覆盖。</p>'+g11(["r","r","w","r","r","r","r","w","r","w","r"],"8 个红点覆盖了全图每条边（3 个白点之间无边）")},
+      {t:"顶点覆盖（VC）NP 完全性框架", h:'<div class="bx-g"><b>a) VC ∈ NP：</b>检查每条边至少一端在 S 需 O(n+m)，查 |S|≤b 需 O(n)。</div><div class="bx-p"><b>b) Independent Set → Vertex Cover</b></div>'},
+      {t:"IS → VC 核心思路：取补集！", h:'<div class="bx-b"><b>定理：</b>在同一张图 G 中，<b>S 是顶点覆盖 &nbsp;⟺&nbsp; S̄ = V − S 是独立集</b>！</div>'+g11(["w","w","r","w","w","w","w","r","w","r","w"],"图解：3 个红点互相无边（独立集），其余白点必覆盖全图所有边（顶点覆盖）")},
+      {t:"IS → VC 双向证明（正向 ⇒）", h:'<div class="bx-g"><b>⇒ 设 S 是顶点覆盖：</b><br>对任意边 (x,y)∈E，x,y 至少 1 个在 S 中 ⇒ 至多 1 个在补集 S̄ = V−S 中 ⇒ S̄ 内部不含任何边 ⇒ <b>S̄ 是独立集</b>。（注意始终在同一图 G 上！）</div>'},
+      {t:"IS → VC 双向证明（反向 ⇐）", h:'<div class="bx-g"><b>⇐ 设 S̄ 是独立集：</b><br>对任意边 (x,y)∈E，x,y 至多 1 个在 S̄ 中 ⇒ 至少 1 个在 S = V−S̄ 中 ⇒ <b>S 覆盖了每条边</b>，即 S 是顶点覆盖！</div>'},
+      {t:"IS → VC 正确性（参数关系 b = n − g）", h:'<div class="bx-b"><b>输入变换 f：</b>给定 IS 的 (G, g)，令 <b>b = n − g</b>，把 (G, b) 送入 VC。</div><div class="bx-g">G 有大小 ≤ n−g 的顶点覆盖 &nbsp;⟺&nbsp; G 有大小 ≥ g 的独立集</div>'},
+      {t:"IS → VC 输出还原 h", h:'<div class="bx"><ul><li>若 VC 返回顶点覆盖 S<sub>VC</sub>（|S<sub>VC</sub>| ≤ n−g），返回补集 <b>S<sub>IS</sub> = V − S<sub>VC</sub></b>（|S<sub>IS</sub>| ≥ g）；</li><li>若 VC 返回 NO，则返回 NO。</li></ul></div>'},
+      {t:"练习 DPV 8.4(a)：CLIQUE-3 ∈ NP", h:'<div class="bx"><b>CLIQUE-3：</b>限制在每个顶点度数 ≤ 3 的图上的团问题。</div><div class="bx-g">给定候选 S，检查度数、全连边及 |S|≥g 均可在多项式时间内完成 ⇒ <b>CLIQUE-3 ∈ NP</b>。</div>'},
+      {t:"练习 DPV 8.4(b)：错在哪里？（归约方向反了！）", h:'<div class="bx-c"><b>错误证明：</b>“从 CLIQUE-3 归约到 CLIQUE（CLIQUE-3 → CLIQUE）…”<br><b>错因：</b>要证 Y 是 NPC 必须从<b>已知 NPC 归约到 Y</b>（CLIQUE → CLIQUE-3），方向完全写反了！把特例归约到一般问题什么都证明不了。</div>'},
+      {t:"练习 DPV 8.4(c)：错在哪里？（同图取补不是团！）", h:'<div class="bx-c"><b>错误证明：</b>“在同图 G 上 C 是 VC ⟺ V−C 是团…”<br><b>错因：</b>V−C 在原图 G 上是<b>独立集</b>，不是团（在补图 Ḡ 上才是团，而 Ḡ 顶点度数不再 ≤ 3）！实际上 CLIQUE-3 根本不是 NPC！</div>'},
+      {t:"练习 DPV 8.4(d)：CLIQUE-3 的 O(|V|⁴) 算法", h:'<div class="bx-g">由于每个顶点度数 ≤ 3，一个团中的任一点至多有 3 个邻居，所以<b>团的最大规模 |S| ≤ 4</b>！<br>直接暴力枚举所有不超过 4 个顶点的子集，耗时 <b>C<sub>n</sub><sup>4</sup> = O(n⁴)</b>，属于 <b>P</b>！</div>'},
+      {t:"练习 DPV 8.10(a)：子图同构（一般化证明）", h:'<div class="bx"><b>一般化（Generalization）证明法：</b>若新问题是已知 NPC 问题的推广特例，即等价于“已知 NPC ≤<sub>P</sub> 新问题”。<br><b>Subgraph Isomorphism：</b>判 G 是否为 H 的子图。令 G 为 g-团（或哈密顿圈），即 <b>Clique / Rudrata → 子图同构</b>！</div>'},
+      {t:"练习 DPV 8.10(b)：最长路径（Longest Path）", h:'<div class="bx-g"><b>Longest Path（找长度 ≥ g 的简单路径）：</b>令 <b>g = |V| − 1</b>，则找长为 |V|−1 的简单路径等价于 <b>Rudrata（哈密顿）路径</b>！</div>'},
+      {t:"练习 DPV 8.10(c)：Max SAT", h:'<div class="bx-g"><b>Max SAT（满足至少 g 个子句）：</b>令 <b>g = 公式总子句数 m</b>，直接退化为普通 <b>SAT</b> 问题！</div>'},
+      {t:"练习 DPV 8.10(d)：稠密子图（Dense Subgraph）", h:'<div class="bx-g"><b>Dense Subgraph（找 a 个点间至少有 b 条边）：</b>令 <b>b = a(a−1)/2</b>，即要求这 a 个点两两相连 → 退化为 <b>Clique</b>！</div>'},
+      {t:"练习 DPV 8.10(e)：稀疏子图（Sparse Subgraph）", h:'<div class="bx-g"><b>Sparse Subgraph（找 a 个点间至多有 b 条边）：</b>令 <b>b = 0</b>，即要求这 a 个点间一条边都没有 → 退化为 <b>Independent Set</b>！</div>'},
+      {t:"练习 DPV 8.10(f)：集合覆盖（Set Cover）", h:'<div class="bx-g"><b>Set Cover（从集合族中选最少的集合覆盖全集 B）：</b>令全集 B = 图的所有边 E，每个顶点 v 对应集合 S<sub>v</sub> = {与 v 相连的边} → 直接退化为 <b>Vertex Cover</b>！</div>'},
+      {t:"练习 DPV 8.10(g)：可靠网络（Reliable Network）", h:'<div class="bx">两矩阵 d<sub>ij</sub>, r<sub>ij</sub> 与预算 b，要求总边权 ≤ b 且任意两点间有 r<sub>ij</sub> 条点不交路径。<br><b>提示：</b>令 d<sub>ij</sub>∈{1,2}、b = n、所有 r<sub>ij</sub> = 2 → 这正是找一个仅用权1边构成的 2-连通最少边圈 = <b>TSP / 哈密顿圈</b>！</div>'},
+      {t:"练习 DPV 8.14：同时找 k-团与 k-独立集", h:'<div class="bx-g"><b>证明路线：Clique → 本问题</b><br>给定 Clique 实例 (G=(V,E), g)，构造新图 <b>G′ = (V ∪ V′, E)</b>（额外添加 k=g 个孤立点 V′，它们天然构成大小为 k 的独立集！），原图有 g-团 ⟺ G′ 同时有 k-团与 k-独立集。</div>'},
+      {t:"练习 DPV 8.19：风筝图（Kite）", h:'<div class="bx-g"><b>Kite（n-团接一条 n 点的尾巴路径，共 2n 点）：</b><br><b>证明路线 Clique → Kite：</b>给原图 G 加上 k=g 个组成路径的新点 V′，并让尾巴端连到原图所有点。原图有 g-团 ⟺ 新图有 2g 点的 Kite！</div>'}
+    ],
+
+    // ---------- LECTURE 21 (16 pages) ----------
+    [
+      {t:"封面 · CSC5001 第21讲：NP 完全（背包）", h:cover(21,"背包问题 Knapsack")},
+      {t:"本讲提纲", h:outline(21)},
+      {t:"第21讲归约路线总览", h:f21_3},
+      {t:"子集和问题（Subset-Sum）定义", h:'<ul><li><b>输入：</b>正整数集合 a₁,…,aₙ 与目标整数 t。</li><li><b>输出：</b>是否存在子集 S⊆{1,…,n} 使 <b>∑<sub>i∈S</sub> aᵢ = t</b>（无则 NO）。</li></ul><div class="bx-g"><b>示例：</b>{1, 4, 16, 64, 256, 1040, 1041, 1093, 1284, 1344}，t = 3754。<br><b>解（Yes）：</b>1 + 16 + 64 + 256 + 1040 + 1093 + 1284 = <b>3754</b>。</div>'},
+      {t:"定理：Subset-Sum 是 NP 完全的", h:'<div class="bx-g"><b>a) Subset-Sum ∈ NP：</b>给定候选子集 S，把里面元素相加检查是否等于 t，耗时 <b>O(n log t)</b>（多项式时间！因为输入按比特长 log t 算）。</div><div class="bx-p"><b>b) 3SAT → Subset-Sum</b></div>'},
+      {t:"3SAT → Subset-Sum：构造规模", h:'<ul><li><b>3SAT 输入：</b>n 个变量 (x₁…xₙ) 与 m 个子句 (C₁…Cₘ)。</li><li><b>Subset-Sum 输入：</b>构造 <b>2n + 2m + 1</b> 个十进制大整数（每位仅代表一个变量或子句，位数 ≤ n + m，t ≈ 10<sup>n+m</sup>）：<br>变量数 <b>v₁, v₁′, …, vₙ, vₙ′</b>；子句缓冲数 <b>s₁, s₁′, …, sₘ, sₘ′</b>；目标和 <b>t</b>。</li></ul>'},
+      {t:"变量位（前 n 位）：保证合法赋值", h:'<div class="bx-b">第 i 位对应变量 xᵢ（1 ≤ i ≤ n）：<ul><li>vᵢ 对应 xᵢ（vᵢ∈S ⇔ xᵢ=T）；vᵢ′ 对应 ¬xᵢ（vᵢ′∈S ⇔ xᵢ=F）；</li><li>为迫使 S <b>恰好选 vᵢ 或 vᵢ′ 之一</b>：在第 i 位上，给 <b>vᵢ, vᵢ′ 和目标 t 都填 1</b>，其余所有数在第 i 位填 0！（因每列最多两数非零，永不进位！）</li></ul></div>'},
+      {t:"构造示例表格（前 n 位填好）", h:'<p class="mono" style="font-size:12px">f = (¬x₁∨¬x₂∨¬x₃) ∧ (¬x₁∨¬x₂∨x₃) ∧ (x₁∨¬x₂∨x₃) ∧ (x₁∨x₂)</p>'+ssTblEmpty},
+      {t:"子句位（后 m 位）：保证每句都满足", h:'<div class="bx-b">第 (n+j) 位对应子句 Cⱼ（1 ≤ j ≤ m）：<ul><li>若文字 <b>xᵢ ∈ Cⱼ</b>，在 vᵢ 的第 (n+j) 位填 <b>1</b>；</li><li>若文字 <b>¬xᵢ ∈ Cⱼ</b>，在 vᵢ′ 的第 (n+j) 位填 <b>1</b>。</li></ul></div>'},
+      {t:"完整构造表格（3SAT → Subset-Sum）", h:ssTblFull+'<p class="muted" style="font-size:11.5px;margin:2px 0">每列之和最大 3+2=5 &lt; 10，各数位之间<b>绝对不会发生十进制进位</b>！</p>'},
+      {t:"为什么目标 t 的子句位要填 3 并配缓冲 sⱼ, sⱼ′？", h:'<div class="bx-g"><ul><li>在目标 t 的第 (n+j) 位填 <b>3</b>；</li><li>每个子句配置两个缓冲数 <b>sⱼ, sⱼ′</b>，它们仅在第 (n+j) 位填 <b>1</b>（其余位全 0）。</li><li>因为 sⱼ+sⱼ′ 至多贡献 2，要凑齐目标 <b>3</b>，选中的变量数必须至少在 Cⱼ 处贡献 <b>1</b>（即至少 1 个文字为真）！</li></ul></div>'},
+      {t:"正确性证明（正向 ⇒ · 前 n 位）", h:'<div class="bx-g"><b>Subset-Sum 有解 S ⇒ 3SAT f 可满足：</b><br>对每个变量位 i（1≤i≤n）：目标该位为 1，故 vᵢ 与 vᵢ′ 中<b>必选且仅选其一</b>：<br>• 若 vᵢ ∈ S，令 xᵢ = T；若 vᵢ′ ∈ S，令 xᵢ = F → 得到无矛盾的合法赋值！</div>'},
+      {t:"正确性证明（正向 ⇒ · 后 m 位）", h:'<div class="bx-g">对每个子句位 n+j（1≤j≤m）：<br>两个缓冲 sⱼ, sⱼ′ 最多提供 1+1=2，要想总和等于目标 3，所选变量行中至少有 1 个在该列为 1 ⇒ <b>Cⱼ 至少有一个文字取值为 T</b> ⇒ 所有子句均满足！</div>'},
+      {t:"正确性证明（反向 ⇐）", h:'<div class="bx-g"><b>f 有满足赋值 ⇒ Subset-Sum 有解：</b><br><ul><li>若 xᵢ=T 把 vᵢ 加入 S；若 xᵢ=F 把 vᵢ′ 加入 S → 前 n 位之和恰好全为 1；</li><li>对每个子句 Cⱼ，至少 1 个文字为 T → 后 m 位中变量行的和必为 <b>1、2 或 3</b>；</li><li>分别再选 2 个、1 个或 0 个缓冲数 (sⱼ, sⱼ′) 即可精准凑成 <b>3</b>！</li></ul></div>'},
+      {t:"定理：背包搜索版（Knapsack）是 NP 完全的", h:'<div class="bx"><b>Knapsack（搜索版）：</b>权重 wᵢ, 价值 vᵢ, 上限 W, 目标 V，问是否存在 S 使 ∑<sub>i∈S</sub> wᵢ ≤ W 且 ∑<sub>i∈S</sub> vᵢ ≥ V。</div><div class="bx-g"><ul><li><b>a) Knapsack ∈ NP：</b>核对总重 ≤ W 与总价值 ≥ V（多项式可验）。</li><li><b>b) 已知 NPC → Knapsack：</b>由 <b>Subset-Sum → Knapsack</b> 证明！</li></ul></div>'},
+      {t:"Subset-Sum → Knapsack 证明（1行秒杀！）", h:'<div class="bx-p">给定 Subset-Sum 实例 (u₁,…,uₙ, U)，直接构造背包实例：<br>• 令每件物品的价值等于重量：<b>vᵢ = wᵢ = uᵢ</b><br>• 令目标价值等于容量上限：<b>V = W = U</b></div><div class="bx-g" style="text-align:center"><b>∑ uᵢ = U &nbsp;⟺&nbsp; ∑ uᵢ ≤ U 且 ∑ uᵢ ≥ U</b><br><span style="font-size:12px">既不超过容量上限，又达到价值下限，唯一可能就是恰好相等！</span></div>'}
+    ]
+  ];
+
+  var curL = 0, curP = 0, redT = 0, redLast = null;
+  var tabs = document.querySelectorAll("#lec-tabs .tab-b");
+  var sel = document.getElementById("pg-sel");
+
+  function fillSelect(){
+    sel.innerHTML = "";
+    var arr = L[curL];
+    for(var i=0;i<arr.length;i++){
+      var opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = "P" + (i+1) + " · " + arr[i].t;
+      sel.appendChild(opt);
+    }
+  }
+
+  function initSlideExtras(){
+    var bPnp = document.getElementById("btn-pnp");
+    if(bPnp){
+      var eq = false;
+      bPnp.onclick = function(){
+        eq = !eq;
+        var p = document.getElementById("f4-p");
+        this.textContent = eq ? "恢复情景：P ≠ NP" : "切换情景：若 P = NP";
+        if(eq){ p.setAttribute("cx","215"); p.setAttribute("cy","84"); p.setAttribute("rx","168"); p.setAttribute("ry","72"); }
+        else { p.setAttribute("cx","150"); p.setAttribute("cy","96"); p.setAttribute("rx","82"); p.setAttribute("ry","50"); }
+      };
+    }
+    var f26e = document.getElementById("f26-e");
+    if(f26e){
+      var hpV = [{x:26,y:76},{x:76,y:76},{x:110,y:50},{x:144,y:14},{x:178,y:50},{x:144,y:76},{x:110,y:102},{x:144,y:134},{x:178,y:102},{x:212,y:76},{x:262,y:76}];
+      var hpE = [{u:0,v:3,on:0},{u:3,v:10,on:0},{u:0,v:7,on:0},{u:7,v:10,on:0},{u:2,v:5,on:0},{u:1,v:6,on:0},{u:4,v:9,on:0},{u:5,v:8,on:0},{u:0,v:1,on:1},{u:1,v:2,on:1},{u:2,v:3,on:1},{u:3,v:4,on:1},{u:4,v:5,on:1},{u:5,v:6,on:1},{u:6,v:7,on:1},{u:7,v:8,on:1},{u:8,v:9,on:1},{u:9,v:10,on:1}];
+      var del = false;
+      function draw26(){
+        var eg = document.getElementById("f26-e"), vg = document.getElementById("f26-v");
+        eg.innerHTML = ""; vg.innerHTML = "";
+        for(var i=0;i<hpE.length;i++){
+          var e = hpE[i];
+          if(del && !e.on) continue;
+          var l = document.createElementNS("http://www.w3.org/2000/svg","line");
+          l.setAttribute("x1",hpV[e.u].x); l.setAttribute("y1",hpV[e.u].y);
+          l.setAttribute("x2",hpV[e.v].x); l.setAttribute("y2",hpV[e.v].y);
+          l.setAttribute("stroke", e.on ? "var(--c-blue)" : "var(--border-strong)");
+          l.setAttribute("stroke-width", e.on ? "4.5" : "1.5");
+          l.setAttribute("stroke-linecap","round");
+          eg.appendChild(l);
+        }
+        for(var j=0;j<hpV.length;j++){
+          var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+          c.setAttribute("cx",hpV[j].x); c.setAttribute("cy",hpV[j].y); c.setAttribute("r","4.5");
+          c.setAttribute("fill","var(--c-amber)"); c.setAttribute("stroke","var(--surface-0)"); c.setAttribute("stroke-width","1");
+          vg.appendChild(c);
+        }
+        document.getElementById("f26-st").textContent = del ? "已删8条冗余边，剩10条路径边" : "共 18 条边";
+      }
+      draw26();
+      document.getElementById("f26-del").onclick = function(){ del = true; draw26(); };
+      document.getElementById("f26-rst").onclick = function(){ del = false; draw26(); };
+    }
+  }
+
+  function render(){
+    var arr = L[curL], s = arr[curP], total = arr.length;
+    var lecNums = [18, 19, 20, 21];
+    document.getElementById("d-title").textContent = s.t;
+    document.getElementById("d-badge").textContent = "Lec " + lecNums[curL] + " · 第 " + (curP+1) + " / " + total + " 页";
+    document.getElementById("p-txt").textContent = (curP+1) + " / " + total;
+    document.getElementById("p-fg").style.width = ((curP+1)/total*100).toFixed(2) + "%";
+    document.getElementById("d-body").innerHTML = s.h;
+    sel.value = curP;
+    for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle("active", i===curL);
+    initSlideExtras();
+  }
+
+  for(var ti=0;ti<tabs.length;ti++){
+    (function(idx){
+      tabs[idx].onclick = function(){ curL = idx; curP = 0; fillSelect(); render(); };
+    })(ti);
+  }
+  sel.onchange = function(){ curP = +this.value; render(); };
+  document.getElementById("btn-prev").onclick = function(){ var n=L[curL].length; curP=(curP-1+n)%n; render(); };
+  document.getElementById("btn-next").onclick = function(){ var n=L[curL].length; curP=(curP+1)%n; render(); };
+  document.getElementById("btn-first").onclick = function(){ curP=0; render(); };
+  document.getElementById("btn-last").onclick = function(){ curP=L[curL].length-1; render(); };
+  document.addEventListener("keydown", function(e){
+    var n = L[curL].length;
+    if(e.key==="ArrowRight"){ curP=(curP+1)%n; render(); }
+    else if(e.key==="ArrowLeft"){ curP=(curP-1+n)%n; render(); }
+  });
+
+  function animBall(now){
+    var b = document.getElementById("red-ball");
+    if(b){
+      if(redLast != null) redT = (redT + (now - redLast)/2500) % 1;
+      if(redT < 0.45){ b.setAttribute("cx", 50 + (redT/0.45)*200); b.setAttribute("cy", 66); }
+      else { b.setAttribute("cx", 304 + ((redT-0.45)/0.55)*210); b.setAttribute("cy", 53); }
+    }
+    redLast = now;
+    requestAnimationFrame(animBall);
+  }
+  requestAnimationFrame(animBall);
+
+  fillSelect();
+  render();
+})();
+</script>
+
+</div><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M2 1L8 5L2 9"/></marker><marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M8 1L2 5L8 9"/></marker></defs></svg></body></html>

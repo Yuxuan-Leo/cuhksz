@@ -10,6 +10,7 @@ ppt-to-interactive-deck/
 ├─ scripts/extract_slides.py    # PDF/PPTX 逐页文本 + 图片元数据 + 参考缩略图
 ├─ assets/template.html         # 可直接改数据用的单文件 HTML 模板
 ├─ assets/example-output.png    # 成品参考图（课程交互课件样式）
+├─ assets/example-csc5001-np-4-lectures.html  # 完整成品示例（CSC5001 第18–21讲，4讲/107页）
 └─ README.md
 ```
 
