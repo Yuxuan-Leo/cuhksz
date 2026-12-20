@@ -13,6 +13,7 @@ DDA5001/
 │  └─ DDA5001_对照翻译.zip    课件中英对照翻译
 ├─ Information/              课程大纲（Syllabus）与 26Fall 教学计划
 ├─ 录音转文字/               课堂录音转写与逐页讲解（PDF，9 月起 11 次课）
+├─ 考试回忆/                 2026-12-19 期末回忆：部分整理 + 手写原始稿
 └─ Assignments/
    ├─ 01-Assignment-1/       题目 + 提交（Yuxuan-LIU-hw1.zip）
    ├─ 02-Assignment-2/       题目 + 提交（Yuxuan-LIU-hw2.zip）
@@ -37,6 +38,7 @@ DDA5001/
 - 课程大纲见 `Information/DDA5001_26Fall_Syllabus.pdf`，教学进度见 `Information/DDA5001_26Fall_plan.xlsx`。
 - `录音转文字/` 是课堂录音的中文稿与逐页讲解，统一按「MM-DD_名称」命名：`09-08 … 11-17_机器学习录音中文稿.pdf`，以及 `10-27`、`11-10`、`11-25`、`12-02`、`12-05` 的专题整理。
 - 期末样卷在 `Content/Exam Samples/`（`sample_final` 与 `sample_final_SLU` 两份）；`DDA5001_对照翻译.zip` 是讲义的中英对照翻译，解压后按周对应。
+- `考试回忆/` 收录 2026-12-19 期末的回忆整理（`DDA5001回忆部分整理.pdf`）与手写原始稿（`原始稿.pdf`），仅供个人复习参考，非官方答案。
 
 ## 期末考试（来自 L04 邮件 2026-12-12）
 
