@@ -22,7 +22,8 @@
 其他资料/                   通用资料与工具
   ├─ Skill/                可复用的 AI agent 技能（DSH skill）
   │   ├─ cuhksz-mail-triage/  学校 Outlook 收件箱自动分桶（Graph + 设备码登录）
-  │   └─ bb-download/         Blackboard 课程全量归档与校验（指向上游 BradleyMao2/bb-download）
+  │   ├─ bb-download/         Blackboard 课程全量归档与校验（指向上游 BradleyMao2/bb-download）
+  │   └─ ppt-to-interactive-deck/  英文 PPT/PDF 转中文交互式 HTML 课件
   ├─ PPT模板/中文/         港中深紫金配色的 Beamer 幻灯片模板（中文版，含预览 PDF）
   ├─ PPT模板/English/      同一套模板的英文版（XeLaTeX 编译）
   ├─ 港中深 AI 平台        ai.cuhk.edu.cn/chat，学生每天有免费额度
