@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互式中文课件模板</title>
+<style>
+  :root{
+    --bg:#f4f4f1; --surface-0:#f4f4f1; --surface-1:#ffffff; --surface-2:#f7f7f4;
+    --text-primary:#16181c; --text-secondary:#40454d; --text-muted:#727882;
+    --border:#e2e3df; --border-strong:#cfd2cd; --accent:#5c7cfa; --accent-soft:#eef3ff;
+    --blue:#3b6fd8; --blue-bg:#eef4ff; --green:#2e8b6d; --green-bg:#eef8f3;
+    --amber:#a8752a; --amber-bg:#fdf5e6; --coral:#c0503f; --coral-bg:#fdf1ee;
+    --purple:#6b56c8; --purple-bg:#f3f0ff; --shadow:0 1px 2px rgba(20,22,26,.04);
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121417; --surface-0:#121417; --surface-1:#1a1d22; --surface-2:#20242a;
+      --text-primary:#eceef1; --text-secondary:#c2c6cd; --text-muted:#8d949e;
+      --border:#2c3139; --border-strong:#3d444e; --accent-soft:#1e2a44;
+      --blue-bg:#14213a; --green-bg:#12261f; --amber-bg:#2a2214; --coral-bg:#2b1815;
+      --purple-bg:#1f1a36; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text-primary);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1140px; margin:0 auto; padding:22px 18px 40px}
+  .top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .top h1{font-size:18px; font-weight:700; margin:0; letter-spacing:.1px; flex:1 1 320px}
+  .top-right{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  select{
+    font:inherit; font-size:13px; color:var(--text-secondary); background:var(--surface-1);
+    border:1px solid var(--border); border-radius:9px; padding:7px 10px; max-width:300px;
+  }
+  .kbd-hint{
+    font-size:12px; color:var(--text-secondary); background:var(--surface-1);
+    border:1px solid var(--border); border-radius:999px; padding:6px 11px; white-space:nowrap;
+  }
+  .tabs{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:12px 0 14px}
+  .tab{
+    text-align:left; cursor:pointer; font:inherit; color:var(--text-primary);
+    background:var(--surface-1); border:1px solid var(--border); border-radius:10px;
+    padding:12px 14px; transition:border-color .15s, background .15s;
+  }
+  .tab:hover{border-color:var(--border-strong)}
+  .tab.active{background:var(--accent-soft); border-color:#9db8f5}
+  .tab .t-title{font-size:14px; font-weight:600; margin-bottom:4px}
+  .tab .t-sub{font-size:12px; color:var(--text-muted)}
+  .progress{display:flex; align-items:center; gap:10px; margin:10px 0 16px}
+  .bar{flex:1; height:7px; border-radius:999px; background:var(--surface-1); border:1px solid var(--border); overflow:hidden}
+  .bar > i{display:block; height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .2s ease}
+  .pgnum{font-size:12px; color:var(--text-muted); font-variant-numeric:tabular-nums; min-width:48px; text-align:right}
+  .deck{
+    background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 22px 20px; box-shadow:var(--shadow);
+  }
+  .deck-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+  .deck-title{font-size:17px; font-weight:700; margin:0}
+  .deck-sub{font-size:12.5px; color:var(--text-muted); margin-top:3px}
+  .badge{font-size:12px; color:var(--text-secondary); background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:5px 11px; white-space:nowrap}
+  .content{font-size:15px; color:var(--text-primary)}
+  .content p{margin:9px 0}
+  .content ul,.content ol{margin:8px 0; padding-left:1.4em}
+  .content li{margin:5px 0}
+  .bx{border-radius:10px; padding:11px 14px; margin:11px 0; border:1px solid transparent; font-size:14.5px}
+  .bx-b{background:var(--blue-bg); border-color:#c7d9f8}
+  .bx-g{background:var(--green-bg); border-color:#c4e3d6}
+  .bx-a{background:var(--amber-bg); border-color:#ecd9b1}
+  .bx-c{background:var(--coral-bg); border-color:#efc7bf}
+  .bx-p{background:var(--purple-bg); border-color:#d3c9f4}
+  .bx .bx-label{font-weight:700; font-size:13px; letter-spacing:.2px; margin-bottom:3px}
+  .bx-b .bx-label{color:var(--blue)} .bx-g .bx-label{color:var(--green)}
+  .bx-a .bx-label{color:var(--amber)} .bx-c .bx-label{color:var(--coral)}
+  .bx-p .bx-label{color:var(--purple)}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:11px 0}
+  .split > div{min-width:0}
+  .stbl{width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px}
+  .stbl th,.stbl td{border-bottom:1px solid var(--border); padding:7px 9px; text-align:left; vertical-align:top}
+  .stbl th{background:var(--surface-2); font-weight:600;
+  }
+  .stbl tr.hl td{background:var(--blue-bg)}
+  .svg-wrap{width:100%; overflow-x:auto; margin:10px 0; padding:2px 0}
+  .svg-wrap svg{display:block; width:100%; height:auto; max-width:100%}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; cursor:pointer; font:inherit;
+    font-size:13px; color:var(--text-primary); background:var(--surface-2);
+    border:1px solid var(--border); border-radius:999px; padding:6px 12px;
+  }
+  .pill:hover{border-color:var(--border-strong)}
+  .hidden{display:none !important}
+  .muted{color:var(--text-muted); font-size:12.5px}
+  .pager{display:flex; align-items:center; gap:9px; margin-top:18px; flex-wrap:wrap}
+  .btn{
+    font:inherit; font-size:14px; cursor:pointer; padding:9px 16px; border-radius:9px;
+    border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary);
+  }
+  .btn:hover{border-color:var(--border-strong)}
+  .btn.primary{background:#16181c; color:#fff; border-color:#16181c; margin-left:auto}
+  .btn:disabled{opacity:.4; cursor:not-allowed}
+  .spacer{flex:1}
+  @media (max-width:720px){
+    .wrap{padding:14px 12px 28px}
+    .top h1{font-size:16px; flex:1 1 100%}
+    .top-right{width:100%}
+    select{flex:1; max-width:none}
+    .tabs{grid-template-columns:1fr 1fr}
+    .tab{padding:10px 12px}
+    .deck{padding:14px 14px 16px}
+    .deck-title{font-size:15.5px}
+    .content{font-size:14.5px}
+    .split{grid-template-columns:1fr}
+    .btn.primary{margin-left:0}
+  }
+  @media (max-width:460px){ .tabs{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="deckTitle">课程名称 · 中文交互课件</h1>
+    <div class="top-right">
+      <select id="jump" aria-label="跳转页面"></select>
+      <span class="kbd-hint">键盘 ← → 翻页</span>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="progress">
+    <div class="bar"><i id="fill"></i></div>
+    <span class="pgnum" id="pgnum">1 / 1</span>
+  </div>
+  <section class="deck" id="deck"></section>
+</div>
+
+<script>
+/* ====== 在这里替换成你的课件数据 ======
+ * pages[i] 的 fields: title, badge (可选), body (HTML 字符串)
+ * 每个 lecture 必须有至少 1 页；页面数必须与原课件页数一致。
+ */
+const LECTURES = [
+  {
+    name: "Lecture 1 · 示例主题",
+    sub: "3 页 · 基础与概念",
+    title: "示例课程 · 中文交互课件",
+    pages: [
+      {
+        title: "封面 · 示例主题",
+        badge: "Lec 1 · 第 1 / 3 页",
+        body: `
+          <div class="bx bx-b">
+            <div class="bx-label">课程信息</div>
+            <p style="margin:4px 0 0"><b>课程：</b>示例课程名称　<b>讲次：</b>Lecture 1 · 示例主题</p>
+            <p style="margin:4px 0 0"><b>主讲：</b>示例教师　<b>机构：</b>示例大学 · 示例学院</p>
+          </div>
+          <p>本模板演示成品形状：顶部标题/下拉跳转、Tab 卡片、进度条、白色课件卡片、语义提示框、SVG 重绘图与底部翻页按钮。</p>
+          <div class="bx bx-a"><div class="bx-label">使用提醒</div>把本页 HTML 换成本讲原课件的第 1 页中文内容；每讲页数必须与原文件完全一致。</div>
+        `
+      },
+      {
+        title: "定义 · 页面结构示例",
+        badge: "Lec 1 · 第 2 / 3 页",
+        body: `
+          <div class="split">
+            <div class="bx bx-b"><div class="bx-label">定义</div>语义色块用于区分定义、证明、提示、反例与定理；正文采用左对齐的短段落，关键术语保留英文缩写。</div>
+            <div class="bx bx-c"><div class="bx-label">易错点</div>不要把原幻灯片截图直接贴进网页；图示应使用扁平风内联 SVG 重绘，文字保持可读且不溢出。</div>
+          </div>
+          <table class="stbl">
+            <thead><tr><th>层级</th><th>内容</th><th>形式</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td>顶层</td><td>多讲分栏</td><td>Tab 卡片（讲次 + 页数）</td></tr>
+              <tr><td>导航</td><td>页码</td><td>下拉跳转 + 进度条 + ← → 键盘</td></tr>
+              <tr><td>页面</td><td>中文重绘</td><td>语义框 / 表格 / SVG / 交互</td></tr>
+            </tbody>
+          </table>
+          <button class="pill" type="button" data-toggle="#conclusion">显示 / 隐藏 结论</button>
+          <div class="bx bx-g hidden" id="conclusion" style="margin-top:10px"><div class="bx-label">结论</div>单文件、零外链、离线可打开；每页与原课件一一对应。</div>
+        `
+      },
+      {
+        title: "图示 · 归约黑盒与流动圆点",
+        badge: "Lec 1 · 第 3 / 3 页",
+        body: `
+          <p>流程/黑盒图用内联 SVG 重绘，可以让信号圆点沿路径循环流动（基于时间戳的 requestAnimationFrame）：</p>
+          <div class="svg-wrap">
+            <svg id="flowSvg" viewBox="0 0 720 180" role="img" aria-label="归约流程示意图">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#727882"/>
+                </marker>
+              </defs>
+              <g fill="none" stroke="#d7d9e2" stroke-width="1.4">
+                <rect x="30" y="58" width="120" height="58" rx="10"/>
+                <rect x="195" y="58" width="120" height="58" rx="10"/>
+                <rect x="360" y="58" width="120" height="58" rx="10"/>
+                <rect x="525" y="58" width="150" height="58" rx="10"/>
+              </g>
+              <g fill="none" stroke="#727882" stroke-width="1.6" marker-end="url(#arr)">
+                <line x1="150" y1="87" x2="192" y2="87"/>
+                <line x1="315" y1="87" x2="357" y2="87"/>
+                <line x1="480" y1="87" x2="522" y2="87"/>
+              </g>
+              <g font-size="14" fill="#16181c" text-anchor="middle">
+                <text x="90" y="92">输入 I</text>
+                <text x="255" y="92">变换 f</text>
+                <text x="420" y="92">问题 B</text>
+                <text x="600" y="92">求解 h(S)</text>
+              </g>
+              <path id="flowPath" d="M90,58 C150,10 195,10 255,58 C315,106 360,106 420,58 C480,10 525,10 600,58" fill="none" stroke="none"/>
+              <circle id="flowDot" r="6" fill="#5c7cfa" opacity="0"/>
+            </svg>
+          </div>
+          <div class="bx bx-p"><div class="bx-label">交互提示</div>可点击图上的步骤按钮逐步高亮；参考 <code>assets/example-output.png</code> 的版式。</div>
+        `
+      }
+    ]
+  },
+  {
+    name: "Lecture 2 · 第二个示例",
+    sub: "1 页 · 演示多讲切换",
+    title: "示例课程 · 中文交互课件",
+    pages: [
+      {
+        title: "多讲切换 · 最小页面",
+        badge: "Lec 2 · 第 1 / 1 页",
+        body: `
+          <div class="bx bx-b"><div class="bx-label">Tabs</div>点击 Lecture 1 卡片切回上一讲；切换时页码重置为第 1 页，进度条与下拉框同步更新。</div>
+          <ul><li>Tab 名称：讲次编号 + 主题；副标题：总页数 + 主题</li><li>每讲数据相互独立；原课件页数 = 网页 pages 数组长度</li></ul>
+        `
+      }
+    ]
+  }
+];
+
+// ====== 渲染与交互（一般无需修改）======
+(() => {
+  const state = { lec: 0, page: 0 };
+  const $ = (s, r = document) => r.querySelector(s);
+  const tabsEl = $("#tabs"), deckEl = $("#deck"), jumpEl = $("#jump");
+  const fillEl = $("#fill"), pgnumEl = $("#pgnum"), titleEl = $("#deckTitle");
+  let rafId = 0, flowStart = 0;
+
+  function flatIndex() {
+    let n = 0;
+    for (let i = 0; i < LECTURES.length; i++) {
+      if (i === state.lec) return n + state.page;
+      n += LECTURES[i].pages.length;
+    }
+    return 0;
+  }
+
+  function renderTabs() {
+    tabsEl.innerHTML = LECTURES.map((L, i) =>
+      `<button class="tab${i === state.lec ? " active" : ""}" type="button" data-lec="${i}">
+        <div class="t-title">${L.name}</div><div class="t-sub">${L.sub}</div>
+      </button>`).join("");
+  }
+
+  function renderJump() {
+    let html = "";
+    LECTURES.forEach((L, li) => {
+      L.pages.forEach((pg, pi) => {
+        html += `<option value="${li}:${pi}">P${li + 1} · 第 ${pi + 1} / ${L.pages.length} 页 · ${pg.title}</option>`;
+      });
+    });
+    jumpEl.innerHTML = html;
+  }
+
+  function stopFlow() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  function startFlow() {
+    stopFlow();
+    const path = document.getElementById("flowPath");
+    const dot = document.getElementById("flowDot");
+    if (!path || !dot) return;
+    const total = path.getTotalLength();
+    flowStart = performance.now();
+    const loop = (now) => {
+      const t = ((now - flowStart) / 4200) % 1;
+      const p = path.getPointAtLength(total * t);
+      dot.setAttribute("cx", p.x.toFixed(2));
+      dot.setAttribute("cy", p.y.toFixed(2));
+      dot.setAttribute("opacity", Math.sin(Math.PI * t).toFixed(3));
+      rafId = requestAnimationFrame(loop);
+    };
+    dot.setAttribute("opacity", "0");
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function renderPage() {
+    const L = LECTURES[state.lec], pg = L.pages[state.page];
+    titleEl.textContent = L.title;
+    const total = L.pages.length;
+    const badge = pg.badge || ("第 " + (state.page + 1) + " / " + total + " 页");
+    deckEl.innerHTML =
+      `<div class="deck-head">
+        <div><div class="deck-title">${pg.title}</div><div class="deck-sub">${L.name} · 共 ${total} 页</div></div>
+        <span class="badge">${badge}</span>
+      </div>
+      <div class="content">${pg.body}</div>
+      <div class="pager">
+        <button class="btn" id="prevBtn" type="button"${state.page === 0 ? " disabled" : ""}>← 上一页</button>
+        <div class="spacer"></div>
+        <button class="btn" id="firstBtn" type="button">首页</button>
+        <button class="btn" id="lastBtn" type="button">末页</button>
+        <button class="btn primary" id="nextBtn" type="button"${state.page === total - 1 ? " disabled" : ""}>下一页 →</button>
+      </div>`;
+    fillEl.style.width = ((state.page + 1) / total * 100) + "%";
+    pgnumEl.textContent = (state.page + 1) + " / " + total;
+    jumpEl.value = state.lec + ":" + state.page;
+
+    $("#prevBtn").addEventListener("click", () => go(state.lec, state.page - 1));
+    $("#nextBtn").addEventListener("click", () => go(state.lec, state.page + 1));
+    $("#firstBtn").addEventListener("click", () => go(state.lec, 0));
+    $("#lastBtn").addEventListener("click", () => go(state.lec, total - 1));
+
+    deckEl.querySelectorAll("[data-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = deckEl.querySelector(btn.getAttribute("data-toggle"));
+        if (target) target.classList.toggle("hidden");
+      });
+    });
+    startFlow();
+  }
+
+  function go(lec, page) {
+    state.lec = Math.max(0, Math.min(LECTURES.length - 1, lec));
+    const pages = LECTURES[state.lec].pages;
+    state.page = Math.max(0, Math.min(pages.length - 1, page));
+    renderTabs();
+    renderPage();
+  }
+
+  tabsEl.addEventListener("click", e => {
+    const b = e.target.closest("[data-lec]");
+    if (b) go(Number(b.dataset.lec), 0);
+  });
+  jumpEl.addEventListener("change", () => {
+    const [li, pi] = jumpEl.value.split(":").map(Number);
+    go(li, pi);
+  });
+  document.addEventListener("keydown", e => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (["SELECT", "INPUT", "TEXTAREA"].includes(tag)) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(state.lec, state.page - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(state.lec, state.page + 1); }
+  });
+
+  renderJump();
+  go(0, 0);
+})();
+</script>
+</body>
+</html>

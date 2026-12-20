@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [cuhksz-mail-triage](cuhksz-mail-triage/) | 学校 Outlook 收件箱按八个桶自动归类（Graph + 设备码登录，无需 Azure 注册） | **仓库内置**，含 200+ 条规则 |
 | [bb-download](bb-download/) | Blackboard 一门课的全量归档：遍历内容区、md5 去重、解包 zip、生成索引、与线上逐字节核对 | **指向上游**（第三方项目，见该目录说明） |
+| [ppt-to-interactive-deck](ppt-to-interactive-deck/) | 英文 PPT/PDF 课件逐页翻译成中文，生成单文件交互 HTML 课件（SVG 重绘 + 动画 + Tab/翻页/进度条） | **仓库内置**，含提取脚本、模板与成品参考图 |
 
 ## 怎么装到本机
 
@@ -17,11 +18,12 @@ New-Item -ItemType Directory -Force $SKILLS | Out-Null
 
 # 仓库内置的，直接复制
 Copy-Item "<本仓库>\0.资料\Skill\cuhksz-mail-triage" $SKILLS -Recurse -Force
+Copy-Item "<本仓库>\0.资料\Skill\ppt-to-interactive-deck" $SKILLS -Recurse -Force
 
 # 指向上游的，按各自 README 里的命令安装
 ```
 
-装完在这个目录（或任意工作区）说「整理邮件」「把课程资料抓下来」就会自动命中对应技能。
+装完在这个目录（或任意工作区）说「整理邮件」「把课程资料抓下来」「把这份 PPT 转成中文交互网页」就会自动命中对应技能。
 
 ## 一个技能目录长什么样
 
