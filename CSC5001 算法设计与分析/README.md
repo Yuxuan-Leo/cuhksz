@@ -12,7 +12,6 @@ Content/
   Literature/       参考书（含 CLRS）
   Exam_Practice/    期中复习题（10_MidtermReview）
   CSC5001_Schedule_update.pdf / CSC5001_Syllabus_update.pdf
-Assessment Scheme/  Project 1–4 题目与报告模板、Coding Project 3/4 数据
 Projects/           四次作业的题目与提交版本（01 Project 1 … 04 Project4）
 exam回忆/           期中考试回忆.pdf、期末回忆（PDF、LaTeX 源文件与插图）
 Final Review/       期末复习课资料（2026-12-14 第一次复习课，含划定考试范围）
