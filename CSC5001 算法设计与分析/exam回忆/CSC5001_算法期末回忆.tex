@@ -1,0 +1,254 @@
+\documentclass[12pt]{ctexart}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{needspace}
+\usepackage{graphicx}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\pagestyle{plain}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlist[itemize]{itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{itemsep=0pt,topsep=2pt,parsep=0pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries CSC5001 算法期末回忆整理（部分）}
+\end{center}
+
+\vspace{1.2em}
+
+\begin{center}
+  {\large\bfseries 一、动态规划：有距离限制的旅馆选择}
+\end{center}
+
+你从家乡出发，沿公路前往 La Habana。沿途有 \(n\) 家旅馆，位置为
+\[
+  D[1]<D[2]<\cdots<D[n],
+\]
+
+其中 \(D[i]\) 表示第 \(i\) 家旅馆距家乡的里程；在第 \(i\) 家旅馆住一晚的费用为 \(P[i]>0\)。你计划相邻两次停靠之间行驶不超过 \(50\) 英里。已知相邻旅馆之间的距离不超过 \(50\)，因此总能从 \(D[i]\) 到达 \(D[i+1]\)。La Habana 位于 \(D[n]\)，且必须支付 \(P[n]\)。
+
+请设计动态规划算法，求到达 La Habana 并住一晚的最小总费用。只需输出最小总费用，不需要输出停靠的旅馆序列。
+
+例如，当 \(D=[20,40,70,80]\)、\(P=[3,6,1,2]\) 时，最优费用为 \(6=3+1+2\)，对应在 \(20,70,80\) 处停留，其中 \(80\) 是 La Habana。若在 \(40\) 处停留后再到 La Habana，费用为 \(8=6+2\)；不能从家乡直接到 \(70\) 处的旅馆，因为一天行驶 \(70>50\) 英里。
+
+要求：
+
+\begin{enumerate}[label=\arabic*.]
+  \item 解释 \(T(i)\) 的含义；
+  \item 描述递归等式（递推式）；
+  \item 写程序；
+  \item 分析时间复杂度（\(O(n^2)\) 即可得满分）。
+\end{enumerate}
+
+\vspace{1.2em}
+
+\begin{center}
+  {\large\bfseries 二、\(k\)-almost SAT 的 NP-完全性}
+\end{center}
+
+\(k\)-almost SAT 的输入是一个合取范式（CNF）布尔公式，含 \(n\) 个变量和 \(m\) 个子句，以及整数 \(k\ge 1\)。要求输出一个变量赋值，使至少 \(m-k\) 个子句求值为真；否则输出 no。
+
+将其写成判定版：给定上述 CNF 公式和 \(k\)，判断是否存在一个变量赋值，使至少 \(m-k\) 个子句为真。证明该判定问题是 NP-complete。
+
+\vspace{1.2em}
+
+\needspace{6\baselineskip}
+\begin{center}
+  {\large\bfseries 三、公路网络与 central highways 的更新}
+\end{center}
+
+\textbf{标准声明：}解答必须把课上讲过的以下算法作为黑盒子程序使用：DFS（含 Explore）、BFS、Dijkstra、Bellman--Ford、SCC、Kruskal、Prim、Ford--Fulkerson、Edmonds--Karp 和 2-SAT。如果试图修改其中任一算法，将不能获得满分。
+
+务必用文字解释算法，并分析运行时间。快且正确能拿到高分。
+
+给定一个国家，有 \(n\) 座城市和 \(m\) 条公路。每条公路连接两座城市 \(A,B\)。公路网络被设计成任意一对城市之间都可以互相到达（可能需要经过其他城市）。沿某条公路 \(h\) 通行需要支付通行费 \(c(h)>0\)。
+
+称一个公路子集为 \textbf{central highways（主干道）}，如果它满足：
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 只使用 central highways 中的公路，就能在任意两座城市之间通行；
+  \item 所有 central highways 的通行费之和 \(\sum c(h)\) 尽可能小。
+\end{enumerate}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 设计一个算法，求出 central highways。
+  \item 市长修改了 central highways 中恰好一条公路的通行费，并要求其团队更新 central highways，使其仍然满足条件 (1) 和 (2)。给定原来的 central highways、要修改的那条公路以及它的新通行费，设计一个算法求出更新后的 central highways。
+\end{enumerate}
+
+可以假设：地图数据已经以无向带权图的邻接表形式给出，并且可以在常数时间内访问任意一条公路的通行费。（注意：根据新的通行费值，需要分两种情况讨论。）
+
+\vspace{1.2em}
+
+\begin{center}
+  {\large\bfseries 四、最大流（Edmonds--Karp）}
+\end{center}
+
+给定如下有向容量网络，使用 Edmonds--Karp（E-K）算法求最大流。原稿注明“多途径”。
+
+\begin{center}
+\begin{tikzpicture}[
+  v/.style={circle,draw,thick,minimum size=6mm,inner sep=1pt,font=\small},
+  e/.style={->,thick,>=Stealth},
+  clab/.style={font=\scriptsize}
+]
+  \node[v] (S) at (0,0) {$S$};
+  \node[v] (A) at (1.4,1.6) {$A$};
+  \node[v] (B) at (1.4,0) {$B$};
+  \node[v] (C) at (1.4,-1.6) {$C$};
+  \node[v] (D) at (4.0,1.6) {$D$};
+  \node[v] (E) at (3.4,0) {$E$};
+  \node[v] (F) at (4.0,-1.6) {$F$};
+  \node[v] (T) at (5.5,0) {$T$};
+  \draw[e] (S)--(A) node[midway,above left,clab]{6};
+  \draw[e] (S)--(B) node[midway,above,clab]{4};
+  \draw[e] (S)--(C) node[midway,below left,clab]{5};
+  \draw[e] (A)--(D) node[midway,above,clab]{8};
+  \draw[e] (A)--(E) node[midway,above right,clab]{2};
+  \draw[e] (B)--(E) node[midway,above,clab]{1};
+  \draw[e] (E)--(C) node[midway,above left,clab]{3};
+  \draw[e] (E)--(D) node[midway,right,clab]{2};
+  \draw[e] (F)--(E) node[midway,right,clab]{3};
+  \draw[e] (C)--(F) node[midway,below,clab]{8};
+  \draw[e] (D)--(T) node[midway,above,clab]{5};
+  \draw[e] (F)--(T) node[midway,below,clab]{7};
+\end{tikzpicture}
+\\[2pt]
+{\small 第 4 题最大流网络（按原稿重绘）}
+\end{center}
+
+\vspace{1.2em}
+
+\needspace{12\baselineskip}
+\begin{center}
+  {\large\bfseries 五、强连通分量（SCC）}
+\end{center}
+
+求下图中的所有强连通分量。
+
+\begin{center}
+\begin{tikzpicture}[
+  v/.style={circle,draw,thick,minimum size=5.5mm,inner sep=1pt,font=\small},
+  e/.style={->,thick,>=Stealth}
+]
+  \node[v] (A) at (0,2) {$A$};
+  \node[v] (B) at (1.8,2.1) {$B$};
+  \node[v] (C) at (3.6,2.1) {$C$};
+  \node[v] (D) at (0,0.8) {$D$};
+  \node[v] (E) at (1.2,-0.4) {$E$};
+  \node[v] (H) at (2.6,0.7) {$H$};
+  \node[v] (F) at (2.8,-0.7) {$F$};
+  \node[v] (G) at (4.3,0.3) {$G$};
+  \node[v] (K) at (3.4,-1.8) {$K$};
+  \draw[e] (A)--(B);
+  \draw[e] (B)--(C);
+  \draw[e] (B)--(D);
+  \draw[e] (D)--(A);
+  \draw[e] (B)--(E);
+  \draw[e] (E)--(D);
+  \draw[e] (C)--(F);
+  \draw[e,bend left=15] (F)--(H);
+  \draw[e,bend right=15] (H)--(F);
+  \draw[e] (F)--(K);
+  \draw[e] (K)--(G);
+  \draw[e] (G)--(C);
+  \draw[e] (H)--(C);
+\end{tikzpicture}
+\\[2pt]
+{\small 第 5 题 SCC 图（按原稿重绘）}
+\end{center}
+
+\vspace{1.2em}
+
+\needspace{5\baselineskip}
+\begin{center}
+  {\large\bfseries 六、全源最短路：Floyd--Warshall 与重复 Bellman--Ford}
+\end{center}
+
+设 \(G=(V,E)\) 是有向带权图，\(n=|V|\)，\(m=|E|\)，边权可以为负。若从第一个顶点到第二个顶点不存在路径，则二者之间的距离记为 \(\infty\)。Dr. Frost 想求所有点对之间的最短距离。
+
+一个学生提出两种方法：
+
+\begin{enumerate}[label=\arabic*.]
+  \item 对每个顶点各运行一次 Bellman--Ford；每次运行都初始化距离数组，并对边表恰好做 \(n-1\) 轮松弛。
+  \item 只运行一次 Floyd--Warshall。
+\end{enumerate}
+
+他应该选择哪种方法？请推导并比较两种方法的紧渐近运行时间界来判定。
+
+\vspace{1.2em}
+
+\needspace{30\baselineskip}
+\begin{center}
+  {\large\bfseries 七、Branch and Bound}
+\end{center}
+
+题目提供了伪代码和邻接矩阵，然后要求写出 Branch and Bound 的求解过程。
+
+\begin{center}
+  \includegraphics[width=0.82\linewidth]{branch_bound_tsp.png}
+  \\[2pt]
+  {\small 第 7 题配图：Branch and Bound 求解 TSP 的状态空间树。}
+\end{center}
+
+\vspace{1.2em}
+
+\needspace{8\baselineskip}
+\begin{center}
+  {\large\bfseries 八、Big-O（PPT 练习 Part (d)）}
+\end{center}
+
+PPT 的 Big-O 练习题 Part (d)：设 \(f(n)=\sqrt n\)，\(g(n)=5^{\log_2 n}\)。下列哪项成立？（单选）
+
+\begin{enumerate}[label=(\alph*)]
+  \item \(f(n)=O(g(n))\)；
+  \item \(g(n)=O(f(n))\)；
+  \item \(f(n)=O(g(n))\) 且 \(g(n)=O(f(n))\)。
+\end{enumerate}
+
+\vspace{1.2em}
+
+\needspace{20\baselineskip}
+\begin{center}
+  {\large\bfseries 九、分治（多选，期中 Q8 原题）}
+\end{center}
+
+在准备考试时，你和朋友 Raquel 正在用分治法（Divide-and-Conquer）解决一道练习题。你们各自设计了一个算法，该算法会求解两个规模各为输入一半的子问题，但你们合并子问题解的策略不同：
+
+\begin{itemize}
+  \item 你在 \((2n+1)\) 时间内合并子问题的解，其中 \(n\) 是输入规模。
+  \item Raquel 的合并步骤需要 \(n^2\) 时间，其中 \(n\) 是输入规模。
+\end{itemize}
+
+选出所有正确的陈述。
+
+\begin{enumerate}[label=(\alph*)]
+  \item 你的算法运行时间的递推关系为 \(T(n)=2T(n/2)+O(n)\)。
+  \item Raquel 的算法运行时间为 \(O(n^2)\)。
+  \item 你的设计渐近快于 Raquel 的设计。
+  \item Raquel 的设计渐近快于你的设计。
+\end{enumerate}
+
+\vspace{1.2em}
+
+\begin{center}
+  {\large\bfseries 十、Branch and Bound 选择题}
+\end{center}
+
+在用分支限界法求解一个最小化问题时，下列哪项正确描述了状态空间树中的节点可以基于界被剪枝（判为无希望）的条件？
+
+\begin{enumerate}[label=\Alph*.]
+  \item 当该节点的下界严格小于当前最好可行解时；
+  \item 当该节点的下界等于 0 时；
+  \item 当该节点的下界大于或等于目前找到的最好可行解的值时；
+  \item 当该节点表示一个完整可行解时。
+\end{enumerate}
+
+\end{document}

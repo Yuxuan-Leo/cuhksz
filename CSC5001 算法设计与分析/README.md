@@ -1,4 +1,4 @@
-﻿# CSC5001 · 算法设计与分析（L01）
+# CSC5001 · 算法设计与分析（L01）
 
 香港中文大学（深圳）2026 秋 · CSC5001 Design and Analysis of Computer Algorithms_L01。
 个人学习整理，版权归课程组与学校所有，仅限校内交流，禁止商用/转载（见根目录 `LICENSE`）。
@@ -14,7 +14,7 @@ Content/
   CSC5001_Schedule_update.pdf / CSC5001_Syllabus_update.pdf
 Assessment Scheme/  Project 1–4 题目与报告模板、Coding Project 3/4 数据
 Projects/           四次作业的题目与提交版本（01 Project 1 … 04 Project4）
-exam回忆/           期中考试回忆.pdf
+exam回忆/           期中考试回忆.pdf、期末回忆（PDF、LaTeX 源文件与插图）
 Final Review/       期末复习课资料（2026-12-14 第一次复习课，含划定考试范围）
 ```
 
@@ -39,3 +39,12 @@ Final Review/       期末复习课资料（2026-12-14 第一次复习课，含�
 - **最小生成树 MST**：Kruskal（边排序 + 并查集，O(m log n)）与 Prim 两个算法都要掌握；解不唯一。
 - **最大流 / 最小割**：容量约束 + 流量守恒；熟练 Ford-Fulkerson / Edmonds-Karp，逐步找增广路径、画残差图、更新流量直至无增广路径；**最大流 = 最小割**。
 - **NP 完全性**：P / NP 定义；证明 NP 完全三步（属于 NP → 选已知 NP 完全问题 → 多项式归约）；逻辑等价性。
+
+## 考试回忆
+
+`exam回忆/` 下的文件：
+
+- `期中考试回忆.pdf` — 期中考试回忆
+- `CSC5001_算法期末回忆.pdf` — 期末考试回忆整理（部分）
+- `CSC5001_算法期末回忆.tex` — 期末回忆的 LaTeX 源文件
+- `branch_bound_tsp.png` — LaTeX 源文件引用的插图
