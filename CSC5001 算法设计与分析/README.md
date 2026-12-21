@@ -13,7 +13,7 @@ Content/
   Exam_Practice/    期中复习题（10_MidtermReview）
   CSC5001_Schedule_update.pdf / CSC5001_Syllabus_update.pdf
 Projects/           四次作业的题目与提交版本（01 Project 1 … 04 Project4）
-exam回忆/           期中考试回忆.pdf、期末回忆（PDF、LaTeX 源文件与插图）
+exam回忆/           期中真题、期中考试回忆、期末回忆（PDF、LaTeX 源文件与插图）
 Final Review/       期末复习课资料（2026-12-14 第一次复习课，含划定考试范围）
 ```
 
@@ -43,6 +43,8 @@ Final Review/       期末复习课资料（2026-12-14 第一次复习课，含�
 
 `exam回忆/` 下的文件：
 
+- `CSC5001_算法期中真题.pdf` — 2026-10-31 期中考试真题（4 页）
+- `CSC5001_算法期中真题_参考答案.pdf` — 期中真题讲评与参考答案（9 页）
 - `期中考试回忆.pdf` — 期中考试回忆
 - `CSC5001_算法期末回忆.pdf` — 期末考试回忆整理（部分）
 - `CSC5001_算法期末回忆.tex` — 期末回忆的 LaTeX 源文件
