@@ -12,6 +12,8 @@
 CIE6023 强化学习/
 ├─ README.md                                 本文件
 ├─ 期中复习路线.md                            Chapter 1–4 复习主线与考试信息
+├─ 板书/
+│  └─ RL部分板书.pdf                          课堂板书扫描（16 页：价值函数、备份图等）
 ├─ Content/
 │  ├─ CIE6023 Introduction of Reinforcement Learning-Course Outline-AY26-27 T1.pdf   课程大纲
 │  ├─ FoRL2026Fall_Intro.pdf                 Lecture 1：Introduction to RL（40 页）
@@ -22,7 +24,7 @@ CIE6023 强化学习/
    └─ HW04——CIE6023_Introduction_of_Reinforcement_Learning-5.pdf   Homework 4（Due Oct 28, 2026）
 ```
 
-> 注：`期中复习路线.md` 中提到的板书照片与 `90_暂不复习_Ch5_Ch6` 目录不在本次归档范围内。
+> 注：`期中复习路线.md` 中提到的 `90_暂不复习_Ch5_Ch6` 目录不在本次归档范围内；板书已补一份扫描件（`板书/RL部分板书.pdf`，16 页）。
 
 ## 考核（2026 Fall，官方文件）
 
